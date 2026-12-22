@@ -4918,6 +4918,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Atslēga netika apstiprināta.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Neizdevās lūgt programmaparatūrai uzticēties atslēgai. Mēģiniet vēlreiz pēc restartēšanas.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Pēdējā restartēšanas reizē zilais ekrāns neparādījās, tāpēc draiveris joprojām ir izslēgts. Restartējiet vēlreiz un vērojiet ekrānu jau no sākuma.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Pēdējā restartēšanas reizē zilajam ekrānam beidzās laiks, tas tika aizvērts vai nesaņēma pareizo kodu, tāpēc draiveris joprojām ir izslēgts. Tas atkal parādīsies nākamajā restartēšanas reizē.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Vēl viens solis nākamajā restartēšanā</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Secure Boot ir ieslēgts, tāpēc šim datoram ir jāuzticas atslēgai, ar kuru parakstīts draiveris. Jūs to apstiprināt vienu reizi, zilajā ekrānā pirms Wild OS palaišanas.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Kas jādara zilajā izvēlnē</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Kad parādās zilā izvēlne, %1. Tā gaida 10 sekundes, pēc tam turpina bez jums.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>nospiediet jebkuru taustiņu</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Izvēlieties %1, tad %2, tad %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Ievadiet savu kodu, %1, un nospiediet Enter. Rakstot nekas netiek rādīts.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Izvēlieties %1. Pēc tam Wild OS startē kā parasti.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Izmantojiet bulttaustiņus un Enter. Pele tur nedarbojas. Vispirms nofotografējiet šo lapu.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Nespiediet Enter, kamēr ir iezīmēts %1, jo tas izlaiž šo darbību. Ierakstiet kodu bez atstarpes, ar mazajiem burtiem un izslēgtu Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Ja tas joprojām neizdodas, varat iztikt bez draivera vai izslēgt Secure Boot datora aparātprogrammatūras iestatījumos. Tad draiveris darbojas bez atslēgas, bet dators vairs nepārbauda programmatūru, no kuras tas tiek palaists.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5028,18 +5091,6 @@
         <message>
             <source>Try again</source>
             <translation>Mēģināt vēlreiz</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Vēl viens solis nākamajā restartēšanā</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot ir ieslēgts, tāpēc jūsu Mac datoram jāuzticas atslēgai, kas parakstīja kameras draiveri. Kad dators restartējas, pirms Wild OS parādās zils ekrāns. Nospiediet taustiņu, lai turpinātu, pēc tam izvēlieties Enroll MOK, Continue un Yes, ierakstiet šo kodu un nospiediet Enter, pēc tam izvēlieties Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Rakstot ekrānā nekas neparādās. Ja zilais ekrāns paiet garām, kamera paliek izslēgta, līdz atslēga ir reģistrēta. Noņemiet draiveri un iegūstiet to vēlreiz no šejienes, lai iegūtu jaunu kodu.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7219,10 +7270,6 @@
             <translation>Atgriezties pie atvērtā draivera</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Vēl viens solis nākamajā restartēšanā</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Restartēt, lai pabeigtu</translation>
         </message>
@@ -7335,20 +7382,16 @@
             <translation>NVIDIA draiveri tieši no NVIDIA. Zemāk izvēlieties versiju, sarakstā ir tikai tās, kas atbalsta šo karti. Atjauninājumi tajā nāk kopā ar Wild OS atjauninājumiem.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot ir ieslēgts, tāpēc jūsu datoram jāuzticas atslēgai, kas parakstīja NVIDIA draiveri. Kad dators restartējas, pirms Wild OS parādās zils ekrāns. 10 sekunžu laikā nospiediet jebkuru taustiņu, pēc tam izvēlieties Enroll MOK, Continue un Yes, ierakstiet šo kodu un nospiediet Enter, pēc tam izvēlieties Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Rakstot ekrānā nekas neparādās. Ja zilais ekrāns paiet garām, Wild OS startē ar atvērto draiveri, un zilais ekrāns atkal parādās nākamajā restartēšanā ar to pašu kodu.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>NVIDIA paša būvējumu šajā datorā neizdevās instalēt, tāpēc tā vietā šeit ir šis. Ātrāks spēlēs un 3D nekā atvērtā koda draiveris. Versija 550, kādu piegādā Debian. Tam ir vairāk kļūdu nekā NVIDIA paša būvējumam, īpaši ar VSync: ar izslēgtu VSync spēles var mirgot un rādīt attēla plīsumus, bet spēles, kas darbojas ar Xwayland, piemēram, Minecraft Java Edition, pilnekrāna režīmā var avarēt. Ieslēdzot VSync spēles iestatījumos, lielākā daļa problēmu izzūd.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Tā vietā zemāk varat izmēģināt Debian būvēto NVIDIA draiveri.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS tika palaista ar atvērto draiveri, lai ekrāns turpinātu darboties. Izvēlieties citu versiju augstāk vai atgriezieties pie atvērtā draivera. Notikušais ir aprakstīts failā /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -23004,18 +23047,6 @@
             <translation>Iegūt draiveri</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Vēl viens solis nākamajā restartēšanā</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot ir ieslēgts, tāpēc jūsu datoram jāuzticas atslēgai, kas parakstīja Wi-Fi draiveri. Kad dators restartējas, pirms Wild OS parādās zils ekrāns. Nospiediet taustiņu, lai turpinātu, pēc tam izvēlieties Enroll MOK, Continue un Yes, ierakstiet šo kodu un nospiediet Enter, pēc tam izvēlieties Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Rakstot ekrānā nekas neparādās. Ja zilais ekrāns paiet garām, Wi-Fi paliek izslēgts, līdz atslēga ir reģistrēta. Iegūstiet draiveri vēlreiz no šejienes, lai iegūtu jaunu kodu.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Restartēt, lai pabeigtu</translation>
         </message>
@@ -24492,18 +24523,6 @@
         <message>
             <source>Get driver</source>
             <translation>Iegūt draiveri</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Vēl viens solis nākamajā restartēšanā</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot ir ieslēgts, tāpēc jūsu datoram jāuzticas atslēgai, kas parakstīja adaptera draiveri. Kad dators restartējas, pirms Wild OS parādās zils ekrāns. Nospiediet taustiņu, lai turpinātu, pēc tam izvēlieties Enroll MOK, Continue un Yes, ierakstiet šo kodu un nospiediet Enter, pēc tam izvēlieties Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Rakstot ekrānā nekas neparādās. Ja zilais ekrāns paiet garām, adapteris paliek izslēgts, līdz atslēga ir reģistrēta. Noņemiet draiveri un iegūstiet to vēlreiz no šejienes, lai iegūtu jaunu kodu.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

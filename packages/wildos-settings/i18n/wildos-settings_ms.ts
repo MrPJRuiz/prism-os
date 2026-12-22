@@ -4912,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Kunci tidak diluluskan.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Perisian tegar tidak dapat diminta untuk mempercayai kunci. Cuba lagi selepas mula semula.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Skrin biru tidak muncul semasa mula semula yang terakhir, jadi pemacu masih dimatikan. Mulakan semula sekali lagi dan perhatikan skrin dari awal.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Semasa mula semula yang terakhir, skrin biru tamat masa, ditutup atau tidak menerima kod yang betul, jadi pemacu masih dimatikan. Skrin itu akan muncul lagi semasa mula semula yang seterusnya.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Satu lagi langkah pada mula semula seterusnya</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Secure Boot dihidupkan, jadi PC ini perlu mempercayai kunci yang menandatangani pemacu. Anda meluluskannya sekali sahaja, pada skrin biru sebelum Wild OS bermula.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Apa perlu dibuat pada skrin biru</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Apabila skrin biru muncul, %1. Ia menunggu 10 saat, kemudian meneruskan tanpa anda.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>tekan mana-mana kekunci</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Pilih %1, kemudian %2, kemudian %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Taip kod anda, %1, dan tekan Enter. Tiada apa-apa dipaparkan semasa anda menaip.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Pilih %1. Wild OS kemudian bermula seperti biasa.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Gunakan kekunci anak panah dan Enter. Tetikus tidak berfungsi di sana. Ambil gambar halaman ini dahulu.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Jangan tekan Enter semasa %1 diserlahkan, kerana ia melangkau langkah ini. Taip kod tanpa ruang, dalam huruf kecil, dengan Caps Lock dimatikan.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Jika ia terus gagal, anda boleh tidak menggunakan pemacu itu, atau matikan Secure Boot dalam tetapan perisian tegar PC anda. Pemacu kemudian berfungsi tanpa kunci, tetapi PC anda tidak lagi menyemak perisian yang digunakannya untuk bermula.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5022,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>Cuba lagi</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu langkah lagi pada mula semula seterusnya</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot dihidupkan, jadi Mac anda perlu mempercayai kunci yang menandatangani pemacu kamera. Apabila ia dimulakan semula, skrin biru muncul sebelum Wild OS. Tekan sebarang kekunci untuk meneruskan, kemudian pilih Enroll MOK, Continue dan Yes, taip kod ini dan tekan Enter, kemudian pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Tiada apa-apa yang muncul pada skrin semasa anda menaipnya. Jika skrin biru terlepas, kamera kekal mati sehingga kunci didaftarkan. Alih keluar pemacu dan dapatkannya semula dari sini untuk kod baharu.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7211,10 +7262,6 @@
             <translation>Kembali ke pemacu terbuka</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu lagi langkah pada mula semula seterusnya</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Mulakan semula untuk selesai</translation>
         </message>
@@ -7327,20 +7374,16 @@
             <translation>Pemacu NVIDIA, terus daripada NVIDIA. Pilih versi di bawah: hanya yang menyokong kad ini disenaraikan. Kemas kini dalam versi itu datang bersama kemas kini Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot dihidupkan, jadi PC anda perlu mempercayai kunci yang menandatangani pemacu NVIDIA. Apabila ia dimulakan semula, skrin biru muncul sebelum Wild OS. Tekan sebarang kekunci dalam masa 10 saat, kemudian pilih Enroll MOK, Continue dan Yes, taip kod ini dan tekan Enter, kemudian pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Tiada apa-apa muncul pada skrin semasa anda menaipnya. Jika skrin biru berlalu, Wild OS bermula dengan pemacu terbuka dan skrin biru muncul semula pada mula semula seterusnya, dengan kod yang sama.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Binaan NVIDIA sendiri tidak dapat dipasang pada PC ini, jadi yang ini ada di sini sebagai gantinya. Lebih pantas dalam permainan dan 3D berbanding pemacu terbuka. Versi 550 seperti yang disertakan Debian. Ia lebih banyak ralat berbanding binaan NVIDIA sendiri, terutamanya dengan VSync: apabila VSync dimatikan, permainan boleh berkelip dan koyak, dan permainan yang berjalan melalui Xwayland, seperti Minecraft Java Edition, boleh ranap dalam skrin penuh. Menghidupkan VSync dalam tetapan permainan mengelakkan kebanyakannya.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Binaan Debian bagi pemacu NVIDIA ada di bawah untuk dicuba sebagai gantinya.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS bermula dengan pemacu terbuka supaya skrin terus berfungsi. Pilih versi lain di atas, atau kembali kepada pemacu terbuka. Apa yang berlaku ada dalam /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -22972,18 +23015,6 @@
             <translation>Dapatkan pemacu</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu lagi langkah pada mula semula seterusnya</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot dihidupkan, jadi PC anda perlu mempercayai kunci yang menandatangani pemacu Wi-Fi. Apabila ia dimulakan semula, skrin biru muncul sebelum Wild OS. Tekan sebarang kekunci untuk meneruskan, kemudian pilih Enroll MOK, Continue dan Yes, taip kod ini dan tekan Enter, kemudian pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Tiada apa-apa muncul pada skrin semasa anda menaipnya. Jika skrin biru berlalu, Wi-Fi kekal dimatikan sehingga kunci didaftarkan. Dapatkan pemacu sekali lagi dari sini untuk mendapatkan kod baharu.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Mulakan semula untuk selesai</translation>
         </message>
@@ -24456,18 +24487,6 @@
         <message>
             <source>Get driver</source>
             <translation>Dapatkan pemacu</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu lagi langkah pada mula semula seterusnya</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot dihidupkan, jadi PC anda perlu mempercayai kunci yang menandatangani pemacu penyesuai. Apabila ia dimulakan semula, skrin biru muncul sebelum Wild OS. Tekan sebarang kekunci untuk meneruskan, kemudian pilih Enroll MOK, Continue dan Yes, taip kod ini dan tekan Enter, kemudian pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Tiada apa-apa muncul pada skrin semasa anda menaipnya. Jika skrin biru berlalu, penyesuai kekal dimatikan sehingga kunci didaftarkan. Alih keluar pemacu dan dapatkannya sekali lagi dari sini untuk mendapatkan kod baharu.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

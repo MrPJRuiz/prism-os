@@ -4912,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Khóa chưa được phê duyệt.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Không thể yêu cầu firmware tin cậy khóa. Hãy thử lại sau khi khởi động lại.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Màn hình xanh không xuất hiện ở lần khởi động lại vừa rồi nên trình điều khiển vẫn đang tắt. Hãy khởi động lại lần nữa và theo dõi màn hình ngay từ đầu.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Ở lần khởi động lại vừa rồi, màn hình xanh đã hết thời gian, bị đóng hoặc không nhận được đúng mã nên trình điều khiển vẫn đang tắt. Màn hình này sẽ xuất hiện lại ở lần khởi động lại tiếp theo.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Còn một bước nữa ở lần khởi động lại tiếp theo</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Secure Boot đang bật nên PC này phải tin cậy khóa đã ký trình điều khiển. Bạn chỉ phê duyệt một lần, trên màn hình xanh trước khi Wild OS khởi động.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Cần làm gì trên màn hình xanh</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Khi màn hình xanh hiện ra, %1. Nó chờ 10 giây, rồi tiếp tục mà không cần bạn.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>nhấn phím bất kỳ</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Chọn %1, rồi %2, rồi %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Nhập mã của bạn, %1, và nhấn Enter. Không hiện gì khi bạn gõ.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Chọn %1. Sau đó Wild OS khởi động như bình thường.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Dùng các phím mũi tên và Enter. Chuột không hoạt động ở đó. Hãy chụp ảnh trang này trước.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Đừng nhấn Enter khi %1 đang được tô sáng vì như vậy sẽ bỏ qua bước này. Nhập mã không có dấu cách, bằng chữ thường và tắt Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Nếu vẫn không được, bạn có thể không dùng trình điều khiển này hoặc tắt Secure Boot trong cài đặt vi chương trình của PC. Khi đó trình điều khiển hoạt động mà không cần khóa, nhưng PC sẽ không còn kiểm tra phần mềm mà nó khởi động từ đó.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5022,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>Thử lại</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Còn một bước nữa ở lần khởi động lại tiếp theo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot đang bật, nên máy Mac của bạn cần tin cậy khóa đã ký trình điều khiển camera. Khi khởi động lại, một màn hình xanh xuất hiện trước Wild OS. Nhấn một phím để tiếp tục, rồi chọn Enroll MOK, Continue và Yes, nhập mã này và nhấn Enter, rồi chọn Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Không có gì hiện trên màn hình khi bạn nhập. Nếu màn hình xanh trôi qua, camera vẫn tắt cho đến khi khóa được đăng ký. Hãy gỡ trình điều khiển và lấy lại từ đây để nhận mã mới.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7211,10 +7262,6 @@
             <translation>Quay lại trình điều khiển mã nguồn mở</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Còn một bước nữa ở lần khởi động lại tiếp theo</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Khởi động lại để hoàn tất</translation>
         </message>
@@ -7327,20 +7374,16 @@
             <translation>Trình điều khiển của NVIDIA, tải trực tiếp từ NVIDIA. Chọn phiên bản bên dưới: chỉ liệt kê những phiên bản hỗ trợ card này. Các bản cập nhật trong phiên bản đó đi kèm với bản cập nhật của Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot đang bật, nên PC của bạn cần tin cậy khóa đã ký trình điều khiển của NVIDIA. Khi khởi động lại, một màn hình xanh xuất hiện trước Wild OS. Nhấn phím bất kỳ trong vòng 10 giây, rồi chọn Enroll MOK, Continue và Yes, nhập mã này và nhấn Enter, rồi chọn Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Không có gì hiện trên màn hình khi bạn nhập. Nếu màn hình xanh trôi qua, Wild OS khởi động với trình điều khiển mã nguồn mở và màn hình xanh sẽ quay lại ở lần khởi động lại tiếp theo, với cùng mã này.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Không thể cài bản của chính NVIDIA trên PC này, nên bản này được đặt ở đây thay thế. Nhanh hơn trình điều khiển mã nguồn mở trong trò chơi và đồ họa 3D. Phiên bản 550 do Debian cung cấp. Bản này nhiều lỗi hơn bản của chính NVIDIA, nhất là với VSync: khi tắt VSync, trò chơi có thể bị nhấp nháy và xé hình, còn các trò chơi chạy qua Xwayland, như Minecraft Java Edition, có thể bị treo ở chế độ toàn màn hình. Bật VSync trong cài đặt của trò chơi sẽ tránh được phần lớn sự cố này.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Bản trình điều khiển NVIDIA do Debian dựng có ở bên dưới để bạn thử thay thế.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS đã khởi động bằng trình điều khiển mã nguồn mở để màn hình tiếp tục hoạt động. Hãy chọn phiên bản khác ở trên hoặc quay lại trình điều khiển mã nguồn mở. Chi tiết sự việc nằm trong /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -22972,18 +23015,6 @@
             <translation>Lấy trình điều khiển</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Còn một bước nữa ở lần khởi động lại tiếp theo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot đang bật, nên PC của bạn cần tin cậy khóa đã ký trình điều khiển Wi-Fi. Khi khởi động lại, một màn hình xanh xuất hiện trước Wild OS. Nhấn một phím để tiếp tục, rồi chọn Enroll MOK, Continue và Yes, nhập mã này và nhấn Enter, rồi chọn Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Không có gì hiện trên màn hình khi bạn nhập. Nếu màn hình xanh trôi qua, Wi-Fi vẫn tắt cho đến khi khóa được đăng ký. Hãy lấy lại trình điều khiển từ đây để nhận mã mới.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Khởi động lại để hoàn tất</translation>
         </message>
@@ -24456,18 +24487,6 @@
         <message>
             <source>Get driver</source>
             <translation>Lấy trình điều khiển</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Còn một bước nữa ở lần khởi động lại tiếp theo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot đang bật, nên PC của bạn cần tin cậy khóa đã ký trình điều khiển của bộ điều hợp. Khi khởi động lại, một màn hình xanh xuất hiện trước Wild OS. Nhấn một phím để tiếp tục, rồi chọn Enroll MOK, Continue và Yes, nhập mã này và nhấn Enter, rồi chọn Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Không có gì hiện trên màn hình khi bạn nhập. Nếu màn hình xanh trôi qua, bộ điều hợp vẫn tắt cho đến khi khóa được đăng ký. Hãy xóa trình điều khiển rồi lấy lại từ đây để nhận mã mới.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

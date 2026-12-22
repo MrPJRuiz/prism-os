@@ -4918,6 +4918,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Raktas nepatvirtintas.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Nepavyko paprašyti programinės aparatinės įrangos pasitikėti raktu. Bandykite dar kartą paleidę iš naujo.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Per paskutinį paleidimą iš naujo mėlynas ekranas nepasirodė, todėl tvarkyklė vis dar išjungta. Paleiskite iš naujo dar kartą ir stebėkite ekraną nuo pat pradžių.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Per paskutinį paleidimą iš naujo baigėsi mėlyno ekrano laikas, jis buvo uždarytas arba negavo teisingo kodo, todėl tvarkyklė vis dar išjungta. Jis vėl pasirodys kitą kartą paleidžiant iš naujo.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Dar vienas žingsnis kitą kartą paleidus iš naujo</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Saugusis įkrovimas įjungtas, todėl šis kompiuteris turi pasitikėti raktu, kuriuo pasirašyta tvarkyklė. Jį patvirtinate vieną kartą, mėlyname ekrane prieš paleidžiant „Wild OS“.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Ką daryti mėlyname meniu</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Kai pasirodys mėlynas meniu, %1. Jis laukia 10 sekundžių, tada tęsia be jūsų.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>paspauskite bet kurį klavišą</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Pasirinkite %1, tada %2, tada %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Įveskite savo kodą, %1, ir paspauskite Enter. Rašant nieko nerodoma.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Pasirinkite %1. Tada Wild OS pasileis kaip įprastai.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Naudokite rodyklių klavišus ir Enter. Pelė ten neveikia. Pirmiausia nufotografuokite šį puslapį.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Nespauskite „Enter“, kol pažymėta %1, nes taip šis veiksmas praleidžiamas. Kodą įveskite be tarpo, mažosiomis raidėmis ir išjungę „Caps Lock“.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Jei vis nepavyksta, galite apsieiti be tvarkyklės arba išjungti saugųjį įkrovimą kompiuterio programinės aparatinės įrangos nustatymuose. Tada tvarkyklė veikia be rakto, bet kompiuteris nebetikrina programinės įrangos, iš kurios paleidžiamas.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5028,18 +5091,6 @@
         <message>
             <source>Try again</source>
             <translation>Bandyti dar kartą</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Dar vienas žingsnis kitą kartą paleidus iš naujo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Saugusis įkrovimas įjungtas, todėl jūsų Mac turi pasitikėti raktu, kuriuo pasirašyta kameros tvarkyklė. Paleidus iš naujo, prieš Wild OS pasirodo mėlynas ekranas. Paspauskite klavišą, kad tęstumėte, tada pasirinkite Enroll MOK, Continue ir Yes, įveskite šį kodą ir paspauskite Enter, tada pasirinkite Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Įvedant nieko nesimato ekrane. Jei mėlynas ekranas praslinko, kamera lieka išjungta, kol raktas neįregistruotas. Pašalinkite tvarkyklę ir gaukite ją dar kartą iš čia, kad gautumėte naują kodą.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7219,10 +7270,6 @@
             <translation>Grįžti prie atvirojo kodo tvarkyklės</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Dar vienas žingsnis kitą kartą paleidus iš naujo</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Paleiskite iš naujo, kad užbaigtumėte</translation>
         </message>
@@ -7335,20 +7382,16 @@
             <translation>„NVIDIA“ tvarkyklės tiesiai iš „NVIDIA“. Žemiau pasirinkite versiją: išvardytos tik tos, kurios palaiko šią plokštę. Jos atnaujinimai pateikiami kartu su „Wild OS“ naujinimais.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Saugusis įkrovimas įjungtas, todėl jūsų kompiuteris turi pasitikėti raktu, kuriuo pasirašyta „NVIDIA“ tvarkyklė. Paleidus iš naujo, prieš Wild OS pasirodo mėlynas ekranas. Per 10 sekundžių paspauskite bet kurį klavišą, tada pasirinkite Enroll MOK, Continue ir Yes, įveskite šį kodą ir paspauskite Enter, tada pasirinkite Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Įvedant nieko nesimato ekrane. Jei mėlynas ekranas praslinko, Wild OS paleidžiama su atvirojo kodo tvarkykle, o mėlynas ekranas vėl pasirodo kitą kartą paleidus iš naujo, su tuo pačiu kodu.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Paties „NVIDIA“ versijos nepavyko įdiegti šiame kompiuteryje, todėl vietoj jos čia yra ši. Greitesnė žaidimuose ir 3D nei atvirojo kodo tvarkyklė. 550 versija tokia, kokią pateikia „Debian“. Joje daugiau klaidų nei paties „NVIDIA“ versijoje, ypač su VSync: išjungus VSync žaidimai gali mirgėti ir plyšti, o per „Xwayland“ veikiantys žaidimai, pavyzdžiui, „Minecraft Java Edition“, viso ekrano režimu gali strigti. Įjungus VSync žaidimo nustatymuose išvengiama daugumos šių problemų.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Žemiau galite vietoj jos išbandyti „Debian“ parengtą „NVIDIA“ tvarkyklės versiją.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>„Wild OS“ paleista su atvirojo kodo tvarkykle, kad ekranas toliau veiktų. Aukščiau pasirinkite kitą versiją arba grįžkite prie atvirojo kodo tvarkyklės. Kas įvyko, parašyta faile /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -23004,18 +23047,6 @@
             <translation>Gauti tvarkyklę</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Dar vienas žingsnis kitą kartą paleidus iš naujo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Saugusis įkrovimas įjungtas, todėl jūsų kompiuteris turi pasitikėti raktu, kuriuo pasirašyta Wi-Fi tvarkyklė. Paleidus iš naujo, prieš Wild OS pasirodo mėlynas ekranas. Paspauskite klavišą, kad tęstumėte, tada pasirinkite Enroll MOK, Continue ir Yes, įveskite šį kodą ir paspauskite Enter, tada pasirinkite Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Įvedant nieko nesimato ekrane. Jei mėlynas ekranas praslinko, Wi-Fi lieka išjungtas, kol raktas neįregistruotas. Gaukite tvarkyklę dar kartą iš čia, kad gautumėte naują kodą.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Paleiskite iš naujo, kad užbaigtumėte</translation>
         </message>
@@ -24492,18 +24523,6 @@
         <message>
             <source>Get driver</source>
             <translation>Gauti tvarkyklę</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Dar vienas žingsnis kitą kartą paleidus iš naujo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Saugusis įkrovimas įjungtas, todėl jūsų kompiuteris turi pasitikėti raktu, kuriuo pasirašyta adapterio tvarkyklė. Paleidus iš naujo, prieš Wild OS pasirodo mėlynas ekranas. Paspauskite klavišą, kad tęstumėte, tada pasirinkite Enroll MOK, Continue ir Yes, įveskite šį kodą ir paspauskite Enter, tada pasirinkite Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Įvedant nieko nesimato ekrane. Jei mėlynas ekranas praslinko, adapteris lieka išjungtas, kol raktas neįregistruotas. Pašalinkite tvarkyklę ir gaukite ją dar kartą iš čia, kad gautumėte naują kodą.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

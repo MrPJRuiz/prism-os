@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>కీ ఆమోదించబడలేదు.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>కీని నమ్మమని ఫర్మ్‌వేర్‌ను అడగలేకపోయింది. పునఃప్రారంభించిన తర్వాత మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>గతసారి పునఃప్రారంభించినప్పుడు నీలం స్క్రీన్ కనిపించలేదు, కాబట్టి డ్రైవర్ ఇంకా ఆఫ్‌లో ఉంది. మరోసారి పునఃప్రారంభించి, మొదటి నుండి స్క్రీన్‌ను గమనించండి.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>గతసారి పునఃప్రారంభించినప్పుడు నీలం స్క్రీన్ సమయం ముగిసింది, దాన్ని మూసివేశారు లేదా దానికి సరైన కోడ్ అందలేదు, కాబట్టి డ్రైవర్ ఇంకా ఆఫ్‌లో ఉంది. తదుపరి పునఃప్రారంభంలో అది మళ్లీ వస్తుంది.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>తదుపరి పునఃప్రారంభంలో మరో దశ</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి డ్రైవర్‌పై సంతకం చేసిన కీని ఈ PC విశ్వసించాలి. Wild OS ప్రారంభం కావడానికి ముందు నీలం స్క్రీన్‌పై మీరు దాన్ని ఒక్కసారి ఆమోదిస్తారు.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>నీలి స్క్రీన్‌పై ఏమి చేయాలి</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>నీలి స్క్రీన్ కనిపించినప్పుడు, %1. అది 10 సెకన్లు వేచి ఉండి, తర్వాత మీరు లేకుండానే కొనసాగుతుంది.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>ఏదైనా కీని నొక్కండి</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1, తర్వాత %2, తర్వాత %3 ఎంచుకోండి.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>మీ కోడ్ %1ని టైప్ చేసి Enter నొక్కండి. టైప్ చేసేటప్పుడు ఏదీ కనిపించదు.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>%1 ఎంచుకోండి. తర్వాత Wild OS మామూలుగా ప్రారంభమవుతుంది.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>బాణం కీలు మరియు Enter వాడండి. అక్కడ మౌస్ పని చేయదు. ముందుగా ఈ పేజీని ఫోటో తీయండి.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>%1 హైలైట్ అయి ఉన్నప్పుడు Enter నొక్కవద్దు, ఎందుకంటే అది ఈ దశను దాటవేస్తుంది. కోడ్‌ను ఖాళీ లేకుండా, చిన్న అక్షరాలతో, Caps Lock ఆఫ్‌లో ఉంచి టైప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>ఇది పదేపదే విఫలమైతే, మీరు డ్రైవర్ లేకుండా కొనసాగవచ్చు లేదా మీ PC ఫర్మ్‌వేర్ సెట్టింగ్‌లలో సెక్యూర్ బూట్‌ను ఆఫ్ చేయవచ్చు. అప్పుడు డ్రైవర్ కీ లేకుండానే పని చేస్తుంది, కానీ మీ PC తాను ప్రారంభమయ్యే సాఫ్ట్‌వేర్‌ను ఇకపై తనిఖీ చేయదు.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>మళ్లీ ప్రయత్నించు</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>తదుపరి పునఃప్రారంభంలో మరో దశ</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి కెమెరా డ్రైవర్‌పై సంతకం చేసిన కీని మీ Mac విశ్వసించాలి. అది పునఃప్రారంభమైనప్పుడు, Wild OS కంటే ముందు ఒక నీలి స్క్రీన్ కనిపిస్తుంది. కొనసాగడానికి ఏదైనా కీని నొక్కండి, ఆపై Enroll MOK, Continue మరియు Yes ఎంచుకోండి, ఈ కోడ్‌ను టైప్ చేసి Enter నొక్కండి, ఆపై Reboot ఎంచుకోండి.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>మీరు టైప్ చేస్తున్నప్పుడు స్క్రీన్‌పై ఏమీ కనిపించదు. నీలి స్క్రీన్ దాటిపోతే, కీ నమోదయ్యే వరకు కెమెరా ఆఫ్‌లోనే ఉంటుంది. కొత్త కోడ్ కోసం డ్రైవర్‌ను తీసివేసి, ఇక్కడి నుండి మళ్లీ పొందండి.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7215,10 +7266,6 @@
             <translation>ఓపెన్ డ్రైవర్‌కు తిరిగి వెళ్ళు</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>తదుపరి పునఃప్రారంభంలో మరో దశ</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>పూర్తి చేయడానికి పునఃప్రారంభించండి</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>NVIDIA డ్రైవర్‌లు, నేరుగా NVIDIA నుండి. కింద వెర్షన్‌ను ఎంచుకోండి: ఈ కార్డ్‌కు మద్దతు ఇచ్చేవి మాత్రమే జాబితాలో ఉన్నాయి. దానిలోని నవీకరణలు Wild OS నవీకరణలతో వస్తాయి.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి మీ PC NVIDIA డ్రైవర్‌పై సంతకం చేసిన కీని విశ్వసించాలి. అది పునఃప్రారంభమైనప్పుడు, Wild OSకు ముందు నీలి స్క్రీన్ కనిపిస్తుంది. 10 సెకన్లలోపు ఏదైనా కీని నొక్కండి, ఆపై Enroll MOK, Continue మరియు Yes ఎంచుకోండి, ఈ కోడ్‌ను టైప్ చేసి Enter నొక్కండి, ఆపై Reboot ఎంచుకోండి.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>మీరు టైప్ చేస్తున్నప్పుడు స్క్రీన్‌పై ఏదీ కనిపించదు. నీలి స్క్రీన్ దాటిపోతే, Wild OS ఓపెన్ డ్రైవర్‌తో ప్రారంభమవుతుంది, తదుపరి పునఃప్రారంభంలో అదే కోడ్‌తో నీలి స్క్రీన్ మళ్ళీ వస్తుంది.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>NVIDIA సొంత బిల్డ్‌ను ఈ PCలో ఇన్‌స్టాల్ చేయడం సాధ్యం కాలేదు, కాబట్టి దానికి బదులుగా ఇది ఇక్కడ ఉంది. ఓపెన్ డ్రైవర్ కంటే గేమ్‌లు మరియు 3Dలో వేగంగా ఉంటుంది. Debian అందించే వెర్షన్ 550. ఇది NVIDIA సొంత బిల్డ్ కంటే ఎక్కువ బగ్‌లు కలిగి ఉంది, ముఖ్యంగా VSyncతో: VSync ఆఫ్‌లో ఉంటే గేమ్‌లు మినుకుమినుకుమనవచ్చు మరియు చిరగవచ్చు, Minecraft Java Edition వంటి Xwayland ద్వారా నడిచే గేమ్‌లు పూర్తి స్క్రీన్‌లో క్రాష్ కావచ్చు. గేమ్ సెట్టింగ్‌లలో VSync ఆన్ చేస్తే చాలావరకు తప్పించుకోవచ్చు.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 బదులుగా ప్రయత్నించడానికి NVIDIA డ్రైవర్ యొక్క Debian బిల్డ్ కింద ఉంది.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>స్క్రీన్ పని చేస్తూ ఉండేందుకు Wild OS ఓపెన్ డ్రైవర్‌తో ప్రారంభమైంది. పైన మరో వెర్షన్‌ను ఎంచుకోండి లేదా ఓపెన్ డ్రైవర్‌కు తిరిగి వెళ్లండి. ఏమి జరిగిందో /var/log/wildos/graphics-driver.log లో ఉంది.</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>డ్రైవర్‌ను పొందండి</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>తదుపరి పునఃప్రారంభంలో మరో దశ</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి మీ PC Wi-Fi డ్రైవర్‌పై సంతకం చేసిన కీని విశ్వసించాలి. అది పునఃప్రారంభమైనప్పుడు, Wild OSకు ముందు నీలి స్క్రీన్ కనిపిస్తుంది. కొనసాగించడానికి ఒక కీని నొక్కండి, ఆపై Enroll MOK, Continue మరియు Yes ఎంచుకోండి, ఈ కోడ్‌ను టైప్ చేసి Enter నొక్కండి, ఆపై Reboot ఎంచుకోండి.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>మీరు టైప్ చేస్తున్నప్పుడు స్క్రీన్‌పై ఏదీ కనిపించదు. నీలి స్క్రీన్ దాటిపోతే, కీ నమోదు అయ్యే వరకు Wi-Fi ఆఫ్‌లోనే ఉంటుంది. కొత్త కోడ్ పొందడానికి ఇక్కడ నుండి మళ్ళీ డ్రైవర్‌ను పొందండి.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>పూర్తి చేయడానికి పునఃప్రారంభించండి</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>డ్రైవర్‌ను పొందండి</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>తదుపరి పునఃప్రారంభంలో మరో దశ</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి మీ PC అడాప్టర్ డ్రైవర్‌పై సంతకం చేసిన కీని విశ్వసించాలి. అది పునఃప్రారంభమైనప్పుడు, Wild OSకు ముందు నీలి స్క్రీన్ కనిపిస్తుంది. కొనసాగించడానికి ఒక కీని నొక్కండి, ఆపై Enroll MOK, Continue మరియు Yes ఎంచుకోండి, ఈ కోడ్‌ను టైప్ చేసి Enter నొక్కండి, ఆపై Reboot ఎంచుకోండి.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>మీరు టైప్ చేస్తున్నప్పుడు స్క్రీన్‌పై ఏదీ కనిపించదు. నీలి స్క్రీన్ దాటిపోతే, కీ నమోదు అయ్యే వరకు అడాప్టర్ ఆఫ్‌లోనే ఉంటుంది. కొత్త కోడ్ కోసం డ్రైవర్‌ను తీసివేసి, ఇక్కడ నుండి మళ్ళీ పొందండి.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

@@ -4918,6 +4918,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Кључ није одобрен.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Од фирмвера није могло да се затражи да верује кључу. Покушајте поново после поновног покретања.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Плави екран се није појавио при последњем поновном покретању, па је драјвер и даље искључен. Поново покрените још једном и гледајте екран од почетка.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>При последњем поновном покретању плавом екрану је истекло време, затворен је или није добио исправан кôд, па је драјвер и даље искључен. Појавиће се поново при следећем поновном покретању.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Још један корак при следећем поновном покретању</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Secure Boot је укључен, па овај рачунар мора да верује кључу којим је потписан драјвер. Одобравате га једном, на плавом екрану пре покретања система Wild OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Шта урадити на плавом екрану MOK</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Када се појави плави екран MOK, %1. Чека 10 секунди, а затим наставља без вас.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>притисните било који тастер</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Изаберите %1, затим %2, затим %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Укуцајте свој код, %1, и притисните Enter. Док куцате, ништа се не приказује.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Изаберите %1. Wild OS се затим покреће као и обично.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Користите тастере са стрелицама и Enter. Миш тамо не ради. Прво фотографишите ову страницу.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Не притискајте Enter док је истакнуто %1, јер се тиме прескаче овај корак. Унесите кôд без размака, малим словима и са искљученим тастером Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Ако и даље не успева, можете да будете без драјвера или да искључите Secure Boot у подешавањима фирмвера рачунара. Драјвер тада ради без кључа, али рачунар више не проверава софтвер са ког се покреће.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5028,18 +5091,6 @@
         <message>
             <source>Try again</source>
             <translation>Покушај поново</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Још један корак при следећем поновном покретању</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot је укључен, па ваш Mac мора да верује кључу којим је потписан драјвер камере. Када се поново покрене, пре система Wild OS појављује се плави екран. Притисните тастер да наставите, затим изаберите Enroll MOK, Continue и Yes, унесите овај код и притисните Enter, затим изаберите Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Ништа се не појављује на екрану док га куцате. Ако плави екран прође, камера остаје искључена док се кључ не упише. За нови код уклоните драјвер и поново га набавите одавде.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7219,10 +7270,6 @@
             <translation>Врати се на отворени драјвер</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Још један корак при следећем поновном покретању</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Поново покрени ради завршетка</translation>
         </message>
@@ -7335,20 +7382,16 @@
             <translation>NVIDIA драјвери директно од NVIDIA. Изаберите верзију испод, наведене су само оне које подржавају ову картицу. Ажурирања унутар ње стижу уз Wild OS ажурирања.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot је укључен, па ваш рачунар мора да верује кључу којим је потписан NVIDIA драјвер. Када се поново покрене, пре система Wild OS појављује се плави екран. У року од 10 секунди притисните било који тастер, затим изаберите Enroll MOK, Continue и Yes, унесите овај код и притисните Enter, затим изаберите Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Ништа се не појављује на екрану док га куцате. Ако плави екран прође, Wild OS се покреће са отвореним драјвером, а плави екран се враћа при следећем поновном покретању, са истим кодом.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Верзију коју прави сама NVIDIA није било могуће инсталирати на овај рачунар, па је овде уместо ње ова. Бржи у играма и 3D-у од отвореног драјвера. Верзија 550 каква долази уз Debian. Има више грешака од верзије коју прави сама NVIDIA, нарочито са VSync: са искљученим VSync игре могу да трепере и да имају цепање слике, а игре које раде преко Xwayland, као Minecraft Java Edition, могу да се сруше у режиму целог екрана. Укључивање VSync у подешавањима игре спречава већину тога.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Испод можете уместо тога да испробате Debian верзију NVIDIA драјвера.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS се покренуо са отвореним драјвером да би екран наставио да ради. Изаберите другу верзију изнад или се вратите на отворени драјвер. Шта се догодило, записано је у /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -23004,18 +23047,6 @@
             <translation>Набавите драјвер</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Још један корак при следећем поновном покретању</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot је укључен, па ваш рачунар мора да верује кључу којим је потписан Wi-Fi драјвер. Када се поново покрене, пре система Wild OS појављује се плави екран. Притисните тастер да наставите, затим изаберите Enroll MOK, Continue и Yes, унесите овај код и притисните Enter, затим изаберите Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Ништа се не појављује на екрану док га куцате. Ако плави екран прође, Wi-Fi остаје искључен док се кључ не упише. Набавите драјвер поново одавде да добијете нови код.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Поново покрени ради завршетка</translation>
         </message>
@@ -24492,18 +24523,6 @@
         <message>
             <source>Get driver</source>
             <translation>Набавите драјвер</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Још један корак при следећем поновном покретању</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot је укључен, па ваш рачунар мора да верује кључу којим је потписан драјвер адаптера. Када се поново покрене, пре система Wild OS појављује се плави екран. Притисните тастер да наставите, затим изаберите Enroll MOK, Continue и Yes, унесите овај код и притисните Enter, затим изаберите Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Ништа се не појављује на екрану док га куцате. Ако плави екран прође, адаптер остаје искључен док се кључ не упише. Уклоните драјвер и набавите га поново одавде да добијете нови код.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

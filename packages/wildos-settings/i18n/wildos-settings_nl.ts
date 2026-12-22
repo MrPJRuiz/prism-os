@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>De sleutel is niet goedgekeurd.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>De firmware kon niet worden gevraagd de sleutel te vertrouwen. Probeer het opnieuw na een herstart.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Het blauwe scherm verscheen niet bij de laatste keer opnieuw opstarten, dus het stuurprogramma is nog uit. Start nog een keer opnieuw op en kijk vanaf het begin naar het scherm.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Bij de laatste keer opnieuw opstarten verliep de tijd van het blauwe scherm, werd het gesloten of kreeg het niet de juiste code, dus het stuurprogramma is nog uit. Het komt terug als je weer opnieuw opstart.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Nog één stap bij de volgende herstart</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Secure Boot staat aan, dus deze pc moet de sleutel vertrouwen waarmee het stuurprogramma is ondertekend. Je keurt die één keer goed, op een blauw scherm voordat Wild OS start.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Wat je op het blauwe scherm doet</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Als het blauwe scherm verschijnt, %1. Het wacht 10 seconden en gaat dan zonder jou verder.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>druk op een willekeurige toets</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Kies %1, dan %2, dan %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Typ je code, %1, en druk op Enter. Er verschijnt niets terwijl je typt.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Kies %1. Wild OS start daarna zoals gewoonlijk.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Gebruik de pijltoetsen en Enter. De muis werkt daar niet. Maak eerst een foto van deze pagina.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Druk niet op Enter terwijl %1 is gemarkeerd, want dan wordt deze stap overgeslagen. Typ de code zonder de spatie, in kleine letters en met Caps Lock uit.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Als het blijft mislukken, kun je zonder het stuurprogramma verdergaan of Secure Boot uitzetten in de firmware-instellingen van je pc. Het stuurprogramma werkt dan zonder de sleutel, maar je pc controleert de software waarmee hij opstart niet meer.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Opnieuw proberen</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Nog één stap bij de volgende herstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot staat aan, dus je Mac moet de sleutel vertrouwen waarmee het stuurprogramma van de camera is ondertekend. Bij het opnieuw opstarten verschijnt er een blauw scherm vóór Wild OS. Druk op een toets om door te gaan, kies dan Enroll MOK, Continue en Yes, typ deze code en druk op Enter, en kies daarna Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Er verschijnt niets op het scherm terwijl je typt. Als het blauwe scherm voorbijgaat, blijft de camera uit tot de sleutel is geregistreerd. Verwijder het stuurprogramma en haal het hier opnieuw op voor een nieuwe code.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7215,10 +7266,6 @@
             <translation>Terug naar het open stuurprogramma</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Nog één stap bij de volgende herstart</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Opnieuw opstarten om te voltooien</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>De stuurprogramma's van NVIDIA, rechtstreeks van NVIDIA. Kies hieronder de versie: alleen de versies die deze kaart ondersteunen staan in de lijst. Updates binnen die versie komen mee met die van Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot is ingeschakeld, dus je pc moet de sleutel vertrouwen waarmee het stuurprogramma van NVIDIA is ondertekend. Bij het opnieuw opstarten verschijnt een blauw scherm vóór Wild OS. Druk binnen 10 seconden op een willekeurige toets, kies Enroll MOK, Continue en Yes, typ deze code, druk op Enter en kies Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Terwijl je typt, verschijnt er niets op het scherm. Als je het blauwe scherm mist, start Wild OS met het open stuurprogramma en komt het blauwe scherm bij de volgende herstart terug, met dezelfde code.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>De eigen build van NVIDIA kon niet op deze pc worden geïnstalleerd, dus staat deze hier in plaats daarvan. Sneller in games en 3D dan het open stuurprogramma. Versie 550 zoals Debian die levert. Het bevat meer bugs dan de eigen build van NVIDIA, vooral met VSync: met VSync uit kunnen games flikkeren en tearing vertonen, en games die via Xwayland draaien, zoals Minecraft Java Edition, kunnen in volledig scherm crashen. Als je VSync inschakelt in de instellingen van een game, voorkom je het meeste.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Hieronder kun je in plaats daarvan de Debian-build van het NVIDIA-stuurprogramma proberen.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS is gestart met het open stuurprogramma, zodat het scherm blijft werken. Kies hierboven een andere versie of ga terug naar het open stuurprogramma. Wat er is gebeurd, staat in /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>Stuurprogramma ophalen</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Nog één stap bij de volgende herstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot is ingeschakeld, dus je pc moet de sleutel vertrouwen waarmee het Wi-Fi-stuurprogramma is ondertekend. Bij het opnieuw opstarten verschijnt een blauw scherm vóór Wild OS. Druk op een toets om door te gaan, kies Enroll MOK, Continue en Yes, typ deze code, druk op Enter en kies Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Terwijl je typt, verschijnt er niets op het scherm. Als je het blauwe scherm mist, blijft Wi-Fi uit totdat de sleutel is geregistreerd. Haal het stuurprogramma hier opnieuw op voor een nieuwe code.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Opnieuw opstarten om te voltooien</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>Stuurprogramma ophalen</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Nog één stap bij de volgende herstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot is ingeschakeld, dus je pc moet de sleutel vertrouwen waarmee het stuurprogramma van de adapter is ondertekend. Bij het opnieuw opstarten verschijnt een blauw scherm vóór Wild OS. Druk op een toets om door te gaan, kies Enroll MOK, Continue en Yes, typ deze code, druk op Enter en kies Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Terwijl je typt, verschijnt er niets op het scherm. Als je het blauwe scherm mist, blijft de adapter uit totdat de sleutel is geregistreerd. Verwijder het stuurprogramma en haal het hier opnieuw op voor een nieuwe code.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

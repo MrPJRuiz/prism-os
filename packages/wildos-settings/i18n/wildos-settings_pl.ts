@@ -4918,6 +4918,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Klucz nie został zatwierdzony.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Nie udało się poprosić oprogramowania sprzętowego o zaufanie kluczowi. Spróbuj jeszcze raz po ponownym uruchomieniu komputera.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Niebieski ekran nie pojawił się przy ostatnim ponownym uruchomieniu, więc sterownik jest nadal wyłączony. Uruchom ponownie jeszcze raz i od początku obserwuj ekran.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Przy ostatnim ponownym uruchomieniu upłynął czas niebieskiego ekranu, został on zamknięty lub nie otrzymał właściwego kodu, więc sterownik jest nadal wyłączony. Ekran pojawi się znowu przy następnym ponownym uruchomieniu.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Jeszcze jeden krok przy następnym uruchomieniu</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Bezpieczny rozruch jest włączony, więc ten komputer musi zaufać kluczowi, którym podpisano sterownik. Zatwierdzasz go raz, na niebieskim ekranie przed uruchomieniem Wild OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Co zrobić na niebieskim ekranie MOK</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Gdy pojawi się niebieski ekran MOK, %1. Czeka 10 sekund, a potem przechodzi dalej bez ciebie.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>naciśnij dowolny klawisz</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Wybierz %1, potem %2, potem %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Wpisz swój kod, %1, i naciśnij Enter. Podczas pisania nic się nie wyświetla.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Wybierz %1. Potem Wild OS uruchomi się jak zwykle.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Używaj klawiszy strzałek i Enter. Mysz tam nie działa. Najpierw zrób zdjęcie tej strony.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Nie naciskaj klawisza Enter, gdy podświetlone jest %1, bo to pomija ten krok. Wpisz kod bez spacji, małymi literami i z wyłączonym klawiszem Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Jeśli nadal się nie udaje, możesz obyć się bez sterownika lub wyłączyć bezpieczny rozruch w ustawieniach oprogramowania układowego komputera. Sterownik działa wtedy bez klucza, ale komputer nie sprawdza już oprogramowania, z którego się uruchamia.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5028,18 +5091,6 @@
         <message>
             <source>Try again</source>
             <translation>Spróbuj ponownie</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Jeszcze jeden krok przy następnym uruchomieniu</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Funkcja Secure Boot jest włączona, więc Twój Mac musi zaufać kluczowi, którym podpisano sterownik kamery. Po ponownym uruchomieniu przed Wild OS pojawi się niebieski ekran. Naciśnij dowolny klawisz, aby kontynuować, a następnie wybierz Enroll MOK, Continue i Yes, wpisz ten kod i naciśnij Enter, po czym wybierz Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Podczas wpisywania na ekranie nic się nie pojawia. Jeśli niebieski ekran zniknie, kamera pozostanie wyłączona do czasu zarejestrowania klucza. Aby otrzymać nowy kod, usuń sterownik i pobierz go ponownie stąd.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7219,10 +7270,6 @@
             <translation>Wróć do sterownika otwartego</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Jeszcze jeden krok przy następnym uruchomieniu</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Uruchom ponownie, aby zakończyć</translation>
         </message>
@@ -7335,20 +7382,16 @@
             <translation>Sterowniki NVIDIA prosto od firmy NVIDIA. Wybierz poniżej wersję: na liście są tylko te, które obsługują tę kartę. Aktualizacje w jej ramach przychodzą razem z aktualizacjami Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Funkcja Secure Boot jest włączona, więc komputer musi zaufać kluczowi, którym podpisano sterownik NVIDIA. Po ponownym uruchomieniu przed Wild OS pojawi się niebieski ekran. W ciągu 10 sekund naciśnij dowolny klawisz, a następnie wybierz Enroll MOK, Continue i Yes, wpisz ten kod i naciśnij Enter, po czym wybierz Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Podczas wpisywania na ekranie nic się nie pojawia. Jeśli niebieski ekran zniknie, Wild OS uruchomi się ze sterownikiem otwartym, a niebieski ekran pojawi się znowu przy następnym ponownym uruchomieniu, z tym samym kodem.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Nie udało się zainstalować na tym komputerze wersji od firmy NVIDIA, więc zamiast niej jest tutaj ta. Szybszy w grach i grafice 3D niż sterownik otwarty. Wersja 550 w wydaniu Debiana. Zawiera więcej błędów niż wersja od firmy NVIDIA, szczególnie przy VSync: przy wyłączonym VSync gry mogą migotać i pokazywać rozdarcia obrazu, a gry działające przez Xwayland, takie jak Minecraft Java Edition, mogą się zawieszać w trybie pełnoekranowym. Włączenie VSync w ustawieniach gry pozwala uniknąć większości problemów.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Poniżej możesz zamiast tego wypróbować wersję sterownika NVIDIA przygotowaną przez Debiana.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>System Wild OS uruchomił się z otwartym sterownikiem, aby ekran nadal działał. Wybierz powyżej inną wersję lub wróć do otwartego sterownika. Informacje o tym, co się stało, są w pliku /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -23004,18 +23047,6 @@
             <translation>Pobierz sterownik</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Jeszcze jeden krok przy następnym uruchomieniu</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Funkcja Secure Boot jest włączona, więc komputer musi zaufać kluczowi, którym podpisano sterownik Wi-Fi. Po ponownym uruchomieniu przed Wild OS pojawi się niebieski ekran. Naciśnij dowolny klawisz, aby kontynuować, a następnie wybierz Enroll MOK, Continue i Yes, wpisz ten kod i naciśnij Enter, po czym wybierz Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Podczas wpisywania na ekranie nic się nie pojawia. Jeśli niebieski ekran zniknie, Wi-Fi pozostanie wyłączone do czasu zarejestrowania klucza. Pobierz sterownik ponownie stąd, aby otrzymać nowy kod.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Uruchom ponownie, aby zakończyć</translation>
         </message>
@@ -24492,18 +24523,6 @@
         <message>
             <source>Get driver</source>
             <translation>Pobierz sterownik</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Jeszcze jeden krok przy następnym uruchomieniu</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Funkcja Secure Boot jest włączona, więc komputer musi zaufać kluczowi, którym podpisano sterownik adaptera. Po ponownym uruchomieniu przed Wild OS pojawi się niebieski ekran. Naciśnij dowolny klawisz, aby kontynuować, a następnie wybierz Enroll MOK, Continue i Yes, wpisz ten kod i naciśnij Enter, po czym wybierz Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Podczas wpisywania na ekranie nic się nie pojawia. Jeśli niebieski ekran zniknie, adapter pozostanie wyłączony do czasu zarejestrowania klucza. Usuń sterownik i pobierz go ponownie stąd, aby otrzymać nowy kod.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

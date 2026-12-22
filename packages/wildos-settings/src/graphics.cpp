@@ -15,9 +15,6 @@ namespace
 {
 const QString helper = QStringLiteral("/usr/libexec/wildos/settings-graphics-driver");
 const QString buildFile = QStringLiteral("/var/lib/wildos/graphics-driver/build");
-// The code the firmware asks for to trust this PC's driver key, kept until it
-// does (settings-graphics-driver, graphics-driver-fallback).
-const QString enrolCodeFile = QStringLiteral("/var/lib/wildos/graphics-driver/enrol-code");
 // PCI device IDs Debian's pinned 550 driver supports (tools/drivers/make-tables.sh).
 const QString debianIds = QStringLiteral("/usr/share/wildos/nvidia-supported.ids");
 
@@ -60,11 +57,6 @@ Graphics::Graphics(QObject *parent)
     }
     if (m_device.isEmpty()) {
         return;
-    }
-    // A blue screen that went by asks again at every start-up with the same
-    // code, so the page shows it until the key is trusted.
-    if (nvidiaInstalled()) {
-        m_code = QString::fromLatin1(readFile(enrolCodeFile));
     }
     // The helper keeps the list of series and which cards each drives, so
     // the page and the install can't disagree.
@@ -248,8 +240,6 @@ void Graphics::readLine(const QString &line)
         m_step = rest;
     } else if (word == QLatin1String("reason")) {
         m_reason = rest;
-    } else if (word == QLatin1String("code")) {
-        m_code = rest;
     } else if (word == QLatin1String("plan")) {
         const int count = rest == QLatin1String("install") ? 5 : 2;
         if (m_plan != rest || m_stages.size() != count) {
@@ -355,6 +345,11 @@ qreal Graphics::progress() const
 bool Graphics::trialFailed() const
 {
     return QFile::exists(QStringLiteral("/var/lib/wildos/graphics-driver/failed"));
+}
+
+QString Graphics::fallback() const
+{
+    return QString::fromLatin1(readFile(QStringLiteral("/run/wildos/graphics-fallback")));
 }
 
 bool Graphics::nvidiaBuildRefused() const

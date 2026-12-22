@@ -4912,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>キーは承認されませんでした。</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>キーを信頼するようファームウェアに依頼できませんでした。再起動してからもう一度試してください。</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>前回の再起動時に青い画面が表示されなかったため、ドライバーはまだオフです。もう一度再起動し、最初から画面を見ていてください。</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>前回の再起動時に青い画面が時間切れになったか、閉じられたか、正しいコードが入力されなかったため、ドライバーはまだオフです。次の再起動時にもう一度表示されます。</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>次回の再起動時にもう 1 手順あります</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>セキュア ブートがオンのため、この PC はドライバーに署名したキーを信頼する必要があります。Wild OS が起動する前の青い画面で、一度だけ承認します。</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>青い画面で行うこと</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>青い画面が表示されたら、%1。10 秒待つと、操作がなくても先に進みます。</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>いずれかのキーを押してください</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1、%2、%3 の順に選びます。</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>コード %1 を入力して Enter キーを押します。入力中は何も表示されません。</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>%1 を選びます。その後 Wild OS はいつもどおり起動します。</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>矢印キーと Enter キーを使います。そこではマウスは使えません。先にこのページの写真を撮ってください。</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>%1 が選択されている間は Enter キーを押さないでください。この手順が飛ばされます。コードは空白を入れず、小文字で、Caps Lock をオフにして入力してください。</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>何度も失敗する場合は、ドライバーを使わずに続けるか、PC のファームウェア設定でセキュア ブートをオフにすることができます。その場合ドライバーはキーなしで動作しますが、PC は起動に使うソフトウェアを確認しなくなります。</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5022,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>再試行</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>次回の再起動時にもう 1 手順あります</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>セキュア ブートがオンのため、カメラのドライバーに署名したキーを Mac が信頼する必要があります。再起動すると、Wild OS の前に青い画面が表示されます。いずれかのキーを押して続行し、[Enroll MOK]、[Continue]、[Yes] を選び、このコードを入力して Enter キーを押してから、[Reboot] を選んでください。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>入力しても画面には何も表示されません。青い画面を通り過ぎてしまった場合、キーが登録されるまでカメラはオフのままです。新しいコードを取得するには、ドライバーを削除してから、ここでもう一度入手してください。</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7211,10 +7262,6 @@
             <translation>オープン ドライバーに戻す</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>次回の再起動時にもう 1 手順あります</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>再起動して完了</translation>
         </message>
@@ -7327,20 +7374,16 @@
             <translation>NVIDIA が直接提供するドライバーです。下でバージョンを選んでください。このカードをサポートするものだけが表示されます。同じバージョン内の更新は Wild OS の更新と一緒に届きます。</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>セキュア ブートがオンのため、NVIDIA のドライバーに署名したキーを PC が信頼する必要があります。再起動すると、Wild OS の前に青い画面が表示されます。10 秒以内にいずれかのキーを押し、[Enroll MOK]、[Continue]、[Yes] を選び、このコードを入力して Enter キーを押してから、[Reboot] を選んでください。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>入力しても画面には何も表示されません。青い画面を通り過ぎてしまった場合、Wild OS はオープン ドライバーで起動し、次回の再起動時に同じコードで青い画面がもう一度表示されます。</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>NVIDIA 公式ビルドをこの PC にインストールできなかったため、代わりにこちらを用意しています。オープン ドライバーよりもゲームや 3D が高速です。Debian が提供するバージョン 550 です。NVIDIA 公式ビルドより不具合が多く、特に VSync で顕著です。VSync をオフにするとゲームでちらつきやティアリングが起こることがあり、Minecraft Java Edition のように Xwayland で動作するゲームは全画面表示でクラッシュすることがあります。ゲームの設定で VSync をオンにすると、ほとんど避けられます。</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 代わりに試せる、Debian がビルドした NVIDIA ドライバーを下に表示しています。</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>画面が使えるように、Wild OS はオープン ドライバーで起動しました。上で別のバージョンを選ぶか、オープン ドライバーに戻してください。何が起きたかは /var/log/wildos/graphics-driver.log にあります。</translation>
         </message>
     </context>
     <context>
@@ -22972,18 +23015,6 @@
             <translation>ドライバーを入手</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>次回の再起動時にもう 1 手順あります</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>セキュア ブートがオンのため、Wi-Fi ドライバーに署名したキーを PC が信頼する必要があります。再起動すると、Wild OS の前に青い画面が表示されます。いずれかのキーを押して続行し、[Enroll MOK]、[Continue]、[Yes] を選び、このコードを入力して Enter キーを押してから、[Reboot] を選んでください。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>入力しても画面には何も表示されません。青い画面を通り過ぎてしまった場合、キーが登録されるまで Wi-Fi はオフのままです。新しいコードを取得するには、ここからもう一度ドライバーを入手してください。</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>再起動して完了</translation>
         </message>
@@ -24456,18 +24487,6 @@
         <message>
             <source>Get driver</source>
             <translation>ドライバーを入手</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>次回の再起動時にもう 1 手順あります</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>セキュア ブートがオンのため、アダプターのドライバーに署名したキーを PC が信頼する必要があります。再起動すると、Wild OS の前に青い画面が表示されます。いずれかのキーを押して続行し、[Enroll MOK]、[Continue]、[Yes] を選び、このコードを入力して Enter キーを押してから、[Reboot] を選んでください。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>入力しても画面には何も表示されません。青い画面を通り過ぎてしまった場合、キーが登録されるまでアダプターはオフのままです。新しいコードを取得するには、ドライバーを削除して、ここからもう一度入手してください。</translation>
         </message>
         <message>
             <source>Restart to finish</source>

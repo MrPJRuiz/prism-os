@@ -4912,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>키가 승인되지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>펌웨어에 키를 신뢰하도록 요청하지 못했습니다. 다시 시작한 후 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>지난번 다시 시작할 때 파란색 화면이 나타나지 않아 드라이버가 아직 꺼져 있습니다. 한 번 더 다시 시작하고 처음부터 화면을 지켜보세요.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>지난번 다시 시작할 때 파란색 화면의 시간이 초과되었거나, 화면이 닫혔거나, 올바른 코드가 입력되지 않아 드라이버가 아직 꺼져 있습니다. 다음에 다시 시작할 때 또 나타납니다.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>보안 부팅이 켜져 있으므로 이 PC가 드라이버에 서명한 키를 신뢰해야 합니다. Wild OS가 시작되기 전에 파란색 화면에서 한 번만 승인하면 됩니다.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>파란 화면에서 할 일</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>파란 화면이 나타나면 %1. 10초 동안 기다린 다음 그냥 넘어갑니다.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>아무 키나 누르세요</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1, %2, %3 순서로 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>코드 %1을(를) 입력하고 Enter 키를 누르세요. 입력할 때 아무것도 표시되지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>%1을(를) 선택하세요. 그러면 Wild OS가 평소처럼 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>화살표 키와 Enter 키를 사용하세요. 이 화면에서는 마우스가 작동하지 않습니다. 먼저 이 페이지를 사진으로 찍어 두세요.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>%1이(가) 강조 표시되어 있을 때 Enter 키를 누르지 마세요. 이 단계를 건너뛰게 됩니다. 코드는 공백 없이 소문자로, Caps Lock을 끄고 입력하세요.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>계속 실패하면 드라이버 없이 사용하거나 PC의 펌웨어 설정에서 보안 부팅을 끌 수 있습니다. 그러면 드라이버가 키 없이 작동하지만, PC가 시작에 사용하는 소프트웨어를 더 이상 확인하지 않습니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5022,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>다시 시도</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>보안 부팅이 켜져 있어서 Mac에서 카메라 드라이버에 서명한 키를 신뢰해야 합니다. 다시 시작하면 Wild OS보다 먼저 파란 화면이 나타납니다. 아무 키나 눌러 계속한 다음 Enroll MOK, Continue, Yes를 차례로 선택하고 이 코드를 입력한 후 Enter 키를 누르고 Reboot를 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>입력해도 화면에는 아무것도 표시되지 않습니다. 파란 화면을 놓치면 키를 등록할 때까지 카메라가 꺼진 상태로 유지됩니다. 새 코드를 받으려면 드라이버를 제거한 후 여기에서 다시 받으세요.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7211,10 +7262,6 @@
             <translation>오픈 드라이버로 되돌리기</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>다시 시작하여 완료</translation>
         </message>
@@ -7327,20 +7374,16 @@
             <translation>NVIDIA에서 직접 제공하는 드라이버입니다. 아래에서 버전을 선택하세요. 이 카드를 지원하는 버전만 표시됩니다. 같은 버전 안의 업데이트는 Wild OS 업데이트와 함께 제공됩니다.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>보안 부팅이 켜져 있어서 PC에서 NVIDIA 드라이버에 서명한 키를 신뢰해야 합니다. 다시 시작하면 Wild OS보다 먼저 파란 화면이 나타납니다. 10초 안에 아무 키나 누른 다음 Enroll MOK, Continue, Yes를 차례로 선택하고 이 코드를 입력한 후 Enter 키를 누르고 Reboot를 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>입력해도 화면에는 아무것도 표시되지 않습니다. 파란 화면을 놓치면 Wild OS가 오픈 드라이버로 시작되고, 다음에 다시 시작할 때 같은 코드로 파란 화면이 다시 나타납니다.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>NVIDIA 자체 빌드를 이 PC에 설치할 수 없어서 대신 이 드라이버를 제공합니다. 오픈 드라이버보다 게임과 3D에서 더 빠릅니다. Debian에서 제공하는 버전 550입니다. NVIDIA 자체 빌드보다 오류가 많고 특히 VSync에서 두드러집니다. VSync를 끄면 게임에서 깜박임이나 화면 찢어짐이 생길 수 있고, Minecraft Java Edition처럼 Xwayland로 실행되는 게임은 전체 화면에서 충돌할 수 있습니다. 게임 설정에서 VSync를 켜면 대부분 피할 수 있습니다.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 대신 사용해 볼 수 있는 NVIDIA 드라이버의 Debian 빌드가 아래에 있습니다.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>화면이 계속 작동하도록 Wild OS가 오픈 드라이버로 시작되었습니다. 위에서 다른 버전을 선택하거나 오픈 드라이버로 돌아가세요. 자세한 내용은 /var/log/wildos/graphics-driver.log에 있습니다.</translation>
         </message>
     </context>
     <context>
@@ -22972,18 +23015,6 @@
             <translation>드라이버 받기</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>보안 부팅이 켜져 있어서 PC에서 Wi-Fi 드라이버에 서명한 키를 신뢰해야 합니다. 다시 시작하면 Wild OS보다 먼저 파란 화면이 나타납니다. 아무 키나 눌러 계속한 다음 Enroll MOK, Continue, Yes를 차례로 선택하고 이 코드를 입력한 후 Enter 키를 누르고 Reboot를 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>입력해도 화면에는 아무것도 표시되지 않습니다. 파란 화면을 놓치면 키를 등록할 때까지 Wi-Fi가 꺼진 상태로 유지됩니다. 새 코드를 받으려면 여기에서 드라이버를 다시 받으세요.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>다시 시작하여 완료</translation>
         </message>
@@ -24456,18 +24487,6 @@
         <message>
             <source>Get driver</source>
             <translation>드라이버 받기</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>보안 부팅이 켜져 있어서 PC에서 어댑터 드라이버에 서명한 키를 신뢰해야 합니다. 다시 시작하면 Wild OS보다 먼저 파란 화면이 나타납니다. 아무 키나 눌러 계속한 다음 Enroll MOK, Continue, Yes를 차례로 선택하고 이 코드를 입력한 후 Enter 키를 누르고 Reboot를 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>입력해도 화면에는 아무것도 표시되지 않습니다. 파란 화면을 놓치면 키를 등록할 때까지 어댑터가 꺼진 상태로 유지됩니다. 새 코드를 받으려면 드라이버를 제거하고 여기에서 다시 받으세요.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

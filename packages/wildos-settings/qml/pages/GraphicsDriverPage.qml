@@ -11,7 +11,7 @@ import WildOS.UI as UI
 // exists, where it is installed already, or where NVIDIA's own build could
 // not be installed on this PC (#368). Everything happens here; with Secure Boot on,
 // the one step outside Wild OS is typing a code into the firmware's own blue
-// screen at the next restart, so the page shows that code and what to press.
+// screen at the next restart, so the page shows that code and what to press (DriverKeyCard).
 PageScroll {
     id: page
 
@@ -33,6 +33,8 @@ PageScroll {
     property string series: Graphics.nvidiaSeries.length > 0 ? Graphics.nvidiaSeries : Graphics.nvidiaSeriesList[0]
     readonly property bool changing: page.choice !== page.installed
         || (page.choice === "nvidia-own" && page.series !== Graphics.nvidiaSeries)
+
+    readonly property bool didNotStart: !Graphics.busy && Graphics.nvidiaInstalled && Graphics.fallback === "other"
 
     // 550 lacks the explicit sync Xwayland needs (555 and newer), so
     // Minecraft Java and other X11 games flicker, tear or crash in full
@@ -409,42 +411,32 @@ PageScroll {
         }
     }
 
-    // Secure Boot: the module was built on this PC, so the firmware has to be
-    // told to trust this PC's key. It asks once, at the next restart.
+    DriverKeyCard {
+        active: Graphics.nvidiaInstalled && !Graphics.busy && Graphics.driverInUse !== "nvidia"
+    }
+
+    // The key is trusted, or was never the trouble, and the driver still did
+    // not load at this start-up: another restart would only do the same.
     UI.Card {
         Layout.fillWidth: true
-        visible: !Graphics.busy && Graphics.enrolCode.length > 0
+        visible: page.didNotStart
+        tinted: true
         padding: 18
 
         ColumnLayout {
             width: parent.width
-            spacing: 12
+            spacing: 8
 
             UI.Label {
                 Layout.fillWidth: true
-                text: qsTr("One more step at the next restart")
+                text: qsTr("NVIDIA's driver did not start on this PC")
                 font.weight: UI.Style.weightSemiBold
                 wrapMode: Text.WordWrap
             }
 
             UI.Label {
                 Layout.fillWidth: true
-                text: qsTr("Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.")
-                wrapMode: Text.WordWrap
-                color: UI.Style.inkMuted
-            }
-
-            UI.Label {
-                text: Graphics.enrolCode
-                size: 28
-                font.weight: UI.Style.weightSemiBold
-                font.letterSpacing: 3
-            }
-
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.")
-                size: 13
+                text: qsTr("Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.")
                 color: UI.Style.inkMuted
                 wrapMode: Text.WordWrap
             }
@@ -453,7 +445,8 @@ PageScroll {
 
     UI.Card {
         Layout.fillWidth: true
-        visible: !Graphics.busy && Graphics.restartNeeded
+        visible: !Graphics.busy && Graphics.restartNeeded && !page.didNotStart
+            && !(DriverKey.result === "refused" && Graphics.fallback === "key")
 
         Column {
             width: parent.width

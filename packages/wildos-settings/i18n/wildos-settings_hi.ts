@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>कुंजी को मंज़ूरी नहीं मिली।</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>फ़र्मवेयर से कुंजी पर भरोसा करने को नहीं कहा जा सका। पुनः आरंभ करने के बाद दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>पिछली बार रीस्टार्ट करने पर नीली स्क्रीन नहीं आई, इसलिए ड्राइवर अब भी बंद है। एक बार और रीस्टार्ट करें और शुरू से ही स्क्रीन पर नज़र रखें।</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>पिछली बार रीस्टार्ट करने पर नीली स्क्रीन का समय समाप्त हो गया, वह बंद कर दी गई या उसे सही कोड नहीं मिला, इसलिए ड्राइवर अब भी बंद है। अगली बार रीस्टार्ट करने पर वह फिर आएगी।</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>अगले पुनः आरंभ पर एक और चरण</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Secure Boot चालू है, इसलिए इस PC को उस कुंजी पर भरोसा करना होगा जिससे ड्राइवर पर हस्ताक्षर किए गए हैं। आप इसे एक ही बार, Wild OS शुरू होने से पहले नीली स्क्रीन पर स्वीकृत करते हैं।</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>नीली स्क्रीन पर क्या करें</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>जब नीली स्क्रीन आए, तो %1। यह 10 सेकंड इंतज़ार करती है, फिर आपके बिना आगे बढ़ जाती है।</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>कोई भी कुंजी दबाएँ</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1 चुनें, फिर %2, फिर %3।</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>अपना कोड, %1, टाइप करें और Enter दबाएँ। टाइप करते समय कुछ नहीं दिखता।</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>%1 चुनें। फिर Wild OS हमेशा की तरह शुरू होता है।</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>तीर कुंजियों और Enter का उपयोग करें। वहाँ माउस काम नहीं करता। पहले इस पेज की फ़ोटो ले लें।</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>जब %1 हाइलाइट हो तब Enter न दबाएँ, क्योंकि इससे यह चरण छूट जाता है। कोड को बिना खाली जगह के, छोटे अक्षरों में और Caps Lock बंद रखकर टाइप करें।</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>अगर यह बार-बार विफल हो, तो आप ड्राइवर के बिना काम चला सकते हैं या अपने PC की फ़र्मवेयर सेटिंग में Secure Boot बंद कर सकते हैं। तब ड्राइवर कुंजी के बिना काम करेगा, लेकिन आपका PC उस सॉफ़्टवेयर की जाँच नहीं करेगा जिससे वह शुरू होता है।</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>दोबारा कोशिश करें</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>अगले पुनः आरंभ पर एक और चरण</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot चालू है, इसलिए आपके Mac को उस कुंजी पर भरोसा करना होगा जिसने कैमरे के ड्राइवर पर हस्ताक्षर किए हैं। पुनः आरंभ होने पर Wild OS से पहले एक नीली स्क्रीन दिखाई देती है। जारी रखने के लिए कोई कुंजी दबाएँ, फिर Enroll MOK, Continue और Yes चुनें, यह कोड टाइप करके Enter दबाएँ, फिर Reboot चुनें।</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>टाइप करते समय स्क्रीन पर कुछ दिखाई नहीं देता। अगर नीली स्क्रीन निकल जाती है, तो कुंजी दर्ज होने तक कैमरा बंद रहता है। नए कोड के लिए ड्राइवर हटाएँ और उसे यहाँ से फिर से प्राप्त करें।</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7215,10 +7266,6 @@
             <translation>ओपन ड्राइवर पर वापस जाएँ</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>अगले पुनः आरंभ पर एक और चरण</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>पूरा करने के लिए पुनः आरंभ करें</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>NVIDIA के ड्राइवर, सीधे NVIDIA से। नीचे से संस्करण चुनें: केवल वही सूचीबद्ध हैं जो इस कार्ड को सपोर्ट करते हैं। इसके भीतर के अपडेट Wild OS के अपडेट के साथ आते हैं।</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot चालू है, इसलिए आपके PC को उस कुंजी पर भरोसा करना होगा जिसने NVIDIA के ड्राइवर पर हस्ताक्षर किए। पुनः आरंभ होने पर Wild OS से पहले एक नीली स्क्रीन आती है। 10 सेकंड के अंदर कोई भी कुंजी दबाएँ, फिर Enroll MOK, Continue और Yes चुनें, यह कोड टाइप करके Enter दबाएँ, फिर Reboot चुनें।</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>टाइप करते समय स्क्रीन पर कुछ नहीं दिखता। नीली स्क्रीन निकल जाए तो Wild OS ओपन ड्राइवर के साथ शुरू होता है और अगली बार पुनः आरंभ करने पर नीली स्क्रीन इसी कोड के साथ फिर आती है।</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>NVIDIA का अपना बिल्ड इस PC पर इंस्टॉल नहीं हो सका, इसलिए उसकी जगह यह यहाँ है। गेम और 3D में ओपन ड्राइवर से तेज़। संस्करण 550, जैसा Debian देता है। इसमें NVIDIA के अपने बिल्ड से ज़्यादा बग हैं, खासकर VSync के साथ: VSync बंद होने पर गेम में झिलमिलाहट और टियरिंग हो सकती है, और Xwayland से चलने वाले गेम, जैसे Minecraft Java Edition, फ़ुल स्क्रीन में क्रैश हो सकते हैं। गेम की सेटिंग में VSync चालू करने से इनमें से ज़्यादातर से बचाव हो जाता है।</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 इसकी जगह आज़माने के लिए NVIDIA के ड्राइवर का Debian बिल्ड नीचे है।</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>स्क्रीन काम करती रहे, इसलिए Wild OS ओपन ड्राइवर के साथ शुरू हुआ। ऊपर कोई दूसरा संस्करण चुनें या ओपन ड्राइवर पर वापस जाएँ। क्या हुआ, यह /var/log/wildos/graphics-driver.log में है।</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>ड्राइवर पाएँ</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>अगले पुनः आरंभ पर एक और चरण</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot चालू है, इसलिए आपके PC को उस कुंजी पर भरोसा करना होगा जिसने Wi-Fi ड्राइवर पर हस्ताक्षर किए। पुनः आरंभ होने पर Wild OS से पहले एक नीली स्क्रीन आती है। जारी रखने के लिए कोई कुंजी दबाएँ, फिर Enroll MOK, Continue और Yes चुनें, यह कोड टाइप करके Enter दबाएँ, फिर Reboot चुनें।</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>टाइप करते समय स्क्रीन पर कुछ नहीं दिखता। नीली स्क्रीन निकल जाए तो कुंजी दर्ज होने तक Wi-Fi बंद रहता है। नया कोड पाने के लिए यहाँ से ड्राइवर फिर पाएँ।</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>पूरा करने के लिए पुनः आरंभ करें</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>ड्राइवर पाएँ</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>अगले पुनः आरंभ पर एक और चरण</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot चालू है, इसलिए आपके PC को उस कुंजी पर भरोसा करना होगा जिसने एडैप्टर के ड्राइवर पर हस्ताक्षर किए। पुनः आरंभ होने पर Wild OS से पहले एक नीली स्क्रीन आती है। जारी रखने के लिए कोई कुंजी दबाएँ, फिर Enroll MOK, Continue और Yes चुनें, यह कोड टाइप करके Enter दबाएँ, फिर Reboot चुनें।</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>टाइप करते समय स्क्रीन पर कुछ नहीं दिखता। नीली स्क्रीन निकल जाए तो कुंजी दर्ज होने तक एडैप्टर बंद रहता है। नया कोड पाने के लिए ड्राइवर हटाएँ और यहाँ से फिर पाएँ।</translation>
         </message>
         <message>
             <source>Restart to finish</source>

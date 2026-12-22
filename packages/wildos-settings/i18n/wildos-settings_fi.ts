@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Avainta ei hyväksytty.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Laiteohjelmistoa ei voitu pyytää luottamaan avaimeen. Yritä uudelleen uudelleenkäynnistyksen jälkeen.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Sininen näyttö ei tullut näkyviin viime uudelleenkäynnistyksessä, joten ajuri on yhä pois käytöstä. Käynnistä vielä kerran uudelleen ja seuraa näyttöä alusta asti.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Viime uudelleenkäynnistyksessä sinisen näytön aika loppui, se suljettiin tai se ei saanut oikeaa koodia, joten ajuri on yhä pois käytöstä. Se tulee uudelleen seuraavassa uudelleenkäynnistyksessä.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Yksi vaihe lisää seuraavassa uudelleenkäynnistyksessä</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Suojattu käynnistys on käytössä, joten tämän tietokoneen on luotettava avaimeen, jolla ajuri on allekirjoitettu. Hyväksyt sen kerran sinisellä näytöllä ennen kuin Wild OS käynnistyy.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Mitä tehdä sinisessä näytössä</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Kun sininen näyttö tulee esiin, %1. Se odottaa 10 sekuntia ja jatkaa sitten ilman sinua.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>paina mitä tahansa näppäintä</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Valitse %1, sitten %2 ja sitten %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Kirjoita koodisi, %1, ja paina Enter-näppäintä. Mitään ei näy kirjoittaessasi.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Valitse %1. Wild OS käynnistyy sitten tavalliseen tapaan.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Käytä nuolinäppäimiä ja Enter-näppäintä. Hiiri ei toimi siellä. Ota ensin kuva tästä sivusta.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Älä paina Enteriä, kun %1 on korostettuna, koska se ohittaa tämän vaiheen. Kirjoita koodi ilman välilyöntiä, pienillä kirjaimilla ja Caps Lock pois päältä.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Jos se ei vieläkään onnistu, voit olla ilman ajuria tai poistaa suojatun käynnistyksen käytöstä tietokoneen laiteohjelmiston asetuksissa. Ajuri toimii silloin ilman avainta, mutta tietokone ei enää tarkista ohjelmistoa, josta se käynnistyy.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Yritä uudelleen</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Yksi vaihe lisää seuraavassa uudelleenkäynnistyksessä</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Suojattu käynnistys on käytössä, joten Macin on luotettava avaimeen, jolla kameran ajuri on allekirjoitettu. Uudelleenkäynnistyksen yhteydessä ennen Wild OS:ää näkyy sininen ruutu. Jatka painamalla jotakin näppäintä, valitse sitten Enroll MOK, Continue ja Yes, kirjoita tämä koodi ja paina Enter, valitse sitten Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Kirjoittaessasi ruudulle ei tule mitään. Jos sininen ruutu ohitetaan, kamera pysyy pois päältä, kunnes avain on rekisteröity. Poista ajuri ja hae se uudelleen täältä saadaksesi uuden koodin.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7215,10 +7266,6 @@
             <translation>Palaa avoimeen ajuriin</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Yksi vaihe lisää seuraavassa uudelleenkäynnistyksessä</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Viimeistele käynnistämällä uudelleen</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>NVIDIAn ajurit suoraan NVIDIAlta. Valitse versio alta: luettelossa ovat vain ne, jotka tukevat tätä korttia. Sen sisäiset päivitykset tulevat Wild OS:n mukana.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Suojattu käynnistys on käytössä, joten tietokoneen on luotettava avaimeen, jolla NVIDIAn ajuri on allekirjoitettu. Uudelleenkäynnistyksen yhteydessä ennen Wild OS:ää näkyy sininen ruutu. Paina mitä tahansa näppäintä 10 sekunnin kuluessa, valitse sitten Enroll MOK, Continue ja Yes, kirjoita tämä koodi ja paina Enter, valitse sitten Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Kirjoittaessasi ruudulle ei tule mitään. Jos sininen ruutu ohitetaan, Wild OS käynnistyy avoimella ajurilla ja sininen ruutu tulee takaisin seuraavalla uudelleenkäynnistyksellä samalla koodilla.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>NVIDIAn omaa versiota ei voitu asentaa tähän tietokoneeseen, joten sen sijaan tässä on tämä. Nopeampi peleissä ja 3D:ssä kuin avoin ajuri. Versio 550 sellaisena kuin Debian sen toimittaa. Siinä on enemmän vikoja kuin NVIDIAn omassa versiossa, erityisesti VSyncin kanssa: kun VSync on pois päältä, pelit voivat välkkyä ja repeillä, ja Xwaylandin kautta toimivat pelit, kuten Minecraft Java Edition, voivat kaatua koko näytön tilassa. VSyncin ottaminen käyttöön pelin asetuksissa estää suurimman osan tästä.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Alla voit kokeilla sen sijaan Debianin versiota NVIDIAn ajurista.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS käynnistyi avoimella ajurilla, jotta näyttö toimii edelleen. Valitse yltä toinen versio tai palaa avoimeen ajuriin. Tapahtuneen tiedot ovat tiedostossa /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>Hae ajuri</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Yksi vaihe lisää seuraavassa uudelleenkäynnistyksessä</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Suojattu käynnistys on käytössä, joten tietokoneen on luotettava avaimeen, jolla Wi-Fi-ajuri on allekirjoitettu. Uudelleenkäynnistyksen yhteydessä ennen Wild OS:ää näkyy sininen ruutu. Jatka painamalla jotakin näppäintä, valitse sitten Enroll MOK, Continue ja Yes, kirjoita tämä koodi ja paina Enter, valitse sitten Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Kirjoittaessasi ruudulle ei tule mitään. Jos sininen ruutu ohitetaan, Wi-Fi pysyy pois päältä, kunnes avain on rekisteröity. Hae ajuri uudelleen täältä saadaksesi uuden koodin.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Viimeistele käynnistämällä uudelleen</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>Hae ajuri</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Yksi vaihe lisää seuraavassa uudelleenkäynnistyksessä</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Suojattu käynnistys on käytössä, joten tietokoneen on luotettava avaimeen, jolla sovittimen ajuri on allekirjoitettu. Uudelleenkäynnistyksen yhteydessä ennen Wild OS:ää näkyy sininen ruutu. Jatka painamalla jotakin näppäintä, valitse sitten Enroll MOK, Continue ja Yes, kirjoita tämä koodi ja paina Enter, valitse sitten Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Kirjoittaessasi ruudulle ei tule mitään. Jos sininen ruutu ohitetaan, sovitin pysyy pois päältä, kunnes avain on rekisteröity. Poista ajuri ja hae se uudelleen täältä saadaksesi uuden koodin.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Το κλειδί δεν εγκρίθηκε.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Δεν ήταν δυνατό να ζητηθεί από το υλικολογισμικό να εμπιστευτεί το κλειδί. Δοκιμάστε ξανά μετά από επανεκκίνηση.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Η μπλε οθόνη δεν εμφανίστηκε στην τελευταία επανεκκίνηση, οπότε το πρόγραμμα οδήγησης είναι ακόμα ανενεργό. Κάντε άλλη μία επανεκκίνηση και παρακολουθήστε την οθόνη από την αρχή.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Στην τελευταία επανεκκίνηση έληξε ο χρόνος της μπλε οθόνης, έκλεισε ή δεν έλαβε τον σωστό κωδικό, οπότε το πρόγραμμα οδήγησης είναι ακόμα ανενεργό. Θα εμφανιστεί ξανά στην επόμενη επανεκκίνηση.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Ένα ακόμη βήμα στην επόμενη επανεκκίνηση</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, οπότε αυτός ο υπολογιστής πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης. Το εγκρίνετε μία φορά, σε μια μπλε οθόνη πριν ξεκινήσει το Wild OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Τι να κάνετε στην μπλε οθόνη</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Όταν εμφανιστεί η μπλε οθόνη, %1. Περιμένει 10 δευτερόλεπτα και μετά συνεχίζει χωρίς εσάς.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>πατήστε οποιοδήποτε πλήκτρο</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Επιλέξτε %1, μετά %2, μετά %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Πληκτρολογήστε τον κωδικό σας, %1, και πατήστε Enter. Δεν εμφανίζεται τίποτα καθώς πληκτρολογείτε.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Επιλέξτε %1. Έπειτα το Wild OS ξεκινά κανονικά.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Χρησιμοποιήστε τα βελάκια και το Enter. Το ποντίκι δεν λειτουργεί εκεί. Τραβήξτε πρώτα μια φωτογραφία αυτής της σελίδας.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Μην πατήσετε Enter όσο είναι επισημασμένο το %1, γιατί παραλείπει αυτό το βήμα. Πληκτρολογήστε τον κωδικό χωρίς το κενό, με πεζά γράμματα και με το Caps Lock απενεργοποιημένο.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Αν συνεχίσει να αποτυγχάνει, μπορείτε να μείνετε χωρίς το πρόγραμμα οδήγησης ή να απενεργοποιήσετε την Ασφαλή εκκίνηση στις ρυθμίσεις υλικολογισμικού του υπολογιστή. Το πρόγραμμα οδήγησης τότε λειτουργεί χωρίς το κλειδί, αλλά ο υπολογιστής δεν ελέγχει πλέον το λογισμικό από το οποίο ξεκινά.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Δοκιμάστε ξανά</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ένα ακόμη βήμα στην επόμενη επανεκκίνηση</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, επομένως το Mac σας πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης της κάμερας. Όταν γίνει επανεκκίνηση, εμφανίζεται μια μπλε οθόνη πριν από το Wild OS. Πατήστε ένα πλήκτρο για να συνεχίσετε, μετά επιλέξτε Enroll MOK, Continue και Yes, πληκτρολογήστε αυτόν τον κωδικό και πατήστε Enter και έπειτα επιλέξτε Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Δεν εμφανίζεται τίποτα στην οθόνη καθώς πληκτρολογείτε. Αν η μπλε οθόνη περάσει, η κάμερα παραμένει απενεργοποιημένη μέχρι να εγγραφεί το κλειδί. Αφαιρέστε το πρόγραμμα οδήγησης και λάβετέ το ξανά από εδώ για να πάρετε νέο κωδικό.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7215,10 +7266,6 @@
             <translation>Επιστροφή στο ανοιχτό πρόγραμμα οδήγησης</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ένα ακόμη βήμα στην επόμενη επανεκκίνηση</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Επανεκκίνηση για ολοκλήρωση</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>Προγράμματα οδήγησης NVIDIA απευθείας από την NVIDIA. Επιλέξτε παρακάτω την έκδοση, αναφέρονται μόνο όσες υποστηρίζουν αυτή την κάρτα. Οι ενημερώσεις εντός της έκδοσης έρχονται μαζί με αυτές του Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, επομένως ο υπολογιστής σας πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης της NVIDIA. Όταν γίνει επανεκκίνηση, εμφανίζεται μια μπλε οθόνη πριν από το Wild OS. Πατήστε οποιοδήποτε πλήκτρο μέσα σε 10 δευτερόλεπτα, μετά επιλέξτε Enroll MOK, Continue και Yes, πληκτρολογήστε αυτόν τον κωδικό και πατήστε Enter και έπειτα επιλέξτε Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Δεν εμφανίζεται τίποτα στην οθόνη καθώς πληκτρολογείτε. Αν η μπλε οθόνη περάσει, το Wild OS ξεκινά με το ανοιχτό πρόγραμμα οδήγησης και η μπλε οθόνη εμφανίζεται ξανά στην επόμενη επανεκκίνηση, με τον ίδιο κωδικό.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Η έκδοση της ίδιας της NVIDIA δεν μπόρεσε να εγκατασταθεί σε αυτόν τον υπολογιστή, γι' αυτό υπάρχει εδώ αυτή στη θέση της. Πιο γρήγορο σε παιχνίδια και 3D από το ανοιχτό πρόγραμμα οδήγησης. Έκδοση 550 όπως την παρέχει το Debian. Έχει περισσότερα σφάλματα από την έκδοση της ίδιας της NVIDIA, ιδίως με το VSync: με απενεργοποιημένο VSync τα παιχνίδια μπορεί να τρεμοπαίζουν και να εμφανίζουν σχίσιμο εικόνας, ενώ τα παιχνίδια που τρέχουν μέσω Xwayland, όπως το Minecraft Java Edition, μπορεί να καταρρεύσουν σε πλήρη οθόνη. Η ενεργοποίηση του VSync στις ρυθμίσεις του παιχνιδιού αποφεύγει τα περισσότερα από αυτά.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Παρακάτω μπορείτε να δοκιμάσετε στη θέση του την έκδοση του Debian για το πρόγραμμα οδήγησης της NVIDIA.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Το Wild OS ξεκίνησε με το ανοιχτό πρόγραμμα οδήγησης ώστε η οθόνη να συνεχίσει να λειτουργεί. Επιλέξτε άλλη έκδοση παραπάνω ή επιστρέψτε στο ανοιχτό πρόγραμμα οδήγησης. Το τι συνέβη βρίσκεται στο /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>Λήψη προγράμματος οδήγησης</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ένα ακόμη βήμα στην επόμενη επανεκκίνηση</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, επομένως ο υπολογιστής σας πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης του Wi-Fi. Όταν γίνει επανεκκίνηση, εμφανίζεται μια μπλε οθόνη πριν από το Wild OS. Πατήστε ένα πλήκτρο για να συνεχίσετε, μετά επιλέξτε Enroll MOK, Continue και Yes, πληκτρολογήστε αυτόν τον κωδικό και πατήστε Enter και έπειτα επιλέξτε Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Δεν εμφανίζεται τίποτα στην οθόνη καθώς πληκτρολογείτε. Αν η μπλε οθόνη περάσει, το Wi-Fi παραμένει απενεργοποιημένο μέχρι να εγγραφεί το κλειδί. Λάβετε ξανά το πρόγραμμα οδήγησης από εδώ για να πάρετε νέο κωδικό.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Επανεκκίνηση για ολοκλήρωση</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>Λήψη προγράμματος οδήγησης</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ένα ακόμη βήμα στην επόμενη επανεκκίνηση</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, επομένως ο υπολογιστής σας πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης του προσαρμογέα. Όταν γίνει επανεκκίνηση, εμφανίζεται μια μπλε οθόνη πριν από το Wild OS. Πατήστε ένα πλήκτρο για να συνεχίσετε, μετά επιλέξτε Enroll MOK, Continue και Yes, πληκτρολογήστε αυτόν τον κωδικό και πατήστε Enter και έπειτα επιλέξτε Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Δεν εμφανίζεται τίποτα στην οθόνη καθώς πληκτρολογείτε. Αν η μπλε οθόνη περάσει, ο προσαρμογέας παραμένει απενεργοποιημένος μέχρι να εγγραφεί το κλειδί. Καταργήστε το πρόγραμμα οδήγησης και λάβετέ το ξανά από εδώ για να πάρετε νέο κωδικό.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

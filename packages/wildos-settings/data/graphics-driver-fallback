@@ -16,38 +16,18 @@
 # by itself) and the reason is left in /run/wildos/graphics-fallback for the
 # trial (graphics-driver-trial, which must not judge NVIDIA's driver by this
 # start-up) and for the notice at sign-in (sign-in-notices). When the reason
-# is the key, its enrolment is asked for again, with the same code each time
-# until it is approved, kept in /var/lib/wildos/graphics-driver/enrol-code.
+# is the key, the firmware is asked again (driver-key), with the same code
+# each time until it is approved.
 
 set -u
 MODPROBE=/etc/modprobe.d/60-wildos-nvidia.conf
-STATE=/var/lib/wildos/graphics-driver
-CODE_FILE=$STATE/enrol-code
+DRIVER_KEY=/usr/libexec/wildos/driver-key
 MARK=/run/wildos/graphics-fallback
 LOG=/var/log/wildos/graphics-driver.log
-# The key dkms signed with, chosen as settings-graphics-driver chooses it.
-MOK_PUB=/var/lib/dkms/mok.pub
-if [ -s /etc/dkms/framework.conf.d/50-wildos-driver-signing.conf ] && [ -s /var/lib/wildos/driver-signing/cert.der ]; then
-    MOK_PUB=/var/lib/wildos/driver-signing/cert.der
-fi
 
 log() {
     mkdir -p "$(dirname "$LOG")"
     echo "$(date '+%F %T') fallback: $*" >> "$LOG"
-}
-
-secure_boot() {
-    mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"
-}
-
-# enrolled, pending (asked for, the blue screen not seen yet) or missing.
-key_state() {
-    out=$(mokutil --test-key "$MOK_PUB" 2>&1)
-    case $out in
-    *"already enrolled"*) echo enrolled ;;
-    *"enrollment request"*) echo pending ;;
-    *) echo missing ;;
-    esac
 }
 
 nvidia_card() {
@@ -58,46 +38,23 @@ nvidia_card() {
     return 1
 }
 
-# Eight digits, typed into the firmware's screen, which shows nothing as you
-# type. The firmware only keeps a hash of it, so the code is kept here to be
-# shown again.
-queue_enrolment() {
-    code=$(cat "$CODE_FILE" 2>/dev/null)
-    case $code in
-    [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]) ;;
-    *)
-        code=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | cut -c1-8)
-        while [ "${#code}" -lt 8 ]; do code="${code}0"; done
-        ;;
-    esac
-    if [ "$(key_state)" = pending ]; then
-        # Asked for with a code this PC no longer has: ask again with this one.
-        [ -s "$CODE_FILE" ] && return 0
-        mokutil --revoke-import >/dev/null 2>&1 || true
-    fi
-    if printf '%s\n%s\n' "$code" "$code" | mokutil --import "$MOK_PUB" >/dev/null 2>&1; then
-        mkdir -p "$STATE"
-        printf '%s\n' "$code" > "$CODE_FILE"
-        chmod 644 "$CODE_FILE"
-        log "Secure Boot does not trust this PC's key yet; asked the firmware again"
-    else
-        log "Secure Boot does not trust this PC's key, and asking the firmware again failed"
-    fi
-}
-
 [ -e "$MODPROBE" ] || exit 0
 nvidia_card || exit 0
 
 # wildos-nvidia-drm.service tried already; once more, to keep what the
-# kernel says about why. Loaded, the key is trusted and its code spent.
+# kernel says about why.
 why=
 if [ -d /sys/module/nvidia_drm ] || why=$(modprobe nvidia-drm 2>&1); then
-    rm -f "$CODE_FILE"
     exit 0
 fi
 
 reason=other
-if secure_boot && [ -f "$MOK_PUB" ] && [ "$(key_state)" != enrolled ]; then
+cert=
+for ko in "/lib/modules/$(uname -r)/updates/dkms/"nvidia-current.ko* "/lib/modules/$(uname -r)/updates/dkms/"nvidia.ko*; do
+    [ -e "$ko" ] && cert=$("$DRIVER_KEY" cert "$ko")
+done
+[ -n "$cert" ] || cert=$("$DRIVER_KEY" cert)
+if [ -n "$cert" ] && "$DRIVER_KEY" needed "$cert"; then
     reason=key
 fi
 log "NVIDIA's driver did not load ($reason): $why"
@@ -115,6 +72,6 @@ printf '%s\n' "$reason" > "$MARK"
 chmod 644 "$MARK"
 
 if [ "$reason" = key ]; then
-    queue_enrolment
+    "$DRIVER_KEY" ask "$cert" >/dev/null
 fi
 exit 0

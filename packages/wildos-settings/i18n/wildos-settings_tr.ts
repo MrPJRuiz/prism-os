@@ -4912,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Anahtar onaylanmadı.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Üretici yazılımından anahtara güvenmesi istenemedi. Yeniden başlattıktan sonra tekrar deneyin.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Son yeniden başlatmada mavi ekran görünmedi, bu yüzden sürücü hâlâ kapalı. Bir kez daha yeniden başlatın ve ekranı en baştan izleyin.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Son yeniden başlatmada mavi ekranın süresi doldu, ekran kapatıldı veya doğru kod girilmedi, bu yüzden sürücü hâlâ kapalı. Bir sonraki yeniden başlatmada tekrar gelir.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Bir sonraki yeniden başlatmada bir adım daha</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Güvenli Önyükleme açık, bu yüzden bu bilgisayarın sürücüyü imzalayan anahtara güvenmesi gerekir. Onu bir kez, Wild OS başlamadan önce mavi bir ekranda onaylarsınız.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Mavi ekranda ne yapılmalı</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Mavi ekran açıldığında %1. 10 saniye bekler, sonra sizsiz devam eder.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>herhangi bir tuşa basın</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1, ardından %2, ardından %3 seçeneğini seçin.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Kodunuzu (%1) yazın ve Enter tuşuna basın. Yazarken hiçbir şey görünmez.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>%1 seçeneğini seçin. Ardından Wild OS her zamanki gibi başlar.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Ok tuşlarını ve Enter tuşunu kullanın. Fare orada çalışmaz. Önce bu sayfanın fotoğrafını çekin.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>%1 vurgulanmışken Enter'a basmayın, çünkü bu adımı atlar. Kodu boşluk olmadan, küçük harflerle ve Caps Lock kapalıyken yazın.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Başarısız olmaya devam ederse sürücüden vazgeçebilir veya bilgisayarınızın üretici yazılımı ayarlarından Güvenli Önyükleme'yi kapatabilirsiniz. Sürücü o zaman anahtar olmadan çalışır, ancak bilgisayarınız başlatıldığı yazılımı artık denetlemez.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5022,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>Yeniden dene</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Bir sonraki yeniden başlatmada bir adım daha</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Güvenli Önyükleme açık, bu yüzden Mac'inizin kamera sürücüsünü imzalayan anahtara güvenmesi gerekir. Yeniden başlatıldığında Wild OS'tan önce mavi bir ekran görünür. Devam etmek için bir tuşa basın, sonra Enroll MOK, Continue ve Yes'i seçin, bu kodu yazın ve Enter'a basın, sonra Reboot'u seçin.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Yazarken ekranda hiçbir şey görünmez. Mavi ekran geçip giderse, anahtar kaydedilene kadar kamera kapalı kalır. Yeni bir kod için sürücüyü kaldırıp buradan yeniden edinin.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7211,10 +7262,6 @@
             <translation>Açık sürücüye geri dön</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Bir sonraki yeniden başlatmada bir adım daha</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Bitirmek için yeniden başlat</translation>
         </message>
@@ -7327,20 +7374,16 @@
             <translation>NVIDIA'nın sürücüleri, doğrudan NVIDIA'dan. Aşağıdan sürümü seçin: yalnızca bu kartı destekleyenler listelenir. Bu sürümün güncellemeleri Wild OS'un güncellemeleriyle gelir.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Güvenli Önyükleme açık, bu yüzden bilgisayarınızın NVIDIA sürücüsünü imzalayan anahtara güvenmesi gerekir. Yeniden başlatıldığında Wild OS'tan önce mavi bir ekran görünür. 10 saniye içinde herhangi bir tuşa basın, sonra Enroll MOK, Continue ve Yes'i seçin, bu kodu yazın ve Enter'a basın, sonra Reboot'u seçin.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Yazarken ekranda hiçbir şey görünmez. Mavi ekran geçip giderse Wild OS açık sürücüyle başlar ve mavi ekran bir sonraki yeniden başlatmada aynı kodla tekrar gelir.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>NVIDIA'nın kendi sürümü bu bilgisayara kurulamadı, bu yüzden onun yerine bu sunuluyor. Oyunlarda ve 3B işlerde açık sürücüden daha hızlı. Debian'ın sunduğu 550 sürümü. NVIDIA'nın kendi sürümünden daha hatalı, özellikle VSync ile: VSync kapalıyken oyunlarda titreme ve görüntü yırtılması olabilir, Xwayland üzerinden çalışan oyunlar, örneğin Minecraft Java Edition, tam ekranda çökebilir. Oyunun ayarlarında VSync'i açmak sorunların çoğunu önler.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Bunun yerine denemek için NVIDIA sürücüsünün Debian sürümü aşağıda.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Ekran çalışmaya devam etsin diye Wild OS açık sürücüyle başladı. Yukarıdan başka bir sürüm seçin veya açık sürücüye geri dönün. Neler olduğu /var/log/wildos/graphics-driver.log dosyasında.</translation>
         </message>
     </context>
     <context>
@@ -22972,18 +23015,6 @@
             <translation>Sürücüyü al</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Bir sonraki yeniden başlatmada bir adım daha</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Güvenli Önyükleme açık, bu yüzden bilgisayarınızın Wi-Fi sürücüsünü imzalayan anahtara güvenmesi gerekir. Yeniden başlatıldığında Wild OS'tan önce mavi bir ekran görünür. Devam etmek için bir tuşa basın, sonra Enroll MOK, Continue ve Yes'i seçin, bu kodu yazın ve Enter'a basın, sonra Reboot'u seçin.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Yazarken ekranda hiçbir şey görünmez. Mavi ekran geçip giderse, anahtar kaydedilene kadar Wi-Fi kapalı kalır. Yeni bir kod almak için sürücüyü buradan yeniden alın.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Bitirmek için yeniden başlat</translation>
         </message>
@@ -24456,18 +24487,6 @@
         <message>
             <source>Get driver</source>
             <translation>Sürücüyü al</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Bir sonraki yeniden başlatmada bir adım daha</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Güvenli Önyükleme açık, bu yüzden bilgisayarınızın adaptör sürücüsünü imzalayan anahtara güvenmesi gerekir. Yeniden başlatıldığında Wild OS'tan önce mavi bir ekran görünür. Devam etmek için bir tuşa basın, sonra Enroll MOK, Continue ve Yes'i seçin, bu kodu yazın ve Enter'a basın, sonra Reboot'u seçin.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Yazarken ekranda hiçbir şey görünmez. Mavi ekran geçip giderse, anahtar kaydedilene kadar adaptör kapalı kalır. Yeni bir kod almak için sürücüyü kaldırın ve buradan yeniden alın.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

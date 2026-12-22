@@ -14,19 +14,19 @@
 #   install  install the driver. Exit 4 when it installed but this chip
 #            isn't one it supports (it is taken away again), 5 when it did
 #            not build, 6 when the download failed. With Secure Boot on, the
-#            module is signed with this PC's own key (dkms makes one) and the
+#            module is signed with this PC's own key (the one dkms signs with) and the
 #            key queued for enrolment, as for NVIDIA's driver: the firmware
 #            asks for the code printed here at the next restart, and Wi-Fi
 #            starts then. Without Secure Boot it starts straight away.
 #   remove   remove it; the open drivers are back from the next start-up
 #
-# Settings reads "step <what is happening>", "code <digits>" and "ready"
+# Settings reads "step <what is happening>", "code <code>" and "ready"
 # (Wi-Fi is working now) from what this prints. Everything apt and dkms say
 # goes to /var/log/wildos/wifi-driver.log.
 
 set -eu
 export DEBIAN_FRONTEND=noninteractive
-MOK_PUB=/var/lib/dkms/mok.pub
+DRIVER_KEY=/usr/libexec/wildos/driver-key
 APT="apt-get -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
 LOG=/var/log/wildos/wifi-driver.log
 # The open drivers Broadcom's package blocks; whichever half-claimed the
@@ -44,10 +44,6 @@ step() { echo "step $*" 2>/dev/null || true; }
 log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
 
 run() { "$@" >> "$LOG" 2>&1; }
-
-secure_boot() {
-    mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"
-}
 
 # A Broadcom network controller (vendor 14e4, class 0280) that no driver
 # has taken, on a PC with no working Wi-Fi. wl claims every chip of that
@@ -154,13 +150,18 @@ install)
         exit 5
     fi
 
-    if secure_boot && [ -f "$MOK_PUB" ] && ! mokutil --test-key "$MOK_PUB" 2>/dev/null | grep -q "already enrolled"; then
+    cert=
+    for ko in "/lib/modules/$(uname -r)/updates/dkms/"wl.ko*; do
+        [ -e "$ko" ] && cert=$("$DRIVER_KEY" cert "$ko" || "$DRIVER_KEY" cert || true)
+    done
+    if "$DRIVER_KEY" needed "$cert"; then
         step "Preparing Secure Boot"
-        # Eight digits: typed once into the firmware's own screen, which
-        # shows nothing as you type.
-        code=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | cut -c1-8)
-        while [ "${#code}" -lt 8 ]; do code="${code}0"; done
-        printf '%s\n%s\n' "$code" "$code" | mokutil --import "$MOK_PUB" >/dev/null 2>&1
+        if ! code=$("$DRIVER_KEY" ask "$cert") || [ -z "$code" ]; then
+            log "install: the firmware did not take the key, so the driver could never load; taking it away again"
+            run $APT purge broadcom-sta-dkms || true
+            "$DRIVER_KEY" release || true
+            exit 5
+        fi
         log "install: done, key queued, Wi-Fi starts after the restart"
         echo "code $code" 2>/dev/null || true
         step "Done"
@@ -195,6 +196,7 @@ remove)
             run $APT purge "$package" || true
         fi
     done
+    "$DRIVER_KEY" release || true
     log "remove: done"
     step "Done"
     ;;

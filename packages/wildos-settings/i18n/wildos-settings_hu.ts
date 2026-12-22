@@ -4912,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>A kulcs nem lett jóváhagyva.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Nem sikerült megkérni a firmware-t, hogy fogadja el a kulcsot. Próbálja újra egy újraindítás után.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>A kék képernyő nem jelent meg a legutóbbi újraindításkor, ezért az illesztőprogram még mindig ki van kapcsolva. Indítsa újra még egyszer, és figyelje a képernyőt a kezdetektől.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>A legutóbbi újraindításkor a kék képernyő ideje lejárt, bezárták, vagy nem a megfelelő kódot kapta, ezért az illesztőprogram még mindig ki van kapcsolva. A következő újraindításkor újra megjelenik.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Még egy lépés a következő újraindításkor</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért ennek a PC-nek meg kell bíznia az illesztőprogramot aláíró kulcsban. Ezt egyszer kell jóváhagynia, egy kék képernyőn a Wild OS indulása előtt.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Teendők a kék képernyőn</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Amikor megjelenik a kék képernyő, %1. 10 másodpercig vár, aztán ön nélkül folytatja.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>nyomjon meg egy tetszőleges billentyűt</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Válassza ezt: %1, majd ezt: %2, majd ezt: %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Írja be a kódját (%1), és nyomja meg az Entert. Gépelés közben semmi sem látszik.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Válassza ezt: %1. A Wild OS ezután a szokásos módon elindul.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Használja a nyílbillentyűket és az Entert. Az egér ott nem működik. Előbb fényképezze le ezt az oldalt.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Ne nyomja meg az Entert, amíg a(z) %1 van kijelölve, mert az kihagyja ezt a lépést. A kódot szóköz nélkül, kisbetűkkel, kikapcsolt Caps Lock mellett írja be.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Ha továbbra sem sikerül, lemondhat az illesztőprogramról, vagy kikapcsolhatja a biztonságos rendszerindítást a PC belső vezérlőprogramjának beállításaiban. Az illesztőprogram ekkor kulcs nélkül is működik, de a PC többé nem ellenőrzi azt a szoftvert, amelyről elindul.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5022,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>Próbálja újra</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Még egy lépés a következő újraindításkor</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért a Macnek meg kell bíznia a kamera illesztőprogramját aláíró kulcsban. Újraindításkor kék képernyő jelenik meg a Wild OS előtt. Nyomjon meg egy billentyűt a folytatáshoz, majd válassza az Enroll MOK, a Continue és a Yes lehetőséget, írja be ezt a kódot, nyomja meg az Entert, végül válassza a Reboot lehetőséget.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Gépelés közben semmi nem jelenik meg a képernyőn. Ha a kék képernyő elmarad, a kamera kikapcsolva marad, amíg a kulcs nincs beállítva. Az új kódhoz távolítsa el az illesztőprogramot, és szerezze be itt újra.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7211,10 +7262,6 @@
             <translation>Visszatérés a nyílt illesztőprogramhoz</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Még egy lépés a következő újraindításkor</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Újraindítás a befejezéshez</translation>
         </message>
@@ -7327,20 +7374,16 @@
             <translation>Az NVIDIA illesztőprogramjai közvetlenül az NVIDIA-tól. Válassza ki lent a verziót, csak a kártyát támogatók szerepelnek a listán. A frissítések ezen belül a Wild OS frissítéseivel érkeznek.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért a számítógépnek meg kell bíznia az NVIDIA illesztőprogramját aláíró kulcsban. Újraindításkor kék képernyő jelenik meg a Wild OS előtt. 10 másodpercen belül nyomjon meg egy tetszőleges billentyűt, majd válassza az Enroll MOK, a Continue és a Yes lehetőséget, írja be ezt a kódot, nyomja meg az Entert, végül válassza a Reboot lehetőséget.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Gépelés közben semmi nem jelenik meg a képernyőn. Ha a kék képernyő elmarad, a Wild OS a nyílt illesztőprogrammal indul, és a kék képernyő a következő újraindításkor ugyanezzel a kóddal újra megjelenik.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Az NVIDIA saját buildjét nem sikerült telepíteni erre a számítógépre, ezért helyette ez található itt. Gyorsabb játékokban és 3D-ben, mint a nyílt illesztőprogram. A Debian által szállított 550-es verzió. Hibásabb az NVIDIA saját buildjénél, különösen VSync mellett: kikapcsolt VSync esetén a játékok villoghatnak és szakadhatnak, az Xwayland alatt futó játékok, például a Minecraft Java Edition, pedig összeomolhatnak teljes képernyőn. A játék beállításaiban a VSync bekapcsolása a legtöbb problémát megoldja.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Lent helyette kipróbálhatja az NVIDIA illesztőprogramjának Debian-buildjét.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>A Wild OS a nyílt illesztőprogrammal indult el, hogy a képernyő tovább működjön. Válasszon fent másik verziót, vagy térjen vissza a nyílt illesztőprogramhoz. A történtek a /var/log/wildos/graphics-driver.log fájlban találhatók.</translation>
         </message>
     </context>
     <context>
@@ -22972,18 +23015,6 @@
             <translation>Illesztőprogram beszerzése</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Még egy lépés a következő újraindításkor</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért a számítógépnek meg kell bíznia a Wi-Fi illesztőprogramját aláíró kulcsban. Újraindításkor kék képernyő jelenik meg a Wild OS előtt. Nyomjon meg egy billentyűt a folytatáshoz, majd válassza az Enroll MOK, a Continue és a Yes lehetőséget, írja be ezt a kódot, nyomja meg az Entert, végül válassza a Reboot lehetőséget.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Gépelés közben semmi nem jelenik meg a képernyőn. Ha a kék képernyő elmarad, a Wi-Fi kikapcsolva marad, amíg a kulcs nincs beállítva. Az új kódhoz szerezze be itt újra az illesztőprogramot.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Újraindítás a befejezéshez</translation>
         </message>
@@ -24456,18 +24487,6 @@
         <message>
             <source>Get driver</source>
             <translation>Illesztőprogram beszerzése</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Még egy lépés a következő újraindításkor</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért a számítógépnek meg kell bíznia az adapter illesztőprogramját aláíró kulcsban. Újraindításkor kék képernyő jelenik meg a Wild OS előtt. Nyomjon meg egy billentyűt a folytatáshoz, majd válassza az Enroll MOK, a Continue és a Yes lehetőséget, írja be ezt a kódot, nyomja meg az Entert, végül válassza a Reboot lehetőséget.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Gépelés közben semmi nem jelenik meg a képernyőn. Ha a kék képernyő elmarad, az adapter kikapcsolva marad, amíg a kulcs nincs beállítva. Az új kódhoz távolítsa el az illesztőprogramot, és szerezze be itt újra.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

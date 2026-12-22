@@ -11,7 +11,9 @@
 # - graphics-driver-fallback started this start-up on the open driver
 #   because NVIDIA's could not load, mostly because the firmware's blue
 #   screen asking to trust the driver's key went by (#339). Told at every
-#   start-up it happens, with the code and what to press.
+#   start-up it happens, with what became of the last request (driver-key),
+#   the code and what to press. The same for the other drivers built on
+#   this PC that wait for that key.
 # - settings-32bit repair found Steam and 32-bit apps switched on but the
 #   start-up menu still turning them off, and fixed it or could not (#263).
 
@@ -21,6 +23,7 @@ TRIAL_FAILED=/var/lib/wildos/graphics-driver/failed
 COMPAT_REPAIR=/var/lib/wildos/32bit-repair
 FALLBACK=/run/wildos/graphics-fallback
 ENROL_CODE=/var/lib/wildos/graphics-driver/enrol-code
+ENROL_RESULT=/var/lib/wildos/graphics-driver/enrol-result
 
 # Prints the file's time when it is newer than what this person was told.
 untold() {
@@ -61,17 +64,56 @@ if when=$(untold graphics-driver "$TRIAL_FAILED"); then
         "${reason:+$reason }Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings > Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver." &
 fi
 
-if when=$(untold graphics-fallback "$FALLBACK"); then
-    code=$(cat "$ENROL_CODE" 2>/dev/null)
-    if [ "$(head -n 1 "$FALLBACK")" = key ] && [ -n "$code" ]; then
-        notice graphics-fallback "$when" video-display graphicsdriver \
-            "Restart to finish installing NVIDIA's driver" \
-            "Secure Boot is waiting for you to trust the key that signed NVIDIA's driver, so Wild OS started with the open driver for now. Restart, and when a blue screen appears press any key within 10 seconds. Choose Enroll MOK, then Continue, then Yes, type the code $code and press Enter (nothing shows as you type), then choose Reboot." &
-    else
-        notice graphics-fallback "$when" video-display graphicsdriver \
-            "NVIDIA's driver didn't start" \
-            "Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings > Graphics driver. What happened is in /var/log/wildos/graphics-driver.log." &
+installed() { [ -e "/var/lib/dpkg/info/$1.list" ]; }
+
+# The page of the driver that waits for the key.
+key_page=
+if [ "$(head -n 1 "$FALLBACK" 2>/dev/null)" = key ]; then
+    key_page=graphicsdriver driver="NVIDIA's driver" when=$(untold graphics-fallback "$FALLBACK") || when=
+elif [ ! -e "$FALLBACK" ] && [ -e "$ENROL_RESULT" ]; then
+    # Settings knows best whether these run; here it is enough that one of
+    # them is installed and the key they all share is not trusted.
+    if installed broadcom-sta-dkms; then
+        key_page=network driver="The Wi-Fi driver"
+    elif installed wildos-xone-dkms; then
+        key_page=gamecontrollers driver="The Xbox Wireless Adapter's driver"
+    elif installed wildos-facetimehd-dkms; then
+        key_page=hardware driver="The camera's driver"
     fi
+    when=$(untold driver-key "$ENROL_RESULT") || when=
+fi
+
+if [ -n "$key_page" ] && [ -n "${when:-}" ]; then
+    code=$(cat "$ENROL_CODE" 2>/dev/null)
+    result=$(cat "$ENROL_RESULT" 2>/dev/null)
+    case $key_page in graphicsdriver) told=graphics-fallback ;; *) told=driver-key ;; esac
+    steps="Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code $code in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it."
+    case $result in
+    refused*)
+        notice "$told" "$when" dialog-warning "$key_page" \
+            "$driver can't start with Secure Boot on" \
+            "This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do." &
+        ;;
+    unseen*)
+        notice "$told" "$when" dialog-warning "$key_page" \
+            "The blue screen didn't appear" \
+            "$driver is off because its key still isn't approved, and this PC started without asking you. $steps" &
+        ;;
+    missed*)
+        notice "$told" "$when" dialog-warning "$key_page" \
+            "The driver's key wasn't approved" \
+            "$driver is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart. $steps" &
+        ;;
+    *)
+        notice "$told" "$when" video-display "$key_page" \
+            "One more step for $driver" \
+            "Secure Boot is on, so this PC has to trust the key that signed the driver. $steps" &
+        ;;
+    esac
+elif [ "$(head -n 1 "$FALLBACK" 2>/dev/null)" = other ] && when=$(untold graphics-fallback "$FALLBACK"); then
+    notice graphics-fallback "$when" video-display graphicsdriver \
+        "NVIDIA's driver didn't start" \
+        "Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings > Graphics driver. What happened is in /var/log/wildos/graphics-driver.log." &
 fi
 
 if when=$(untold 32bit-repair "$COMPAT_REPAIR"); then

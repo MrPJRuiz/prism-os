@@ -4912,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Kunci tidak disetujui.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Firmware tidak dapat diminta untuk memercayai kunci. Coba lagi setelah mulai ulang.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Layar biru tidak muncul saat terakhir dimulai ulang, jadi driver masih nonaktif. Mulai ulang sekali lagi dan perhatikan layar sejak awal.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Saat terakhir dimulai ulang, layar biru kehabisan waktu, ditutup, atau tidak menerima kode yang benar, jadi driver masih nonaktif. Layar itu akan muncul lagi saat dimulai ulang berikutnya.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Satu langkah lagi pada saat mulai ulang berikutnya</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Secure Boot aktif, jadi PC ini harus memercayai kunci yang menandatangani driver. Anda menyetujuinya sekali saja, di layar biru sebelum Wild OS dimulai.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Yang harus dilakukan di layar biru</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Saat layar biru muncul, %1. Layar ini menunggu 10 detik, lalu lanjut tanpa Anda.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>tekan tombol apa saja</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Pilih %1, lalu %2, lalu %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Ketik kode Anda, %1, lalu tekan Enter. Tidak ada yang tampil saat Anda mengetik.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Pilih %1. Wild OS lalu mulai seperti biasa.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Gunakan tombol panah dan Enter. Mouse tidak berfungsi di sana. Foto halaman ini dulu.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Jangan tekan Enter saat %1 disorot, karena itu melewati langkah ini. Ketik kode tanpa spasi, dengan huruf kecil, dan Caps Lock nonaktif.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Jika terus gagal, Anda bisa tidak memakai driver ini, atau menonaktifkan Secure Boot di pengaturan firmware PC. Driver lalu berfungsi tanpa kunci, tetapi PC tidak lagi memeriksa perangkat lunak yang menjalankannya saat mulai.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5022,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>Coba lagi</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu langkah lagi saat mulai ulang berikutnya</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot aktif, jadi Mac Anda perlu memercayai kunci yang menandatangani driver kamera. Saat dimulai ulang, layar biru muncul sebelum Wild OS. Tekan tombol apa saja untuk melanjutkan, lalu pilih Enroll MOK, Continue, dan Yes, ketik kode ini dan tekan Enter, lalu pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Tidak ada yang muncul di layar saat Anda mengetiknya. Jika layar biru terlewat, kamera tetap nonaktif sampai kuncinya didaftarkan. Hapus driver lalu dapatkan lagi dari sini untuk kode baru.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7211,10 +7262,6 @@
             <translation>Kembali ke driver terbuka</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu langkah lagi pada saat mulai ulang berikutnya</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Mulai ulang untuk menyelesaikan</translation>
         </message>
@@ -7327,20 +7374,16 @@
             <translation>Driver NVIDIA, langsung dari NVIDIA. Pilih versi di bawah: hanya yang mendukung kartu ini yang tercantum. Pembaruan di dalam versi itu datang bersama pembaruan Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot aktif, jadi PC Anda perlu memercayai kunci yang menandatangani driver NVIDIA. Saat dimulai ulang, layar biru muncul sebelum Wild OS. Tekan tombol apa saja dalam 10 detik, lalu pilih Enroll MOK, Continue, dan Yes, ketik kode ini dan tekan Enter, lalu pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Tidak ada yang muncul di layar saat Anda mengetiknya. Jika layar biru terlewat, Wild OS dimulai dengan driver terbuka dan layar biru muncul lagi saat mulai ulang berikutnya, dengan kode yang sama.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Versi buatan NVIDIA tidak dapat dipasang di PC ini, jadi versi ini ada di sini sebagai gantinya. Lebih cepat di game dan 3D dibanding driver terbuka. Versi 550 seperti yang disertakan Debian. Lebih banyak bug dibanding versi buatan NVIDIA, terutama dengan VSync: saat VSync mati, game bisa berkedip dan mengalami tearing, dan game yang berjalan lewat Xwayland, seperti Minecraft Java Edition, bisa crash dalam layar penuh. Mengaktifkan VSync di pengaturan game menghindari sebagian besar masalah itu.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Versi Debian dari driver NVIDIA ada di bawah untuk dicoba sebagai gantinya.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS dimulai dengan driver terbuka agar layar tetap berfungsi. Pilih versi lain di atas, atau kembali ke driver terbuka. Catatan kejadiannya ada di /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -22972,18 +23015,6 @@
             <translation>Dapatkan driver</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu langkah lagi pada saat mulai ulang berikutnya</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot aktif, jadi PC Anda perlu memercayai kunci yang menandatangani driver Wi-Fi. Saat dimulai ulang, layar biru muncul sebelum Wild OS. Tekan tombol apa saja untuk melanjutkan, lalu pilih Enroll MOK, Continue, dan Yes, ketik kode ini dan tekan Enter, lalu pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Tidak ada yang muncul di layar saat Anda mengetiknya. Jika layar biru terlewat, Wi-Fi tetap nonaktif sampai kunci didaftarkan. Dapatkan driver lagi dari sini untuk mendapatkan kode baru.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Mulai ulang untuk menyelesaikan</translation>
         </message>
@@ -24456,18 +24487,6 @@
         <message>
             <source>Get driver</source>
             <translation>Dapatkan driver</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu langkah lagi pada saat mulai ulang berikutnya</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot aktif, jadi PC Anda perlu memercayai kunci yang menandatangani driver adaptor. Saat dimulai ulang, layar biru muncul sebelum Wild OS. Tekan tombol apa saja untuk melanjutkan, lalu pilih Enroll MOK, Continue, dan Yes, ketik kode ini dan tekan Enter, lalu pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Tidak ada yang muncul di layar saat Anda mengetiknya. Jika layar biru terlewat, adaptor tetap nonaktif sampai kunci didaftarkan. Hapus driver lalu dapatkan lagi dari sini untuk mendapatkan kode baru.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

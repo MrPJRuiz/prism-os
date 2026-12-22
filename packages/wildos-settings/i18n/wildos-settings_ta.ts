@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>சாவி அங்கீகரிக்கப்படவில்லை.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>சாவியை நம்புமாறு நிலைபொருளிடம் கேட்க முடியவில்லை. மறுதொடக்கம் செய்த பிறகு மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>கடந்த முறை மறுதொடக்கம் செய்தபோது நீலத் திரை தோன்றவில்லை, எனவே இயக்கி இன்னும் முடக்கத்தில் உள்ளது. மீண்டும் ஒருமுறை மறுதொடக்கம் செய்து, தொடக்கத்திலிருந்தே திரையைக் கவனியுங்கள்.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>கடந்த முறை மறுதொடக்கம் செய்தபோது நீலத் திரையின் நேரம் முடிந்தது, அது மூடப்பட்டது அல்லது சரியான குறியீட்டைப் பெறவில்லை, எனவே இயக்கி இன்னும் முடக்கத்தில் உள்ளது. அடுத்த மறுதொடக்கத்தில் அது மீண்டும் தோன்றும்.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே இயக்கியில் கையொப்பமிட்ட விசையை இந்த PC நம்ப வேண்டும். Wild OS தொடங்கும் முன் நீலத் திரையில் ஒருமுறை மட்டும் அதை அங்கீகரிக்கிறீர்கள்.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>நீலத் திரையில் என்ன செய்வது</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>நீலத் திரை தோன்றியதும், %1. அது 10 வினாடிகள் காத்திருந்து, பிறகு நீங்கள் இல்லாமலே தொடரும்.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>ஏதேனும் ஒரு விசையை அழுத்தவும்</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1, பிறகு %2, பிறகு %3 ஐத் தேர்ந்தெடுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>உங்கள் குறியீடு %1 ஐத் தட்டச்சு செய்து Enter ஐ அழுத்தவும். தட்டச்சு செய்யும்போது எதுவும் தெரியாது.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>%1 ஐத் தேர்ந்தெடுக்கவும். பிறகு Wild OS வழக்கம்போல் தொடங்கும்.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>அம்புக்குறி விசைகளையும் Enter ஐயும் பயன்படுத்தவும். அங்கே சுட்டி வேலை செய்யாது. முதலில் இந்தப் பக்கத்தைப் படம் எடுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>%1 தனிப்படுத்தப்பட்டிருக்கும்போது Enter ஐ அழுத்த வேண்டாம், ஏனெனில் அது இந்தப் படியைத் தவிர்த்துவிடும். குறியீட்டை இடைவெளி இல்லாமல், சிறிய எழுத்துகளில், Caps Lock ஐ முடக்கி உள்ளிடவும்.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>தொடர்ந்து தோல்வியடைந்தால், இயக்கி இல்லாமல் பயன்படுத்தலாம் அல்லது உங்கள் PC இன் நிலைபொருள் அமைப்புகளில் Secure Boot ஐ முடக்கலாம். அப்போது விசை இல்லாமலே இயக்கி செயல்படும், ஆனால் உங்கள் PC தொடங்கப் பயன்படுத்தும் மென்பொருளை இனி சரிபார்க்காது.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>மீண்டும் முயல்</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே கேமராவின் இயக்கியில் கையொப்பமிட்ட விசையை உங்கள் Mac நம்ப வேண்டும். அது மறுதொடக்கம் ஆகும்போது, Wild OS க்கு முன் ஒரு நீலத் திரை தோன்றும். தொடர ஏதேனும் ஒரு விசையை அழுத்தி, பிறகு Enroll MOK, Continue, Yes ஆகியவற்றைத் தேர்ந்தெடுத்து, இந்தக் குறியீட்டைத் தட்டச்சு செய்து Enter ஐ அழுத்தி, பிறகு Reboot ஐத் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>தட்டச்சு செய்யும்போது திரையில் எதுவும் தோன்றாது. நீலத் திரை கடந்துவிட்டால், விசை பதிவுசெய்யப்படும் வரை கேமரா முடக்கத்திலேயே இருக்கும். புதிய குறியீட்டுக்கு இயக்கியை அகற்றி, இங்கிருந்து மீண்டும் பெறவும்.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7215,10 +7266,6 @@
             <translation>திறந்த மூல இயக்கிக்குத் திரும்பு</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>முடிக்க மறுதொடக்கம் செய்</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>NVIDIA இயக்கிகள், நேரடியாக NVIDIA இடமிருந்து. கீழே பதிப்பைத் தேர்ந்தெடுக்கவும்: இந்த அட்டையை ஆதரிப்பவை மட்டுமே பட்டியலிடப்பட்டுள்ளன. அதற்குள் வரும் புதுப்பிப்புகள் Wild OS புதுப்பிப்புகளுடன் வரும்.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே NVIDIA இயக்கியில் கையொப்பமிட்ட விசையை உங்கள் கணினி நம்ப வேண்டும். அது மறுதொடக்கம் செய்யும்போது, Wild OS க்கு முன் ஒரு நீலத் திரை தோன்றும். 10 வினாடிகளுக்குள் ஏதேனும் ஒரு விசையை அழுத்தி, Enroll MOK, Continue மற்றும் Yes ஐத் தேர்ந்தெடுத்து, இந்தக் குறியீட்டைத் தட்டச்சு செய்து Enter ஐ அழுத்தி, பின்னர் Reboot ஐத் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>நீங்கள் தட்டச்சு செய்யும்போது திரையில் எதுவும் தோன்றாது. நீலத் திரை கடந்துவிட்டால், Wild OS திறந்த இயக்கியுடன் தொடங்கும், அடுத்த மறுதொடக்கத்தில் இதே குறியீட்டுடன் நீலத் திரை மீண்டும் வரும்.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>NVIDIA இன் சொந்த பதிப்பை இந்தக் கணினியில் நிறுவ முடியவில்லை, எனவே அதற்குப் பதிலாக இது இங்கே உள்ளது. திறந்த இயக்கியை விட விளையாட்டுகளிலும் 3D யிலும் வேகமானது. Debian வழங்கும் பதிப்பு 550. இது NVIDIA இன் சொந்த பதிப்பை விடப் பிழைகள் அதிகம் கொண்டது, குறிப்பாக VSync இல்: VSync முடக்கத்தில் இருந்தால் விளையாட்டுகளில் மினுமினுப்பும் கிழிவும் ஏற்படலாம், Minecraft Java Edition போன்ற Xwayland வழியாக இயங்கும் விளையாட்டுகள் முழுத்திரையில் செயலிழக்கலாம். விளையாட்டின் அமைப்புகளில் VSync ஐ இயக்கினால் பெரும்பாலானவை தவிர்க்கப்படும்.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 அதற்குப் பதிலாக முயற்சிக்க, NVIDIA இயக்கியின் Debian பதிப்பு கீழே உள்ளது.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>திரை தொடர்ந்து செயல்பட, Wild OS திறந்த மூல இயக்கியுடன் தொடங்கியது. மேலே வேறு பதிப்பைத் தேர்வுசெய்யவும் அல்லது திறந்த மூல இயக்கிக்குத் திரும்பவும். என்ன நடந்தது என்பது /var/log/wildos/graphics-driver.log இல் உள்ளது.</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>இயக்கியைப் பெறு</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே Wi-Fi இயக்கியில் கையொப்பமிட்ட விசையை உங்கள் கணினி நம்ப வேண்டும். அது மறுதொடக்கம் செய்யும்போது, Wild OS க்கு முன் ஒரு நீலத் திரை தோன்றும். தொடர ஏதேனும் ஒரு விசையை அழுத்தி, Enroll MOK, Continue மற்றும் Yes ஐத் தேர்ந்தெடுத்து, இந்தக் குறியீட்டைத் தட்டச்சு செய்து Enter ஐ அழுத்தி, பின்னர் Reboot ஐத் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>நீங்கள் தட்டச்சு செய்யும்போது திரையில் எதுவும் தோன்றாது. நீலத் திரை கடந்துவிட்டால், விசை பதிவு செய்யப்படும் வரை Wi-Fi முடக்கத்திலேயே இருக்கும். புதிய குறியீட்டைப் பெற இங்கிருந்து இயக்கியை மீண்டும் பெறவும்.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>முடிக்க மறுதொடக்கம் செய்</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>இயக்கியைப் பெறு</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே அடாப்டரின் இயக்கியில் கையொப்பமிட்ட விசையை உங்கள் கணினி நம்ப வேண்டும். அது மறுதொடக்கம் செய்யும்போது, Wild OS க்கு முன் ஒரு நீலத் திரை தோன்றும். தொடர ஏதேனும் ஒரு விசையை அழுத்தி, Enroll MOK, Continue மற்றும் Yes ஐத் தேர்ந்தெடுத்து, இந்தக் குறியீட்டைத் தட்டச்சு செய்து Enter ஐ அழுத்தி, பின்னர் Reboot ஐத் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>நீங்கள் தட்டச்சு செய்யும்போது திரையில் எதுவும் தோன்றாது. நீலத் திரை கடந்துவிட்டால், விசை பதிவு செய்யப்படும் வரை அடாப்டர் முடக்கத்திலேயே இருக்கும். புதிய குறியீட்டைப் பெற இயக்கியை அகற்றி, இங்கிருந்து மீண்டும் பெறவும்.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

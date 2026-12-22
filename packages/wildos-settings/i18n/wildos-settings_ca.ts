@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>La clau no s'ha aprovat.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>No s'ha pogut demanar al microprogramari que confiï en la clau. Torna-ho a provar després de reiniciar.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>La pantalla blava no va aparèixer en l'últim reinici, així que el controlador continua desactivat. Reinicia una altra vegada i mira la pantalla des del principi.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>En l'últim reinici, la pantalla blava va esgotar el temps, es va tancar o no va rebre el codi correcte, així que el controlador continua desactivat. Tornarà a aparèixer en el pròxim reinici.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Un pas més en el proper reinici</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>L'arrencada segura està activada, així que aquest PC ha de confiar en la clau que ha signat el controlador. L'aproves una sola vegada, en una pantalla blava abans que s'iniciï Wild OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Què cal fer a la pantalla blava d'inici</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Quan aparegui la pantalla blava d'inici, %1. Espera 10 segons i després continua sense tu.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>prem qualsevol tecla</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Tria %1, després %2 i després %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Escriu el teu codi, %1, i prem Retorn. No es veu res mentre escrius.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Tria %1. Després Wild OS s'inicia com sempre.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Fes servir les tecles de fletxa i Retorn. Allà el ratolí no funciona. Fes primer una foto d'aquesta pàgina.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>No premis Retorn mentre %1 estigui ressaltat, perquè omet aquest pas. Escriu el codi sense l'espai, en minúscules i amb Bloq Maj desactivat.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Si continua fallant, pots prescindir del controlador o desactivar l'arrencada segura a la configuració del microprogramari del PC. Aleshores el controlador funciona sense la clau, però el PC ja no comprova el programari amb què arrenca.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Torna-ho a provar</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Un pas més en el proper reinici</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>L'arrencada segura està activada, de manera que el Mac ha de confiar en la clau que va signar el controlador de la càmera. Quan es reiniciï, abans de Wild OS apareixerà una pantalla blava. Prem una tecla per continuar, tria Enroll MOK, Continue i Yes, escriu aquest codi i prem Retorn, i tria Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>No apareix res a la pantalla mentre l'escrius. Si la pantalla blava passa de llarg, la càmera continua desactivada fins que s'inscrigui la clau. Treu el controlador i torna'l a obtenir des d'aquí per tenir un codi nou.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7215,10 +7266,6 @@
             <translation>Torna al controlador obert</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Un pas més en el proper reinici</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Reinicia per acabar</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>Els controladors de NVIDIA, directament de NVIDIA. Tria la versió a sota: només hi surten les que admeten aquesta targeta. Les actualitzacions d'aquesta versió arriben amb les de Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>L'arrencada segura està activada, de manera que el PC ha de confiar en la clau que va signar el controlador de NVIDIA. Quan es reiniciï, abans de Wild OS apareixerà una pantalla blava. Prem qualsevol tecla abans de 10 segons, tria Enroll MOK, Continue i Yes, escriu aquest codi i prem Retorn, i tria Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>No apareix res a la pantalla mentre l'escrius. Si la pantalla blava passa de llarg, Wild OS s'inicia amb el controlador obert i la pantalla blava torna al següent reinici, amb aquest mateix codi.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>No s'ha pogut instal·lar la versió pròpia de NVIDIA en aquest PC, així que aquí tens aquesta. Més ràpid en jocs i en 3D que el controlador obert. Versió 550 tal com la distribueix Debian. Té més errors que la versió de NVIDIA, sobretot amb VSync: amb VSync desactivat, els jocs poden parpellejar i trencar la imatge, i els jocs que s'executen amb Xwayland, com Minecraft Java Edition, es poden bloquejar a pantalla completa. Activar VSync a la configuració del joc evita la majoria dels problemes.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 A sota tens la versió de Debian del controlador de NVIDIA per provar-la.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS s'ha iniciat amb el controlador obert perquè la pantalla continuï funcionant. Tria una altra versió a dalt o torna al controlador obert. El que ha passat és a /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>Obtén el controlador</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Un pas més en el proper reinici</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>L'arrencada segura està activada, de manera que el PC ha de confiar en la clau que va signar el controlador del Wi-Fi. Quan es reiniciï, abans de Wild OS apareixerà una pantalla blava. Prem una tecla per continuar, tria Enroll MOK, Continue i Yes, escriu aquest codi i prem Retorn, i tria Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>No apareix res a la pantalla mentre l'escrius. Si la pantalla blava passa de llarg, el Wi-Fi continua desactivat fins que s'inscrigui la clau. Torna a obtenir el controlador des d'aquí per tenir un codi nou.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Reinicia per acabar</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>Obtén el controlador</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Un pas més en el proper reinici</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>L'arrencada segura està activada, de manera que el PC ha de confiar en la clau que va signar el controlador de l'adaptador. Quan es reiniciï, abans de Wild OS apareixerà una pantalla blava. Prem una tecla per continuar, tria Enroll MOK, Continue i Yes, escriu aquest codi i prem Retorn, i tria Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>No apareix res a la pantalla mentre l'escrius. Si la pantalla blava passa de llarg, l'adaptador continua desactivat fins que s'inscrigui la clau. Elimina el controlador i torna'l a obtenir des d'aquí per tenir un codi nou.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

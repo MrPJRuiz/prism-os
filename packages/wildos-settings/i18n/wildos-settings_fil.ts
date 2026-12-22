@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Hindi naaprubahan ang key.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Hindi nahiling sa firmware na pagkatiwalaan ang key. Subukan ulit pagkatapos mag-restart.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Hindi lumabas ang asul na screen noong huling pag-restart, kaya naka-off pa rin ang driver. Mag-restart ulit at bantayan ang screen mula sa simula.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Noong huling pag-restart, naubusan ng oras ang asul na screen, isinara ito o hindi nito nakuha ang tamang code, kaya naka-off pa rin ang driver. Lalabas ulit ito sa susunod na pag-restart.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>May isa pang hakbang sa susunod na restart</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng PC na ito ang key na pumirma sa driver. Isang beses mo lang itong aaprubahan, sa isang asul na screen bago magsimula ang Wild OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Ano ang gagawin sa asul na screen</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Kapag lumabas ang asul na screen, %1. Maghihintay ito ng 10 segundo, pagkatapos ay magpapatuloy nang wala ka.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>pindutin ang anumang key</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Piliin ang %1, pagkatapos ang %2, pagkatapos ang %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>I-type ang iyong code, %1, at pindutin ang Enter. Walang lumalabas habang nagta-type ka.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Piliin ang %1. Pagkatapos, magsisimula ang Wild OS gaya ng dati.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Gamitin ang mga arrow key at Enter. Hindi gumagana roon ang mouse. Kunan muna ng litrato ang page na ito.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Huwag pindutin ang Enter habang naka-highlight ang %1, dahil nilalaktawan nito ang hakbang na ito. I-type ang code nang walang espasyo, sa maliliit na titik, nang naka-off ang Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Kung patuloy itong pumapalya, puwedeng hindi mo na gamitin ang driver, o i-off ang Secure Boot sa mga setting ng firmware ng PC mo. Gagana na ang driver nang walang key, pero hindi na susuriin ng PC mo ang software na pinagsisimulan nito.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Subukan ulit</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Isa pang hakbang sa susunod na pag-restart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng iyong Mac ang key na lumagda sa driver ng camera. Pag-restart nito, may lalabas na asul na screen bago ang Wild OS. Pumindot ng key para magpatuloy, pagkatapos piliin ang Enroll MOK, Continue at Yes, i-type ang code na ito at pindutin ang Enter, pagkatapos piliin ang Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Walang lalabas sa screen habang tina-type mo ito. Kung lumampas ang asul na screen, mananatiling naka-off ang camera hanggang ma-enroll ang key. Alisin ang driver at kunin ulit ito mula rito para sa bagong code.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7215,10 +7266,6 @@
             <translation>Bumalik sa open driver</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>May isa pang hakbang sa susunod na restart</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>I-restart para matapos</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>Mga driver ng NVIDIA, diretso mula sa NVIDIA. Piliin ang bersyon sa ibaba: mga sumusuporta lang sa card na ito ang nakalista. Kasama ng mga update ng Wild OS ang mga update sa loob nito.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng iyong PC ang key na lumagda sa driver ng NVIDIA. Pag-restart nito, may lalabas na asul na screen bago ang Wild OS. Pumindot ng kahit anong key sa loob ng 10 segundo, pagkatapos piliin ang Enroll MOK, Continue at Yes, i-type ang code na ito at pindutin ang Enter, pagkatapos piliin ang Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Walang lalabas sa screen habang nagta-type ka. Kung lumampas ang asul na screen, magsisimula ang Wild OS gamit ang open driver at babalik ang asul na screen sa susunod na restart, gamit ang parehong code.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Hindi ma-install sa PC na ito ang sariling build ng NVIDIA, kaya ito ang narito sa halip. Mas mabilis sa mga laro at 3D kaysa sa open driver. Bersyon 550 gaya ng ibinibigay ng Debian. Mas marami itong bug kaysa sa sariling build ng NVIDIA, lalo na sa VSync: kapag naka-off ang VSync, puwedeng mag-flicker at mag-tear ang mga laro, at puwedeng mag-crash sa full screen ang mga larong tumatakbo sa Xwayland, tulad ng Minecraft Java Edition. Naiiwasan ang karamihan nito kapag in-on ang VSync sa mga setting ng laro.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Nasa ibaba ang build ng Debian ng driver ng NVIDIA para subukan sa halip.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Nagsimula ang Wild OS gamit ang open driver para patuloy na gumana ang screen. Pumili ng ibang bersyon sa itaas, o bumalik sa open driver. Nasa /var/log/wildos/graphics-driver.log ang nangyari.</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>Kunin ang driver</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>May isa pang hakbang sa susunod na restart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng iyong PC ang key na lumagda sa driver ng Wi-Fi. Pag-restart nito, may lalabas na asul na screen bago ang Wild OS. Pumindot ng key para magpatuloy, pagkatapos piliin ang Enroll MOK, Continue at Yes, i-type ang code na ito at pindutin ang Enter, pagkatapos piliin ang Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Walang lalabas sa screen habang nagta-type ka. Kung lumampas ang asul na screen, mananatiling naka-off ang Wi-Fi hanggang ma-enroll ang key. Kunin ulit ang driver mula rito para makakuha ng bagong code.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>I-restart para matapos</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>Kunin ang driver</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>May isa pang hakbang sa susunod na restart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng iyong PC ang key na lumagda sa driver ng adapter. Pag-restart nito, may lalabas na asul na screen bago ang Wild OS. Pumindot ng key para magpatuloy, pagkatapos piliin ang Enroll MOK, Continue at Yes, i-type ang code na ito at pindutin ang Enter, pagkatapos piliin ang Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Walang lalabas sa screen habang nagta-type ka. Kung lumampas ang asul na screen, mananatiling naka-off ang adapter hanggang ma-enroll ang key. Alisin ang driver at kunin ulit mula rito para makakuha ng bagong code.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

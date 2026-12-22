@@ -4918,6 +4918,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Kľúč nebol schválený.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Firmvér sa nepodarilo požiadať, aby kľúču dôveroval. Skúste to znova po reštarte.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Modrá obrazovka sa pri poslednom reštarte nezobrazila, takže ovládač je stále vypnutý. Reštartujte ešte raz a sledujte obrazovku od začiatku.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Pri poslednom reštarte modrej obrazovke vypršal čas, bola zatvorená alebo nedostala správny kód, takže ovládač je stále vypnutý. Pri ďalšom reštarte sa zobrazí znova.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Ešte jeden krok pri ďalšom reštarte</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Zabezpečené spustenie je zapnuté, takže tento počítač musí dôverovať kľúču, ktorým je ovládač podpísaný. Schválite ho raz, na modrej obrazovke pred spustením Wild OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Čo robiť na modrej obrazovke MOK</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Keď sa zobrazí modrá obrazovka MOK, %1. Čaká 10 sekúnd a potom pokračuje bez vás.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>stlačte ľubovoľný kláves</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Zvoľte %1, potom %2, potom %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Zadajte svoj kód, %1, a stlačte Enter. Pri písaní sa nič nezobrazuje.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Zvoľte %1. Wild OS sa potom spustí ako obvykle.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Používajte šípky a Enter. Myš tam nefunguje. Najprv si túto stránku odfoťte.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Nestláčajte Enter, keď je zvýraznené %1, lebo sa tým tento krok preskočí. Kód napíšte bez medzery, malými písmenami a s vypnutým Caps Lockom.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Ak sa to stále nedarí, môžete sa zaobísť bez ovládača alebo vypnúť zabezpečené spustenie v nastaveniach firmvéru počítača. Ovládač potom funguje bez kľúča, ale počítač už nekontroluje softvér, z ktorého sa spúšťa.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5028,18 +5091,6 @@
         <message>
             <source>Try again</source>
             <translation>Skúsiť znova</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ešte jeden krok pri ďalšom reštarte</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Zabezpečené spustenie je zapnuté, takže váš Mac musí dôverovať kľúču, ktorým je podpísaný ovládač kamery. Po reštarte sa pred Wild OS zobrazí modrá obrazovka. Pokračujte stlačením klávesu, potom vyberte Enroll MOK, Continue a Yes, zadajte tento kód, stlačte Enter a vyberte Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Pri písaní sa na obrazovke nič nezobrazuje. Ak modrá obrazovka zmizne, kamera zostane vypnutá, kým sa kľúč nezaregistruje. Nový kód získate, keď ovládač odstránite a odtiaľto ho stiahnete znova.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7219,10 +7270,6 @@
             <translation>Vrátiť sa na otvorený ovládač</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ešte jeden krok pri ďalšom reštarte</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Dokončiť reštartom</translation>
         </message>
@@ -7335,20 +7382,16 @@
             <translation>Ovládače NVIDIA priamo od NVIDIA. Vyberte nižšie verziu: uvedené sú len tie, ktoré túto kartu podporujú. Aktualizácie v rámci verzie prichádzajú spolu s aktualizáciami Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Zabezpečené spustenie je zapnuté, takže váš počítač musí dôverovať kľúču, ktorým je podpísaný ovládač NVIDIA. Po reštarte sa pred Wild OS zobrazí modrá obrazovka. Do 10 sekúnd stlačte ľubovoľný kláves, potom vyberte Enroll MOK, Continue a Yes, zadajte tento kód, stlačte Enter a vyberte Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Pri písaní sa na obrazovke nič nezobrazuje. Ak modrá obrazovka zmizne, Wild OS sa spustí s otvoreným ovládačom a modrá obrazovka sa pri ďalšom reštarte zobrazí znova s rovnakým kódom.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Vlastné zostavenie od NVIDIA sa na tento počítač nepodarilo nainštalovať, preto je tu namiesto neho toto. Rýchlejší v hrách a 3D ako otvorený ovládač. Verzia 550 tak, ako ju dodáva Debian. Má viac chýb ako vlastné zostavenie od NVIDIA, najmä s VSync: pri vypnutom VSync môžu hry blikať a trhať obraz a hry bežiace cez Xwayland, napríklad Minecraft Java Edition, môžu na celej obrazovke padať. Zapnutie VSync v nastaveniach hry väčšine problémov zabráni.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Nižšie môžete namiesto toho vyskúšať zostavenie ovládača NVIDIA od Debianu.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS sa spustil s otvoreným ovládačom, aby obrazovka ďalej fungovala. Vyberte vyššie inú verziu alebo sa vráťte k otvorenému ovládaču. Čo sa stalo, nájdete v súbore /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -23004,18 +23047,6 @@
             <translation>Získať ovládač</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ešte jeden krok pri ďalšom reštarte</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Zabezpečené spustenie je zapnuté, takže váš počítač musí dôverovať kľúču, ktorým je podpísaný ovládač Wi-Fi. Po reštarte sa pred Wild OS zobrazí modrá obrazovka. Pokračujte stlačením klávesu, potom vyberte Enroll MOK, Continue a Yes, zadajte tento kód, stlačte Enter a vyberte Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Pri písaní sa na obrazovke nič nezobrazuje. Ak modrá obrazovka zmizne, Wi-Fi zostane vypnuté, kým sa kľúč nezaregistruje. Nový kód získate opätovným stiahnutím ovládača odtiaľto.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Dokončiť reštartom</translation>
         </message>
@@ -24492,18 +24523,6 @@
         <message>
             <source>Get driver</source>
             <translation>Získať ovládač</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ešte jeden krok pri ďalšom reštarte</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Zabezpečené spustenie je zapnuté, takže váš počítač musí dôverovať kľúču, ktorým je podpísaný ovládač adaptéra. Po reštarte sa pred Wild OS zobrazí modrá obrazovka. Pokračujte stlačením klávesu, potom vyberte Enroll MOK, Continue a Yes, zadajte tento kód, stlačte Enter a vyberte Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Pri písaní sa na obrazovke nič nezobrazuje. Ak modrá obrazovka zmizne, adaptér zostane vypnutý, kým sa kľúč nezaregistruje. Nový kód získate tak, že ovládač odstránite a znova ho odtiaľto stiahnete.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

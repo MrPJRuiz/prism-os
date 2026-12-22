@@ -4927,6 +4927,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>لم تتم الموافقة على المفتاح.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>تعذّرت مطالبة البرامج الثابتة بالوثوق بالمفتاح. حاول مرة أخرى بعد إعادة التشغيل.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>لم تظهر الشاشة الزرقاء عند إعادة التشغيل الأخيرة، لذلك لا يزال برنامج التشغيل متوقفًا. أعد التشغيل مرة أخرى وراقب الشاشة منذ البداية.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>انتهت مهلة الشاشة الزرقاء أو أُغلقت أو لم تتلقَّ الرمز الصحيح عند إعادة التشغيل الأخيرة، لذلك لا يزال برنامج التشغيل متوقفًا. ستظهر مجددًا عند إعادة التشغيل التالية.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>التمهيد الآمن قيد التشغيل، لذلك يجب أن يثق هذا الكمبيوتر بالمفتاح الذي وقّع برنامج التشغيل. توافق عليه مرة واحدة، على شاشة زرقاء قبل بدء Wild OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>ما الذي تفعله في الشاشة الزرقاء</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>عندما تظهر الشاشة الزرقاء، %1. تنتظر 10 ثوانٍ، ثم تتابع من دونك.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>اضغط أي مفتاح</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>اختر %1، ثم %2، ثم %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>اكتب رمزك، %1، واضغط Enter. لا يظهر شيء أثناء الكتابة.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>اختر %1. بعدها يبدأ Wild OS كالمعتاد.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>استخدم مفاتيح الأسهم وEnter. الفأرة لا تعمل هناك. التقط صورة لهذه الصفحة أولًا.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>لا تضغط على Enter أثناء تمييز %1، لأنه يتخطى هذه الخطوة. اكتب الرمز بدون المسافة وبأحرف صغيرة ومع إيقاف Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>إذا استمر الفشل، يمكنك الاستغناء عن برنامج التشغيل أو إيقاف التمهيد الآمن في إعدادات البرنامج الثابت للكمبيوتر. سيعمل برنامج التشغيل عندئذٍ بدون المفتاح، لكن الكمبيوتر لن يتحقق بعد ذلك من البرامج التي يبدأ منها.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5037,18 +5100,6 @@
         <message>
             <source>Try again</source>
             <translation>حاول مرة أخرى</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>التمهيد الآمن قيد التشغيل، لذا يجب أن يثق جهاز Mac بالمفتاح الذي وقّع برنامج تشغيل الكاميرا. عند إعادة تشغيله، تظهر شاشة زرقاء قبل Wild OS. اضغط على أي مفتاح للمتابعة، ثم اختر «Enroll MOK» و«Continue» و«Yes»، واكتب هذا الرمز واضغط على Enter، ثم اختر «Reboot».</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>لا يظهر شيء على الشاشة أثناء كتابته. إذا فاتتك الشاشة الزرقاء، تبقى الكاميرا متوقفة حتى يُسجَّل المفتاح. أزل برنامج التشغيل واحصل عليه مرة أخرى من هنا للحصول على رمز جديد.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7231,10 +7282,6 @@
             <translation>الرجوع إلى برنامج التشغيل المفتوح</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>أعد التشغيل للإنهاء</translation>
         </message>
@@ -7347,20 +7394,16 @@
             <translation>برامج تشغيل NVIDIA، مباشرة من NVIDIA. اختر الإصدار أدناه: تظهر فقط الإصدارات التي تدعم هذه البطاقة. تصل التحديثات ضمنه مع تحديثات Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>التمهيد الآمن قيد التشغيل، لذا يجب أن يثق كمبيوترك بالمفتاح الذي وقّع برنامج تشغيل NVIDIA. عند إعادة التشغيل، تظهر شاشة زرقاء قبل Wild OS. اضغط أي مفتاح خلال 10 ثوانٍ، ثم اختر Enroll MOK ثم Continue ثم Yes، واكتب هذا الرمز واضغط Enter، ثم اختر Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>لا يظهر شيء على الشاشة أثناء كتابته. إذا مرّت الشاشة الزرقاء، يبدأ Wild OS ببرنامج التشغيل المفتوح وتعود الشاشة الزرقاء عند إعادة التشغيل التالية، بالرمز نفسه.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>تعذّر تثبيت إصدار NVIDIA نفسها على هذا الكمبيوتر، لذا يوجد هذا الإصدار بدلًا منه. أسرع في الألعاب والرسومات ثلاثية الأبعاد من برنامج التشغيل المفتوح. الإصدار 550 كما يوفره Debian. فيه أخطاء أكثر من إصدار NVIDIA نفسها، خاصة مع VSync: عند إيقاف VSync قد تومض الألعاب وتتمزق الصورة، وقد تتعطل الألعاب التي تعمل عبر Xwayland، مثل Minecraft Java Edition، في وضع ملء الشاشة. تشغيل VSync من إعدادات اللعبة يتجنب معظم ذلك.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 يمكنك تجربة إصدار Debian من برنامج تشغيل NVIDIA أدناه بدلًا منه.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>بدأ Wild OS ببرنامج التشغيل المفتوح لتبقى الشاشة تعمل. اختر إصدارًا آخر أعلاه، أو ارجع إلى برنامج التشغيل المفتوح. تفاصيل ما حدث موجودة في /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -23052,18 +23095,6 @@
             <translation>الحصول على برنامج التشغيل</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>التمهيد الآمن قيد التشغيل، لذا يجب أن يثق كمبيوترك بالمفتاح الذي وقّع برنامج تشغيل Wi-Fi. عند إعادة التشغيل، تظهر شاشة زرقاء قبل Wild OS. اضغط أي مفتاح للمتابعة، ثم اختر Enroll MOK ثم Continue ثم Yes، واكتب هذا الرمز واضغط Enter، ثم اختر Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>لا يظهر شيء على الشاشة أثناء كتابته. إذا مرّت الشاشة الزرقاء، يبقى Wi-Fi متوقفًا إلى أن يُسجَّل المفتاح. احصل على برنامج التشغيل مجددًا من هنا للحصول على رمز جديد.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>أعد التشغيل للإنهاء</translation>
         </message>
@@ -24546,18 +24577,6 @@
         <message>
             <source>Get driver</source>
             <translation>الحصول على برنامج التشغيل</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>التمهيد الآمن قيد التشغيل، لذا يجب أن يثق كمبيوترك بالمفتاح الذي وقّع برنامج تشغيل المحول. عند إعادة التشغيل، تظهر شاشة زرقاء قبل Wild OS. اضغط أي مفتاح للمتابعة، ثم اختر Enroll MOK ثم Continue ثم Yes، واكتب هذا الرمز واضغط Enter، ثم اختر Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>لا يظهر شيء على الشاشة أثناء كتابته. إذا مرّت الشاشة الزرقاء، يبقى المحول متوقفًا إلى أن يُسجَّل المفتاح. أزل برنامج التشغيل واحصل عليه مجددًا من هنا للحصول على رمز جديد.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

@@ -1,3 +1,23 @@
+wildos-settings (0.1.296) trixie; urgency=medium
+
+  * After a restart that did not get Secure Boot's driver key approved,
+    Settings and the notice at sign-in say what happened (the blue screen
+    timed out or was closed, never appeared, or the firmware would not take
+    the request) instead of the same request again. The steps come with a
+    picture, and after a second miss with what else can be done.
+  * The code for the blue screen is letters that are in the same place on
+    every keyboard. Digits need Shift on French, Belgian, Czech and other
+    keyboards, and Num Lock on the number pad.
+  * The key asked for is the one that signed the driver, for NVIDIA's, Wi-Fi,
+    Xbox Wireless Adapter and FaceTime camera drivers alike, and they share
+    one code: a second driver used to show a code the firmware never got.
+  * A request the firmware refuses is noticed. Installing NVIDIA's driver
+    used to stop halfway there, blaming the internet connection.
+  * A key that was approved is no longer asked for when NVIDIA's driver
+    fails to start for another reason.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:40:13 +0000
+
 wildos-settings (0.1.295) trixie; urgency=medium
 
   * Setting up a finger on a reader whose driver writes its own pairing key

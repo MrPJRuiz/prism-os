@@ -4912,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>密钥未获批准。</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>无法请求固件信任该密钥。请重启后重试。</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>上次重启时没有出现蓝色屏幕，因此驱动程序仍处于关闭状态。请再重启一次，并从一开始就留意屏幕。</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>上次重启时，蓝色屏幕超时、被关闭或没有收到正确的代码，因此驱动程序仍处于关闭状态。下次重启时它会再次出现。</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>下次重启时还需一步</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>安全启动已打开，因此这台电脑必须信任为驱动程序签名的密钥。你只需在 Wild OS 启动前的蓝色屏幕上批准一次。</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>在蓝色界面上要做什么</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>蓝色界面出现时，%1。它会等待 10 秒，然后自动继续。</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>按任意键</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>依次选择 %1、%2、%3。</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>输入你的代码 %1，然后按 Enter。输入时不会显示任何内容。</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>选择 %1。之后 Wild OS 会照常启动。</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>请使用方向键和 Enter。那里不能使用鼠标。请先给此页面拍张照片。</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>当 %1 处于选中状态时不要按 Enter，否则会跳过此步骤。输入代码时不要加空格，使用小写字母，并关闭 Caps Lock。</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>如果一直失败，你可以不使用该驱动程序，或在电脑的固件设置中关闭安全启动。这样驱动程序无需密钥即可工作，但电脑将不再检查用于启动的软件。</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5022,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>重试</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>下次重启时还需一步</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>安全启动已开启，因此你的 Mac 需要信任为相机驱动程序签名的密钥。重启时，Wild OS 之前会出现蓝屏。按任意键继续，然后依次选择 Enroll MOK、Continue 和 Yes，输入此代码并按 Enter，然后选择 Reboot。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>输入时屏幕上不会显示任何内容。如果错过了蓝屏，在密钥注册完成之前相机会保持关闭。请删除驱动程序，然后从此处重新获取以获得新代码。</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7211,10 +7262,6 @@
             <translation>回到开源驱动程序</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>下次重启时还需一步</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>重启以完成</translation>
         </message>
@@ -7327,20 +7374,16 @@
             <translation>直接来自 NVIDIA 的驱动程序。请在下方选择版本，只列出支持这块显卡的版本。同一版本内的更新会随 Wild OS 的更新一起提供。</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>安全启动已开启，因此你的电脑需要信任为 NVIDIA 驱动程序签名的密钥。重启时，Wild OS 之前会出现蓝屏。请在 10 秒内按任意键，然后依次选择 Enroll MOK、Continue 和 Yes，输入此代码并按 Enter，然后选择 Reboot。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>输入时屏幕上不会显示任何内容。如果错过了蓝屏，Wild OS 会使用开源驱动程序启动，下次重启时蓝屏会再次出现，代码不变。</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>无法在这台电脑上安装 NVIDIA 官方版本，因此这里改为提供这个版本。在游戏和 3D 方面比开源驱动程序更快。这是 Debian 提供的 550 版。它比 NVIDIA 官方版本问题更多，尤其是 VSync 方面：关闭 VSync 后，游戏可能出现闪烁和画面撕裂，通过 Xwayland 运行的游戏（如 Minecraft Java Edition）在全屏时可能崩溃。在游戏设置中打开 VSync 可避免大部分问题。</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 你可以改为试用下方 Debian 构建的 NVIDIA 驱动程序。</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>为了让屏幕继续工作，Wild OS 已使用开源驱动程序启动。请在上方选择其他版本，或恢复为开源驱动程序。具体情况记录在 /var/log/wildos/graphics-driver.log 中。</translation>
         </message>
     </context>
     <context>
@@ -22972,18 +23015,6 @@
             <translation>获取驱动程序</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>下次重启时还需一步</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>安全启动已开启，因此你的电脑需要信任为 Wi-Fi 驱动程序签名的密钥。重启时，Wild OS 之前会出现蓝屏。按任意键继续，然后依次选择 Enroll MOK、Continue 和 Yes，输入此代码并按 Enter，然后选择 Reboot。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>输入时屏幕上不会显示任何内容。如果错过了蓝屏，在密钥注册完成之前 Wi-Fi 会保持关闭。可从此处再次获取驱动程序以获取新代码。</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>重启以完成</translation>
         </message>
@@ -24456,18 +24487,6 @@
         <message>
             <source>Get driver</source>
             <translation>获取驱动程序</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>下次重启时还需一步</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>安全启动已开启，因此你的电脑需要信任为适配器驱动程序签名的密钥。重启时，Wild OS 之前会出现蓝屏。按任意键继续，然后依次选择 Enroll MOK、Continue 和 Yes，输入此代码并按 Enter，然后选择 Reboot。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>输入时屏幕上不会显示任何内容。如果错过了蓝屏，在密钥注册完成之前适配器会保持关闭。可移除驱动程序，然后从此处再次获取，以获取新代码。</translation>
         </message>
         <message>
             <source>Restart to finish</source>

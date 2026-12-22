@@ -200,21 +200,14 @@ enrol)
     fi
     IFS= read -r code || true
     case $code in
-    "" | *[!0-9]*)
-        echo "The code has to be digits." >&2
+    "" | *[!0-9a-z]*)
+        echo "The code has to be digits or small letters." >&2
         exit 2
         ;;
     esac
     step enrol
-    # A request already waiting for this key keeps its old code unless it
-    # is withdrawn first. mokutil can only withdraw the whole request, so a
-    # key some other program queued would go with it; that is rare enough
-    # (and that program can ask again) to accept.
-    if mokutil --test-key "$CERT" 2>/dev/null | grep -q "enrollment request"; then
-        run mokutil --revoke-import || true
-    fi
-    if ! printf '%s\n%s\n' "$code" "$code" | mokutil --import "$CERT" >> "$LOG" 2>&1; then
-        log "enrol: mokutil --import failed"
+    if ! printf '%s\n' "$code" | /usr/libexec/wildos/driver-key ask "$CERT" - >/dev/null 2>> "$LOG"; then
+        log "enrol: the firmware did not take the request, see graphics-driver.log"
         exit 5
     fi
     log "enrol: queued for the next start-up"

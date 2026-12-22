@@ -2,8 +2,9 @@
 # Reads what Report a problem needs from the system journal, which only
 # administrators can read: the log for a time window, the crash records and
 # this boot's whole log, how the network stands now, what the graphics cards
-# run on and what the kernel said about them in the start-ups before, plus
-# the PC's serial numbers so the app can remove them. Runs through pkexec
+# run on, whether Secure Boot trusts the drivers built here and what the
+# kernel said about graphics in the start-ups before, plus the PC's serial
+# numbers so the app can remove them. Runs through pkexec
 # (org.wildos.report.read-logs), or as root from start-up recovery.
 #
 #   report-logs collect SINCE UNTIL [BOOT]
@@ -118,6 +119,13 @@ for dev in /sys/bus/pci/devices/*; do
 done
 dpkg-query -W -f '${Package} ${Version}\n' amd64-microcode firmware-amd-graphics firmware-intel-graphics \
     firmware-nvidia-graphics libgl1-mesa-dri mesa-va-drivers 2>/dev/null | grep ' .' || true
+# A driver built here that Secure Boot doesn't trust yet looks the same in the
+# log however it came about: which key signed it, whether the firmware has it
+# and which file the firmware started. The one-time code is never printed.
+[ -x /usr/libexec/wildos/driver-key ] && { timeout 20 /usr/libexec/wildos/driver-key status 2>/dev/null || true; }
+current=$(efibootmgr 2>/dev/null | sed -n 's/^BootCurrent: //p')
+[ -n "$current" ] && { efibootmgr -v 2>/dev/null | grep "^Boot$current" | tr -dc '[:print:]\n' | cut -c1-200 || true; }
+grep -aE '^[0-9-]{10} [0-9:]{8} (key|fallback|sign|kernel-check|install|remove): ' /var/log/wildos/graphics-driver.log 2>/dev/null | tail -n 40 | cut -c1-300 || true
 last=$boot
 while [ "$last" -gt "$((boot - 3))" ]; do
     last=$((last - 1))

@@ -18,7 +18,7 @@
 #            the adapter works after the restart. Otherwise straight away.
 #   remove   remove the driver, its firmware and its settings
 #
-# Settings reads "step <what is happening>", "code <digits>" and "ready"
+# Settings reads "step <what is happening>", "code <code>" and "ready"
 # (the adapter works now) from what this prints. Everything apt and dkms say
 # goes to /var/log/wildos/xbox-adapter.log.
 
@@ -28,6 +28,7 @@ APT="apt-get -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force
 LOG=/var/log/wildos/xbox-adapter.log
 PACKAGE=wildos-xone-dkms
 ANTICHEAT=/usr/libexec/wildos/settings-anticheat
+DRIVER_KEY=/usr/libexec/wildos/driver-key
 SIGNING_CERT=/var/lib/wildos/driver-signing/cert.der
 SIGNING_CONF=/etc/dkms/framework.conf.d/50-wildos-driver-signing.conf
 DKMS_KEY=/var/lib/dkms/mok.pub
@@ -62,10 +63,6 @@ adapter() {
     return 1
 }
 
-secure_boot() {
-    mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"
-}
-
 # The certificate dkms signs with, as settings-graphics-driver decides it.
 # On a PC where nothing is built by dkms yet, this PC's own key is set up
 # first (settings-anticheat key), so this and every driver after it is
@@ -97,6 +94,7 @@ remove_driver() {
     # never got that far.
     rm -f /usr/lib/firmware/xone_dongle_*.bin
     rm -f "$RESTART"
+    "$DRIVER_KEY" release || true
 }
 
 mkdir -p "$(dirname "$LOG")"
@@ -139,16 +137,16 @@ install)
         exit 7
     fi
 
-    if secure_boot && [ -f "$cert" ] && ! mokutil --test-key "$cert" 2>/dev/null | grep -q "already enrolled"; then
+    # The key that did sign it, should dkms have used another.
+    for ko in "/lib/modules/$(uname -r)/updates/dkms/"xone_dongle.ko*; do
+        if [ -e "$ko" ] && signed=$("$DRIVER_KEY" cert "$ko"); then cert=$signed; fi
+    done
+    if "$DRIVER_KEY" needed "$cert"; then
         step "Preparing Secure Boot"
-        # Eight digits: typed once into the firmware's own screen, which
-        # shows nothing as you type.
-        code=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | cut -c1-8)
-        while [ "${#code}" -lt 8 ]; do code="${code}0"; done
-        if [ "$cert" = "$SIGNING_CERT" ]; then
-            printf '%s\n' "$code" | run "$ANTICHEAT" enrol || { log "install: the key could not be queued"; exit 5; }
-        else
-            printf '%s\n%s\n' "$code" "$code" | mokutil --import "$cert" >/dev/null 2>&1
+        if ! code=$("$DRIVER_KEY" ask "$cert") || [ -z "$code" ]; then
+            log "install: the firmware did not take the key, so the driver could never load; taking it away again"
+            remove_driver
+            exit 5
         fi
         mkdir -p "$(dirname "$RESTART")"
         : > "$RESTART"

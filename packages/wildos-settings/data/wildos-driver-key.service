@@ -1,0 +1,16 @@
+[Unit]
+Description=See whether the firmware now trusts this PC's driver key
+Documentation=file:///usr/libexec/wildos/driver-key
+# Only while the firmware's answer is awaited.
+ConditionPathExists=|/var/lib/wildos/graphics-driver/enrol-code
+ConditionPathExists=|/var/lib/wildos/graphics-driver/enrol-asked
+ConditionPathExists=|/var/lib/wildos/graphics-driver/enrol-result
+Before=wildos-graphics-driver-fallback.service display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/wildos/driver-key settle
+TimeoutStartSec=1min
+
+[Install]
+WantedBy=multi-user.target

@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>La clé n'a pas été approuvée.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Impossible de demander au microprogramme de faire confiance à la clé. Réessayez après un redémarrage.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>L'écran bleu n'est pas apparu au dernier redémarrage, le pilote est donc toujours désactivé. Redémarrez encore une fois et surveillez l'écran dès le début.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Au dernier redémarrage, l'écran bleu a expiré, a été fermé ou n'a pas reçu le bon code, le pilote est donc toujours désactivé. Il reviendra au prochain redémarrage.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Encore une étape au prochain redémarrage</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Que faire sur l'écran bleu</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Choisissez %1, puis %2, puis %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Tapez votre code, %1, et appuyez sur Entrée. Rien ne s'affiche pendant la saisie.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Choisissez %1. Wild OS démarre ensuite normalement.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Utilisez les flèches et Entrée. La souris n'y fonctionne pas. Prenez d'abord cette page en photo.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>N'appuyez pas sur Entrée tant que %1 est en surbrillance, car cela saute cette étape. Tapez le code sans l'espace, en minuscules, avec Verr. Maj désactivé.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Si l'échec persiste, vous pouvez vous passer du pilote ou désactiver le démarrage sécurisé dans les paramètres du microprogramme de votre PC. Le pilote fonctionne alors sans la clé, mais votre PC ne vérifie plus les logiciels à partir desquels il démarre.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Le démarrage sécurisé est activé, ce PC doit donc faire confiance à la clé qui a signé le pilote. Vous l'approuvez une seule fois, sur un écran bleu avant le démarrage de Wild OS.</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Quand l'écran bleu apparaît, %1. Il attend 10 secondes, puis continue sans vous.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>appuyez sur une touche</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Réessayer</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Encore une étape au prochain redémarrage</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Le Démarrage sécurisé est activé, votre Mac doit donc faire confiance à la clé qui a signé le pilote de la caméra. Au redémarrage, un écran bleu apparaît avant Wild OS. Appuyez sur une touche pour continuer, puis choisissez Enroll MOK, Continue et Yes, tapez ce code et appuyez sur Entrée, puis choisissez Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Rien ne s'affiche à l'écran pendant la saisie. Si l'écran bleu passe, la caméra reste désactivée tant que la clé n'est pas inscrite. Supprimez le pilote et récupérez-le à nouveau ici pour obtenir un nouveau code.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7207,10 +7258,6 @@
             <translation>Revenir au pilote libre</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Encore une étape au prochain redémarrage</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Redémarrer pour terminer</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>Les pilotes de NVIDIA, directement chez NVIDIA. Choisissez la version ci-dessous : seules celles qui prennent en charge cette carte sont listées. Les mises à jour de cette version arrivent avec celles de Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Le démarrage sécurisé est activé, votre PC doit donc faire confiance à la clé qui a signé le pilote NVIDIA. Au redémarrage, un écran bleu apparaît avant Wild OS. Appuyez sur n'importe quelle touche dans les 10 secondes, puis choisissez Enroll MOK, Continue et Yes, tapez ce code et appuyez sur Entrée, puis choisissez Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Rien ne s'affiche à l'écran pendant que vous le tapez. Si l'écran bleu passe, Wild OS démarre avec le pilote libre et l'écran bleu revient au prochain redémarrage, avec ce même code.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>La version de NVIDIA n'a pas pu être installée sur ce PC, c'est donc celle-ci qui est proposée à la place. Plus rapide dans les jeux et en 3D que le pilote libre. Version 550 telle que Debian la fournit. Il est moins stable que la version de NVIDIA, surtout avec la VSync : quand la VSync est désactivée, les jeux peuvent scintiller et présenter des déchirures d'image, et les jeux qui passent par Xwayland, comme Minecraft Java Edition, peuvent planter en plein écran. Activer la VSync dans les paramètres d'un jeu évite l'essentiel de ces problèmes.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 La version Debian du pilote NVIDIA est proposée ci-dessous pour essayer à la place.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS a démarré avec le pilote libre pour que l'écran continue de fonctionner. Choisissez une autre version ci-dessus ou revenez au pilote libre. Ce qui s'est passé est consigné dans /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>Obtenir le pilote</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Encore une étape au prochain redémarrage</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Le démarrage sécurisé est activé, votre PC doit donc faire confiance à la clé qui a signé le pilote Wi-Fi. Au redémarrage, un écran bleu apparaît avant Wild OS. Appuyez sur une touche pour continuer, puis choisissez Enroll MOK, Continue et Yes, tapez ce code et appuyez sur Entrée, puis choisissez Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Rien ne s'affiche à l'écran pendant que vous le tapez. Si l'écran bleu passe, le Wi-Fi reste désactivé jusqu'à ce que la clé soit enregistrée. Obtenez à nouveau le pilote depuis ici pour avoir un nouveau code.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Redémarrer pour terminer</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>Obtenir le pilote</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Encore une étape au prochain redémarrage</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Le démarrage sécurisé est activé, votre PC doit donc faire confiance à la clé qui a signé le pilote de l'adaptateur. Au redémarrage, un écran bleu apparaît avant Wild OS. Appuyez sur une touche pour continuer, puis choisissez Enroll MOK, Continue et Yes, tapez ce code et appuyez sur Entrée, puis choisissez Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Rien ne s'affiche à l'écran pendant que vous le tapez. Si l'écran bleu passe, l'adaptateur reste désactivé jusqu'à ce que la clé soit enregistrée. Supprimez le pilote et obtenez-le à nouveau depuis ici pour avoir un nouveau code.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

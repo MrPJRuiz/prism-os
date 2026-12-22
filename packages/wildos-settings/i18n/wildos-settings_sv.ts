@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Nyckeln godkändes inte.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Den inbyggda programvaran kunde inte ombes att lita på nyckeln. Försök igen efter en omstart.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Den blå skärmen visades inte vid den senaste omstarten, så drivrutinen är fortfarande av. Starta om en gång till och håll ögonen på skärmen från början.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Vid den senaste omstarten gick tiden ut för den blå skärmen, den stängdes eller fick inte rätt kod, så drivrutinen är fortfarande av. Den visas igen vid nästa omstart.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Ytterligare ett steg vid nästa omstart</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Säker start är på, så den här datorn måste lita på nyckeln som drivrutinen är signerad med. Du godkänner den en gång, på en blå skärm innan Wild OS startar.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Vad du gör på den blå skärmen</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>När den blå skärmen visas, %1. Den väntar 10 sekunder och fortsätter sedan utan dig.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>tryck på valfri tangent</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Välj %1, sedan %2, sedan %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Skriv din kod, %1, och tryck på Enter. Inget visas medan du skriver.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Välj %1. Sedan startar Wild OS som vanligt.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Använd piltangenterna och Enter. Musen fungerar inte där. Ta ett foto av den här sidan först.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Tryck inte på Enter medan %1 är markerat, eftersom det hoppar över det här steget. Skriv koden utan mellanslaget, med små bokstäver och med Caps Lock av.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Om det fortsätter att misslyckas kan du klara dig utan drivrutinen eller stänga av Säker start i datorns inställningar för inbyggd programvara. Drivrutinen fungerar då utan nyckeln, men datorn kontrollerar inte längre programvaran den startar från.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Försök igen</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ytterligare ett steg vid nästa omstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Säker start är på, så din Mac måste lita på nyckeln som signerade kamerans drivrutin. När den startar om visas en blå skärm före Wild OS. Tryck på en tangent för att fortsätta, välj sedan Enroll MOK, Continue och Yes, skriv den här koden och tryck på Retur, och välj sedan Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Inget visas på skärmen medan du skriver den. Om den blå skärmen försvinner förblir kameran av tills nyckeln har registrerats. Ta bort drivrutinen och hämta den igen härifrån för att få en ny kod.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7215,10 +7266,6 @@
             <translation>Gå tillbaka till den öppna drivrutinen</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ytterligare ett steg vid nästa omstart</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Starta om för att slutföra</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>NVIDIA:s drivrutiner, direkt från NVIDIA. Välj version nedan: bara de som stöder det här kortet visas. Uppdateringar inom den kommer med Wild OS egna.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Säker start är på, så datorn måste lita på nyckeln som signerade NVIDIA:s drivrutin. När den startar om visas en blå skärm före Wild OS. Tryck på valfri tangent inom 10 sekunder, välj sedan Enroll MOK, Continue och Yes, skriv den här koden och tryck på Retur, och välj sedan Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Inget visas på skärmen medan du skriver den. Om den blå skärmen försvinner startar Wild OS med den öppna drivrutinen, och den blå skärmen kommer tillbaka vid nästa omstart, med samma kod.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>NVIDIA:s egen version kunde inte installeras på den här datorn, så den här finns här i stället. Snabbare i spel och 3D än den öppna drivrutinen. Version 550 som Debian levererar den. Den har fler fel än NVIDIA:s egen version, särskilt med VSync: med VSync av kan spel flimra och rivas, och spel som körs via Xwayland, till exempel Minecraft Java Edition, kan krascha i helskärm. Om du slår på VSync i spelets inställningar undviker du det mesta.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 Debians version av NVIDIA:s drivrutin finns nedan att prova i stället.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS startade med den öppna drivrutinen så att skärmen fortsätter att fungera. Välj en annan version ovan eller gå tillbaka till den öppna drivrutinen. Vad som hände finns i /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>Hämta drivrutin</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ytterligare ett steg vid nästa omstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Säker start är på, så datorn måste lita på nyckeln som signerade Wi-Fi-drivrutinen. När den startar om visas en blå skärm före Wild OS. Tryck på en tangent för att fortsätta, välj sedan Enroll MOK, Continue och Yes, skriv den här koden och tryck på Retur, och välj sedan Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Inget visas på skärmen medan du skriver den. Om den blå skärmen försvinner förblir Wi-Fi av tills nyckeln har registrerats. Hämta drivrutinen igen härifrån för att få en ny kod.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Starta om för att slutföra</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>Hämta drivrutin</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ytterligare ett steg vid nästa omstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Säker start är på, så datorn måste lita på nyckeln som signerade adapterns drivrutin. När den startar om visas en blå skärm före Wild OS. Tryck på en tangent för att fortsätta, välj sedan Enroll MOK, Continue och Yes, skriv den här koden och tryck på Retur, och välj sedan Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Inget visas på skärmen medan du skriver den. Om den blå skärmen försvinner förblir adaptern av tills nyckeln har registrerats. Ta bort drivrutinen och hämta den igen härifrån för att få en ny kod.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

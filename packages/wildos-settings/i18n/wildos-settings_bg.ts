@@ -4915,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Ключът не беше одобрен.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Фърмуерът не можа да бъде помолен да се довери на ключа. Опитайте отново след рестартиране.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Синият екран не се появи при последното рестартиране, затова драйверът още е изключен. Рестартирайте още веднъж и гледайте екрана от самото начало.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>При последното рестартиране времето на синия екран изтече, той беше затворен или не получи правилния код, затова драйверът още е изключен. Екранът ще се появи отново при следващото рестартиране.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Още една стъпка при следващото рестартиране</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Secure Boot е включен, затова този компютър трябва да се довери на ключа, с който е подписан драйверът. Одобрявате го веднъж, на син екран преди стартирането на Wild OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Какво да направите в синьото меню</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Когато се появи синьото меню, %1. То чака 10 секунди, след което продължава без вас.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>натиснете произволен клавиш</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Изберете %1, после %2, после %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Въведете кода си, %1, и натиснете Enter. Нищо не се показва, докато пишете.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Изберете %1. След това Wild OS стартира както обикновено.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Използвайте клавишите със стрелки и Enter. Мишката не работи там. Първо снимайте тази страница.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Не натискайте Enter, докато е маркирано %1, защото това пропуска стъпката. Въведете кода без интервала, с малки букви и с изключен Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Ако продължава да не се получава, можете да се откажете от драйвера или да изключите Secure Boot в настройките на фърмуера на компютъра. Тогава драйверът работи без ключа, но компютърът вече няма да проверява софтуера, от който стартира.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5025,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Опитайте отново</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Още една стъпка при следващото рестартиране</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot е включен, затова вашият Mac трябва да се довери на ключа, подписал драйвера на камерата. При рестартиране преди Wild OS се появява син екран. Натиснете клавиш, за да продължите, после изберете Enroll MOK, Continue и Yes, въведете този код, натиснете Enter, после изберете Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Докато го въвеждате, на екрана не се появява нищо. Ако синият екран отмине, камерата остава изключена, докато ключът не бъде регистриран. Премахнете драйвера и го изтеглете отново оттук, за да получите нов код.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7215,10 +7266,6 @@
             <translation>Връщане към отворения драйвер</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Още една стъпка при следващото рестартиране</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Рестартиране за завършване</translation>
         </message>
@@ -7331,20 +7378,16 @@
             <translation>Драйвери на NVIDIA направо от NVIDIA. Изберете версията по-долу, изброени са само тези, които поддържат тази видеокарта. Актуализациите в рамките на версията идват заедно с тези на Wild OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot е включен, затова компютърът ви трябва да се довери на ключа, подписал драйвера на NVIDIA. При рестартиране преди Wild OS се появява син екран. Натиснете който и да е клавиш до 10 секунди, после изберете Enroll MOK, Continue и Yes, въведете този код, натиснете Enter, после изберете Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>Докато го въвеждате, на екрана не се появява нищо. Ако синият екран отмине, Wild OS стартира с отворения драйвер, а синият екран се появява отново при следващото рестартиране със същия код.</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>Собствената версия на NVIDIA не можа да се инсталира на този компютър, затова тук е тази. По-бърз в игри и 3D от отворения драйвер. Версия 550, каквато я предлага Debian. Има повече грешки от версията на самата NVIDIA, особено при VSync: при изключен VSync игрите могат да примигват и да показват разкъсване на картината, а игрите, които работят през Xwayland, като Minecraft Java Edition, могат да се сриват на цял екран. Включването на VSync в настройките на играта избягва повечето проблеми.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 По-долу можете да опитате вместо това версията на драйвера на NVIDIA от Debian.</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS стартира с отворения драйвер, за да продължи екранът да работи. Изберете друга версия по-горе или се върнете към отворения драйвер. Какво се е случило, е записано в /var/log/wildos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -22988,18 +23031,6 @@
             <translation>Изтегляне на драйвер</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Още една стъпка при следващото рестартиране</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot е включен, затова компютърът ви трябва да се довери на ключа, подписал драйвера за Wi-Fi. При рестартиране преди Wild OS се появява син екран. Натиснете клавиш, за да продължите, после изберете Enroll MOK, Continue и Yes, въведете този код, натиснете Enter, после изберете Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Докато го въвеждате, на екрана не се появява нищо. Ако синият екран отмине, Wi-Fi остава изключен, докато ключът не бъде регистриран. Изтеглете драйвера отново оттук, за да получите нов код.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Рестартиране за завършване</translation>
         </message>
@@ -24474,18 +24505,6 @@
         <message>
             <source>Get driver</source>
             <translation>Изтегляне на драйвер</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Още една стъпка при следващото рестартиране</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot е включен, затова компютърът ви трябва да се довери на ключа, подписал драйвера на адаптера. При рестартиране преди Wild OS се появява син екран. Натиснете клавиш, за да продължите, после изберете Enroll MOK, Continue и Yes, въведете този код, натиснете Enter, после изберете Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Докато го въвеждате, на екрана не се появява нищо. Ако синият екран отмине, адаптерът остава изключен, докато ключът не бъде регистриран. Премахнете драйвера и го изтеглете отново оттук, за да получите нов код.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

@@ -4912,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>กุญแจไม่ได้รับการอนุมัติ</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>ขอให้เฟิร์มแวร์เชื่อถือกุญแจไม่ได้ ลองอีกครั้งหลังรีสตาร์ต</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>หน้าจอสีน้ำเงินไม่ปรากฏในการรีสตาร์ตครั้งล่าสุด ไดรเวอร์จึงยังปิดอยู่ รีสตาร์ตอีกครั้งแล้วเฝ้าดูหน้าจอตั้งแต่เริ่มต้น</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>ในการรีสตาร์ตครั้งล่าสุด หน้าจอสีน้ำเงินหมดเวลา ถูกปิด หรือไม่ได้รับรหัสที่ถูกต้อง ไดรเวอร์จึงยังปิดอยู่ หน้าจอนี้จะกลับมาอีกในการรีสตาร์ตครั้งถัดไป</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>อีกหนึ่งขั้นตอนเมื่อรีสตาร์ตครั้งถัดไป</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Wild OS starts.</source>
+            <translation>Secure Boot เปิดอยู่ พีซีเครื่องนี้จึงต้องเชื่อถือคีย์ที่ใช้ลงนามไดรเวอร์ คุณอนุมัติเพียงครั้งเดียวบนหน้าจอสีน้ำเงินก่อนที่ Wild OS จะเริ่มทำงาน</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>สิ่งที่ต้องทำบนหน้าจอสีน้ำเงิน</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>เมื่อหน้าจอสีน้ำเงินปรากฏ ให้%1 หน้าจอจะรอ 10 วินาที แล้วทำต่อโดยไม่รอคุณ</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>กดปุ่มใดก็ได้</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>เลือก %1 แล้ว %2 แล้ว %3</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>พิมพ์รหัสของคุณ %1 แล้วกด Enter จะไม่มีอะไรแสดงขณะพิมพ์</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>เลือก %1 จากนั้น Wild OS จะเริ่มตามปกติ</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>ใช้ปุ่มลูกศรและ Enter เมาส์ใช้ไม่ได้ที่นั่น ถ่ายรูปหน้านี้ไว้ก่อน</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>อย่ากด Enter ขณะที่ %1 ถูกไฮไลต์อยู่ เพราะจะเป็นการข้ามขั้นตอนนี้ พิมพ์รหัสโดยไม่ต้องเว้นวรรค ใช้ตัวพิมพ์เล็ก และปิด Caps Lock</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>หากยังไม่สำเร็จ คุณสามารถใช้งานโดยไม่มีไดรเวอร์นี้ หรือปิด Secure Boot ในการตั้งค่าเฟิร์มแวร์ของพีซี จากนั้นไดรเวอร์จะทำงานได้โดยไม่ต้องใช้คีย์ แต่พีซีจะไม่ตรวจสอบซอฟต์แวร์ที่ใช้เริ่มระบบอีกต่อไป</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5022,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>ลองอีกครั้ง</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>อีกหนึ่งขั้นตอนเมื่อรีสตาร์ตครั้งถัดไป</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot เปิดอยู่ Mac ของคุณจึงต้องเชื่อถือคีย์ที่ลงนามไดรเวอร์กล้อง เมื่อรีสตาร์ต หน้าจอสีน้ำเงินจะปรากฏก่อน Wild OS กดปุ่มใดก็ได้เพื่อดำเนินการต่อ แล้วเลือก Enroll MOK, Continue และ Yes พิมพ์รหัสนี้แล้วกด Enter จากนั้นเลือก Reboot</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>จะไม่มีอะไรปรากฏบนหน้าจอขณะที่คุณพิมพ์ หากหน้าจอสีน้ำเงินผ่านไป กล้องจะยังปิดอยู่จนกว่าจะลงทะเบียนคีย์ เอาไดรเวอร์ออกแล้วรับใหม่จากที่นี่เพื่อรับรหัสใหม่</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -7211,10 +7262,6 @@
             <translation>กลับไปใช้ไดรเวอร์แบบเปิด</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>อีกหนึ่งขั้นตอนเมื่อรีสตาร์ตครั้งถัดไป</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>รีสตาร์ตเพื่อให้เสร็จสิ้น</translation>
         </message>
@@ -7327,20 +7374,16 @@
             <translation>ไดรเวอร์ของ NVIDIA ตรงจาก NVIDIA เลือกเวอร์ชันด้านล่าง โดยแสดงเฉพาะเวอร์ชันที่รองรับการ์ดนี้ การอัปเดตภายในเวอร์ชันนั้นมาพร้อมกับการอัปเดตของ Wild OS</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot เปิดอยู่ พีซีของคุณจึงต้องเชื่อถือคีย์ที่ลงนามไดรเวอร์ของ NVIDIA เมื่อรีสตาร์ต หน้าจอสีน้ำเงินจะปรากฏก่อน Wild OS กดปุ่มใดก็ได้ภายใน 10 วินาที แล้วเลือก Enroll MOK, Continue และ Yes พิมพ์รหัสนี้แล้วกด Enter จากนั้นเลือก Reboot</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation>จะไม่มีอะไรปรากฏบนหน้าจอขณะที่คุณพิมพ์ หากหน้าจอสีน้ำเงินผ่านไป Wild OS จะเริ่มด้วยไดรเวอร์แบบเปิด และหน้าจอสีน้ำเงินจะกลับมาอีกครั้งเมื่อรีสตาร์ตครั้งถัดไป พร้อมรหัสเดิมนี้</translation>
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
             <translation>ติดตั้งบิลด์ของ NVIDIA เองบนพีซีนี้ไม่ได้ จึงมีตัวนี้ให้แทน เร็วกว่าไดรเวอร์โอเพนซอร์สในเกมและงาน 3D เวอร์ชัน 550 ตามที่ Debian จัดส่งให้ มีข้อบกพร่องมากกว่าบิลด์ของ NVIDIA เอง โดยเฉพาะกับ VSync เมื่อปิด VSync เกมอาจกะพริบและภาพฉีก และเกมที่ทำงานผ่าน Xwayland เช่น Minecraft Java Edition อาจแครชในโหมดเต็มหน้าจอ การเปิด VSync ในการตั้งค่าของเกมช่วยหลีกเลี่ยงปัญหาส่วนใหญ่ได้</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
             <translation>%1 ด้านล่างมีบิลด์ไดรเวอร์ NVIDIA ของ Debian ให้ลองใช้แทน</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS เริ่มทำงานด้วยไดรเวอร์แบบเปิดเพื่อให้หน้าจอยังใช้งานได้ เลือกเวอร์ชันอื่นด้านบน หรือกลับไปใช้ไดรเวอร์แบบเปิด รายละเอียดสิ่งที่เกิดขึ้นอยู่ใน /var/log/wildos/graphics-driver.log</translation>
         </message>
     </context>
     <context>
@@ -22972,18 +23015,6 @@
             <translation>รับไดรเวอร์</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>อีกหนึ่งขั้นตอนเมื่อรีสตาร์ตครั้งถัดไป</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot เปิดอยู่ พีซีของคุณจึงต้องเชื่อถือคีย์ที่ลงนามไดรเวอร์ Wi-Fi เมื่อรีสตาร์ต หน้าจอสีน้ำเงินจะปรากฏก่อน Wild OS กดปุ่มใดก็ได้เพื่อดำเนินการต่อ แล้วเลือก Enroll MOK, Continue และ Yes พิมพ์รหัสนี้แล้วกด Enter จากนั้นเลือก Reboot</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>จะไม่มีอะไรปรากฏบนหน้าจอขณะที่คุณพิมพ์ หากหน้าจอสีน้ำเงินผ่านไป Wi-Fi จะยังปิดอยู่จนกว่าจะลงทะเบียนคีย์ รับไดรเวอร์อีกครั้งจากที่นี่เพื่อรับรหัสใหม่</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>รีสตาร์ตเพื่อให้เสร็จสิ้น</translation>
         </message>
@@ -24456,18 +24487,6 @@
         <message>
             <source>Get driver</source>
             <translation>รับไดรเวอร์</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>อีกหนึ่งขั้นตอนเมื่อรีสตาร์ตครั้งถัดไป</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot เปิดอยู่ พีซีของคุณจึงต้องเชื่อถือคีย์ที่ลงนามไดรเวอร์ของอะแดปเตอร์ เมื่อรีสตาร์ต หน้าจอสีน้ำเงินจะปรากฏก่อน Wild OS กดปุ่มใดก็ได้เพื่อดำเนินการต่อ แล้วเลือก Enroll MOK, Continue และ Yes พิมพ์รหัสนี้แล้วกด Enter จากนั้นเลือก Reboot</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>จะไม่มีอะไรปรากฏบนหน้าจอขณะที่คุณพิมพ์ หากหน้าจอสีน้ำเงินผ่านไป อะแดปเตอร์จะยังปิดอยู่จนกว่าจะลงทะเบียนคีย์ เอาไดรเวอร์ออกแล้วรับอีกครั้งจากที่นี่เพื่อรับรหัสใหม่</translation>
         </message>
         <message>
             <source>Restart to finish</source>

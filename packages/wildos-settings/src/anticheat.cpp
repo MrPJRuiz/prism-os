@@ -232,9 +232,12 @@ void AntiCheat::writeState(const QVariantMap &state) const
 
 QString AntiCheat::newCode() const
 {
+    // Letters in the same place on every keyboard the blue screen may take
+    // this one for, unlike digits (driver-key says more).
+    const QLatin1String letters("bcdefghjknprstuvx");
     QString code;
     for (int i = 0; i < 8; ++i) {
-        code += QChar(u'0' + QRandomGenerator::system()->bounded(10));
+        code += QChar(letters.at(QRandomGenerator::system()->bounded(int(letters.size()))));
     }
     return code;
 }

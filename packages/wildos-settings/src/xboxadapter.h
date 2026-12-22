@@ -10,8 +10,8 @@ class QProcess;
 // Adapter (xone), which Linux doesn't have, and the adapter's firmware,
 // which only Microsoft supplies. settings-xbox-adapter installs both as
 // root and reports its steps; with Secure Boot on and the driver key not
-// trusted yet, it also queues the key and prints the code the firmware
-// asks for at the next restart.
+// trusted yet, it also asks the firmware to trust it (DriverKey has the code
+// and what came of it).
 class XboxAdapter : public QObject
 {
     Q_OBJECT
@@ -28,7 +28,6 @@ class XboxAdapter : public QObject
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
     Q_PROPERTY(bool removing READ removing NOTIFY changed)
     Q_PROPERTY(QString step READ step NOTIFY changed)
-    Q_PROPERTY(QString enrolCode READ enrolCode NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
 
 public:
@@ -42,7 +41,6 @@ public:
     bool busy() const { return m_process != nullptr; }
     bool removing() const { return m_removing; }
     QString step() const { return m_step; }
-    QString enrolCode() const { return m_code; }
     QString error() const { return m_error; }
 
     // Plugging the adapter in or out shows on the page while it is open.
@@ -62,6 +60,5 @@ private:
     bool m_present = false;
     bool m_working = false;
     QString m_step;
-    QString m_code;
     QString m_error;
 };
