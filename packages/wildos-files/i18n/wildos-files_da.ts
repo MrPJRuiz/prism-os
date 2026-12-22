@@ -2774,7 +2774,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Wild OS, and this network marked Home on both.</source>
-            <translation>Leder efter pc'er i nærheden. De skal have Wild OS, og dette netværk skal være markeret som Privat på dem begge.</translation>
+            <translation>Leder efter pc'er i nærheden. De skal have Wild OS, og dette netværk skal være markeret som Hjemme på dem begge.</translation>
         </message>
         <message>
             <source>Send</source>

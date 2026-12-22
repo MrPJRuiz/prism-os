@@ -41,6 +41,12 @@ UI.Dialog {
         }
     }
 
+    UI.PublicNetworkNote {
+        Layout.fillWidth: true
+        visible: needed && LinkedDevices.nearby.length === 0
+        onChangeAsked: dialog.close()
+    }
+
     Repeater {
         model: LinkedDevices.nearby
 

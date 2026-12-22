@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Är det här ditt hemnätverk, ett arbetsnätverk eller ett offentligt nätverk?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Hem</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Du litar på enheterna här. Hitta skrivare och skärmar, dela filer och länka din telefon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Arbete</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Hitta och använd skrivare och delade mappar. Den här datorn delar inget eget om du inte aktiverar det.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Offentligt</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kaféer, hotell och alla andra platser. Den här datorn håller sig dold och letar inte efter andra enheter.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>Markering</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Det här nätverket behandlas som offentligt.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Ändra</translation>
         </message>
     </context>
     <context>

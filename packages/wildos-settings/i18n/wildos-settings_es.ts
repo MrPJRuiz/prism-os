@@ -5702,10 +5702,6 @@
             <translation>Desactivado mientras estás en una red pública</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Desactivado hasta que elijas Privada para esta red</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>tu router</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>No conectado</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Elige Privada o Pública para cada red cuando te unas a ella.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Una red pública. Todo lo de abajo está desactivado hasta que te vayas.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>¿Es una red de confianza? Elige Privada para dejar entrar lo que actives abajo, o Pública para mantenerlo todo fuera.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Una red de confianza. En una red pública, todo lo de abajo está desactivado hasta que te vayas.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privada</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Pública</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Ver lo que se bloqueó</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Desactivado hasta que elijas Casa o Trabajo para esta red</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Elige Casa, Trabajo o Pública para cada red cuando te conectes a ella.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Nadie ha elegido todavía, así que se trata como pública.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Nadie ha elegido todavía. Hasta entonces solo funciona la detección de redes.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Una red de trabajo. Los interruptores de abajo son solo para redes de trabajo, y las de casa tienen los suyos.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispositivos vinculados</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Permite que tus teléfonos y PC vinculados lleguen a este en redes de trabajo.</translation>
         </message>
     </context>
     <context>
@@ -9075,7 +9083,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 se estableció como Privada</translation>
+            <translation>%1 se estableció como Casa</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
                 <numerusform>%n error</numerusform>
                 <numerusform>%n errores</numerusform>
             </translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispositivos vinculados</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 se estableció como Trabajo</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Se activó %1 para redes de trabajo</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Se desactivó %1 para redes de trabajo</translation>
         </message>
     </context>
     <context>
@@ -10760,7 +10784,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Espera hasta que este PC esté en una red marcada como Privada</translation>
+            <translation>Espera hasta que este PC esté en una red marcada como Casa</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10842,7 +10866,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Esperando una red marcada como Privada</translation>
+            <translation>Esperando una red marcada como Casa</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13321,7 +13345,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>En otro PC con Wild OS en esta red, abre Configuración &gt; Dispositivos vinculados y elige Vincular un dispositivo. Aparecerá aquí. Ambos PC necesitan la red marcada como Privada.</translation>
+            <translation>En otro PC con Wild OS en esta red, abre Configuración &gt; Dispositivos vinculados y elige Vincular un dispositivo. Aparecerá aquí. Ambos PC necesitan la red marcada como Casa.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13782,7 +13806,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Dispositivos vinculados es experimental. Los teléfonos necesitan Wild OS Mobile y los PC tienen que estar en una red marcada como Privada.</translation>
+            <translation>Dispositivos vinculados es experimental. Los teléfonos necesitan Wild OS Mobile y los PC tienen que estar en una red marcada como Casa.</translation>
         </message>
         <message>
             <source>Link a device</source>

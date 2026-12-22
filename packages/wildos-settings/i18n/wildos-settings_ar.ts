@@ -5714,10 +5714,6 @@
             <translation>متوقف أثناء وجودك على شبكة عامة</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>متوقف إلى أن تختار «خاصة» لهذه الشبكة</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>جهاز التوجيه لديك</translation>
         </message>
@@ -5854,28 +5850,12 @@
             <translation>غير متصل</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>اختر «خاصة» أو «عامة» لكل شبكة عند انضمامك إليها.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>شبكة عامة. كل ما يلي متوقف إلى أن تغادرها.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>هل هذه شبكة تثق بها؟ اختر «خاصة» للسماح بما تشغّله أدناه، أو «عامة» لمنع كل شيء.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>شبكة تثق بها. على شبكة عامة، يتوقف كل ما يلي إلى أن تغادرها.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>خاصة</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>عامة</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5956,6 +5936,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>عرض ما تم حظره</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>متوقف إلى أن تختار «منزلية» أو «عمل» لهذه الشبكة</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>اختر «منزلية» أو «عمل» أو «عامة» لكل شبكة عند الانضمام إليها.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>لم يختر أحد بعد، لذا تُعامَل كشبكة عامة.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>لم يختر أحد بعد. لا يعمل سوى اكتشاف الشبكة إلى أن تختار.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>شبكة عمل. المفاتيح أدناه لشبكات العمل فقط، وللشبكات المنزلية مفاتيحها الخاصة.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>الأجهزة المرتبطة</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>اسمح لهواتفك وأجهزة الكمبيوتر المرتبطة بالوصول إلى هذا الكمبيوتر على شبكات العمل.</translation>
         </message>
     </context>
     <context>
@@ -9151,7 +9159,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>تم ضبط %1 على «خاصة»</translation>
+            <translation>تم ضبط %1 على «منزلية»</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9356,6 +9364,22 @@
         <message>
             <source>Technical detail</source>
             <translation>التفاصيل التقنية</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>الأجهزة المرتبطة</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>تم ضبط %1 على «عمل»</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>تم تشغيل %1 لشبكات العمل</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>تم إيقاف %1 لشبكات العمل</translation>
         </message>
     </context>
     <context>

@@ -5702,10 +5702,6 @@
             <translation>Pois käytöstä, kun olet julkisessa verkossa</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Pois käytöstä, kunnes valitset tälle verkolle Yksityinen</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>reitittimesi</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Ei yhteyttä</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Valitse jokaiselle verkolle Yksityinen tai Julkinen, kun liityt siihen.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Julkinen verkko. Kaikki alla oleva on pois käytöstä, kunnes poistut.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Onko tämä luotettava verkko? Valitse Yksityinen päästääksesi sisään alla käyttöön ottamasi asiat tai Julkinen pitääksesi kaiken ulkona.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Luotettava verkko. Julkisessa verkossa kaikki alla oleva on pois käytöstä, kunnes poistut.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Yksityinen</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Julkinen</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Näytä, mitä estettiin</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Pois käytöstä, kunnes valitset tälle verkolle Koti tai Työ</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Valitse kullekin verkolle Koti, Työ tai Julkinen, kun yhdistät siihen.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Kukaan ei ole vielä valinnut, joten sitä käsitellään julkisena.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Kukaan ei ole vielä valinnut. Siihen asti vain verkon etsintä toimii.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Työverkko. Alla olevat kytkimet koskevat vain työverkkoja, ja kotiverkoilla on omansa.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Linkitetyt laitteet</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Anna linkitettyjen puhelimien ja tietokoneiden tavoittaa tämä tietokone työverkoissa.</translation>
         </message>
     </context>
     <context>
@@ -9119,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 asetettiin yksityiseksi verkoksi</translation>
+            <translation>%1 asetettiin kotiverkoksi</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tekniset tiedot</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Linkitetyt laitteet</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 asetettiin työverkoksi</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 otettiin käyttöön työverkoissa</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 poistettiin käytöstä työverkoissa</translation>
         </message>
     </context>
     <context>
@@ -10760,7 +10784,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Odottaa, kunnes tämä tietokone on Yksityiseksi merkityssä verkossa</translation>
+            <translation>Odottaa, kunnes tämä tietokone on Kodiksi merkityssä verkossa</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10842,7 +10866,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Odotetaan Yksityiseksi merkittyä verkkoa</translation>
+            <translation>Odotetaan Kodiksi merkittyä verkkoa</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13321,7 +13345,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>Avaa toisessa tämän verkon Wild OS -tietokoneessa Asetukset &gt; Linkitetyt laitteet ja valitse Linkitä laite. Se näkyy täällä. Molemmissa tietokoneissa verkon on oltava merkitty Yksityiseksi.</translation>
+            <translation>Avaa toisessa tämän verkon Wild OS -tietokoneessa Asetukset &gt; Linkitetyt laitteet ja valitse Linkitä laite. Se näkyy täällä. Molemmissa tietokoneissa verkon on oltava merkitty Kodiksi.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13782,7 +13806,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Linkitetyt laitteet on kokeellinen. Puhelimissa on oltava Wild OS Mobile, ja tietokoneiden on oltava Yksityiseksi merkityssä verkossa.</translation>
+            <translation>Linkitetyt laitteet on kokeellinen. Puhelimissa on oltava Wild OS Mobile, ja tietokoneiden on oltava Kodiksi merkityssä verkossa.</translation>
         </message>
         <message>
             <source>Link a device</source>

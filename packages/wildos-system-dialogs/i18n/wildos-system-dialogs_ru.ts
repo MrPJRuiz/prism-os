@@ -627,6 +627,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Вы подключены к сети «%1». Ваш ответ определяет, что смогут видеть и к чему смогут подключаться другие устройства в ней.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Ожидание пароля</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Если не выбрать, сеть будет считаться общедоступной. Это можно изменить позже в разделе Параметры &gt; Конфиденциальность и защита &gt; Брандмауэр.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Не сейчас</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -860,6 +879,10 @@
         <message>
             <source>Not now</source>
             <translation>Не сейчас</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Не удалось сохранить ваш выбор. Попробуйте ещё раз в разделе Параметры &gt; Конфиденциальность и защита &gt; Брандмауэр.</translation>
         </message>
     </context>
     <context>

@@ -5702,10 +5702,6 @@
             <translation>Slået fra, mens du er på et offentligt netværk</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Slået fra, indtil du vælger Privat for dette netværk</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>din router</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Ikke forbundet</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Vælg Privat eller Offentligt for hvert netværk, når du tilslutter dig det.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Et offentligt netværk. Alt nedenfor er slået fra, indtil du forlader det.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Er det et netværk, du stoler på? Vælg Privat for at lukke det ind, du slår til nedenfor, eller Offentligt for at holde alt ude.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Et netværk, du stoler på. På et offentligt netværk er alt nedenfor slået fra, indtil du forlader det.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privat</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Offentligt</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Se, hvad der blev blokeret</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Slået fra, indtil du vælger Hjemme eller Arbejde for dette netværk</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Vælg Hjemme, Arbejde eller Offentligt for hvert netværk, når du opretter forbindelse til det.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Ingen har valgt endnu, så det behandles som offentligt.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Ingen har valgt endnu. Indtil da virker kun netværksgenkendelse.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Et arbejdsnetværk. Kontakterne herunder gælder kun for arbejdsnetværk, og hjemmenetværk har deres egne.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Tilknyttede enheder</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Lad dine tilknyttede telefoner og pc'er nå denne på arbejdsnetværk.</translation>
         </message>
     </context>
     <context>
@@ -9119,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 blev sat til Privat</translation>
+            <translation>%1 blev sat til Hjemme</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tekniske oplysninger</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Tilknyttede enheder</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 blev sat til Arbejde</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 blev slået til for arbejdsnetværk</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 blev slået fra for arbejdsnetværk</translation>
         </message>
     </context>
     <context>
@@ -10760,7 +10784,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Venter, til denne pc er på et netværk markeret som Privat</translation>
+            <translation>Venter, til denne pc er på et netværk markeret som Hjemme</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10842,7 +10866,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Venter på et netværk markeret som Privat</translation>
+            <translation>Venter på et netværk markeret som Hjemme</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13321,7 +13345,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>Åbn Indstillinger &gt; Tilknyttede enheder på en anden Wild OS-pc på dette netværk, og vælg Tilknyt en enhed. Den vises her. Begge pc'er skal have netværket markeret som Privat.</translation>
+            <translation>Åbn Indstillinger &gt; Tilknyttede enheder på en anden Wild OS-pc på dette netværk, og vælg Tilknyt en enhed. Den vises her. Begge pc'er skal have netværket markeret som Hjemme.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13782,7 +13806,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Tilknyttede enheder er eksperimentelt. Telefoner skal have Wild OS Mobile, og pc'er skal være på et netværk markeret som Privat.</translation>
+            <translation>Tilknyttede enheder er eksperimentelt. Telefoner skal have Wild OS Mobile, og pc'er skal være på et netværk markeret som Hjemme.</translation>
         </message>
         <message>
             <source>Link a device</source>

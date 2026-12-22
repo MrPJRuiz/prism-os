@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>এটি কি আপনার বাড়ির, কাজের নাকি সর্বজনীন নেটওয়ার্ক?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>বাড়ি</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>এখানকার ডিভাইসগুলোকে আপনি বিশ্বাস করেন। প্রিন্টার ও স্ক্রিন খুঁজুন, ফাইল শেয়ার করুন এবং আপনার ফোন লিঙ্ক করুন।</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>কাজ</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>প্রিন্টার ও শেয়ার করা ফোল্ডার খুঁজে ব্যবহার করুন। আপনি চালু না করলে এই পিসি নিজের কিছুই শেয়ার করে না।</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>সর্বজনীন</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>ক্যাফে, হোটেল ও অন্য সব জায়গা। এই পিসি লুকানো থাকে এবং অন্য ডিভাইস খোঁজে না।</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>নির্বাচন</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>এই নেটওয়ার্কটিকে সর্বজনীন হিসেবে ধরা হচ্ছে।</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>পরিবর্তন করুন</translation>
         </message>
     </context>
     <context>

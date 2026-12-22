@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Je to domácí, pracovní, nebo veřejná síť?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Domácí</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Zařízením v ní důvěřujete. Najdete tiskárny a obrazovky, můžete sdílet soubory a propojit telefon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Pracovní</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Najdete a použijete tiskárny a sdílené složky. Tento počítač nesdílí nic svého, dokud to nezapnete.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Veřejná</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kavárny, hotely a všechno ostatní. Tento počítač zůstane skrytý a nehledá jiná zařízení.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -262,6 +293,17 @@
         <message>
             <source>Selection</source>
             <translation>Výběr</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>S touto sítí se zachází jako s veřejnou.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Změnit</translation>
         </message>
     </context>
     <context>

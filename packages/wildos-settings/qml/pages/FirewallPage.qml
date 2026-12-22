@@ -7,7 +7,9 @@ import WildOS.UI as UI
 // itself, how much the network in use is trusted, and one card of what
 // other computers can reach, with what the firewall turned away today at
 // its foot. Everything here goes through Firewall and its one root helper,
-// settings-firewall. A public network gets none of the rows, Maximum
+// settings-firewall. The switches are for the kind of network in use: a
+// Work network has its own, all off until someone turns them on there, and
+// Home's stay as they are. A public network gets none of the rows, Maximum
 // protection keeps discovery off, and Windows mode is always let through,
 // so the switches say so rather than claim otherwise.
 PageScroll {
@@ -15,18 +17,24 @@ PageScroll {
 
     readonly property var net: NetworkSettings.current
     readonly property bool connected: (net.uuid || "").length > 0
-    readonly property bool isPublic: connected && Firewall.publicNetworks[net.uuid] === true
-    readonly property bool isHome: connected && Firewall.homeNetworks[net.uuid] === true
-    // Joined but never called Home or Public: discovery works as it always
-    // did, and nothing else is let in until Home is chosen.
-    readonly property bool undecided: connected && !isPublic && !isHome
+    readonly property string kind: connected ? Firewall.networks[net.uuid] || "" : ""
+    // Asked about and closed without an answer: public until someone says.
+    readonly property bool unanswered: kind === "unanswered"
+    readonly property bool isPublic: kind === "public" || unanswered
+    readonly property bool isWork: kind === "work"
+    // Joined but not asked about yet: discovery works as it always did, and
+    // nothing else is let in until Home or Work is chosen.
+    readonly property bool undecided: connected && kind.length === 0
     readonly property bool maximum: System.protectionLevel === "maximum"
     readonly property bool on: Firewall.enabled
     // The rows can let anything in: the firewall is on and this network is
     // trusted.
     readonly property bool live: on && !isPublic && !undecided
     readonly property string publicReason: qsTr("Off while you're on a public network")
-    readonly property string lockReason: undecided ? qsTr("Off until you choose Home for this network") : publicReason
+    readonly property string lockReason: undecided ? qsTr("Off until you choose Home or Work for this network") : publicReason
+
+    // The kind being saved.
+    property string asked
 
     // "Today" moves on at midnight without anything new coming in.
     property date now: new Date()
@@ -51,9 +59,14 @@ PageScroll {
 
     readonly property var serviceNames: ({ files: qsTr("file sharing"), remote: qsTr("Remote Desktop"), ssh: qsTr("the SSH server") })
 
+    // The switch for the kind of network in use.
+    function serviceOn(name) {
+        const s = Firewall.services[name] || {};
+        return (page.isWork ? s.work : s.on) === true;
+    }
+
     function serviceText(name, normal, whenOn) {
         if (Firewall.busyWhat === name) {
-            const s = Firewall.services[name] || {};
             // The step is the helper's English word: matched here and
             // shown in the display language.
             const what = page.serviceNames[name];
@@ -66,13 +79,13 @@ PageScroll {
             if (Firewall.step.length > 0) {
                 return Firewall.step;
             }
-            return s.on ? qsTr("Turning it off…") : qsTr("Turning it on…");
+            return page.serviceOn(name) ? qsTr("Turning it off…") : qsTr("Turning it on…");
         }
         const s = Firewall.services[name] || {};
-        if (page.live && name === "remote" && s.on && s.running === false) {
+        if (page.live && name === "remote" && page.serviceOn(name) && s.running === false) {
             return qsTr("Nobody can sign in yet. Add an account under Who can sign in.");
         }
-        return page.live && s.on && whenOn ? whenOn : normal;
+        return page.live && page.serviceOn(name) && whenOn ? whenOn : normal;
     }
 
     function scopeText(rule) {
@@ -188,30 +201,48 @@ PageScroll {
         UI.Card {
             Layout.fillWidth: true
 
-            UI.SettingRow {
+            Column {
                 width: parent.width
-                minHeight: 60
-                enabled: page.on
-                leading: PathIcon {
-                    anchors.verticalCenter: parent.verticalCenter
-                    name: page.net.wifi === false ? "ethernet" : "wifi-round"
-                    size: 20
-                    strokeWidth: 1.8
-                    color: UI.Style.ink
-                }
-                title: page.connected ? page.net.name : qsTr("Not connected")
-                description: !page.connected ? qsTr("Choose Home or Public for each network when you join it.")
-                    : page.isPublic ? qsTr("A public network. Everything below is switched off until you leave.")
-                    : page.undecided ? qsTr("Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.")
-                    : qsTr("A network you trust. On a public network, everything below is switched off until you leave.")
 
-                Segmented {
-                    anchors.verticalCenter: parent.verticalCenter
+                UI.SettingRow {
+                    width: parent.width
+                    minHeight: 60
+                    enabled: page.on
+                    leading: PathIcon {
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: page.net.wifi === false ? "ethernet" : "wifi-round"
+                        size: 20
+                        strokeWidth: 1.8
+                        color: UI.Style.ink
+                    }
+                    title: page.connected ? page.net.name : qsTr("Not connected")
+                    description: !page.connected ? qsTr("Choose Home, Work or Public for each network when you join it.")
+                        : page.unanswered ? qsTr("Nobody has chosen yet, so it's treated as public.")
+                        : page.isPublic ? qsTr("A public network. Everything below is switched off until you leave.")
+                        : page.undecided ? qsTr("Nobody has chosen yet. Only network discovery works until you do.")
+                        : page.isWork ? qsTr("A work network. The switches below are for work networks only, and home keeps its own.")
+                        : qsTr("A network you trust. On a public network, everything below is switched off until you leave.")
+                }
+
+                Item {
+                    width: parent.width
                     visible: page.connected
-                    enabled: page.on && !Firewall.busy
-                    options: [{ value: "home", text: qsTr("Home") }, { value: "public", text: qsTr("Public") }]
-                    value: page.isPublic ? "public" : page.isHome ? "home" : ""
-                    onPicked: v => Firewall.setPublic(page.net.uuid, v === "public")
+                    height: visible ? kinds.implicitHeight + 16 : 0
+
+                    UI.NetworkKinds {
+                        id: kinds
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.leftMargin: 18
+                        anchors.rightMargin: 18
+                        enabled: page.on && (!Firewall.busy || Firewall.busyWhat === "trust")
+                        value: page.unanswered ? "" : page.kind
+                        busy: Firewall.busyWhat === "trust" ? page.asked : ""
+                        onPicked: kind => {
+                            page.asked = kind;
+                            Firewall.setKind(page.net.uuid, kind);
+                        }
+                    }
                 }
             }
         }
@@ -280,7 +311,6 @@ PageScroll {
                     UI.SettingRow {
                         id: serviceRow
                         required property var modelData
-                        readonly property var svc: Firewall.services[modelData.key] || ({})
                         width: parent.width
                         minHeight: 60
                         leading: PathIcon {
@@ -296,7 +326,7 @@ PageScroll {
 
                         UI.LinkButton {
                             anchors.verticalCenter: parent.verticalCenter
-                            visible: serviceRow.modelData.key === "remote" && serviceRow.svc.on === true && Firewall.busyWhat !== "remote"
+                            visible: serviceRow.modelData.key === "remote" && page.serviceOn("remote") && Firewall.busyWhat !== "remote"
                             text: qsTr("Who can sign in")
                             enabled: page.on
                             onClicked: Navigator.open("remotedesktop")
@@ -304,13 +334,38 @@ PageScroll {
 
                         UI.Toggle {
                             anchors.verticalCenter: parent.verticalCenter
-                            checked: page.live && serviceRow.svc.on === true
+                            checked: page.live && page.serviceOn(serviceRow.modelData.key)
                             enabled: page.on && !Firewall.busy
                             locked: page.on && (page.isPublic || page.undecided)
                             lockedReason: page.lockReason
                             Accessible.name: serviceRow.modelData.title
-                            onToggled: Firewall.setService(serviceRow.modelData.key, checked)
+                            onToggled: Firewall.setService(serviceRow.modelData.key, checked, page.isWork)
                         }
+                    }
+                }
+
+                // Home networks always let linked devices in; at work it is a
+                // choice of its own.
+                UI.SettingRow {
+                    visible: page.isWork && (Firewall.services.link || {}).installed === true
+                    minHeight: 60
+                    leading: UI.Icon {
+                        anchors.verticalCenter: parent.verticalCenter
+                        name: "phone"
+                        size: 20
+                        strokeWidth: 1.8
+                        color: UI.Style.ink
+                    }
+                    enabled: page.on
+                    title: qsTr("Linked devices")
+                    description: qsTr("Let your linked phones and PCs reach this one on work networks.")
+
+                    UI.Toggle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        checked: page.live && page.serviceOn("link")
+                        enabled: page.on && !Firewall.busy
+                        Accessible.name: qsTr("Linked devices")
+                        onToggled: Firewall.setService("link", checked, true)
                     }
                 }
 
@@ -343,12 +398,12 @@ PageScroll {
 
                         UI.Toggle {
                             anchors.verticalCenter: parent.verticalCenter
-                            checked: page.live && ruleRow.modelData.on
+                            checked: page.live && (page.isWork ? ruleRow.modelData.work : ruleRow.modelData.on)
                             enabled: page.on && !Firewall.busy
                             locked: page.on && (page.isPublic || page.undecided)
                             lockedReason: page.lockReason
                             Accessible.name: ruleRow.modelData.name
-                            onToggled: Firewall.setRuleOn(ruleRow.modelData.id, checked)
+                            onToggled: Firewall.setRuleOn(ruleRow.modelData.id, checked, page.isWork)
                         }
                     }
                 }
@@ -422,6 +477,7 @@ PageScroll {
     FirewallAllowDialog {
         id: allowDialog
         networkName: page.connected ? page.net.name : ""
+        work: page.isWork
     }
 
     FirewallActivityDialog {

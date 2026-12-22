@@ -5702,10 +5702,6 @@
             <translation>మీరు పబ్లిక్ నెట్‌వర్క్‌లో ఉన్నప్పుడు ఆఫ్</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>ఈ నెట్‌వర్క్‌కు ప్రైవేట్ ఎంచుకునే వరకు ఆఫ్</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>మీ రౌటర్</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>కనెక్ట్ కాలేదు</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>ప్రతి నెట్‌వర్క్‌లో చేరినప్పుడు ప్రైవేట్ లేదా పబ్లిక్ ఎంచుకోండి.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>పబ్లిక్ నెట్‌వర్క్. మీరు వదిలి వెళ్ళే వరకు కింద ఉన్నవన్నీ ఆఫ్ చేయబడతాయి.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>ఇది మీరు విశ్వసించే నెట్‌వర్క్ కాదా? మీరు కింద ఆన్ చేసినవాటిని అనుమతించడానికి ప్రైవేట్ ఎంచుకోండి, లేదా అన్నిటినీ బయటే ఉంచడానికి పబ్లిక్ ఎంచుకోండి.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>మీరు విశ్వసించే నెట్‌వర్క్. పబ్లిక్ నెట్‌వర్క్‌లో, మీరు వదిలి వెళ్ళే వరకు కింద ఉన్నవన్నీ ఆఫ్ చేయబడతాయి.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>ప్రైవేట్</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>పబ్లిక్</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>ఏమి బ్లాక్ చేయబడిందో చూడు</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>ఈ నెట్‌వర్క్‌కు హోమ్ లేదా పని ఎంచుకునే వరకు ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>ప్రతి నెట్‌వర్క్‌లో చేరేటప్పుడు హోమ్, పని లేదా పబ్లిక్ ఎంచుకోండి.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>ఇంకా ఎవరూ ఎంచుకోలేదు, కాబట్టి ఇది పబ్లిక్‌గా పరిగణించబడుతుంది.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>ఇంకా ఎవరూ ఎంచుకోలేదు. అప్పటి వరకు నెట్‌వర్క్ ఆవిష్కరణ మాత్రమే పని చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>పని నెట్‌వర్క్. కింది స్విచ్‌లు పని నెట్‌వర్క్‌లకు మాత్రమే, ఇంటి నెట్‌వర్క్‌లకు వాటి సొంతవి ఉన్నాయి.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>లింక్ చేసిన పరికరాలు</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>పని నెట్‌వర్క్‌లలో మీ లింక్ చేసిన ఫోన్‌లు, PCలు ఈ PCని చేరుకోనివ్వండి.</translation>
         </message>
     </context>
     <context>
@@ -9119,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 ప్రైవేట్‌కు సెట్ చేయబడింది</translation>
+            <translation>%1 హోమ్‌కు సెట్ చేయబడింది</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>సాంకేతిక వివరాలు</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>లింక్ చేసిన పరికరాలు</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 పనికి సెట్ చేయబడింది</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>పని నెట్‌వర్క్‌ల కోసం %1 ఆన్ చేయబడింది</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>పని నెట్‌వర్క్‌ల కోసం %1 ఆఫ్ చేయబడింది</translation>
         </message>
     </context>
     <context>

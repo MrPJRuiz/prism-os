@@ -5699,10 +5699,6 @@
             <translation>공용 네트워크에서는 꺼짐</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>이 네트워크를 개인으로 선택할 때까지 꺼짐</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>내 라우터</translation>
         </message>
@@ -5839,28 +5835,12 @@
             <translation>연결되지 않음</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>네트워크에 연결할 때마다 개인 또는 공용을 선택하세요.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>공용 네트워크입니다. 이 네트워크를 벗어날 때까지 아래 항목이 모두 꺼져 있습니다.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>신뢰하는 네트워크입니까? 아래에서 켠 항목을 허용하려면 개인을, 모두 차단하려면 공용을 선택하세요.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>신뢰하는 네트워크입니다. 공용 네트워크에서는 이 네트워크를 벗어날 때까지 아래 항목이 모두 꺼져 있습니다.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>개인</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>공용</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5941,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>차단된 항목 보기</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>이 네트워크를 홈 또는 직장으로 선택할 때까지 꺼짐</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>네트워크에 연결할 때 각각 홈, 직장, 공용 중에서 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>아직 선택하지 않아 공용으로 취급됩니다.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>아직 선택하지 않았습니다. 선택할 때까지 네트워크 검색만 작동합니다.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>직장 네트워크입니다. 아래 스위치는 직장 네트워크에만 적용되며 홈에는 별도의 스위치가 있습니다.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>연결된 장치</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>직장 네트워크에서 연결된 휴대폰과 PC가 이 PC에 접근하도록 허용합니다.</translation>
         </message>
     </context>
     <context>
@@ -9111,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1을(를) 개인으로 설정했습니다</translation>
+            <translation>%1을(를) 홈으로 설정했습니다</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9316,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>기술 세부 정보</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>연결된 장치</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1을(를) 직장으로 설정했습니다</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>직장 네트워크에서 %1을(를) 켰습니다</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>직장 네트워크에서 %1을(를) 껐습니다</translation>
         </message>
     </context>
     <context>

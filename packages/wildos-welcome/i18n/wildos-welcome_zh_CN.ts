@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>继续</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Wild OS asks again once you're signed in.</source>
+            <translation>无法保存。你登录后，Wild OS 会再次询问。</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

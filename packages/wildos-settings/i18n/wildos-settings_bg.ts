@@ -5702,10 +5702,6 @@
             <translation>Изключена, докато сте в обществена мрежа</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Изключена, докато не изберете Частна за тази мрежа</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>вашия рутер</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Няма връзка</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Изберете Частна или Обществена за всяка мрежа, когато се присъедините към нея.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Обществена мрежа. Всичко по-долу е изключено, докато не си тръгнете.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Доверявате ли се на тази мрежа? Изберете Частна, за да допуснете каквото включите по-долу, или Обществена, за да не допускате нищо.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Мрежа, на която се доверявате. В обществена мрежа всичко по-долу е изключено, докато не си тръгнете.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Частна</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Обществена</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Преглед на блокираното</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Изключено, докато не изберете Домашна или Служебна за тази мрежа</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Избирайте Домашна, Служебна или Обществена за всяка мрежа, когато се свържете с нея.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Още никой не е избрал, затова се третира като обществена.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Още никой не е избрал. Дотогава работи само откриването в мрежата.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Служебна мрежа. Превключвателите по-долу са само за служебни мрежи, а домашните си имат свои.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Свързани устройства</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Позволете на свързаните си телефони и компютри да достигат до този в служебни мрежи.</translation>
         </message>
     </context>
     <context>
@@ -9119,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 беше зададена като Частна</translation>
+            <translation>%1 беше зададена като Домашна</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Технически подробности</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Свързани устройства</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 беше зададена като Служебна</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 беше включено за служебни мрежи</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 беше изключено за служебни мрежи</translation>
         </message>
     </context>
     <context>
@@ -10760,7 +10784,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Изчаква, докато този компютър е в мрежа, отбелязана като Частна</translation>
+            <translation>Изчаква, докато този компютър е в мрежа, отбелязана като Домашна</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10842,7 +10866,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Изчакване на мрежа, отбелязана като Частна</translation>
+            <translation>Изчакване на мрежа, отбелязана като Домашна</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13321,7 +13345,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>На друг компютър с Wild OS в тази мрежа отворете Настройки &gt; Свързани устройства и изберете Свързване на устройство. Той ще се появи тук. И двата компютъра трябва мрежата да е отбелязана като Частна.</translation>
+            <translation>На друг компютър с Wild OS в тази мрежа отворете Настройки &gt; Свързани устройства и изберете Свързване на устройство. Той ще се появи тук. И двата компютъра трябва мрежата да е отбелязана като Домашна.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13782,7 +13806,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Свързани устройства е експериментална функция. Телефоните се нуждаят от Wild OS Mobile, а компютрите трябва да са в мрежа, отбелязана като Частна.</translation>
+            <translation>Свързани устройства е експериментална функция. Телефоните се нуждаят от Wild OS Mobile, а компютрите трябва да са в мрежа, отбелязана като Домашна.</translation>
         </message>
         <message>
             <source>Link a device</source>

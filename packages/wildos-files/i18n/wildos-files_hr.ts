@@ -2780,7 +2780,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Wild OS, and this network marked Home on both.</source>
-            <translation>Traženje računala u blizini. Trebaju imati Wild OS, a ova mreža mora biti označena kao Privatna na oba.</translation>
+            <translation>Traženje računala u blizini. Trebaju imati Wild OS, a ova mreža mora biti označena kao Kućna na oba.</translation>
         </message>
         <message>
             <source>Send</source>

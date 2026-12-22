@@ -5702,10 +5702,6 @@
             <translation>Désactivé tant que vous êtes sur un réseau public</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Désactivé tant que vous n'avez pas choisi Domicile pour ce réseau</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>votre routeur</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Non connecté</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Choisissez Domicile ou Public pour chaque réseau quand vous vous y connectez.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Un réseau public. Tout ce qui suit est désactivé jusqu'à ce que vous le quittiez.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Faites-vous confiance à ce réseau ? Choisissez Domicile pour laisser entrer ce que vous activez ci-dessous, ou Public pour tout bloquer.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Un réseau de confiance. Sur un réseau public, tout ce qui suit est désactivé jusqu'à ce que vous le quittiez.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Domicile</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Public</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Voir ce qui a été bloqué</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Désactivé tant que vous n'avez pas choisi Domicile ou Travail pour ce réseau</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Choisissez Domicile, Travail ou Public pour chaque réseau lorsque vous le rejoignez.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Personne n'a encore choisi, il est donc traité comme public.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Personne n'a encore choisi. D'ici là, seule la découverte du réseau fonctionne.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Un réseau de travail. Les interrupteurs ci-dessous ne concernent que les réseaux de travail, ceux du domicile ont les leurs.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Appareils liés</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Autorisez vos téléphones et PC liés à accéder à celui-ci sur les réseaux de travail.</translation>
         </message>
     </context>
     <context>
@@ -9324,6 +9332,22 @@
                 <numerusform>%n erreur</numerusform>
                 <numerusform>%n erreurs</numerusform>
             </translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Appareils liés</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 a été défini sur Travail</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 a été activé pour les réseaux de travail</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 a été désactivé pour les réseaux de travail</translation>
         </message>
     </context>
     <context>

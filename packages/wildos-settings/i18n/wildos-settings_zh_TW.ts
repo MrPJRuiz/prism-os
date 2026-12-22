@@ -5699,10 +5699,6 @@
             <translation>連線到公用網路時關閉</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>在您為此網路選擇「家用」之前保持關閉</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>您的路由器</translation>
         </message>
@@ -5839,28 +5835,12 @@
             <translation>未連線</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>加入每個網路時，請為它選擇「家用」或「公用」。</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>這是公用網路。在您離開之前，下方的一切都會關閉。</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>這是您信任的網路嗎？選擇「家用」可讓您在下方開啟的項目進入，選擇「公用」則全部擋在外面。</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>您信任的網路。在公用網路上，下方的一切都會關閉，直到您離開為止。</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>私人</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>公用</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5941,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>查看被封鎖的項目</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>在您為此網路選擇「家用」或「工作」之前保持關閉</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>加入每個網路時，請選擇「家用」、「工作」或「公用」。</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>還沒有人選擇，因此它被視為公用網路。</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>還沒有人選擇。在您選擇之前，只有網路探索可用。</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>工作網路。下面的開關僅適用於工作網路，家用網路有自己的開關。</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>已連結的裝置</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>允許已連結的手機和電腦在工作網路上連到這部電腦。</translation>
         </message>
     </context>
     <context>
@@ -9316,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>技術詳細資料</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>已連結的裝置</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 已設為「工作」</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 已為工作網路開啟</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 已為工作網路關閉</translation>
         </message>
     </context>
     <context>

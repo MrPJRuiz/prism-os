@@ -48,6 +48,7 @@ qt_add_qml_module(wildosui
         src/timeformat.cpp src/timeformat.h src/clockformat.h
         src/regionformat.cpp src/regionformat.h src/regionlocale.h
         src/networkaddress.cpp src/networkaddress.h
+        src/networktrust.cpp src/networktrust.h
         src/translations.cpp
         src/crashtrace.cpp
         src/smoothwheel.cpp

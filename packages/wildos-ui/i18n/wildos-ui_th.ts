@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>นี่คือเครือข่ายที่บ้าน ที่ทำงาน หรือเครือข่ายสาธารณะ</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>บ้าน</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>คุณเชื่อถืออุปกรณ์ในเครือข่ายนี้ ค้นหาเครื่องพิมพ์และหน้าจอ แชร์ไฟล์ และเชื่อมโยงโทรศัพท์ของคุณ</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>ที่ทำงาน</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>ค้นหาและใช้เครื่องพิมพ์และโฟลเดอร์ที่แชร์ พีซีเครื่องนี้จะไม่แชร์สิ่งใดของตัวเองเว้นแต่คุณจะเปิดไว้</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>สาธารณะ</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>ร้านกาแฟ โรงแรม และที่อื่นๆ พีซีเครื่องนี้จะซ่อนตัวและไม่ค้นหาอุปกรณ์อื่น</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -258,6 +289,17 @@
         <message>
             <source>Selection</source>
             <translation>ส่วนที่เลือก</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>เครือข่ายนี้ถือเป็นเครือข่ายสาธารณะ</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>เปลี่ยน</translation>
         </message>
     </context>
     <context>

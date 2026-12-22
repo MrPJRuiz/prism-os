@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Това домашна, служебна или обществена мрежа ли е?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Домашна</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Имате доверие на устройствата тук. Намирайте принтери и екрани, споделяйте файлове и свържете телефона си.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Служебна</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Намирайте и използвайте принтери и споделени папки. Този компютър не споделя нищо свое, докато не го включите.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Обществена</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Кафенета, хотели и всичко останало. Този компютър остава скрит и не търси други устройства.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>Селекция</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Тази мрежа се третира като обществена.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Промяна</translation>
         </message>
     </context>
     <context>

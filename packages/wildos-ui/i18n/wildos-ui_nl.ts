@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Is dit je thuisnetwerk, je werknetwerk of een openbaar netwerk?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Thuis</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Je vertrouwt de apparaten hier. Vind printers en schermen, deel bestanden en koppel je telefoon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Werk</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Vind en gebruik printers en gedeelde mappen. Deze pc deelt niets van zichzelf, tenzij je dat inschakelt.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Openbaar</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Cafés, hotels en overal elders. Deze pc blijft verborgen en zoekt niet naar andere apparaten.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>Selectie</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Dit netwerk wordt als openbaar behandeld.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Wijzigen</translation>
         </message>
     </context>
     <context>

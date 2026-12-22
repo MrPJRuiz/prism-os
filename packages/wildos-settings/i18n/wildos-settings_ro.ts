@@ -5705,10 +5705,6 @@
             <translation>Dezactivat cât timp sunteți într-o rețea publică</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Dezactivat până când alegeți Acasă pentru această rețea</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>routerul dvs.</translation>
         </message>
@@ -5845,28 +5841,12 @@
             <translation>Neconectat</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Alegeți Acasă sau Public pentru fiecare rețea când vă alăturați ei.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>O rețea publică. Tot ce este mai jos este dezactivat până când plecați.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Este o rețea în care aveți încredere? Alegeți Acasă pentru a lăsa să intre ce activați mai jos sau Public pentru a ține totul afară.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>O rețea în care aveți încredere. Într-o rețea publică, tot ce este mai jos este dezactivat până când plecați.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privată</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Public</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5947,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Vedeți ce a fost blocat</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Dezactivat până când alegeți Acasă sau Serviciu pentru această rețea</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Alegeți Acasă, Serviciu sau Publică pentru fiecare rețea când vă conectați la ea.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Nimeni nu a ales încă, așa că este tratată ca publică.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Nimeni nu a ales încă. Până atunci funcționează doar descoperirea în rețea.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>O rețea de serviciu. Comutatoarele de mai jos sunt doar pentru rețelele de serviciu, iar cele de acasă le au pe ale lor.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispozitive legate</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Permiteți telefoanelor și PC-urilor legate să ajungă la acesta în rețelele de serviciu.</translation>
         </message>
     </context>
     <context>
@@ -9333,6 +9341,22 @@
             <source>Technical detail</source>
             <translation>Detalii tehnice</translation>
         </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispozitive legate</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 a fost setată ca Serviciu</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 a fost activat pentru rețelele de serviciu</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 a fost dezactivat pentru rețelele de serviciu</translation>
+        </message>
     </context>
     <context>
         <name>HomeLink</name>
@@ -10768,7 +10792,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Așteaptă până când acest PC este într-o rețea marcată ca Privată</translation>
+            <translation>Așteaptă până când acest PC este într-o rețea marcată ca Acasă</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10850,7 +10874,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Se așteaptă o rețea marcată ca Privată</translation>
+            <translation>Se așteaptă o rețea marcată ca Acasă</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13329,7 +13353,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>Pe alt PC cu Wild OS din această rețea, deschideți Setări &gt; Dispozitive legate și alegeți Legare dispozitiv. Apare aici. Ambele PC-uri au nevoie ca rețeaua să fie marcată ca Privată.</translation>
+            <translation>Pe alt PC cu Wild OS din această rețea, deschideți Setări &gt; Dispozitive legate și alegeți Legare dispozitiv. Apare aici. Ambele PC-uri au nevoie ca rețeaua să fie marcată ca Acasă.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13790,7 +13814,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Dispozitive legate este experimental. Telefoanele au nevoie de Wild OS Mobile, iar PC-urile trebuie să fie într-o rețea marcată ca Privată.</translation>
+            <translation>Dispozitive legate este experimental. Telefoanele au nevoie de Wild OS Mobile, iar PC-urile trebuie să fie într-o rețea marcată ca Acasă.</translation>
         </message>
         <message>
             <source>Link a device</source>

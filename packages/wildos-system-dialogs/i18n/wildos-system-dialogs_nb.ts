@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Du er koblet til %1. Svaret ditt avgjør hva de andre enhetene der kan se og nå.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Venter på passordet ditt</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Hvis du ikke velger, behandles det som offentlig. Du kan endre dette senere i Innstillinger &gt; Personvern og sikkerhet &gt; Brannmur.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Ikke nå</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -859,6 +878,10 @@
         <message>
             <source>Not now</source>
             <translation>Ikke nå</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Valget ditt kunne ikke lagres. Prøv igjen i Innstillinger &gt; Personvern og sikkerhet &gt; Brannmur.</translation>
         </message>
     </context>
     <context>

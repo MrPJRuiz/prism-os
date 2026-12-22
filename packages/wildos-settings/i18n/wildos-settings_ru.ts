@@ -5705,10 +5705,6 @@
             <translation>Выключено, пока вы в общедоступной сети</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Выключено, пока вы не выберете «Частная» для этой сети</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>вашего маршрутизатора</translation>
         </message>
@@ -5845,28 +5841,12 @@
             <translation>Нет подключения</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Выбирайте «Частная» или «Общедоступная» для каждой сети при подключении к ней.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Общедоступная сеть. Всё ниже выключено, пока вы не покинете её.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Это сеть, которой вы доверяете? Выберите «Частная», чтобы разрешить то, что вы включите ниже, или «Общедоступная», чтобы не пускать ничего.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Сеть, которой вы доверяете. В общедоступной сети всё ниже выключено, пока вы не покинете её.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Частная</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Общедоступная</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5947,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Показать, что было заблокировано</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Выключено, пока вы не выберете «Домашняя» или «Рабочая» для этой сети</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Выбирайте «Домашняя», «Рабочая» или «Общедоступная» для каждой сети при подключении к ней.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Никто ещё не выбрал, поэтому сеть считается общедоступной.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Никто ещё не выбрал. До этого работает только сетевое обнаружение.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Рабочая сеть. Переключатели ниже действуют только для рабочих сетей, а у домашних есть свои.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Связанные устройства</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Разрешить связанным телефонам и компьютерам подключаться к этому в рабочих сетях.</translation>
         </message>
     </context>
     <context>
@@ -9127,7 +9135,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>Для сети «%1» выбран тип «Частная»</translation>
+            <translation>Для сети «%1» выбран тип «Домашняя»</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9332,6 +9340,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Технические сведения</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Связанные устройства</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>Для сети «%1» выбран тип «Рабочая»</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Включено для рабочих сетей: %1</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Выключено для рабочих сетей: %1</translation>
         </message>
     </context>
     <context>

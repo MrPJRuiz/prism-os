@@ -5702,10 +5702,6 @@
             <translation>Desativado enquanto estiver numa rede pública</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Desativado até escolher Privada para esta rede</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>o seu router</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Sem ligação</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Escolha Privada ou Pública para cada rede quando se ligar a ela.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Uma rede pública. Tudo o que está abaixo fica desativado até sair.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Esta é uma rede de confiança? Escolha Privada para permitir o que ativar abaixo ou Pública para manter tudo de fora.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Uma rede de confiança. Numa rede pública, tudo o que está abaixo fica desativado até sair.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privada</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Pública</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Ver o que foi bloqueado</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Desativado até escolher Casa ou Trabalho para esta rede</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Escolha Casa, Trabalho ou Pública para cada rede quando se ligar a ela.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Ainda ninguém escolheu, por isso é tratada como pública.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Ainda ninguém escolheu. Até lá, só a deteção de rede funciona.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Uma rede de trabalho. Os interruptores abaixo são só para redes de trabalho, e as de casa têm os seus.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispositivos associados</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Permita que os seus telemóveis e PCs associados acedam a este nas redes de trabalho.</translation>
         </message>
     </context>
     <context>
@@ -9075,7 +9083,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 foi definida como Privada</translation>
+            <translation>%1 foi definida como Casa</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
                 <numerusform>%n erro</numerusform>
                 <numerusform>%n erros</numerusform>
             </translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispositivos associados</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 foi definida como Trabalho</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 foi ativado para redes de trabalho</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 foi desativado para redes de trabalho</translation>
         </message>
     </context>
     <context>

@@ -74,6 +74,7 @@ constexpr int lateMinutes = 30;
 constexpr int compat32QuietMinutes = 5;
 const QString compat32Helper = QStringLiteral("/usr/libexec/wildos/settings-32bit");
 const QString compat32Choice = QStringLiteral("/etc/wildos/32bit");
+const QString firewallHelper = QStringLiteral("/usr/libexec/wildos/settings-firewall");
 const QString gameReadyHelper = QStringLiteral("/usr/libexec/wildos/settings-game-ready");
 
 // Windows' low and reserve battery levels. The battery saver level and
@@ -377,6 +378,13 @@ void Prompts::dismiss()
     }
     if (m_showing == QLatin1String("compat32")) {
         m_compat32QuietUntil = QDateTime::currentDateTime().addSecs(compat32QuietMinutes * 60);
+    }
+    if (m_showing == QLatin1String("network")) {
+        const QString uuid = m_info.value(QStringLiteral("uuid")).toString();
+        if (!m_demo) {
+            keepPublic(uuid, false);
+        }
+        Q_EMIT networkSettled(uuid);
     }
     m_showing.clear();
     Q_EMIT showingChanged();
@@ -734,6 +742,98 @@ void Prompts::openSettings(const QString &page)
     dismiss();
 }
 
+void Prompts::askNetwork(const QString &uuid, const QString &name)
+{
+    m_info = {
+        {QStringLiteral("uuid"), uuid},
+        {QStringLiteral("name"), name.left(80)},
+    };
+    show(QStringLiteral("network"));
+}
+
+void Prompts::cancelNetwork()
+{
+    // While the password is being typed the answer is on its way.
+    if (m_showing != QLatin1String("network") || !m_info.value(QStringLiteral("busy")).toString().isEmpty()) {
+        return;
+    }
+    m_showing.clear();
+    Q_EMIT showingChanged();
+}
+
+// wildos-network does this without a password: it only shuts things out.
+void Prompts::keepPublic(const QString &uuid, bool chosen)
+{
+    auto message = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.Network"), QStringLiteral("/org/wildos/Network"),
+                                                  QStringLiteral("org.wildos.Network"), QStringLiteral("KeepPublic"));
+    message << uuid << chosen;
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message, 30000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, uuid, chosen] {
+        watcher->deleteLater();
+        if (watcher->isError()) {
+            qWarning("wildos-dialogs: the network was not made public: %s", qPrintable(watcher->error().message()));
+        }
+        if (!chosen || m_showing != QLatin1String("network")) {
+            return;
+        }
+        m_info.remove(QStringLiteral("busy"));
+        if (watcher->isError()) {
+            m_info.insert(QStringLiteral("error"), tr("Your choice couldn't be saved. Try again in Settings > Privacy and security > Firewall."));
+            Q_EMIT infoChanged();
+            return;
+        }
+        Q_EMIT networkSettled(uuid);
+        m_showing.clear();
+        Q_EMIT showingChanged();
+    });
+}
+
+void Prompts::chooseNetwork(const QString &kind)
+{
+    if (m_showing != QLatin1String("network") || !m_info.value(QStringLiteral("busy")).toString().isEmpty()) {
+        return;
+    }
+    if (m_demo) {
+        dismiss();
+        return;
+    }
+    const QString uuid = m_info.value(QStringLiteral("uuid")).toString();
+    m_info.insert(QStringLiteral("busy"), kind);
+    m_info.remove(QStringLiteral("error"));
+    Q_EMIT infoChanged();
+    if (kind == QLatin1String("public")) {
+        keepPublic(uuid, true);
+        return;
+    }
+    auto *process = new QProcess(this);
+    const auto finish = [this, process, uuid](int code) {
+        process->deleteLater();
+        if (m_showing != QLatin1String("network")) {
+            return;
+        }
+        m_info.remove(QStringLiteral("busy"));
+        if (code == 0) {
+            Q_EMIT networkSettled(uuid);
+            m_showing.clear();
+            Q_EMIT showingChanged();
+            return;
+        }
+        // A cancelled password changes nothing; the card stays, so another
+        // answer can be given.
+        if (code != 126 && code != 127) {
+            m_info.insert(QStringLiteral("error"), tr("Your choice couldn't be saved. Try again in Settings > Privacy and security > Firewall."));
+        }
+        Q_EMIT infoChanged();
+    };
+    connect(process, &QProcess::finished, this, [finish](int code, QProcess::ExitStatus status) { finish(status == QProcess::NormalExit ? code : 1); });
+    connect(process, &QProcess::errorOccurred, this, [finish](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            finish(1);
+        }
+    });
+    process->start(QStringLiteral("pkexec"), {firewallHelper, QStringLiteral("trust"), uuid, kind});
+}
+
 void Prompts::stickyKeysShortcut()
 {
     if (keyboardAccess().readEntry("StickyKeys", false)) {
@@ -990,11 +1090,21 @@ bool Prompts::away() const
     return locked.isValid() && locked.value();
 }
 
-// Something a restart must not cut short. Always: a game (GameMode), an
-// app keeping the screen on (a film, a presentation, a game with a
-// controller), or a program holding off shutdowns. Strictly, for restarts
-// nobody picked: also music or a download keeping the PC awake.
-bool Prompts::busy(bool strict) const
+namespace
+{
+// PowerDevil's policies: 1 interrupting the session (sleep), 4 the screen's
+// settings (dimming, turning off).
+bool inhibited(uint policy)
+{
+    auto has = QDBusMessage::createMethodCall(profileService, QStringLiteral("/org/kde/Solid/PowerManagement/PolicyAgent"),
+                                              QStringLiteral("org.kde.Solid.PowerManagement.PolicyAgent"), QStringLiteral("HasInhibition"));
+    has << policy;
+    const QDBusReply<bool> held = QDBusConnection::sessionBus().call(has, QDBus::Block, 1500);
+    return held.isValid() && held.value();
+}
+}
+
+bool Prompts::watching() const
 {
     auto gameMode = QDBusMessage::createMethodCall(QStringLiteral("com.feralinteractive.GameMode"), QStringLiteral("/com/feralinteractive/GameMode"),
                                                    QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
@@ -1003,20 +1113,17 @@ bool Prompts::busy(bool strict) const
     if (games.isValid() && games.value().variant().toInt() > 0) {
         return true;
     }
+    return inhibited(4);
+}
 
-    // PowerDevil's policies: 1 interrupting the session (sleep), 4 the
-    // screen's settings (dimming, turning off).
-    for (uint policy : {4u, 1u}) {
-        if (policy == 1 && !strict) {
-            break;
-        }
-        auto has = QDBusMessage::createMethodCall(profileService, QStringLiteral("/org/kde/Solid/PowerManagement/PolicyAgent"),
-                                                  QStringLiteral("org.kde.Solid.PowerManagement.PolicyAgent"), QStringLiteral("HasInhibition"));
-        has << policy;
-        const QDBusReply<bool> held = QDBusConnection::sessionBus().call(has, QDBus::Block, 1500);
-        if (held.isValid() && held.value()) {
-            return true;
-        }
+// Something a restart must not cut short. Always: a game (GameMode), an
+// app keeping the screen on (a film, a presentation, a game with a
+// controller), or a program holding off shutdowns. Strictly, for restarts
+// nobody picked: also music or a download keeping the PC awake.
+bool Prompts::busy(bool strict) const
+{
+    if (watching() || (strict && inhibited(1))) {
+        return true;
     }
 
     auto list = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.login1"), QStringLiteral("/org/freedesktop/login1"),
@@ -1597,6 +1704,8 @@ void Prompts::demo(const QString &kind)
         m_info = {{QStringLiteral("percent"), 7}, {QStringLiteral("minutes"), 9}, {QStringLiteral("saver"), true}, {QStringLiteral("saverOn"), true},
                   {QStringLiteral("reserve"), true}};
         show(QStringLiteral("battery"));
+    } else if (kind == QLatin1String("network")) {
+        askNetwork(QStringLiteral("demo"), QStringLiteral("Harbour Café Wi-Fi"));
     } else if (kind == QLatin1String("restart")) {
         showRestart();
     } else if (kind == QLatin1String("countdown") || kind == QLatin1String("countdown-auto")) {

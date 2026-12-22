@@ -625,6 +625,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>你已连接到 %1。你的回答决定该网络上的其他设备可以看到和访问哪些内容。</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>正在等待你的密码</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>如果不选择，它将被视为公用网络。你以后可以在“设置 &gt; 隐私和安全性 &gt; 防火墙”中更改。</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>以后再说</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -858,6 +877,10 @@
         <message>
             <source>Not now</source>
             <translation>以后再说</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>无法保存你的选择。请在“设置 &gt; 隐私和安全性 &gt; 防火墙”中重试。</translation>
         </message>
     </context>
     <context>

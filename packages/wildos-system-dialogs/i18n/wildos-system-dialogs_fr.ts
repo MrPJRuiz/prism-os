@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Vous êtes connecté à %1. Votre réponse décide de ce que les autres appareils du réseau peuvent voir et atteindre.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>En attente de votre mot de passe</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Si vous ne choisissez pas, il est traité comme public. Vous pourrez modifier ce choix plus tard dans Paramètres &gt; Confidentialité et sécurité &gt; Pare-feu.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Pas maintenant</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -859,6 +878,10 @@
         <message>
             <source>Not now</source>
             <translation>Pas maintenant</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Votre choix n'a pas pu être enregistré. Réessayez dans Paramètres &gt; Confidentialité et sécurité &gt; Pare-feu.</translation>
         </message>
     </context>
     <context>

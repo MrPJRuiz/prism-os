@@ -5699,10 +5699,6 @@
             <translation>Nonaktif saat Anda berada di jaringan publik</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Nonaktif sampai Anda memilih Pribadi untuk jaringan ini</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>router Anda</translation>
         </message>
@@ -5839,28 +5835,12 @@
             <translation>Tidak tersambung</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Pilih Pribadi atau Publik untuk setiap jaringan saat Anda bergabung.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Jaringan publik. Semua di bawah ini dimatikan sampai Anda pergi.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Apakah ini jaringan yang Anda percayai? Pilih Pribadi untuk mengizinkan apa yang Anda aktifkan di bawah, atau Publik untuk menolak semuanya.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Jaringan yang Anda percayai. Di jaringan publik, semua di bawah ini dimatikan sampai Anda pergi.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Pribadi</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Publik</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5941,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Lihat apa yang diblokir</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Nonaktif sampai Anda memilih Rumah atau Kantor untuk jaringan ini</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Pilih Rumah, Kantor, atau Publik untuk setiap jaringan saat Anda bergabung.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Belum ada yang memilih, jadi jaringan ini diperlakukan sebagai publik.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Belum ada yang memilih. Sampai saat itu hanya penemuan jaringan yang berfungsi.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Jaringan kantor. Sakelar di bawah hanya untuk jaringan kantor, dan jaringan rumah punya sakelarnya sendiri.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Perangkat tertaut</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Izinkan ponsel dan PC tertaut Anda menjangkau PC ini di jaringan kantor.</translation>
         </message>
     </context>
     <context>
@@ -9111,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 diatur ke Pribadi</translation>
+            <translation>%1 diatur ke Rumah</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9316,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Detail teknis</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Perangkat tertaut</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 diatur ke Kantor</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 diaktifkan untuk jaringan kantor</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 dinonaktifkan untuk jaringan kantor</translation>
         </message>
     </context>
     <context>

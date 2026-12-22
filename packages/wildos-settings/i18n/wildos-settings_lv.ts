@@ -5705,10 +5705,6 @@
             <translation>Izslēgts, kamēr esat publiskā tīklā</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Izslēgts, līdz šim tīklam izvēlēsieties Privāts</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>jūsu maršrutētājs</translation>
         </message>
@@ -5845,28 +5841,12 @@
             <translation>Nav savienots</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Izvēlieties Privāts vai Publisks katram tīklam, kad tam pievienojaties.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Publisks tīkls. Viss tālāk norādītais ir izslēgts, līdz to atstājat.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Vai šim tīklam uzticaties? Izvēlieties Privāts, lai ielaistu to, ko ieslēdzat tālāk, vai Publisks, lai neielaistu neko.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Tīkls, kam uzticaties. Publiskā tīklā viss tālāk norādītais ir izslēgts, līdz to atstājat.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privāts</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Publisks</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5947,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Skatīt, kas tika bloķēts</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Izslēgts, līdz šim tīklam izvēlēsieties Mājas vai Darbs</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Pievienojoties katram tīklam, izvēlieties Mājas, Darbs vai Publisks.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Neviens vēl nav izvēlējies, tāpēc tas tiek uzskatīts par publisku.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Neviens vēl nav izvēlējies. Līdz tam darbojas tikai tīkla atklāšana.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Darba tīkls. Tālāk esošie slēdži attiecas tikai uz darba tīkliem, un mājas tīkliem ir savi.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Saistītās ierīces</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Ļaujiet saistītajiem tālruņiem un datoriem sasniegt šo darba tīklos.</translation>
         </message>
     </context>
     <context>
@@ -9127,7 +9135,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 tika iestatīts uz Privāts</translation>
+            <translation>%1 tika iestatīts uz Mājas</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9332,6 +9340,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tehniskā informācija</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Saistītās ierīces</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 tika iestatīts uz Darbs</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 tika ieslēgts darba tīkliem</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 tika izslēgts darba tīkliem</translation>
         </message>
     </context>
     <context>

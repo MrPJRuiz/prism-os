@@ -392,6 +392,12 @@ FocusScope {
             }
         }
 
+        UI.PublicNetworkNote {
+            Layout.fillWidth: true
+            visible: needed && !page.joiningHidden
+            onChangeAsked: page.quick.expanded = false
+        }
+
         // The links shrink and end in an ellipsis when both do not fit. At
         // their full width a long translation or a larger text size made
         // this row wider than the flyout, and the page's column grew with

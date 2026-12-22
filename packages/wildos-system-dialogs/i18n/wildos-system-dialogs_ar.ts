@@ -630,6 +630,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>أنت متصل بـ %1. تحدد إجابتك ما يمكن للأجهزة الأخرى على الشبكة رؤيته والوصول إليه.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>في انتظار كلمة المرور</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>إذا لم تختر، فستُعامَل كشبكة عامة. يمكنك تغيير ذلك لاحقًا في الإعدادات &gt; الخصوصية والأمان &gt; جدار الحماية.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>ليس الآن</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -863,6 +882,10 @@
         <message>
             <source>Not now</source>
             <translation>ليس الآن</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>تعذّر حفظ اختيارك. حاول مرة أخرى في الإعدادات &gt; الخصوصية والأمان &gt; جدار الحماية.</translation>
         </message>
     </context>
     <context>

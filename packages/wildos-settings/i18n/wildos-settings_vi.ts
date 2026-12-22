@@ -5699,10 +5699,6 @@
             <translation>Tắt khi bạn dùng mạng công cộng</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Tắt cho đến khi bạn chọn Riêng tư cho mạng này</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>bộ định tuyến của bạn</translation>
         </message>
@@ -5839,28 +5835,12 @@
             <translation>Chưa kết nối</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Chọn Riêng tư hoặc Công cộng cho từng mạng khi bạn tham gia.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Mạng công cộng. Mọi thứ bên dưới bị tắt cho đến khi bạn rời đi.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Đây có phải mạng bạn tin cậy không? Chọn Riêng tư để cho phép những gì bạn bật bên dưới, hoặc Công cộng để chặn tất cả.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Mạng bạn tin cậy. Trên mạng công cộng, mọi thứ bên dưới bị tắt cho đến khi bạn rời đi.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Riêng tư</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Công cộng</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5941,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Xem những gì đã bị chặn</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Tắt cho đến khi bạn chọn Nhà hoặc Nơi làm việc cho mạng này</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Chọn Nhà, Nơi làm việc hoặc Công cộng cho mỗi mạng khi bạn tham gia.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Chưa có ai chọn nên mạng này được coi là công cộng.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Chưa có ai chọn. Cho đến lúc đó, chỉ tính năng phát hiện mạng hoạt động.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Mạng nơi làm việc. Các công tắc bên dưới chỉ dành cho mạng nơi làm việc, còn mạng ở nhà có công tắc riêng.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Thiết bị đã liên kết</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Cho phép điện thoại và PC đã liên kết của bạn truy cập PC này trên mạng nơi làm việc.</translation>
         </message>
     </context>
     <context>
@@ -9111,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 đã được đặt là Riêng tư</translation>
+            <translation>%1 đã được đặt là Nhà</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9316,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Chi tiết kỹ thuật</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Thiết bị đã liên kết</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 đã được đặt là Nơi làm việc</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 đã được bật cho mạng nơi làm việc</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 đã được tắt cho mạng nơi làm việc</translation>
         </message>
     </context>
     <context>
@@ -10752,7 +10776,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Chờ đến khi PC này ở trên mạng được đánh dấu Riêng tư</translation>
+            <translation>Chờ đến khi PC này ở trên mạng được đánh dấu Nhà</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10834,7 +10858,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Đang chờ mạng được đánh dấu Riêng tư</translation>
+            <translation>Đang chờ mạng được đánh dấu Nhà</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13313,7 +13337,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>Trên một PC Wild OS khác trong mạng này, mở Cài đặt &gt; Thiết bị đã liên kết và chọn Liên kết thiết bị. PC đó sẽ hiện ở đây. Cả hai PC cần đánh dấu mạng là Riêng tư.</translation>
+            <translation>Trên một PC Wild OS khác trong mạng này, mở Cài đặt &gt; Thiết bị đã liên kết và chọn Liên kết thiết bị. PC đó sẽ hiện ở đây. Cả hai PC cần đánh dấu mạng là Nhà.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13774,7 +13798,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Thiết bị đã liên kết đang ở giai đoạn thử nghiệm. Điện thoại cần Wild OS Mobile, còn PC cần ở trên mạng được đánh dấu Riêng tư.</translation>
+            <translation>Thiết bị đã liên kết đang ở giai đoạn thử nghiệm. Điện thoại cần Wild OS Mobile, còn PC cần ở trên mạng được đánh dấu Nhà.</translation>
         </message>
         <message>
             <source>Link a device</source>

@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>これは自宅、職場、公共のどのネットワークですか?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>ホーム</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>ここにあるデバイスを信頼します。プリンターや画面の検索、ファイルの共有、スマートフォンのリンクができます。</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>職場</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>プリンターや共有フォルダーを見つけて使えます。オンにしない限り、この PC のものは何も共有されません。</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>パブリック</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>カフェ、ホテル、その他の場所。この PC は表示されず、ほかのデバイスも探しません。</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -258,6 +289,17 @@
         <message>
             <source>Selection</source>
             <translation>選択範囲</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>このネットワークはパブリックとして扱われています。</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>変更</translation>
         </message>
     </context>
     <context>

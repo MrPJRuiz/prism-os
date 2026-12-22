@@ -628,6 +628,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Povezani ste z omrežjem %1. Vaš odgovor določa, kaj lahko druge naprave v njem vidijo in dosežejo.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Čakanje na vaše geslo</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Če ne izberete, se obravnava kot javno. To lahko pozneje spremenite v Nastavitve &gt; Zasebnost in varnost &gt; Požarni zid.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Ne zdaj</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -861,6 +880,10 @@
         <message>
             <source>Not now</source>
             <translation>Ne zdaj</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Vaše izbire ni bilo mogoče shraniti. Poskusite znova v Nastavitve &gt; Zasebnost in varnost &gt; Požarni zid.</translation>
         </message>
     </context>
     <context>

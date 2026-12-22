@@ -5702,10 +5702,6 @@
             <translation>Väljas, kui oled avalikus võrgus</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Väljas, kuni valid selle võrgu jaoks Kodu</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>sinu ruuter</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Ühendamata</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Vali iga võrgu jaoks Kodu või Avalik, kui sellega liitud.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Avalik võrk. Kõik allpool on välja lülitatud, kuni lahkud.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Kas see on võrk, mida usaldad? Vali Kodu, et lasta sisse allpool sisse lülitatu, või Avalik, et kõik välja jätta.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Võrk, mida usaldad. Avalikus võrgus on kõik allpool välja lülitatud, kuni lahkud.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privaatne</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Avalik</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Vaata, mis blokeeriti</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Väljas, kuni valid selle võrgu jaoks Kodu või Töö</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Vali iga võrgu jaoks sellega liitumisel Kodu, Töö või Avalik.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Keegi pole veel valinud, seega käsitletakse seda avalikuna.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Keegi pole veel valinud. Seni töötab ainult võrgutuvastus.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Töövõrk. Allolevad lülitid kehtivad ainult töövõrkudele, koduvõrkudel on omad.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Lingitud seadmed</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Luba lingitud telefonidel ja arvutitel töövõrkudes selle arvutini jõuda.</translation>
         </message>
     </context>
     <context>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tehnilised andmed</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Lingitud seadmed</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 määrati Tööks</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 lülitati töövõrkude jaoks sisse</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 lülitati töövõrkude jaoks välja</translation>
         </message>
     </context>
     <context>

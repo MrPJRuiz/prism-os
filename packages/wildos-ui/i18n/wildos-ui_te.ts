@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>ఇది మీ ఇంటి నెట్‌వర్కా, పని నెట్‌వర్కా లేదా పబ్లిక్ నెట్‌వర్కా?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>హోమ్</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>ఇక్కడి పరికరాలను మీరు విశ్వసిస్తారు. ప్రింటర్‌లు, స్క్రీన్‌లను కనుగొనండి, ఫైళ్లను షేర్ చేయండి, మీ ఫోన్‌ను లింక్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>పని</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>ప్రింటర్‌లు, షేర్ చేసిన ఫోల్డర్‌లను కనుగొని ఉపయోగించండి. మీరు ఆన్ చేసే వరకు ఈ PC తన సొంతవి ఏవీ షేర్ చేయదు.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>పబ్లిక్</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>కేఫ్‌లు, హోటళ్లు మరియు ఇతర చోట్లు. ఈ PC దాగి ఉంటుంది, ఇతర పరికరాల కోసం వెతకదు.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>ఎంపిక</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>ఈ నెట్‌వర్క్ పబ్లిక్‌గా పరిగణించబడుతోంది.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>మార్చండి</translation>
         </message>
     </context>
     <context>

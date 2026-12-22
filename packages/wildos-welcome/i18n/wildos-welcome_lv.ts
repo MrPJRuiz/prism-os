@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Turpināt</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Wild OS asks again once you're signed in.</source>
+            <translation>To neizdevās saglabāt. Wild OS jautās vēlreiz, kad būsiet pierakstījies.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

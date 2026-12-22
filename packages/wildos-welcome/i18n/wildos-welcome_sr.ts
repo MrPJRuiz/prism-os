@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Настави</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Wild OS asks again once you're signed in.</source>
+            <translation>То није могло да се сачува. Wild OS ће поново питати када се пријавите.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

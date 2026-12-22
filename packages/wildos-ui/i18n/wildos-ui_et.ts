@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Kas see on sinu kodu-, töö- või avalik võrk?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Kodu</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Usaldad siinseid seadmeid. Leia printereid ja ekraane, jaga faile ja lingi oma telefon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Töö</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Leia ja kasuta printereid ja jagatud kaustu. See arvuti ei jaga midagi enda omast, kui sa seda sisse ei lülita.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Avalik</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kohvikud, hotellid ja kõik muud kohad. See arvuti jääb peidetuks ega otsi teisi seadmeid.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>Valik</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Seda võrku käsitletakse avalikuna.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Muuda</translation>
         </message>
     </context>
     <context>

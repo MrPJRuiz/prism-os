@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Apakah ini jaringan rumah, kantor, atau jaringan publik?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Rumah</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Anda memercayai perangkat di sini. Temukan printer dan layar, bagikan file, dan tautkan ponsel Anda.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Kantor</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Temukan dan gunakan printer dan folder bersama. PC ini tidak membagikan apa pun miliknya kecuali Anda mengaktifkannya.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Publik</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kafe, hotel, dan tempat lainnya. PC ini tetap tersembunyi dan tidak mencari perangkat lain.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -258,6 +289,17 @@
         <message>
             <source>Selection</source>
             <translation>Pilihan</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Jaringan ini diperlakukan sebagai publik.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Ubah</translation>
         </message>
     </context>
     <context>

@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Je bent verbonden met %1. Je antwoord bepaalt wat de andere apparaten erop kunnen zien en bereiken.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Wachten op je wachtwoord</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Als je niets kiest, wordt het als openbaar behandeld. Je kunt dit later wijzigen in Instellingen &gt; Privacy en beveiliging &gt; Firewall.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Niet nu</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -859,6 +878,10 @@
         <message>
             <source>Not now</source>
             <translation>Niet nu</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Je keuze kon niet worden opgeslagen. Probeer het opnieuw in Instellingen &gt; Privacy en beveiliging &gt; Firewall.</translation>
         </message>
     </context>
     <context>

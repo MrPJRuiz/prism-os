@@ -625,6 +625,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>%1 ağına bağlısınız. Yanıtınız, ağdaki diğer cihazların neleri görebileceğini ve nelere ulaşabileceğini belirler.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Parolanız bekleniyor</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Seçmezseniz genel ağ olarak değerlendirilir. Bunu daha sonra Ayarlar &gt; Gizlilik ve güvenlik &gt; Güvenlik duvarı bölümünde değiştirebilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Şimdi değil</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -858,6 +877,10 @@
         <message>
             <source>Not now</source>
             <translation>Şimdi değil</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Seçiminiz kaydedilemedi. Ayarlar &gt; Gizlilik ve güvenlik &gt; Güvenlik duvarı bölümünde yeniden deneyin.</translation>
         </message>
     </context>
     <context>

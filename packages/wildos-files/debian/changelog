@@ -1,3 +1,10 @@
+wildos-files (0.1.79) trixie; urgency=medium
+
+  * Network and Send to a PC nearby say when nothing shows up because the
+    network is treated as public, with a link to change it.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 13:00:00 +0000
+
 wildos-files (0.1.78) trixie; urgency=medium
 
   * Dragging with the right button asks what to do where it is dropped, as

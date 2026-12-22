@@ -27,6 +27,9 @@ Window {
         blurRect: loader.item ? Qt.rect(window.margin, window.margin, loader.item.width, loader.item.implicitHeight) : Qt.rect(0, 0, 0, 0)
         blurRadius: UI.Style.radiusLg
         parentHandle: Prompts.info.handle || ""
+        // Joining a network is no reason to take the keyboard from whatever
+        // the person is typing in.
+        activates: Prompts.showing !== "network"
     }
 
     Loader {
@@ -46,6 +49,7 @@ Window {
             case "compat32": return compat32;
             case "gameready": return gameReady;
             case "stickykeys": return stickyKeys;
+            case "network": return network;
             case "autoplay": return autoPlay;
             default: return null;
             }
@@ -180,6 +184,17 @@ Window {
             iconName: Prompts.info.iconName || ""
             onCancelled: Prompts.dismiss()
             onAccepted: Prompts.useWindowsMode()
+        }
+    }
+
+    Component {
+        id: network
+        NetworkCard {
+            networkName: Prompts.info.name || ""
+            busy: Prompts.info.busy || ""
+            error: Prompts.info.error || ""
+            onChosen: kind => Prompts.chooseNetwork(kind)
+            onClosed: Prompts.dismiss()
         }
     }
 

@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Ito ba ang network mo sa bahay, sa trabaho, o isang public na network?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Home</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Pinagkakatiwalaan mo ang mga device dito. Maghanap ng mga printer at screen, magbahagi ng mga file at i-link ang telepono mo.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Trabaho</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Maghanap at gumamit ng mga printer at nakabahaging folder. Walang ibinabahaging sarili nito ang PC na ito maliban kung i-on mo.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Public</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Mga café, hotel at iba pang lugar. Nananatiling nakatago ang PC na ito at hindi naghahanap ng ibang device.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>Pinili</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Itinuturing na public ang network na ito.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Baguhin</translation>
         </message>
     </context>
     <context>

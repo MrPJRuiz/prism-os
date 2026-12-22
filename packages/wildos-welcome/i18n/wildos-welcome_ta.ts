@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>தொடர்</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Wild OS asks again once you're signed in.</source>
+            <translation>அதைச் சேமிக்க முடியவில்லை. நீங்கள் உள்நுழைந்ததும் Wild OS மீண்டும் கேட்கும்.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

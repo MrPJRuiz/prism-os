@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Свързани сте с %1. Отговорът ви определя какво могат да виждат и достигат другите устройства в нея.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Изчакване на паролата ви</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Ако не изберете, мрежата се третира като обществена. Можете да промените това по-късно в Настройки &gt; Поверителност и защита &gt; Защитна стена.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Не сега</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -859,6 +878,10 @@
         <message>
             <source>Not now</source>
             <translation>Не сега</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Изборът ви не можа да бъде запазен. Опитайте отново в Настройки &gt; Поверителност и защита &gt; Защитна стена.</translation>
         </message>
     </context>
     <context>

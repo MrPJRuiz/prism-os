@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Ez otthoni, munkahelyi vagy nyilvános hálózat?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Otthoni</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Megbízik az itteni eszközökben. Nyomtatókat és képernyőket találhat, fájlokat oszthat meg, és társíthatja a telefonját.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Munkahelyi</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Nyomtatókat és megosztott mappákat találhat és használhat. Ez a számítógép semmit nem oszt meg magából, amíg be nem kapcsolja.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Nyilvános</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kávézók, szállodák és minden más hely. Ez a számítógép rejtve marad, és nem keres más eszközöket.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -258,6 +289,17 @@
         <message>
             <source>Selection</source>
             <translation>Kijelölés</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Ezt a hálózatot nyilvánosként kezeli a rendszer.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Módosítás</translation>
         </message>
     </context>
     <context>

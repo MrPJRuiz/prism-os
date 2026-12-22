@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>हे तुमचे घरचे, कामाचे की सार्वजनिक नेटवर्क आहे?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>होम</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>इथल्या डिव्हाइसेसवर तुमचा विश्वास आहे. प्रिंटर आणि स्क्रीन शोधा, फाइल्स शेअर करा आणि तुमचा फोन लिंक करा.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>काम</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>प्रिंटर आणि शेअर केलेली फोल्डर शोधा आणि वापरा. तुम्ही चालू करेपर्यंत हा PC स्वतःचे काहीही शेअर करत नाही.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>सार्वजनिक</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>कॅफे, हॉटेल आणि इतर कुठेही. हा PC लपलेला राहतो आणि इतर डिव्हाइसेस शोधत नाही.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>निवड</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>हे नेटवर्क सार्वजनिक मानले जात आहे.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>बदला</translation>
         </message>
     </context>
     <context>

@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Doorgaan</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Wild OS asks again once you're signed in.</source>
+            <translation>Dat kon niet worden opgeslagen. Wild OS vraagt het opnieuw zodra je bent aangemeld.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

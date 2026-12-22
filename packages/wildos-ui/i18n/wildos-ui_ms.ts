@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Adakah ini rangkaian rumah, tempat kerja atau rangkaian awam?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Rumah</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Anda mempercayai peranti di sini. Cari pencetak dan skrin, kongsi fail dan pautkan telefon anda.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Kerja</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Cari dan gunakan pencetak dan folder kongsi. PC ini tidak berkongsi apa-apa miliknya melainkan anda menghidupkannya.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Awam</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kafe, hotel dan di mana-mana sahaja. PC ini kekal tersembunyi dan tidak mencari peranti lain.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -258,6 +289,17 @@
         <message>
             <source>Selection</source>
             <translation>Pilihan</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Rangkaian ini dianggap sebagai awam.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Tukar</translation>
         </message>
     </context>
     <context>

@@ -5702,10 +5702,6 @@
             <translation>பொது நெட்வொர்க்கில் இருக்கும்போது முடக்கப்படும்</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>இந்த நெட்வொர்க்குக்கு முகப்பு என்பதைத் தேர்ந்தெடுக்கும் வரை முடக்கப்படும்</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>உங்கள் திசைவி</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>இணைக்கப்படவில்லை</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>ஒவ்வொரு நெட்வொர்க்கிலும் சேரும்போது முகப்பு அல்லது பொது என்பதைத் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>ஒரு பொது நெட்வொர்க். நீங்கள் வெளியேறும் வரை கீழே உள்ள அனைத்தும் முடக்கப்பட்டிருக்கும்.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>இது நீங்கள் நம்பும் நெட்வொர்க்கா? கீழே நீங்கள் இயக்குவதை உள்ளே அனுமதிக்க முகப்பு என்பதையும், அனைத்தையும் வெளியே வைக்க பொது என்பதையும் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>நீங்கள் நம்பும் நெட்வொர்க். பொது நெட்வொர்க்கில் கீழே உள்ள அனைத்தும் நீங்கள் வெளியேறும் வரை முடக்கப்பட்டிருக்கும்.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>தனிப்பட்ட</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>பொது</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>எவை தடுக்கப்பட்டன என்பதைப் பார்</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>இந்த நெட்வொர்க்குக்கு வீடு அல்லது பணி என்பதைத் தேர்ந்தெடுக்கும் வரை முடக்கப்படும்</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>ஒவ்வொரு நெட்வொர்க்கிலும் சேரும்போது வீடு, பணி அல்லது பொது என்பதைத் தேர்ந்தெடுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>இன்னும் யாரும் தேர்ந்தெடுக்கவில்லை, எனவே இது பொதுவானதாகக் கருதப்படுகிறது.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>இன்னும் யாரும் தேர்ந்தெடுக்கவில்லை. அதுவரை நெட்வொர்க் கண்டறிதல் மட்டுமே செயல்படும்.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>பணியிட நெட்வொர்க். கீழே உள்ள சுவிட்சுகள் பணியிட நெட்வொர்க்குகளுக்கு மட்டுமே, வீட்டு நெட்வொர்க்குகளுக்குத் தனியாக உள்ளன.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>இணைக்கப்பட்ட சாதனங்கள்</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>பணியிட நெட்வொர்க்குகளில் உங்கள் இணைக்கப்பட்ட ஃபோன்களும் கணினிகளும் இந்தக் கணினியை அணுக அனுமதிக்கவும்.</translation>
         </message>
     </context>
     <context>
@@ -9119,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 முகப்பு என அமைக்கப்பட்டது</translation>
+            <translation>%1 வீடு என அமைக்கப்பட்டது</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>தொழில்நுட்ப விவரம்</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>இணைக்கப்பட்ட சாதனங்கள்</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 பணி என அமைக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>பணியிட நெட்வொர்க்குகளுக்கு %1 இயக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>பணியிட நெட்வொர்க்குகளுக்கு %1 முடக்கப்பட்டது</translation>
         </message>
     </context>
     <context>
@@ -10760,7 +10784,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>இந்தக் கணினி தனிப்பட்ட எனக் குறிக்கப்பட்ட நெட்வொர்க்கில் இருக்கும் வரை காத்திருக்கும்</translation>
+            <translation>இந்தக் கணினி வீடு எனக் குறிக்கப்பட்ட நெட்வொர்க்கில் இருக்கும் வரை காத்திருக்கும்</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10842,7 +10866,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>தனிப்பட்ட எனக் குறிக்கப்பட்ட நெட்வொர்க்குக்காகக் காத்திருக்கிறது</translation>
+            <translation>வீடு எனக் குறிக்கப்பட்ட நெட்வொர்க்குக்காகக் காத்திருக்கிறது</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13321,7 +13345,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>இந்த நெட்வொர்க்கில் உள்ள வேறொரு Wild OS கணினியில், அமைப்புகள் &gt; இணைக்கப்பட்ட சாதனங்கள் என்பதைத் திறந்து சாதனத்தை இணை என்பதைத் தேர்ந்தெடுக்கவும். அது இங்கே தோன்றும். இரண்டு கணினிகளிலும் நெட்வொர்க் முகப்பு எனக் குறிக்கப்பட்டிருக்க வேண்டும்.</translation>
+            <translation>இந்த நெட்வொர்க்கில் உள்ள வேறொரு Wild OS கணினியில், அமைப்புகள் &gt; இணைக்கப்பட்ட சாதனங்கள் என்பதைத் திறந்து சாதனத்தை இணை என்பதைத் தேர்ந்தெடுக்கவும். அது இங்கே தோன்றும். இரண்டு கணினிகளிலும் நெட்வொர்க் வீடு எனக் குறிக்கப்பட்டிருக்க வேண்டும்.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13782,7 +13806,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>இணைக்கப்பட்ட சாதனங்கள் சோதனை நிலையில் உள்ளது. ஃபோன்களுக்கு Wild OS Mobile தேவை, கணினிகள் முகப்பு எனக் குறிக்கப்பட்ட நெட்வொர்க்கில் இருக்க வேண்டும்.</translation>
+            <translation>இணைக்கப்பட்ட சாதனங்கள் சோதனை நிலையில் உள்ளது. ஃபோன்களுக்கு Wild OS Mobile தேவை, கணினிகள் வீடு எனக் குறிக்கப்பட்ட நெட்வொர்க்கில் இருக்க வேண்டும்.</translation>
         </message>
         <message>
             <source>Link a device</source>

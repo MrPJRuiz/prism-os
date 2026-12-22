@@ -61,6 +61,12 @@ PageScroll {
         }
     }
 
+    UI.PublicNetworkNote {
+        Layout.fillWidth: true
+        launches: false
+        onChangeAsked: Navigator.open("firewall")
+    }
+
     WifiDriverCard {}
 
     UI.Card {

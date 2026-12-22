@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Devam</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Wild OS asks again once you're signed in.</source>
+            <translation>Bu kaydedilemedi. Oturum açtığınızda Wild OS yeniden soracak.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

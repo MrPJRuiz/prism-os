@@ -5705,10 +5705,6 @@
             <translation>Вимкнено, поки ви в загальнодоступній мережі</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Вимкнено, доки ви не виберете «Домашній» для цієї мережі</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ваш маршрутизатор</translation>
         </message>
@@ -5845,28 +5841,12 @@
             <translation>Не підключено</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Вибирайте «Домашній» або «Загальнодоступна» для кожної мережі, коли до неї приєднуєтеся.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Загальнодоступна мережа. Усе нижче вимкнено, доки ви її не залишите.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Це мережа, якій ви довіряєте? Виберіть «Домашній», щоб пропустити те, що ви вмикаєте нижче, або «Загальнодоступна», щоб не пропускати нічого.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Мережа, якій ви довіряєте. У загальнодоступній мережі все нижче вимкнено, доки ви її не залишите.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Домашній</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Загальнодоступна</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5947,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Переглянути, що було заблоковано</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Вимкнено, доки ви не виберете «Домашня» або «Робоча» для цієї мережі</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Вибирайте «Домашня», «Робоча» або «Загальнодоступна» для кожної мережі під час підключення до неї.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Ніхто ще не вибрав, тому вона вважається загальнодоступною.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Ніхто ще не вибрав. До того часу працює лише виявлення мережі.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Робоча мережа. Перемикачі нижче діють лише для робочих мереж, а домашні мають свої.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Пов'язані пристрої</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Дозволити пов'язаним телефонам і ПК підключатися до цього в робочих мережах.</translation>
         </message>
     </context>
     <context>
@@ -9332,6 +9340,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Технічні відомості</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Пов'язані пристрої</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 задано як робочу</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 увімкнено для робочих мереж</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 вимкнено для робочих мереж</translation>
         </message>
     </context>
     <context>

@@ -5702,10 +5702,6 @@
             <translation>Av medan du är i ett offentligt nätverk</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Av tills du väljer Hem för det här nätverket</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>din router</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Inte ansluten</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Välj Hem eller Offentligt för varje nätverk när du ansluter till det.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Ett offentligt nätverk. Allt nedan är avstängt tills du lämnar det.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Är det här ett nätverk du litar på? Välj Hem för att släppa in det du aktiverar nedan, eller Offentligt för att hålla allt ute.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Ett nätverk som du litar på. I ett offentligt nätverk är allt nedan avstängt tills du lämnar det.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Hem</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Offentligt</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Se vad som blockerades</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Av tills du väljer Hem eller Arbete för det här nätverket</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Välj Hem, Arbete eller Offentligt för varje nätverk när du ansluter till det.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Ingen har valt ännu, så det behandlas som offentligt.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Ingen har valt ännu. Fram till dess fungerar bara nätverksidentifiering.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Ett arbetsnätverk. Reglagen nedan gäller bara arbetsnätverk, och hemnätverk har sina egna.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Länkade enheter</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Låt dina länkade telefoner och datorer nå den här på arbetsnätverk.</translation>
         </message>
     </context>
     <context>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tekniska detaljer</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Länkade enheter</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 ställdes in som Arbete</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 aktiverades för arbetsnätverk</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 inaktiverades för arbetsnätverk</translation>
         </message>
     </context>
     <context>

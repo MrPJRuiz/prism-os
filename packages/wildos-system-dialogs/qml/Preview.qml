@@ -10,7 +10,8 @@ import WildOS.SystemDialogs.Backend
 // picture itself. Boards: permission (and permission-unverified,
 // permission-admins, permission-wrong), security, prompts, restart-countdown
 // (at a picked time and automatic, side by side), and Windows mode's
-// winmode-shutdown (9.9) and winmode-devices (9.10), and installs.
+// winmode-shutdown (9.9) and winmode-devices (9.10), network (asked, and
+// with the password on its way), and installs.
 Window {
     id: window
 
@@ -80,6 +81,22 @@ Window {
             countdown: true
             automatic: true
             seconds: 1
+        }
+    }
+
+    Row {
+        x: 120
+        y: 190
+        spacing: 120
+        visible: window.board === "network"
+
+        NetworkCard {
+            networkName: "Harbour Café Wi-Fi"
+        }
+
+        NetworkCard {
+            networkName: "Wired connection 1"
+            busy: "home"
         }
     }
 

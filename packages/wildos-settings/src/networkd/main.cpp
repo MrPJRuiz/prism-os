@@ -47,7 +47,8 @@
 // networks this computer is on, so its rules are loaded again whenever a
 // network comes or goes, an address changes or an allowed time runs out.
 // What it turns away is collected by BlockedLog, and Settings asks here
-// which programs wait for connections (only root can name them all).
+// which programs wait for connections (only root can name them all). The
+// question a new network brings up answers here for Public (KeepPublic).
 //
 // Settings > System > History: as the lid closes, settings-history notes
 // what decides whether anything happens next (KDE's lid setting, other
@@ -62,6 +63,8 @@
 
 #include <QCoreApplication>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
+#include <QDBusContext>
 #include <QDBusMessage>
 #include <QDBusServiceWatcher>
 #include <QDBusVariant>
@@ -84,6 +87,7 @@
 #include <QTimer>
 #include <QVariantMap>
 
+#include <algorithm>
 #include <iterator>
 #include <utility>
 
@@ -217,7 +221,7 @@ bool isVpn(const QString &type)
 
 const QString historyTool = QStringLiteral("/usr/libexec/wildos/settings-history");
 
-class NetworkService : public QObject
+class NetworkService : public QObject, protected QDBusContext
 {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "org.wildos.Network")
@@ -302,6 +306,29 @@ public Q_SLOTS:
         m_blocked.clear();
         // Cleared means cleared: History's copies go too.
         QProcess::startDetached(historyTool, {QStringLiteral("forget"), QStringLiteral("firewall")});
+    }
+
+    // "Is this your home, work or a public network?", answered Public, or
+    // closed without an answer, which counts as public until someone
+    // chooses. Home and Work let things in and go through the password in
+    // Settings' own helper; this only shuts them out, and only on a network
+    // this computer is on that nobody has chosen for (the helper checks),
+    // so it asks for none.
+    Q_SCRIPTABLE void KeepPublic(const QString &uuid, bool chosen)
+    {
+        const bool here = std::any_of(m_active.cbegin(), m_active.cend(), [&](const Active &a) { return a.uuid == uuid; });
+        if (!here) {
+            sendErrorReply(QDBusError::InvalidArgs, QStringLiteral("not a network this computer is on"));
+            return;
+        }
+        // For Settings > System > History, which names who chose.
+        const uint uid = calledFromDBus() ? connection().interface()->serviceUid(message().service()).value() : 0;
+        bool ok = false;
+        run(QStringLiteral("/usr/bin/env"), {QStringLiteral("PKEXEC_UID=%1").arg(uid), firewallHelper, QStringLiteral("keep-public"), uuid,
+                                             chosen ? QStringLiteral("chosen") : QStringLiteral("closed")}, &ok);
+        if (!ok) {
+            sendErrorReply(QDBusError::Failed, QStringLiteral("nothing was changed"));
+        }
     }
 
     // Programs waiting for connections from other computers, as JSON:

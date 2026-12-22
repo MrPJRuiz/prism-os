@@ -5702,10 +5702,6 @@
             <translation>Naka-off habang nasa pampublikong network ka</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Naka-off hanggang piliin mo ang Home para sa network na ito</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ang iyong router</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Hindi nakakonekta</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Piliin ang Home o Public para sa bawat network kapag sumali ka rito.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Pampublikong network. Naka-off ang lahat sa ibaba hanggang umalis ka.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Network ba ito na pinagkakatiwalaan mo? Piliin ang Home para papasukin ang ino-on mo sa ibaba, o Public para harangan ang lahat.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Network na pinagkakatiwalaan mo. Sa pampublikong network, naka-off ang lahat sa ibaba hanggang umalis ka.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Pribado</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Public</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Tingnan ang na-block</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Naka-off hanggang piliin mo ang Home o Trabaho para sa network na ito</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Piliin ang Home, Trabaho o Public para sa bawat network kapag sumali ka rito.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Wala pang pumipili, kaya itinuturing itong public.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Wala pang pumipili. Network discovery lang ang gumagana hanggang doon.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Isang network sa trabaho. Para lang sa mga network sa trabaho ang mga switch sa ibaba, at may sarili ang mga nasa bahay.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Mga naka-link na device</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Hayaang maabot ng mga naka-link mong telepono at PC ang isang ito sa mga network sa trabaho.</translation>
         </message>
     </context>
     <context>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Teknikal na detalye</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Mga naka-link na device</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>Itinakda sa Trabaho ang %1</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Na-on ang %1 para sa mga network sa trabaho</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Na-off ang %1 para sa mga network sa trabaho</translation>
         </message>
     </context>
     <context>

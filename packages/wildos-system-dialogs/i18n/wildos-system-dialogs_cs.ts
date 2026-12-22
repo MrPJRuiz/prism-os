@@ -627,6 +627,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Jste připojeni k síti %1. Vaše odpověď určí, co v ní ostatní zařízení uvidí a k čemu se dostanou.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Čeká se na vaše heslo</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Pokud nevyberete, bude se s ní zacházet jako s veřejnou. Později to můžete změnit v Nastavení &gt; Ochrana osobních údajů a zabezpečení &gt; Brána firewall.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Teď ne</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -860,6 +879,10 @@
         <message>
             <source>Not now</source>
             <translation>Teď ne</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Vaši volbu se nepodařilo uložit. Zkuste to znovu v Nastavení &gt; Ochrana osobních údajů a zabezpečení &gt; Brána firewall.</translation>
         </message>
     </context>
     <context>

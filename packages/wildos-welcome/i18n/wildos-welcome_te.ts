@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>కొనసాగించు</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Wild OS asks again once you're signed in.</source>
+            <translation>దాన్ని సేవ్ చేయడం సాధ్యపడలేదు. మీరు సైన్ ఇన్ చేశాక Wild OS మళ్లీ అడుగుతుంది.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

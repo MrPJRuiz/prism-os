@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>És la xarxa de casa, de la feina o una xarxa pública?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Casa</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Confies en els dispositius d'aquí. Troba impressores i pantalles, comparteix fitxers i vincula el telèfon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Feina</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Troba i fes servir impressores i carpetes compartides. Aquest PC no comparteix res de seu si no ho actives.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Pública</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Cafeteries, hotels i qualsevol altre lloc. Aquest PC queda amagat i no busca altres dispositius.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>Selecció</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Aquesta xarxa es tracta com a pública.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Canvia</translation>
         </message>
     </context>
     <context>

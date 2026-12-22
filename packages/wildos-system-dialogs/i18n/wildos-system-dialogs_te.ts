@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>మీరు %1కి కనెక్ట్ అయ్యారు. దానిలోని ఇతర పరికరాలు ఏమి చూడగలవో, దేనిని చేరుకోగలవో మీ సమాధానం నిర్ణయిస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>మీ పాస్‌వర్డ్ కోసం వేచి ఉంది</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>మీరు ఎంచుకోకపోతే, ఇది పబ్లిక్‌గా పరిగణించబడుతుంది. దీన్ని తర్వాత సెట్టింగ్‌లు &gt; గోప్యత మరియు భద్రత &gt; ఫైర్‌వాల్లో మార్చవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>ఇప్పుడు వద్దు</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -859,6 +878,10 @@
         <message>
             <source>Not now</source>
             <translation>ఇప్పుడు వద్దు</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>మీ ఎంపికను సేవ్ చేయడం సాధ్యపడలేదు. సెట్టింగ్‌లు &gt; గోప్యత మరియు భద్రత &gt; ఫైర్‌వాల్లో మళ్లీ ప్రయత్నించండి.</translation>
         </message>
     </context>
     <context>

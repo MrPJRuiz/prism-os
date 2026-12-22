@@ -2768,7 +2768,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Wild OS, and this network marked Home on both.</source>
-            <translation>Mencari PC berdekatan. Kedua-duanya memerlukan Wild OS, dan rangkaian ini ditandakan Peribadi pada kedua-duanya.</translation>
+            <translation>Mencari PC berdekatan. Kedua-duanya memerlukan Wild OS, dan rangkaian ini ditandakan Rumah pada kedua-duanya.</translation>
         </message>
         <message>
             <source>Send</source>

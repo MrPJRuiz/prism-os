@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>È la rete di casa, del lavoro o una rete pubblica?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Casa</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Ti fidi dei dispositivi presenti. Trova stampanti e schermi, condividi file e collega il telefono.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Lavoro</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Trova e usa stampanti e cartelle condivise. Questo PC non condivide nulla di suo se non lo attivi.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Pubblica</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Bar, hotel e qualsiasi altro luogo. Questo PC resta nascosto e non cerca altri dispositivi.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>Selezione</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Questa rete viene considerata pubblica.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Cambia</translation>
         </message>
     </context>
     <context>

@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>这是家庭网络、工作网络还是公用网络？</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>家庭</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>你信任这里的设备。可以查找打印机和屏幕、共享文件并关联手机。</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>工作</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>查找并使用打印机和共享文件夹。除非你打开相应选项，否则这台电脑不会共享自己的任何内容。</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>公用</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>咖啡馆、酒店和其他任何地方。这台电脑保持隐藏，也不会查找其他设备。</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -258,6 +289,17 @@
         <message>
             <source>Selection</source>
             <translation>所选内容</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>此网络被视为公用网络。</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>更改</translation>
         </message>
     </context>
     <context>

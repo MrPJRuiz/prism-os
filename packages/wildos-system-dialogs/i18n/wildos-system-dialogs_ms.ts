@@ -625,6 +625,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Anda disambungkan ke %1. Jawapan anda menentukan apa yang boleh dilihat dan dicapai oleh peranti lain padanya.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Menunggu kata laluan anda</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Jika anda tidak memilih, ia dianggap sebagai awam. Anda boleh menukarnya kemudian dalam Tetapan &gt; Privasi dan keselamatan &gt; Tembok api.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Bukan sekarang</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -858,6 +877,10 @@
         <message>
             <source>Not now</source>
             <translation>Bukan sekarang</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Pilihan anda tidak dapat disimpan. Cuba lagi dalam Tetapan &gt; Privasi dan keselamatan &gt; Tembok api.</translation>
         </message>
     </context>
     <context>

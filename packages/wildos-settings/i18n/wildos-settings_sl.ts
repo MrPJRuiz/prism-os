@@ -5708,10 +5708,6 @@
             <translation>Izklopljeno, dokler ste v javnem omrežju</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Izklopljeno, dokler za to omrežje ne izberete Domače</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>vaš usmerjevalnik</translation>
         </message>
@@ -5848,28 +5844,12 @@
             <translation>Ni povezave</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Ob vsaki pridružitvi omrežju izberite Domače ali Javno.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Javno omrežje. Vse spodaj je izklopljeno, dokler ga ne zapustite.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Je to omrežje, ki mu zaupate? Izberite Domače, da spustite noter, kar vklopite spodaj, ali Javno, da vse ostane zunaj.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Omrežje, ki mu zaupate. V javnem omrežju je vse spodaj izklopljeno, dokler ga ne zapustite.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Zasebno</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Javno</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5950,6 +5930,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Poglejte, kaj je bilo blokirano</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Izklopljeno, dokler za to omrežje ne izberete Domače ali Službeno</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Za vsako omrežje ob povezavi izberite Domače, Službeno ali Javno.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Nihče še ni izbral, zato se obravnava kot javno.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Nihče še ni izbral. Do takrat deluje samo odkrivanje omrežja.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Službeno omrežje. Stikala spodaj veljajo samo za službena omrežja, domača imajo svoja.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Povezane naprave</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Dovolite povezanim telefonom in računalnikom dostop do tega v službenih omrežjih.</translation>
         </message>
     </context>
     <context>
@@ -9340,6 +9348,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tehnične podrobnosti</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Povezane naprave</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 je bilo nastavljeno na Službeno</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Vklopljeno za službena omrežja: %1</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Izklopljeno za službena omrežja: %1</translation>
         </message>
     </context>
     <context>

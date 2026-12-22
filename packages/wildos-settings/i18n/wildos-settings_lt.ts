@@ -5705,10 +5705,6 @@
             <translation>Išjungta, kol esate viešajame tinkle</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Išjungta, kol šiam tinklui pasirinksite Privatų</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>jūsų maršrutizatorius</translation>
         </message>
@@ -5845,28 +5841,12 @@
             <translation>Neprisijungta</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Prisijungdami prie kiekvieno tinklo pasirinkite Privatų arba Viešąjį.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Viešasis tinklas. Viskas žemiau išjungta, kol išeisite.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Ar šis tinklas patikimas? Pasirinkite Privatų, kad įleistumėte tai, ką įjungsite žemiau, arba Viešąjį, kad viską laikytumėte lauke.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Patikimas tinklas. Viešajame tinkle viskas žemiau išjungta, kol išeisite.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privatusis</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Viešasis</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5947,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Žiūrėti, kas buvo užblokuota</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Išjungta, kol šiam tinklui pasirinksite Namų arba Darbo</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Prisijungę prie kiekvieno tinklo pasirinkite Namų, Darbo arba Viešasis.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Dar niekas nepasirinko, todėl jis laikomas viešuoju.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Dar niekas nepasirinko. Iki tol veikia tik tinklo aptikimas.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Darbo tinklas. Toliau esantys jungikliai skirti tik darbo tinklams, o namų tinklai turi savo.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Susieti įrenginiai</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Leiskite susietiems telefonams ir kompiuteriams pasiekti šį darbo tinkluose.</translation>
         </message>
     </context>
     <context>
@@ -9127,7 +9135,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>„%1“ nustatytas kaip privatus</translation>
+            <translation>„%1“ nustatytas kaip namų</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9332,6 +9340,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Techninė informacija</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Susieti įrenginiai</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>„%1“ nustatytas kaip darbo</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>„%1“ buvo įjungta darbo tinklams</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>„%1“ buvo išjungta darbo tinklams</translation>
         </message>
     </context>
     <context>
@@ -10768,7 +10792,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Laukiama, kol šis kompiuteris bus tinkle, pažymėtame kaip Privatusis</translation>
+            <translation>Laukiama, kol šis kompiuteris bus tinkle, pažymėtame kaip Namų</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10850,7 +10874,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Laukiama tinklo, pažymėto kaip Privatusis</translation>
+            <translation>Laukiama tinklo, pažymėto kaip Namų</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13329,7 +13353,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>Kitame šio tinklo Wild OS kompiuteryje atidarykite Parametrai &gt; Susieti įrenginiai ir pasirinkite Susieti įrenginį. Jis atsiras čia. Abiejuose kompiuteriuose tinklas turi būti pažymėtas kaip Privatusis.</translation>
+            <translation>Kitame šio tinklo Wild OS kompiuteryje atidarykite Parametrai &gt; Susieti įrenginiai ir pasirinkite Susieti įrenginį. Jis atsiras čia. Abiejuose kompiuteriuose tinklas turi būti pažymėtas kaip Namų.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13790,7 +13814,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Susieti įrenginiai yra eksperimentinė funkcija. Telefonams reikia Wild OS Mobile, o kompiuteriai turi būti tinkle, pažymėtame kaip Privatusis.</translation>
+            <translation>Susieti įrenginiai yra eksperimentinė funkcija. Telefonams reikia Wild OS Mobile, o kompiuteriai turi būti tinkle, pažymėtame kaip Namų.</translation>
         </message>
         <message>
             <source>Link a device</source>

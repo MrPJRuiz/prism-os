@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>আপনি %1-এ সংযুক্ত। সেখানকার অন্য ডিভাইসগুলো কী দেখতে ও ব্যবহার করতে পারবে তা আপনার উত্তর ঠিক করে।</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>আপনার পাসওয়ার্ডের অপেক্ষায়</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>আপনি বেছে না নিলে এটিকে সর্বজনীন হিসেবে ধরা হয়। পরে সেটিংস &gt; গোপনীয়তা ও নিরাপত্তা &gt; ফায়ারওয়াল-এ এটি পরিবর্তন করতে পারবেন।</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>এখন নয়</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -859,6 +878,10 @@
         <message>
             <source>Not now</source>
             <translation>এখন নয়</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>আপনার পছন্দ সংরক্ষণ করা যায়নি। সেটিংস &gt; গোপনীয়তা ও নিরাপত্তা &gt; ফায়ারওয়াল-এ আবার চেষ্টা করুন।</translation>
         </message>
     </context>
     <context>

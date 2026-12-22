@@ -5702,10 +5702,6 @@
             <translation>Av mens du er på et offentlig nettverk</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Av til du velger Privat for dette nettverket</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ruteren din</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Ikke tilkoblet</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Velg Privat eller Offentlig for hvert nettverk når du kobler til det.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Et offentlig nettverk. Alt nedenfor er slått av til du forlater det.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Er dette et nettverk du stoler på? Velg Privat for å slippe inn det du slår på nedenfor, eller Offentlig for å holde alt ute.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Et nettverk du stoler på. På et offentlig nettverk er alt nedenfor slått av til du forlater det.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privat</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Offentlig</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Se hva som ble blokkert</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Av til du velger Hjem eller Jobb for dette nettverket</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Velg Hjem, Jobb eller Offentlig for hvert nettverk når du kobler til det.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Ingen har valgt ennå, så det behandles som offentlig.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Ingen har valgt ennå. Bare nettverksoppdagelse virker til du gjør det.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Et jobbnettverk. Bryterne nedenfor gjelder bare for jobbnettverk, og hjemmenettverk har sine egne.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Koblede enheter</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>La de koblede telefonene og PC-ene dine nå denne på jobbnettverk.</translation>
         </message>
     </context>
     <context>
@@ -9119,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 ble satt til Privat</translation>
+            <translation>%1 ble satt til Hjem</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tekniske detaljer</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Koblede enheter</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 ble satt til Jobb</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 ble slått på for jobbnettverk</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 ble slått av for jobbnettverk</translation>
         </message>
     </context>
     <context>

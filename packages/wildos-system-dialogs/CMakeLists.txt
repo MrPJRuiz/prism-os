@@ -36,6 +36,7 @@ qt_add_qml_module(wildos-dialogs
         src/verifier.cpp src/verifier.h
         src/security.cpp src/security.h
         src/prompts.cpp src/prompts.h
+        src/networkquestion.cpp src/networkquestion.h
         src/updaterestart.cpp src/updaterestart.h
         src/session.cpp src/session.h
         src/devices.cpp src/devices.h
@@ -52,7 +53,8 @@ target_link_libraries(wildos-dialogs PRIVATE
     PkgConfig::UDEV
 )
 
-# The update restart's browser handling against a /proc made by the test.
+# The update restart's browser handling against a /proc made by the test,
+# and when the network question is asked, against made-up networks.
 # cmake -DWILDOS_DIALOGS_TESTS=ON, then ctest.
 option(WILDOS_DIALOGS_TESTS "Build the unit tests" OFF)
 if(WILDOS_DIALOGS_TESTS)
@@ -62,6 +64,10 @@ if(WILDOS_DIALOGS_TESTS)
     target_include_directories(updaterestart-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(updaterestart-test PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME updaterestart COMMAND updaterestart-test)
+    qt_add_executable(networkquestion-test tests/networkquestion_test.cpp src/networkquestion.cpp src/networkquestion.h)
+    target_include_directories(networkquestion-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(networkquestion-test PRIVATE Qt6::Core Qt6::DBus Qt6::Test)
+    add_test(NAME networkquestion COMMAND networkquestion-test)
 endif()
 
 # Runs inside whatever started a 32-bit program, sandboxes included, so it

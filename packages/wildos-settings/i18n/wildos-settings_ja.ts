@@ -5699,10 +5699,6 @@
             <translation>パブリック ネットワークに接続している間はオフです</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>このネットワークに [プライベート] を選ぶまでオフです</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ルーター</translation>
         </message>
@@ -5839,28 +5835,12 @@
             <translation>未接続</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>ネットワークに参加するときに、それぞれ [プライベート] か [パブリック] を選んでください。</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>パブリック ネットワークです。ネットワークから離れるまで、下の項目はすべてオフになります。</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>信頼できるネットワークですか? 下でオンにした項目を許可するには [プライベート]、すべて遮断するには [パブリック] を選んでください。</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>信頼できるネットワークです。パブリック ネットワークでは、ネットワークから離れるまで下の項目はすべてオフになります。</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>プライベート</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>パブリック</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5941,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>ブロックされたものを表示</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>このネットワークに [ホーム] か [職場] を選ぶまでオフです</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>ネットワークに接続するときに、それぞれ [ホーム]、[職場]、[パブリック] から選びます。</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>まだ選ばれていないため、パブリックとして扱われています。</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>まだ選ばれていません。選ぶまではネットワーク探索だけが動作します。</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>職場のネットワークです。下のスイッチは職場のネットワーク専用で、ホームには別の設定があります。</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>リンクされたデバイス</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>職場のネットワークで、リンクされたスマートフォンや PC からこの PC への接続を許可します。</translation>
         </message>
     </context>
     <context>
@@ -9111,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 がプライベートに設定されました</translation>
+            <translation>%1 がホームに設定されました</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9316,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>技術的な詳細</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>リンクされたデバイス</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 が職場に設定されました</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>職場のネットワークで %1 がオンになりました</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>職場のネットワークで %1 がオフになりました</translation>
         </message>
     </context>
     <context>

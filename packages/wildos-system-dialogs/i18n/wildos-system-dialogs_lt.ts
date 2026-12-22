@@ -627,6 +627,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Esate prisijungę prie „%1“. Jūsų atsakymas lemia, ką kiti jo įrenginiai gali matyti ir pasiekti.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Laukiama jūsų slaptažodžio</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Jei nepasirinksite, jis bus laikomas viešuoju. Vėliau tai galite pakeisti čia: Nustatymai &gt; Privatumas ir sauga &gt; Užkarda.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Ne dabar</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -860,6 +879,10 @@
         <message>
             <source>Not now</source>
             <translation>Ne dabar</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Jūsų pasirinkimo nepavyko įrašyti. Bandykite dar kartą čia: Nustatymai &gt; Privatumas ir sauga &gt; Užkarda.</translation>
         </message>
     </context>
     <context>

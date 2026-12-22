@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Это домашняя, рабочая или общедоступная сеть?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Домашняя</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Вы доверяете устройствам в ней. Находите принтеры и экраны, делитесь файлами и свяжите телефон.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Рабочая</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Находите и используйте принтеры и общие папки. Этот компьютер не открывает ничего своего, пока вы это не включите.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Общедоступная</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Кафе, гостиницы и любые другие места. Этот компьютер остаётся скрытым и не ищет другие устройства.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -262,6 +293,17 @@
         <message>
             <source>Selection</source>
             <translation>Выделенный фрагмент</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Эта сеть считается общедоступной.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Изменить</translation>
         </message>
     </context>
     <context>

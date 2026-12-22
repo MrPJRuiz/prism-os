@@ -5702,10 +5702,6 @@
             <translation>तुम्ही सार्वजनिक नेटवर्कवर असताना बंद</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>तुम्ही या नेटवर्कसाठी खाजगी निवडेपर्यंत बंद</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>तुमचा राउटर</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>कनेक्ट केलेले नाही</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>प्रत्येक नेटवर्कला जोडताना खाजगी किंवा सार्वजनिक निवडा.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>सार्वजनिक नेटवर्क. तुम्ही निघेपर्यंत खालील सर्व काही बंद आहे.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>हे तुम्हाला विश्वासू वाटणारे नेटवर्क आहे का? खाली तुम्ही चालू करता त्याला आत येऊ देण्यासाठी खाजगी निवडा, किंवा सर्व बाहेर ठेवण्यासाठी सार्वजनिक.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>तुमचा विश्वास असलेले नेटवर्क. सार्वजनिक नेटवर्कवर, तुम्ही निघेपर्यंत खालील सर्व काही बंद असते.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>खाजगी</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>सार्वजनिक</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>काय ब्लॉक केले ते पहा</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>तुम्ही या नेटवर्कसाठी होम किंवा काम निवडेपर्यंत बंद</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>प्रत्येक नेटवर्कशी जोडताना होम, काम किंवा सार्वजनिक निवडा.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>अजून कोणीही निवडलेले नाही, म्हणून ते सार्वजनिक मानले जाते.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>अजून कोणीही निवडलेले नाही. तोपर्यंत फक्त नेटवर्क शोध चालतो.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>कामाचे नेटवर्क. खालील स्विच फक्त कामाच्या नेटवर्कसाठी आहेत, घरच्या नेटवर्कचे स्वतःचे वेगळे आहेत.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>लिंक केलेली डिव्हाइसेस</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>तुमच्या लिंक केलेल्या फोन आणि PC ना कामाच्या नेटवर्कवर या PC पर्यंत पोहोचू द्या.</translation>
         </message>
     </context>
     <context>
@@ -9119,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 खाजगी वर सेट केले</translation>
+            <translation>%1 होम वर सेट केले</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>तांत्रिक तपशील</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>लिंक केलेली डिव्हाइसेस</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 काम वर सेट केले</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>कामाच्या नेटवर्कसाठी %1 चालू केले गेले</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>कामाच्या नेटवर्कसाठी %1 बंद केले गेले</translation>
         </message>
     </context>
     <context>

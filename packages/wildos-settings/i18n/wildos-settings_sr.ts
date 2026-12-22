@@ -5705,10 +5705,6 @@
             <translation>Искључено док сте на јавној мрежи</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Искључено док за ову мрежу не изаберете Приватна</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ваш рутер</translation>
         </message>
@@ -5845,28 +5841,12 @@
             <translation>Није повезано</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Изаберите Приватна или Јавна за сваку мрежу када јој се придружите.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Јавна мрежа. Све доле је искључено док не одете.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Да ли је ово мрежа којој верујете? Изаберите Приватна да пустите оно што доле укључите, или Јавна да све држите изван.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Мрежа којој верујете. На јавној мрежи је све доле искључено док не одете.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Приватна</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Јавна</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5947,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Погледајте шта је блокирано</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Искључено док за ову мрежу не изаберете Кућна или Пословна</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Изаберите Кућна, Пословна или Јавна за сваку мрежу када се повежете са њом.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Још нико није изабрао, па се сматра јавном.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Још нико није изабрао. До тада ради само откривање мреже.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Пословна мрежа. Прекидачи испод важе само за пословне мреже, а кућне имају своје.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Повезани уређаји</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Дозволите повезаним телефонима и рачунарима да приступе овом на пословним мрежама.</translation>
         </message>
     </context>
     <context>
@@ -9127,7 +9135,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 је постављена као Приватна</translation>
+            <translation>%1 је постављена као Кућна</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9332,6 +9340,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Технички детаљи</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Повезани уређаји</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 је постављена као Пословна</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Укључено за пословне мреже: %1</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Искључено за пословне мреже: %1</translation>
         </message>
     </context>
     <context>

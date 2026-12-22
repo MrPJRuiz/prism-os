@@ -625,6 +625,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>%1 に接続しています。選んだ内容によって、ネットワーク上のほかのデバイスから何が見え、何に接続できるかが決まります。</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>パスワードを待っています</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>選ばない場合はパブリックとして扱われます。後から 設定 &gt; プライバシーとセキュリティ &gt; ファイアウォール で変更できます。</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>後で</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -858,6 +877,10 @@
         <message>
             <source>Not now</source>
             <translation>後で</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>選択を保存できませんでした。設定 &gt; プライバシーとセキュリティ &gt; ファイアウォール でもう一度お試しください。</translation>
         </message>
     </context>
     <context>

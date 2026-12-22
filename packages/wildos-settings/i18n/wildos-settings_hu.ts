@@ -5699,10 +5699,6 @@
             <translation>Ki van kapcsolva, amíg nyilvános hálózaton van</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Ki van kapcsolva, amíg nem a Magán lehetőséget választja ehhez a hálózathoz</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>az útválasztó</translation>
         </message>
@@ -5839,28 +5835,12 @@
             <translation>Nincs csatlakoztatva</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Minden hálózatnál válassza a Magán vagy a Nyilvános lehetőséget, amikor csatlakozik hozzá.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Nyilvános hálózat. Minden alább kikapcsolva marad, amíg el nem hagyja.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Megbízik ebben a hálózatban? Válassza a Magán lehetőséget az alább bekapcsoltak beengedéséhez, vagy a Nyilvános lehetőséget mindennek a kizárásához.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Megbízható hálózat. Nyilvános hálózaton minden alább kikapcsolva marad, amíg el nem hagyja.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Magán</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Nyilvános</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5941,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>A blokkolt elemek megtekintése</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Ki van kapcsolva, amíg nem az Otthoni vagy a Munkahelyi lehetőséget választja ehhez a hálózathoz</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Válassza az Otthoni, a Munkahelyi vagy a Nyilvános lehetőséget minden hálózathoz, amikor csatlakozik hozzá.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Még senki sem választott, ezért nyilvánosként kezeli a rendszer.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Még senki sem választott. Addig csak a hálózatfelderítés működik.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Munkahelyi hálózat. Az alábbi kapcsolók csak a munkahelyi hálózatokra vonatkoznak, az otthoniaknak sajátjuk van.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Társított eszközök</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Engedélyezi, hogy a társított telefonok és számítógépek munkahelyi hálózaton elérjék ezt a gépet.</translation>
         </message>
     </context>
     <context>
@@ -9111,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>A(z) %1 beállítása: Magán</translation>
+            <translation>A(z) %1 beállítása: Otthoni</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9316,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Műszaki részletek</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Társított eszközök</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>A(z) %1 beállítása: Munkahelyi</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>A(z) %1 be lett kapcsolva a munkahelyi hálózatokhoz</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>A(z) %1 ki lett kapcsolva a munkahelyi hálózatokhoz</translation>
         </message>
     </context>
     <context>

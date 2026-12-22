@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>இது உங்கள் வீட்டு, பணியிட அல்லது பொது நெட்வொர்க்கா?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>வீடு</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>இங்குள்ள சாதனங்களை நம்புகிறீர்கள். அச்சுப்பொறிகளையும் திரைகளையும் கண்டறியுங்கள், கோப்புகளைப் பகிருங்கள், உங்கள் ஃபோனை இணையுங்கள்.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>பணி</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>அச்சுப்பொறிகளையும் பகிரப்பட்ட கோப்புறைகளையும் கண்டறிந்து பயன்படுத்துங்கள். நீங்கள் இயக்கும் வரை இந்தக் கணினி தன்னுடைய எதையும் பகிராது.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>பொது</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>கஃபேக்கள், ஹோட்டல்கள் மற்றும் பிற இடங்கள். இந்தக் கணினி மறைந்திருக்கும், பிற சாதனங்களைத் தேடாது.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>தேர்வு</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>இந்த நெட்வொர்க் பொதுவானதாகக் கருதப்படுகிறது.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>மாற்று</translation>
         </message>
     </context>
     <context>

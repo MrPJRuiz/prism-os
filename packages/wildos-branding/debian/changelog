@@ -1,3 +1,10 @@
+wildos-branding (0.1.272) trixie; urgency=medium
+
+  * The Wi-Fi flyout says when the network is treated as public, with a
+    link to change it.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 13:00:00 +0000
+
 wildos-branding (0.1.271) trixie; urgency=medium
 
   * The network icon, its flyout and the Wi-Fi list say when the network

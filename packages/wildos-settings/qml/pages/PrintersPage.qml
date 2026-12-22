@@ -227,6 +227,12 @@ PageScroll {
             }
         }
 
+        UI.PublicNetworkNote {
+            Layout.fillWidth: true
+            launches: false
+            onChangeAsked: Navigator.open("firewall")
+        }
+
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 10

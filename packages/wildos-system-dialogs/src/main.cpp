@@ -2,6 +2,7 @@
 #include "devices.h"
 #include "installs.h"
 #include "networknotice.h"
+#include "networkquestion.h"
 #include "prompts.h"
 #include "security.h"
 #include "session.h"
@@ -9,6 +10,7 @@
 
 #include <QCommandLineParser>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QIcon>
@@ -18,6 +20,7 @@
 #include <QPointer>
 #include <QTimer>
 #include <QQuickStyle>
+#include <QStandardPaths>
 #include <QTextStream>
 #include <QUrl>
 
@@ -325,6 +328,34 @@ int main(int argc, char *argv[])
                 qWarning("wildos-dialogs: no word on networks without an address: %s", qPrintable(component.errorString()));
             }
         });
+        if (!NetworkQuestion::liveSession()) {
+            const NetworkQuestion::Hooks hooks{
+                [prompts](qint64 waited) {
+                    // Keep awake in quick settings looks the same as a film
+                    // that never ends, so half an hour is the most either
+                    // puts it off. The card sits below full screen windows
+                    // and never takes the keyboard, so it can't interrupt
+                    // one even then.
+                    constexpr qint64 longEnough = 30 * 60 * 1000;
+                    const auto *names = QDBusConnection::sessionBus().interface();
+                    return prompts->showing().isEmpty() && !names->isServiceRegistered(QStringLiteral("org.wildos.Welcome")).value()
+                        && !NetworkQuestion::signInPage() && !prompts->away()
+                        && (waited > longEnough || !prompts->watching());
+                },
+                [prompts](const QString &uuid, const QString &name) { prompts->askNetwork(uuid, name); },
+                [prompts] { prompts->cancelNetwork(); },
+            };
+            auto *question = new NetworkQuestion(
+                QStringLiteral("/run/wildos/firewall-state.json"),
+                QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-networks-asked-") + SessionInfo::id(), hooks, &app);
+            QObject::connect(prompts, &Prompts::networkSettled, question, &NetworkQuestion::settled);
+            QObject::connect(prompts, &Prompts::showingChanged, question, [prompts, question] {
+                if (prompts->showing() != QLatin1String("network")) {
+                    question->dropped();
+                }
+            });
+            question->start();
+        }
         return app.exec();
     }
 

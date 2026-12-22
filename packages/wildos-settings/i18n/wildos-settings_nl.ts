@@ -5702,10 +5702,6 @@
             <translation>Uit zolang je op een openbaar netwerk zit</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Uit totdat je Thuis kiest voor dit netwerk</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>je router</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Niet verbonden</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Kies Thuis of Openbaar voor elk netwerk wanneer je ermee verbinding maakt.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Een openbaar netwerk. Alles hieronder is uitgeschakeld totdat je het netwerk verlaat.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Vertrouw je dit netwerk? Kies Thuis om toe te laten wat je hieronder inschakelt, of Openbaar om alles buiten te houden.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Een netwerk dat je vertrouwt. Op een openbaar netwerk is alles hieronder uitgeschakeld totdat je het netwerk verlaat.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Thuis</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Openbaar</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Bekijk wat is geblokkeerd</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Uit totdat je Thuis of Werk kiest voor dit netwerk</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Kies Thuis, Werk of Openbaar voor elk netwerk wanneer je er verbinding mee maakt.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Er is nog niets gekozen, dus het wordt als openbaar behandeld.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Er is nog niets gekozen. Tot die tijd werkt alleen Netwerk zoeken.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Een werknetwerk. De schakelaars hieronder gelden alleen voor werknetwerken, thuis heeft zijn eigen.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Gekoppelde apparaten</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Laat je gekoppelde telefoons en pc's deze pc bereiken op werknetwerken.</translation>
         </message>
     </context>
     <context>
@@ -9324,6 +9332,22 @@
                 <numerusform>%n fout</numerusform>
                 <numerusform>%n fouten</numerusform>
             </translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Gekoppelde apparaten</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 is ingesteld op Werk</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 is ingeschakeld voor werknetwerken</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 is uitgeschakeld voor werknetwerken</translation>
         </message>
     </context>
     <context>

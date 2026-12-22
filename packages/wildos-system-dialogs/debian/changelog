@@ -1,3 +1,11 @@
+wildos-system-dialogs (0.1.53) trixie; urgency=medium
+
+  * The first time you join a network, Wild OS asks whether it is your
+    home, work or a public network. Closing the question keeps the network
+    public, and it asks again next time you sign in.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 13:00:00 +0000
+
 wildos-system-dialogs (0.1.52) trixie; urgency=medium
 
   * A notification says when Wi-Fi or a cable is connected but the network

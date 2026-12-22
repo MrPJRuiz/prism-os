@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Είστε συνδεδεμένοι στο %1. Η απάντησή σας καθορίζει τι μπορούν να βλέπουν και πού μπορούν να φτάνουν οι άλλες συσκευές του.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Αναμονή για τον κωδικό πρόσβασής σας</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Αν δεν επιλέξετε, αντιμετωπίζεται ως δημόσιο. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις &gt; Απόρρητο και ασφάλεια &gt; Τείχος προστασίας.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Όχι τώρα</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -859,6 +878,10 @@
         <message>
             <source>Not now</source>
             <translation>Όχι τώρα</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Δεν ήταν δυνατή η αποθήκευση της επιλογής σας. Δοκιμάστε ξανά στις Ρυθμίσεις &gt; Απόρρητο και ασφάλεια &gt; Τείχος προστασίας.</translation>
         </message>
     </context>
     <context>

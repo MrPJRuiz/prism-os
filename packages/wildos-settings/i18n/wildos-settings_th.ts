@@ -5699,10 +5699,6 @@
             <translation>ปิดขณะที่คุณอยู่บนเครือข่ายสาธารณะ</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>ปิดจนกว่าคุณจะเลือกส่วนตัวสำหรับเครือข่ายนี้</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>เราเตอร์ของคุณ</translation>
         </message>
@@ -5839,28 +5835,12 @@
             <translation>ไม่ได้เชื่อมต่อ</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>เลือกส่วนตัวหรือสาธารณะสำหรับแต่ละเครือข่ายเมื่อคุณเข้าร่วม</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>เครือข่ายสาธารณะ ทุกอย่างด้านล่างปิดอยู่จนกว่าคุณจะออกจากเครือข่าย</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>นี่เป็นเครือข่ายที่คุณไว้ใจหรือไม่ เลือกส่วนตัวเพื่อให้สิ่งที่คุณเปิดด้านล่างเข้ามาได้ หรือสาธารณะเพื่อกันไว้ทั้งหมด</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>เครือข่ายที่คุณไว้ใจ บนเครือข่ายสาธารณะ ทุกอย่างด้านล่างปิดอยู่จนกว่าคุณจะออกจากเครือข่าย</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>ส่วนตัว</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>สาธารณะ</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5941,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>ดูสิ่งที่ถูกบล็อก</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>ปิดจนกว่าคุณจะเลือกบ้านหรือที่ทำงานสำหรับเครือข่ายนี้</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>เลือกบ้าน ที่ทำงาน หรือสาธารณะสำหรับแต่ละเครือข่ายเมื่อคุณเข้าร่วม</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>ยังไม่มีใครเลือก จึงถือเป็นเครือข่ายสาธารณะ</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>ยังไม่มีใครเลือก ระหว่างนี้จะใช้ได้เฉพาะการค้นพบเครือข่าย</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>เครือข่ายที่ทำงาน สวิตช์ด้านล่างใช้กับเครือข่ายที่ทำงานเท่านั้น ส่วนเครือข่ายที่บ้านมีสวิตช์ของตัวเอง</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>อุปกรณ์ที่เชื่อมโยง</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>อนุญาตให้โทรศัพท์และพีซีที่เชื่อมโยงของคุณเข้าถึงเครื่องนี้บนเครือข่ายที่ทำงาน</translation>
         </message>
     </context>
     <context>
@@ -9111,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>ตั้ง %1 เป็นส่วนตัวแล้ว</translation>
+            <translation>ตั้ง %1 เป็นบ้านแล้ว</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9316,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>รายละเอียดทางเทคนิค</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>อุปกรณ์ที่เชื่อมโยง</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>ตั้ง %1 เป็นที่ทำงานแล้ว</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>เปิด %1 สำหรับเครือข่ายที่ทำงานแล้ว</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>ปิด %1 สำหรับเครือข่ายที่ทำงานแล้ว</translation>
         </message>
     </context>
     <context>
@@ -10752,7 +10776,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>รอจนกว่าพีซีเครื่องนี้จะอยู่ในเครือข่ายที่ตั้งเป็นส่วนตัว</translation>
+            <translation>รอจนกว่าพีซีเครื่องนี้จะอยู่ในเครือข่ายที่ตั้งเป็นบ้าน</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10834,7 +10858,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>กำลังรอเครือข่ายที่ตั้งเป็นส่วนตัว</translation>
+            <translation>กำลังรอเครือข่ายที่ตั้งเป็นบ้าน</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13313,7 +13337,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>บนพีซี Wild OS อีกเครื่องในเครือข่ายนี้ เปิดการตั้งค่า &gt; อุปกรณ์ที่เชื่อมโยง แล้วเลือกเชื่อมโยงอุปกรณ์ พีซีนั้นจะแสดงที่นี่ พีซีทั้งสองเครื่องต้องตั้งเครือข่ายเป็นส่วนตัว</translation>
+            <translation>บนพีซี Wild OS อีกเครื่องในเครือข่ายนี้ เปิดการตั้งค่า &gt; อุปกรณ์ที่เชื่อมโยง แล้วเลือกเชื่อมโยงอุปกรณ์ พีซีนั้นจะแสดงที่นี่ พีซีทั้งสองเครื่องต้องตั้งเครือข่ายเป็นบ้าน</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13774,7 +13798,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>อุปกรณ์ที่เชื่อมโยงยังอยู่ในขั้นทดลอง โทรศัพท์ต้องใช้ Wild OS Mobile และพีซีต้องอยู่ในเครือข่ายที่ตั้งเป็นส่วนตัว</translation>
+            <translation>อุปกรณ์ที่เชื่อมโยงยังอยู่ในขั้นทดลอง โทรศัพท์ต้องใช้ Wild OS Mobile และพีซีต้องอยู่ในเครือข่ายที่ตั้งเป็นบ้าน</translation>
         </message>
         <message>
             <source>Link a device</source>

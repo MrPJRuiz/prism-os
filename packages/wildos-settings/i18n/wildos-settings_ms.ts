@@ -5699,10 +5699,6 @@
             <translation>Mati semasa anda berada pada rangkaian awam</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Mati sehingga anda memilih Peribadi untuk rangkaian ini</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>penghala anda</translation>
         </message>
@@ -5839,28 +5835,12 @@
             <translation>Tidak disambungkan</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Pilih Peribadi atau Awam untuk setiap rangkaian apabila anda menyertainya.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Rangkaian awam. Segala-galanya di bawah dimatikan sehingga anda pergi.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Adakah ini rangkaian yang anda percayai? Pilih Peribadi untuk membenarkan apa yang anda hidupkan di bawah, atau Awam untuk menghalang semuanya.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Rangkaian yang anda percayai. Pada rangkaian awam, segala-galanya di bawah dimatikan sehingga anda pergi.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Peribadi</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Awam</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5941,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Lihat apa yang disekat</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Mati sehingga anda memilih Rumah atau Kerja untuk rangkaian ini</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Pilih Rumah, Kerja atau Awam untuk setiap rangkaian apabila anda menyertainya.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Belum ada sesiapa yang memilih, jadi ia dianggap sebagai awam.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Belum ada sesiapa yang memilih. Hanya penemuan rangkaian berfungsi sehingga anda memilih.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Rangkaian kerja. Suis di bawah hanya untuk rangkaian kerja, dan rangkaian rumah mempunyai suisnya sendiri.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Peranti dipautkan</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Benarkan telefon dan PC anda yang dipautkan mencapai PC ini pada rangkaian kerja.</translation>
         </message>
     </context>
     <context>
@@ -9111,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 ditetapkan kepada Peribadi</translation>
+            <translation>%1 ditetapkan kepada Rumah</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9316,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Butiran teknikal</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Peranti dipautkan</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 ditetapkan kepada Kerja</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 dihidupkan untuk rangkaian kerja</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 dimatikan untuk rangkaian kerja</translation>
         </message>
     </context>
     <context>
@@ -10752,7 +10776,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Menunggu sehingga PC ini berada pada rangkaian bertanda Peribadi</translation>
+            <translation>Menunggu sehingga PC ini berada pada rangkaian bertanda Rumah</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10834,7 +10858,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Menunggu rangkaian bertanda Peribadi</translation>
+            <translation>Menunggu rangkaian bertanda Rumah</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13313,7 +13337,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>Pada PC Wild OS lain di rangkaian ini, buka Tetapan &gt; Peranti dipautkan dan pilih Pautkan peranti. Ia akan dipaparkan di sini. Kedua-dua PC memerlukan rangkaian bertanda Peribadi.</translation>
+            <translation>Pada PC Wild OS lain di rangkaian ini, buka Tetapan &gt; Peranti dipautkan dan pilih Pautkan peranti. Ia akan dipaparkan di sini. Kedua-dua PC memerlukan rangkaian bertanda Rumah.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13774,7 +13798,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Peranti dipautkan masih dalam percubaan. Telefon memerlukan Wild OS Mobile, dan PC perlu berada pada rangkaian bertanda Peribadi.</translation>
+            <translation>Peranti dipautkan masih dalam percubaan. Telefon memerlukan Wild OS Mobile, dan PC perlu berada pada rangkaian bertanda Rumah.</translation>
         </message>
         <message>
             <source>Link a device</source>

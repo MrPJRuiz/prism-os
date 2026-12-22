@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Είναι οικιακό, εταιρικό ή δημόσιο δίκτυο;</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Οικιακό</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Εμπιστεύεστε τις συσκευές εδώ. Βρείτε εκτυπωτές και οθόνες, μοιραστείτε αρχεία και συνδέστε το τηλέφωνό σας.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Εργασίας</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Βρείτε και χρησιμοποιήστε εκτυπωτές και κοινόχρηστους φακέλους. Αυτός ο υπολογιστής δεν μοιράζεται τίποτα δικό του αν δεν το ενεργοποιήσετε.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Δημόσιο</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Καφετέριες, ξενοδοχεία και οπουδήποτε αλλού. Αυτός ο υπολογιστής μένει κρυφός και δεν αναζητά άλλες συσκευές.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>Επιλογή</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Αυτό το δίκτυο αντιμετωπίζεται ως δημόσιο.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Αλλαγή</translation>
         </message>
     </context>
     <context>

@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Este rețeaua de acasă, de la serviciu sau una publică?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Acasă</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Aveți încredere în dispozitivele de aici. Găsiți imprimante și ecrane, partajați fișiere și legați telefonul.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Serviciu</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Găsiți și folosiți imprimante și foldere partajate. Acest PC nu partajează nimic propriu decât dacă activați acest lucru.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Publică</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Cafenele, hoteluri și oriunde altundeva. Acest PC rămâne ascuns și nu caută alte dispozitive.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -262,6 +293,17 @@
         <message>
             <source>Selection</source>
             <translation>Selecția</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Această rețea este tratată ca publică.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Modificați</translation>
         </message>
     </context>
     <context>

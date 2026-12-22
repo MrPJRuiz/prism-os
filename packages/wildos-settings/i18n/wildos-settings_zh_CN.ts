@@ -5699,10 +5699,6 @@
             <translation>在你使用公用网络时关闭</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>在你为此网络选择“专用”之前保持关闭</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>你的路由器</translation>
         </message>
@@ -5839,28 +5835,12 @@
             <translation>未连接</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>加入每个网络时，请为其选择“专用”或“公用”。</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>公用网络。在你离开之前，下面的所有内容都已关闭。</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>这是你信任的网络吗？选择“专用”可允许你在下方打开的内容，选择“公用”可全部拒之门外。</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>你信任的网络。在公用网络上，在你离开之前，下面的所有内容都已关闭。</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>专用</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>公用</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5941,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>查看被阻止的内容</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>在你为此网络选择“家庭”或“工作”之前保持关闭</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>加入每个网络时，请选择“家庭”、“工作”或“公用”。</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>还没有人选择，因此它被视为公用网络。</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>还没有人选择。在你选择之前，只有网络发现可用。</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>工作网络。下面的开关仅适用于工作网络，家庭网络有自己的开关。</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>已关联的设备</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>允许已关联的手机和电脑在工作网络上访问这台电脑。</translation>
         </message>
     </context>
     <context>
@@ -9111,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 已设为“专用”</translation>
+            <translation>%1 已设为“家庭”</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9316,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>技术详细信息</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>已关联的设备</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 已设为“工作”</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 已为工作网络打开</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 已为工作网络关闭</translation>
         </message>
     </context>
     <context>

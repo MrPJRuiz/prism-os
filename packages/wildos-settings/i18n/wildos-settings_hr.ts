@@ -5705,10 +5705,6 @@
             <translation>Isključeno dok ste na javnoj mreži</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Isključeno dok za ovu mrežu ne odaberete Privatna</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>vaš usmjerivač</translation>
         </message>
@@ -5845,28 +5841,12 @@
             <translation>Nije povezano</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Odaberite Privatna ili Javna za svaku mrežu kad joj se pridružite.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Javna mreža. Sve dolje isključeno je dok ne odete.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Je li ovo mreža u koju imate povjerenja? Odaberite Privatna da propustite ono što dolje uključite ili Javna da sve zadržite vani.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Mreža u koju imate povjerenja. Na javnoj mreži sve dolje isključeno je dok ne odete.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privatna</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Javna</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5947,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Pogledaj što je blokirano</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Isključeno dok za ovu mrežu ne odaberete Kućna ili Poslovna</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Odaberite Kućna, Poslovna ili Javna za svaku mrežu kad joj se pridružite.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Još nitko nije odabrao, pa se smatra javnom.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Još nitko nije odabrao. Do tada radi samo otkrivanje mreže.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Poslovna mreža. Prekidači u nastavku vrijede samo za poslovne mreže, a kućne imaju svoje.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Povezani uređaji</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Dopustite povezanim telefonima i računalima da dođu do ovoga na poslovnim mrežama.</translation>
         </message>
     </context>
     <context>
@@ -9127,7 +9135,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 je postavljena na Privatna</translation>
+            <translation>%1 je postavljena na Kućna</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9332,6 +9340,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tehničke pojedinosti</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Povezani uređaji</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 je postavljena na Poslovna</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Uključeno za poslovne mreže: %1</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Isključeno za poslovne mreže: %1</translation>
         </message>
     </context>
     <context>
@@ -10768,7 +10792,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Čeka dok ovo računalo ne bude na mreži označenoj kao Privatna</translation>
+            <translation>Čeka dok ovo računalo ne bude na mreži označenoj kao Kućna</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10850,7 +10874,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Čeka se mreža označena kao Privatna</translation>
+            <translation>Čeka se mreža označena kao Kućna</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13329,7 +13353,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>Na drugom Wild OS računalu na ovoj mreži otvorite Postavke &gt; Povezani uređaji i odaberite Poveži uređaj. Pojavit će se ovdje. Oba računala trebaju mrežu označenu kao Privatna.</translation>
+            <translation>Na drugom Wild OS računalu na ovoj mreži otvorite Postavke &gt; Povezani uređaji i odaberite Poveži uređaj. Pojavit će se ovdje. Oba računala trebaju mrežu označenu kao Kućna.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13790,7 +13814,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Povezani uređaji su eksperimentalni. Telefoni trebaju Wild OS Mobile, a računala moraju biti na mreži označenoj kao Privatna.</translation>
+            <translation>Povezani uređaji su eksperimentalni. Telefoni trebaju Wild OS Mobile, a računala moraju biti na mreži označenoj kao Kućna.</translation>
         </message>
         <message>
             <source>Link a device</source>

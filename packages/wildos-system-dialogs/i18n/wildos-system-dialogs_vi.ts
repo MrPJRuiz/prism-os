@@ -625,6 +625,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Bạn đang kết nối với %1. Câu trả lời của bạn quyết định những gì các thiết bị khác trên mạng có thể thấy và truy cập.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Đang chờ mật khẩu của bạn</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Nếu bạn không chọn, mạng sẽ được coi là công cộng. Bạn có thể thay đổi sau trong Cài đặt &gt; Quyền riêng tư và bảo mật &gt; Tường lửa.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Không phải bây giờ</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -858,6 +877,10 @@
         <message>
             <source>Not now</source>
             <translation>Không phải bây giờ</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Không thể lưu lựa chọn của bạn. Hãy thử lại trong Cài đặt &gt; Quyền riêng tư và bảo mật &gt; Tường lửa.</translation>
         </message>
     </context>
     <context>

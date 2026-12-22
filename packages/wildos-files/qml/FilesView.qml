@@ -1687,10 +1687,34 @@ Item {
             onBackToNow: root.stopRewind()
         }
 
+        // Network, on a network the firewall treats as public: why no other
+        // PC or NAS shows up here.
+        Loader {
+            id: publicNote
+            readonly property bool needed: !!item && item.needed
+            width: parent.width
+            height: needed ? item.implicitHeight : 0
+            visible: needed
+            active: !!root.folder && /^(remote|network|smb):\/*$/.test(root.folder.url.toString())
+            sourceComponent: Item {
+                readonly property bool needed: noteText.needed
+                implicitHeight: noteText.implicitHeight + 16
+
+                UI.PublicNetworkNote {
+                    id: noteText
+                    anchors.left: parent.left
+                    anchors.leftMargin: (sidebar.visible ? sidebar.width : 0) + 22
+                    anchors.right: parent.right
+                    anchors.rightMargin: 22
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+            }
+        }
+
         Item {
             width: parent.width
             height: parent.height - titleBar.height - nav.height - Metrics.commandHeight - (status.visible ? status.height : 0)
-                    - (root.rewinding ? rewindBar.height + rewindDock.height : 0)
+                    - (root.rewinding ? rewindBar.height + rewindDock.height : 0) - publicNote.height
 
             Sidebar {
                 id: sidebar

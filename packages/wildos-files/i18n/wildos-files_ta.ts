@@ -2774,7 +2774,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Wild OS, and this network marked Home on both.</source>
-            <translation>அருகிலுள்ள கணினிகளைத் தேடுகிறது. அவற்றுக்கு Wild OS தேவை, மேலும் இரண்டிலும் இந்த நெட்வொர்க் தனிப்பட்ட எனக் குறிக்கப்பட்டிருக்க வேண்டும்.</translation>
+            <translation>அருகிலுள்ள கணினிகளைத் தேடுகிறது. அவற்றுக்கு Wild OS தேவை, மேலும் இரண்டிலும் இந்த நெட்வொர்க் வீடு எனக் குறிக்கப்பட்டிருக்க வேண்டும்.</translation>
         </message>
         <message>
             <source>Send</source>

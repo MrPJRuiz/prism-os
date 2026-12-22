@@ -625,6 +625,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>%1에 연결되었습니다. 선택에 따라 네트워크의 다른 장치가 보고 접근할 수 있는 항목이 정해집니다.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>암호를 기다리는 중</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>선택하지 않으면 공용으로 취급됩니다. 나중에 설정 &gt; 개인 정보 및 보안 &gt; 방화벽에서 변경할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>나중에</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -858,6 +877,10 @@
         <message>
             <source>Not now</source>
             <translation>나중에</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>선택 내용을 저장할 수 없습니다. 설정 &gt; 개인 정보 및 보안 &gt; 방화벽에서 다시 시도하세요.</translation>
         </message>
     </context>
     <context>

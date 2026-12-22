@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Jätka</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Wild OS asks again once you're signed in.</source>
+            <translation>Seda ei saanud salvestada. Wild OS küsib uuesti, kui oled sisse loginud.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

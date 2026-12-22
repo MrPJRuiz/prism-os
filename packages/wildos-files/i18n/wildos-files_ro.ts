@@ -2780,7 +2780,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Wild OS, and this network marked Home on both.</source>
-            <translation>Se caută PC-uri în apropiere. Au nevoie de Wild OS, iar această rețea trebuie marcată ca Privată pe ambele.</translation>
+            <translation>Se caută PC-uri în apropiere. Au nevoie de Wild OS, iar această rețea trebuie marcată ca Acasă pe ambele.</translation>
         </message>
         <message>
             <source>Send</source>

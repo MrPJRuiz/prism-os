@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Да ли је ово кућна, пословна или јавна мрежа?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Кућна</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Верујете уређајима на њој. Пронађите штампаче и екране, делите датотеке и повежите телефон.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Пословна</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Пронађите и користите штампаче и дељене фасцикле. Овај рачунар не дели ништа своје док то не укључите.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Јавна</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Кафићи, хотели и сва друга места. Овај рачунар остаје скривен и не тражи друге уређаје.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -262,6 +293,17 @@
         <message>
             <source>Selection</source>
             <translation>Избор</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Ова мрежа се сматра јавном.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Промени</translation>
         </message>
     </context>
     <context>

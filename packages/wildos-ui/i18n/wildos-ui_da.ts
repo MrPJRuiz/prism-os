@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Er det dit hjemmenetværk, dit arbejdsnetværk eller et offentligt netværk?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Hjemme</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Du har tillid til enhederne her. Find printere og skærme, del filer og tilknyt din telefon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Arbejde</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Find og brug printere og delte mapper. Denne pc deler intet af sit eget, medmindre du slår det til.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Offentligt</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Caféer, hoteller og alle andre steder. Denne pc forbliver skjult og leder ikke efter andre enheder.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>Markering</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Dette netværk behandles som offentligt.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Skift</translation>
         </message>
     </context>
     <context>

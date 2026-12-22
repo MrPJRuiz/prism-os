@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Nakakonekta ka sa %1. Ang sagot mo ang magpapasya kung ano ang makikita at maaabot ng ibang device dito.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Hinihintay ang password mo</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Kung hindi ka pipili, ituturing itong public. Mababago mo ito mamaya sa Mga Setting &gt; Privacy at seguridad &gt; Firewall.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Hindi ngayon</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -859,6 +878,10 @@
         <message>
             <source>Not now</source>
             <translation>Hindi ngayon</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Hindi na-save ang pinili mo. Subukan ulit sa Mga Setting &gt; Privacy at seguridad &gt; Firewall.</translation>
         </message>
     </context>
     <context>

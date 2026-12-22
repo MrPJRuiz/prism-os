@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Ist das Ihr Netzwerk zu Hause, bei der Arbeit oder ein öffentliches Netzwerk?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Zuhause</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Sie vertrauen den Geräten hier. Finden Sie Drucker und Bildschirme, geben Sie Dateien frei und verknüpfen Sie Ihr Telefon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Arbeit</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Drucker und freigegebene Ordner finden und verwenden. Dieser PC gibt nichts Eigenes frei, solange Sie es nicht einschalten.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Öffentlich</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Cafés, Hotels und überall sonst. Dieser PC bleibt verborgen und sucht nicht nach anderen Geräten.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -260,6 +291,17 @@
         <message>
             <source>Selection</source>
             <translation>Auswahl</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Dieses Netzwerk wird als öffentlich behandelt.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Ändern</translation>
         </message>
     </context>
     <context>

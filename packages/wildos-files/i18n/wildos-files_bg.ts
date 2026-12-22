@@ -2774,7 +2774,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Wild OS, and this network marked Home on both.</source>
-            <translation>Търсене на компютри наблизо. На тях трябва да има Wild OS и тази мрежа да е отбелязана като Частна и на двата.</translation>
+            <translation>Търсене на компютри наблизо. На тях трябва да има Wild OS и тази мрежа да е отбелязана като Домашна и на двата.</translation>
         </message>
         <message>
             <source>Send</source>

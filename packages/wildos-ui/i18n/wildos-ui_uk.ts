@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Це домашня, робоча чи загальнодоступна мережа?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Домашня</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Ви довіряєте пристроям у ній. Знаходьте принтери та екрани, діліться файлами й пов'яжіть телефон.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Робоча</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Знаходьте та використовуйте принтери й спільні папки. Цей ПК не ділиться нічим своїм, доки ви це не ввімкнете.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Загальнодоступна</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Кафе, готелі та будь-які інші місця. Цей ПК залишається прихованим і не шукає інші пристрої.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -262,6 +293,17 @@
         <message>
             <source>Selection</source>
             <translation>Виділений фрагмент</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Ця мережа вважається загальнодоступною.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Змінити</translation>
         </message>
     </context>
     <context>

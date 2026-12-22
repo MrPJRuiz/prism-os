@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Je to domáca, pracovná alebo verejná sieť?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Domov</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Zariadeniam v nej dôverujete. Nájdete tlačiarne a obrazovky, môžete zdieľať súbory a prepojiť telefón.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Práca</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Nájdete a použijete tlačiarne a zdieľané priečinky. Tento počítač nezdieľa nič svoje, kým to nezapnete.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Verejná</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kaviarne, hotely a všetky ostatné miesta. Tento počítač zostane skrytý a nehľadá iné zariadenia.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -262,6 +293,17 @@
         <message>
             <source>Selection</source>
             <translation>Výber</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Táto sieť sa považuje za verejnú.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Zmeniť</translation>
         </message>
     </context>
     <context>

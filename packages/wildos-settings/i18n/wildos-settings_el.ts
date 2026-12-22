@@ -5702,10 +5702,6 @@
             <translation>Ανενεργό όσο βρίσκεστε σε δημόσιο δίκτυο</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Ανενεργό μέχρι να επιλέξετε Ιδιωτικό για αυτό το δίκτυο</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ο δρομολογητής σας</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>Χωρίς σύνδεση</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Επιλέξτε Ιδιωτικό ή Δημόσιο για κάθε δίκτυο όταν συνδέεστε σε αυτό.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Δημόσιο δίκτυο. Όλα τα παρακάτω είναι απενεργοποιημένα μέχρι να φύγετε.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Είναι αυτό δίκτυο που εμπιστεύεστε; Επιλέξτε Ιδιωτικό για να επιτρέψετε ό,τι ενεργοποιείτε παρακάτω ή Δημόσιο για να τα κρατήσετε όλα έξω.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Ένα δίκτυο που εμπιστεύεστε. Σε δημόσιο δίκτυο, όλα τα παρακάτω είναι απενεργοποιημένα μέχρι να φύγετε.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Ιδιωτικό</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Δημόσιο</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Δείτε τι αποκλείστηκε</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Ανενεργό μέχρι να επιλέξετε Οικιακό ή Εργασίας για αυτό το δίκτυο</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Επιλέξτε Οικιακό, Εργασίας ή Δημόσιο για κάθε δίκτυο όταν συνδέεστε σε αυτό.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Δεν έχει επιλέξει κανείς ακόμη, οπότε αντιμετωπίζεται ως δημόσιο.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Δεν έχει επιλέξει κανείς ακόμη. Μέχρι τότε λειτουργεί μόνο η ανακάλυψη δικτύου.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Ένα δίκτυο εργασίας. Οι παρακάτω διακόπτες ισχύουν μόνο για δίκτυα εργασίας και τα οικιακά έχουν τους δικούς τους.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Συνδεδεμένες συσκευές</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Επιτρέψτε στα συνδεδεμένα τηλέφωνα και τους υπολογιστές σας να φτάνουν σε αυτόν σε δίκτυα εργασίας.</translation>
         </message>
     </context>
     <context>
@@ -9119,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>Το %1 ορίστηκε ως Ιδιωτικό</translation>
+            <translation>Το %1 ορίστηκε ως Οικιακό</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Τεχνικές λεπτομέρειες</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Συνδεδεμένες συσκευές</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>Το %1 ορίστηκε ως Εργασίας</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Το %1 ενεργοποιήθηκε για δίκτυα εργασίας</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Το %1 απενεργοποιήθηκε για δίκτυα εργασίας</translation>
         </message>
     </context>
     <context>

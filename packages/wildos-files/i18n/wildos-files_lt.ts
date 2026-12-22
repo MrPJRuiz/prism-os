@@ -2780,7 +2780,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Wild OS, and this network marked Home on both.</source>
-            <translation>Ieškoma netoliese esančių kompiuterių. Juose turi būti Wild OS, o šis tinklas abiejuose pažymėtas kaip Privatusis.</translation>
+            <translation>Ieškoma netoliese esančių kompiuterių. Juose turi būti Wild OS, o šis tinklas abiejuose pažymėtas kaip Namų.</translation>
         </message>
         <message>
             <source>Send</source>

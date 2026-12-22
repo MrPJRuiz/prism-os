@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Vai tas ir jūsu mājas, darba vai publisks tīkls?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Mājas</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Jūs uzticaties šejienes ierīcēm. Atrodiet printerus un ekrānus, kopīgojiet failus un saistiet tālruni.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Darbs</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Atrodiet un lietojiet printerus un koplietotas mapes. Šis dators nekopīgo neko savu, kamēr to neieslēdzat.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Publisks</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kafejnīcas, viesnīcas un visas citas vietas. Šis dators paliek paslēpts un nemeklē citas ierīces.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -262,6 +293,17 @@
         <message>
             <source>Selection</source>
             <translation>Atlase</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Šis tīkls tiek uzskatīts par publisku.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Mainīt</translation>
         </message>
     </context>
     <context>

@@ -5705,10 +5705,6 @@
             <translation>Vypnuté, kým ste vo verejnej sieti</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Vypnuté, kým pre túto sieť nevyberiete „Domov“</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>váš router</translation>
         </message>
@@ -5845,28 +5841,12 @@
             <translation>Nepripojené</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Pri pripojení ku každej sieti vyberte „Domov“ alebo „Verejná“.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Verejná sieť. Všetko nižšie je vypnuté, kým ju neopustíte.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Je to sieť, ktorej dôverujete? Vyberte „Domov“, aby sa pustilo to, čo nižšie zapnete, alebo „Verejná“, aby sa všetko zadržalo.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Sieť, ktorej dôverujete. Vo verejnej sieti je všetko nižšie vypnuté, kým ju neopustíte.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Domov</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Verejná</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5947,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Zobraziť, čo bolo zablokované</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Vypnuté, kým pre túto sieť nevyberiete „Domov“ alebo „Práca“</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Pri pripojení ku každej sieti vyberte „Domov“, „Práca“ alebo „Verejná“.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Zatiaľ nikto nevybral, preto sa považuje za verejnú.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Zatiaľ nikto nevybral. Dovtedy funguje iba zisťovanie siete.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Pracovná sieť. Prepínače nižšie platia iba pre pracovné siete, domáce majú vlastné.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Prepojené zariadenia</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Umožní prepojeným telefónom a počítačom spojiť sa s týmto v pracovných sieťach.</translation>
         </message>
     </context>
     <context>
@@ -9332,6 +9340,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Technické podrobnosti</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Prepojené zariadenia</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>Sieť %1 bola nastavená ako „Práca“</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Zapnuté pre pracovné siete: %1</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Vypnuté pre pracovné siete: %1</translation>
         </message>
     </context>
     <context>

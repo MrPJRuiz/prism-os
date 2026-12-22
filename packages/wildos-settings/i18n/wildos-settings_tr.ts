@@ -5699,10 +5699,6 @@
             <translation>Genel bir ağdayken kapalı</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Bu ağ için Özel'i seçene kadar kapalı</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>yönlendiriciniz</translation>
         </message>
@@ -5839,28 +5835,12 @@
             <translation>Bağlı değil</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Bir ağa katıldığınızda her biri için Özel veya Genel'i seçin.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Genel bir ağ. Ayrılana kadar aşağıdakilerin hepsi kapalıdır.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Bu güvendiğiniz bir ağ mı? Aşağıda açtıklarınıza izin vermek için Özel'i, hepsini dışarıda tutmak için Genel'i seçin.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Güvendiğiniz bir ağ. Genel bir ağda, ayrılana kadar aşağıdakilerin hepsi kapalıdır.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Özel</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Genel</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5941,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Nelerin engellendiğini gör</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Bu ağ için Ev veya İş'i seçene kadar kapalı</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Bir ağa her katıldığınızda onun için Ev, İş veya Genel'i seçin.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Henüz kimse seçmedi, bu yüzden genel ağ olarak değerlendiriliyor.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Henüz kimse seçmedi. O zamana kadar yalnızca ağ bulma çalışır.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Bir iş ağı. Aşağıdaki anahtarlar yalnızca iş ağları içindir, ev ağlarının kendi anahtarları vardır.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Bağlantılı cihazlar</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Bağlantılı telefonlarınızın ve bilgisayarlarınızın iş ağlarında bu bilgisayara ulaşmasına izin verin.</translation>
         </message>
     </context>
     <context>
@@ -9111,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 Özel olarak ayarlandı</translation>
+            <translation>%1 Ev olarak ayarlandı</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9316,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Teknik ayrıntı</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Bağlantılı cihazlar</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 İş olarak ayarlandı</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 iş ağları için açıldı</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 iş ağları için kapatıldı</translation>
         </message>
     </context>
     <context>

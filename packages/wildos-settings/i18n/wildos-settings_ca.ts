@@ -5702,10 +5702,6 @@
             <translation>Desactivat mentre ets en una xarxa pública</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Desactivat fins que triïs Privada per a aquesta xarxa</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>el teu encaminador</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>No connectat</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Tria Privada o Pública per a cada xarxa quan t'hi connectis.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Una xarxa pública. Tot el que hi ha a continuació està desactivat fins que la deixis.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>És una xarxa de confiança? Tria Privada per deixar entrar el que activis a continuació o Pública per mantenir-ho tot fora.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Una xarxa de confiança. En una xarxa pública, tot el que hi ha a continuació està desactivat fins que la deixis.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privada</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Pública</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Mostra què s'ha bloquejat</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Desactivat fins que triïs Casa o Feina per a aquesta xarxa</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Tria Casa, Feina o Pública per a cada xarxa quan t'hi connectis.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Encara no ha triat ningú, així que es tracta com a pública.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Encara no ha triat ningú. Fins aleshores només funciona la detecció de xarxa.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Una xarxa de la feina. Els interruptors de sota són només per a les xarxes de la feina, i les de casa tenen els seus.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispositius vinculats</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Permet que els telèfons i PC vinculats arribin a aquest en xarxes de la feina.</translation>
         </message>
     </context>
     <context>
@@ -9119,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 s'ha definit com a Privada</translation>
+            <translation>%1 s'ha definit com a Casa</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Detall tècnic</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispositius vinculats</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 s'ha definit com a Feina</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>S'ha activat %1 per a les xarxes de la feina</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>S'ha desactivat %1 per a les xarxes de la feina</translation>
         </message>
     </context>
     <context>
@@ -10760,7 +10784,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Espera fins que aquest PC sigui en una xarxa marcada com a Privada</translation>
+            <translation>Espera fins que aquest PC sigui en una xarxa marcada com a Casa</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10842,7 +10866,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>S'està esperant una xarxa marcada com a Privada</translation>
+            <translation>S'està esperant una xarxa marcada com a Casa</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13321,7 +13345,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>En un altre PC amb Wild OS d'aquesta xarxa, obre Configuració &gt; Dispositius vinculats i tria Vincula un dispositiu. Apareixerà aquí. Tots dos PC necessiten la xarxa marcada com a Privada.</translation>
+            <translation>En un altre PC amb Wild OS d'aquesta xarxa, obre Configuració &gt; Dispositius vinculats i tria Vincula un dispositiu. Apareixerà aquí. Tots dos PC necessiten la xarxa marcada com a Casa.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13782,7 +13806,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Dispositius vinculats és experimental. Els telèfons necessiten Wild OS Mobile i els PC han de ser en una xarxa marcada com a Privada.</translation>
+            <translation>Dispositius vinculats és experimental. Els telèfons necessiten Wild OS Mobile i els PC han de ser en una xarxa marcada com a Casa.</translation>
         </message>
         <message>
             <source>Link a device</source>

@@ -118,6 +118,37 @@
         </message>
     </context>
     <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>이 네트워크는 집, 직장, 공용 중 무엇인가요?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>홈</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>이곳의 장치를 신뢰합니다. 프린터와 화면을 찾고, 파일을 공유하고, 휴대폰을 연결하세요.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>직장</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>프린터와 공유 폴더를 찾아 사용합니다. 직접 켜지 않는 한 이 PC의 항목은 아무것도 공유되지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>공용</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>카페, 호텔 및 그 밖의 모든 곳. 이 PC는 숨겨지며 다른 장치를 찾지 않습니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
@@ -258,6 +289,17 @@
         <message>
             <source>Selection</source>
             <translation>선택 영역</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>이 네트워크는 공용으로 취급됩니다.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>변경</translation>
         </message>
     </context>
     <context>

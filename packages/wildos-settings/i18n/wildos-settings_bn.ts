@@ -5702,10 +5702,6 @@
             <translation>আপনি সর্বজনীন নেটওয়ার্কে থাকলে বন্ধ</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>এই নেটওয়ার্কের জন্য ব্যক্তিগত বেছে না নেওয়া পর্যন্ত বন্ধ</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>আপনার রাউটার</translation>
         </message>
@@ -5842,28 +5838,12 @@
             <translation>সংযুক্ত নেই</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>প্রতিটি নেটওয়ার্কে যোগ দেওয়ার সময় ব্যক্তিগত বা সর্বজনীন বেছে নিন।</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>একটি সর্বজনীন নেটওয়ার্ক। আপনি চলে না যাওয়া পর্যন্ত নিচের সবকিছু বন্ধ।</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>এটি কি আপনার বিশ্বাসের নেটওয়ার্ক? নিচে যা চালু করেন তা ঢুকতে দিতে ব্যক্তিগত বেছে নিন, অথবা সবকিছু বাইরে রাখতে সর্বজনীন।</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>আপনার বিশ্বাসের একটি নেটওয়ার্ক। সর্বজনীন নেটওয়ার্কে আপনি চলে না যাওয়া পর্যন্ত নিচের সবকিছু বন্ধ।</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>ব্যক্তিগত</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>সর্বজনীন</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5944,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>কী আটকানো হয়েছে দেখুন</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>এই নেটওয়ার্কের জন্য বাড়ি বা কাজ বেছে না নেওয়া পর্যন্ত বন্ধ</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>প্রতিটি নেটওয়ার্কে যোগ দেওয়ার সময় বাড়ি, কাজ বা সর্বজনীন বেছে নিন।</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>এখনও কেউ বেছে নেয়নি, তাই এটিকে সর্বজনীন হিসেবে ধরা হচ্ছে।</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>এখনও কেউ বেছে নেয়নি। বেছে না নেওয়া পর্যন্ত শুধু নেটওয়ার্ক ডিসকভারি কাজ করে।</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>একটি কাজের নেটওয়ার্ক। নিচের সুইচগুলো শুধু কাজের নেটওয়ার্কের জন্য, বাড়ির নেটওয়ার্কের সুইচ আলাদা থাকে।</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>লিঙ্ক করা ডিভাইস</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>কাজের নেটওয়ার্কে আপনার লিঙ্ক করা ফোন ও পিসিগুলোকে এই পিসিতে পৌঁছাতে দিন।</translation>
         </message>
     </context>
     <context>
@@ -9119,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 ব্যক্তিগতে সেট করা হয়েছে</translation>
+            <translation>%1 বাড়ি হিসেবে সেট করা হয়েছে</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9324,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>প্রযুক্তিগত বিবরণ</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>লিঙ্ক করা ডিভাইস</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 কাজ হিসেবে সেট করা হয়েছে</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>কাজের নেটওয়ার্কের জন্য %1 চালু করা হয়েছে</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>কাজের নেটওয়ার্কের জন্য %1 বন্ধ করা হয়েছে</translation>
         </message>
     </context>
     <context>
@@ -10760,7 +10784,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>এই পিসি ব্যক্তিগত হিসেবে চিহ্নিত নেটওয়ার্কে না আসা পর্যন্ত অপেক্ষা করে</translation>
+            <translation>এই পিসি বাড়ি হিসেবে চিহ্নিত নেটওয়ার্কে না আসা পর্যন্ত অপেক্ষা করে</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10842,7 +10866,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>ব্যক্তিগত হিসেবে চিহ্নিত একটি নেটওয়ার্কের অপেক্ষায়</translation>
+            <translation>বাড়ি হিসেবে চিহ্নিত একটি নেটওয়ার্কের অপেক্ষায়</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -13321,7 +13345,7 @@
         </message>
         <message>
             <source>On another Wild OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>এই নেটওয়ার্কের আরেকটি Wild OS পিসিতে সেটিংস &gt; লিঙ্ক করা ডিভাইস খুলে একটি ডিভাইস লিঙ্ক করুন বেছে নিন। সেটি এখানে দেখা যাবে। দুটি পিসিতেই নেটওয়ার্ক ব্যক্তিগত হিসেবে চিহ্নিত থাকতে হবে।</translation>
+            <translation>এই নেটওয়ার্কের আরেকটি Wild OS পিসিতে সেটিংস &gt; লিঙ্ক করা ডিভাইস খুলে একটি ডিভাইস লিঙ্ক করুন বেছে নিন। সেটি এখানে দেখা যাবে। দুটি পিসিতেই নেটওয়ার্ক বাড়ি হিসেবে চিহ্নিত থাকতে হবে।</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13782,7 +13806,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Wild OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>লিঙ্ক করা ডিভাইস পরীক্ষামূলক। ফোনে Wild OS Mobile লাগে, আর পিসিগুলোকে ব্যক্তিগত হিসেবে চিহ্নিত নেটওয়ার্কে থাকতে হয়।</translation>
+            <translation>লিঙ্ক করা ডিভাইস পরীক্ষামূলক। ফোনে Wild OS Mobile লাগে, আর পিসিগুলোকে বাড়ি হিসেবে চিহ্নিত নেটওয়ার্কে থাকতে হয়।</translation>
         </message>
         <message>
             <source>Link a device</source>

@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Fortsett</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Wild OS asks again once you're signed in.</source>
+            <translation>Det kunne ikke lagres. Wild OS spør igjen når du er logget på.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

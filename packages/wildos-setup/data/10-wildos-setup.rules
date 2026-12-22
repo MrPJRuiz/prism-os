@@ -24,7 +24,11 @@ polkit.addRule(function (action, subject) {
         // screen; refused, setup is a black screen.
         "org.freedesktop.login1.chvt"
     ];
-    if (allowed.indexOf(action.id) < 0 || !subject.local || !subject.active) {
+    // Home, Work or Public for a network joined during setup, and nothing
+    // else of the firewall's.
+    var kind = action.id === "org.wildos.settings.firewall"
+        && /^\/usr\/libexec\/wildos\/settings-firewall trust [0-9a-fA-F-]{8,64} (home|work|public)$/.test(action.lookup("command_line"));
+    if ((allowed.indexOf(action.id) < 0 && !kind) || !subject.local || !subject.active) {
         return polkit.Result.NO;
     }
     try {
