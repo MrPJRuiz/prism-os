@@ -17,6 +17,7 @@ Item {
 
     readonly property bool failed: config.failed
     property bool keptOther: false
+    property bool keptWindows: false
     property bool keyAdded: false
     property bool keyAsked: false
     property bool wroteDown: false
@@ -38,6 +39,7 @@ Item {
     function onActivate() {
         var plan = Global.value("wildosPlan") || {};
         keptOther = plan.mode !== "erase" && (plan.other || "") !== "";
+        keptWindows = plan.other === "Windows";
         keyAsked = !!Global.value("wildosRecovery");
         keyAdded = keyAsked && !!Global.value("wildosRecoveryAdded");
         holdRestartIfFailed();
@@ -62,6 +64,7 @@ Item {
         Text {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
             text: qsTr("Wild OS is installed")
             color: UI.Style.ink
             font.family: UI.Style.fontFamily
@@ -105,6 +108,8 @@ Item {
                 spacing: 10
 
                 Text {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
                     text: qsTr("Your recovery key")
                     color: UI.Style.ink
                     font.family: UI.Style.fontFamily
@@ -130,7 +135,9 @@ Item {
                     lineHeight: 1.4
                     wrapMode: Text.WordWrap
                 }
-                RowLayout {
+                // Side by side, or one under the other where the words are long.
+                Flow {
+                    Layout.fillWidth: true
                     visible: !page.choosingDrive
                     spacing: 10
                     UI.Button {
@@ -158,7 +165,9 @@ Item {
                         Layout.fillWidth: true
                         text: Installer.drives.length === 0
                               ? qsTr("Plug in a USB stick, then press Look again.")
+                              //: Followed by a button for each USB drive.
                               : qsTr("Save it on:")
+                        wrapMode: Text.WordWrap
                         color: UI.Style.inkStatus
                         font.family: UI.Style.fontFamily
                         font.letterSpacing: UI.Style.tracking(12)
@@ -168,6 +177,7 @@ Item {
                         model: Installer.drives
                         delegate: UI.Button {
                             required property var modelData
+                            //: The name of a USB drive and its size.
                             text: qsTr("%1 (%2)").arg(modelData.name).arg(modelData.size)
                             onClicked: {
                                 page.saveProblem = Installer.saveKey(modelData.device);
@@ -189,6 +199,8 @@ Item {
                         }
                     }
                     Text {
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
                         visible: page.saveProblem !== ""
                         text: page.saveProblem
                         color: UI.Style.danger
@@ -202,7 +214,7 @@ Item {
 
         Rectangle {
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: Math.min(page.width, infoText.implicitWidth + 40)
+            Layout.preferredWidth: Math.min(page.width, 600, infoText.implicitWidth + 40)
             visible: infoText.lines.length > 0
             implicitHeight: infoText.implicitHeight + 32
             radius: UI.Style.radiusMd
@@ -215,7 +227,8 @@ Item {
                 readonly property var lines: {
                     var out = [];
                     if (page.keptOther)
-                        out.push(qsTr("When the computer starts you'll see a menu to choose Wild OS or Windows."));
+                        out.push(page.keptWindows ? qsTr("When the computer starts you'll see a menu to choose Wild OS or Windows.")
+                                                  : qsTr("When the computer starts you'll see a menu to choose Wild OS or your other system."));
                     if (page.keyAdded && Installer.keySaved)
                         out.push(page.wroteDown
                                  ? qsTr("You wrote down your recovery key. Keep it somewhere other than this computer.")
@@ -233,6 +246,8 @@ Item {
                     model: infoText.lines
                     delegate: Text {
                         required property string modelData
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
                         text: modelData
                         color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.85)
                         font.family: UI.Style.fontFamily

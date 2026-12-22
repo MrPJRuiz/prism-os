@@ -44,8 +44,11 @@ trap 'rm -rf "$work"' EXIT
 # drawn with, so the build needs no font installed.
 fonts=$(cd "$(dirname "$0")/../files/fonts/albert-sans" && pwd)
 FONTCONFIG_FILE=$work/fonts.conf
-printf '<?xml version="1.0"?>\n<fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include><dir>%s</dir></fontconfig>\n' \
-    "$fonts" > "$FONTCONFIG_FILE"
+# WILDOS_FONTS: a folder with fonts for the languages Albert Sans cannot
+# write, which the ISO build takes from the image it just made.
+more=${WILDOS_FONTS:+<dir>$WILDOS_FONTS</dir>}
+printf '<?xml version="1.0"?>\n<fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include><dir>%s</dir>%s</fontconfig>\n' \
+    "$fonts" "$more" > "$FONTCONFIG_FILE"
 export FONTCONFIG_FILE
 
 rm -rf "$out"
@@ -107,9 +110,17 @@ if [ "$mode" = usb ]; then
     item wildos-try 480 "Try Wild OS" "Use it from the USB stick. Nothing on your computer changes."
     item wildos-check 480 "Check this USB stick" "Looks for download or copying errors first"
     # The Language entry names the language in use, so there is one picture
-    # per language; each language in the list is named in itself.
+    # per language; each language in the list is named in itself, or in
+    # English where no font here can write it, rather than in empty boxes.
     while IFS=$'	' read -r code _ native english; do
         case $code in '#'* | '') continue ;; esac
+        case $code in zh_*) tag=${code/_/-} ;; *) tag=${code%%_*} ;; esac
+        # No "grep -q": fc-list dies of its closed pipe, which pipefail reports.
+        if ! fc-list ":lang=${tag,,}" family | grep . >/dev/null; then
+            echo "grub-theme.sh: no font for $english, so the menu names it in English" >&2
+            native=$english
+            english=""
+        fi
         item "wildos-language-$code" 480 "Language" "$native"
         item "wildos-lang-$code" 480 "$native" "$english"
     done < "$languages"
@@ -169,16 +180,26 @@ for part in n s e w ne nw se sw c; do
 done
 magick -size 64x64 xc:"$bg" "PNG32:$out/background.png"
 
-# menu HEIGHT: the boot menu, with the header above it. GRUB paints a
+# menu HEIGHT [SCROLLS]: the boot menu, with the header above it. GRUB paints a
 # theme's components from the last one listed to the first, so a theme file
 # lists them from the top layer down and these come last.
 menu() {
+    local bar="scrollbar = false"
+    # Outside the entries' box, which is widened by as much to keep them put.
+    [ "${2:-no}" = yes ] && bar='scrollbar = true
+    scrollbar_slice = "center"
+    scrollbar_width = 4
+    scrollbar_left_pad = 12
+    scrollbar_thumb = "thumb_*.png"
+    scrollbar_frame = "track_*.png"'
+    local width=560
+    [ "${2:-no}" = yes ] && width=576
     cat <<EOF
 
 + boot_menu {
     left = 50%-280
     top = 50%-204
-    width = 560
+    width = $width
     height = $1
     item_height = 66
     item_spacing = 6
@@ -192,7 +213,7 @@ menu() {
     selected_item_color = "$selected_text"
     item_pixmap_style = "item_*.png"
     selected_item_pixmap_style = "select_*.png"
-    scrollbar = false
+    $bar
 }
 
 + image {
@@ -307,7 +328,11 @@ for ((gone = 1; gone < countdown; gone++)); do
     magick -size $((gone * step - w))x28 xc:none "PNG32:$out/count${left}_e.png"
 done
 
-# theme FILE HINT_IMAGE ENTRIES WITH_COUNTDOWN
+# How far down the language list the entries shown are.
+magick -size 4x4 xc:'rgba(232,236,248,0.5)' "PNG32:$out/thumb_c.png"
+magick -size 4x4 xc:'rgba(232,236,248,0.08)' "PNG32:$out/track_c.png"
+
+# theme FILE HINT_IMAGE ENTRIES WITH_COUNTDOWN [SCROLLS]
 theme() {
     local menu_h=$(($3 * 66 + ($3 - 1) * 6))
     local hint_top=$((-204 + menu_h + 40))
@@ -355,11 +380,11 @@ EOF
     file = "footer.png"
 }
 EOF
-        menu $((menu_h + 6))
+        menu $((menu_h + 6)) "${5:-no}"
     } > "$out/$1"
 }
 theme theme.txt hint.png 5 yes
 theme advanced-efi.txt hint-advanced.png 4 no
 theme advanced-pc.txt hint-advanced.png 3 no
 # The language list scrolls past six.
-theme language.txt hint-advanced.png 6 no
+theme language.txt hint-advanced.png 6 no yes

@@ -2405,7 +2405,9 @@ grep -v '^#' "$LANGUAGES" | awk -F '\t' '{
 }' > "$WORK/grub-languages.cfg"
 sed "s/@VOLID@/$VOLID/g; s/@VERSION@/$VERSION/g" "$SRC/build/iso/grub.cfg" \
     | sed -e "/^@LANGUAGES@\$/{r $WORK/grub-languages.cfg" -e 'd}' > "$WORK/iso/boot/grub/grub.cfg"
-bash "$SRC/packages/wildos-branding/tools/grub-theme.sh" usb "$WORK/iso/boot/grub/themes/wildos" \
+# With the image's own fonts: the builder has none for Thai, Hindi or Chinese.
+WILDOS_FONTS="$ROOTFS/usr/share/fonts" \
+    bash "$SRC/packages/wildos-branding/tools/grub-theme.sh" usb "$WORK/iso/boot/grub/themes/wildos" \
     "$SRC/branding/logo/wild-os-icon.svg" "$VERSION" "$LANGUAGES"
 
 log "Compressing root filesystem"

@@ -76,6 +76,7 @@ WPage {
                 UI.NoPaste {}
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: 8
                 Row {
                     spacing: 4
@@ -92,9 +93,13 @@ WPage {
                     }
                 }
                 Text {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
                     text: page.pw === "" ? qsTr("Use at least 8 characters")
                           : !page.longEnough ? qsTr("Too short")
-                          : [qsTr("Weak"), qsTr("Weak"), qsTr("Fair"), qsTr("Good"), qsTr("Strong")][page.strength]
+                          //: How strong the disk password is.
+                          : [qsTr("Weak", "password"), qsTr("Weak", "password"), qsTr("Fair", "password"),
+                             qsTr("Good", "password"), qsTr("Strong", "password")][page.strength]
                     color: UI.Style.inkStatus
                     font.family: UI.Style.fontFamily
                     font.letterSpacing: UI.Style.tracking(12)
@@ -116,6 +121,7 @@ WPage {
                 UI.NoPaste {}
             }
             RowLayout {
+                Layout.fillWidth: true
                 spacing: 6
                 visible: confirm.text !== ""
                 WIcon {
@@ -126,6 +132,8 @@ WPage {
                     path: page.matching ? "M5 12l5 5 9-10" : "M12 7v6 M12 16.6v0.4"
                 }
                 Text {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
                     text: page.matching ? qsTr("Passwords match") : qsTr("Passwords do not match yet")
                     color: UI.Style.inkStatus
                     font.family: UI.Style.fontFamily
@@ -166,6 +174,8 @@ WPage {
                         Layout.fillWidth: true
                         spacing: 2
                         Text {
+                            Layout.fillWidth: true
+                            wrapMode: Text.WordWrap
                             text: qsTr("Create a recovery key")
                             color: UI.Style.ink
                             font.family: UI.Style.fontFamily
@@ -209,6 +219,8 @@ WPage {
                         Layout.fillWidth: true
                         spacing: 2
                         Text {
+                            Layout.fillWidth: true
+                            wrapMode: Text.WordWrap
                             text: qsTr("Don't encrypt")
                             color: UI.Style.ink
                             font.family: UI.Style.fontFamily

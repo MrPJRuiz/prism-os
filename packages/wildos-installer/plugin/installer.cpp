@@ -1,4 +1,5 @@
 #include "installer.h"
+#include "language.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -61,6 +62,7 @@ void Installer::setWelcome(QObject *o)
 {
     if (m_welcome != o) {
         m_welcome = o;
+        Language::instance()->setWelcome(o);
         Q_EMIT welcomeChanged();
     }
 }
@@ -176,7 +178,8 @@ void Installer::refreshDrives()
             const qint64 size = part.value(QStringLiteral("size")).toVariant().toLongLong();
             m_drives.append(QVariantMap{{QStringLiteral("device"), part.value(QStringLiteral("name")).toString()},
                                         {QStringLiteral("name"), name.isEmpty() ? tr("USB drive") : name},
-                                        {QStringLiteral("size"), QStringLiteral("%1 GB").arg(qMax<qint64>(1, qRound64(size / 1e9)))}});
+                                        //: A size. GB as people write it: Go in French, for instance.
+                                        {QStringLiteral("size"), tr("%1 GB").arg(qMax<qint64>(1, qRound64(size / 1e9)))}});
         }
     }
     Q_EMIT drivesChanged();
@@ -202,10 +205,12 @@ QString Installer::saveKey(const QString &device)
     QFile file(target + QStringLiteral("/Wild OS recovery key.txt"));
     QString problem;
     if (file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-        const QString text = tr("Wild OS recovery key\r\n\r\n%1\r\n\r\n"
-                                "This unlocks the disk of the computer you installed Wild OS on if its disk "
-                                "password is ever forgotten. Keep it somewhere other than that computer.\r\n")
-                                 .arg(m_recoveryKey);
+        // Windows line ends, for Notepad on any computer; kept out of the
+        // translated texts, where they do not survive.
+        const QString text = tr("Wild OS recovery key") + QStringLiteral("\r\n\r\n%1\r\n\r\n").arg(m_recoveryKey)
+            + tr("This unlocks the disk of the computer you installed Wild OS on if its disk "
+                 "password is ever forgotten. Keep it somewhere other than that computer.")
+            + QStringLiteral("\r\n");
         if (file.write(text.toUtf8()) < 0)
             problem = tr("The key could not be written to that drive. Try another one.");
         file.close();

@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
 <!--
-  Wild OS wording for Calamares' own strings, merged over Calamares' own
-  catalogue because Calamares asks its own translations before any branding
-  one. Rebuild after editing (overrides first, so they win):
-    lrelease wildos-overrides.ts <calamares-3.3.14>/lang/calamares_en_GB.ts -qm calamares_en_GB.qm
-    lrelease wildos-overrides.ts <calamares-3.3.14>/lang/calamares_en.ts -qm calamares_en.qm
-  The .qm files belong in /usr/share/calamares/lang/, which Calamares reads
-  before its built-in catalogue.
+  Wild OS's English for strings whose text in the code is not what people
+  should read: Calamares' own, reworded, and ours with a plural. Compiled to
+  calamares-wildos_en.qm, which Calamares asks before its own catalogue.
+  Other languages' translators see the wording here as a note, through
+  tools/collect-strings.py.
 -->
-<TS version="2.1" language="en_GB">
+<TS version="2.1" language="en">
 <context>
     <name>ChoicePage</name>
     <message>
@@ -46,6 +44,33 @@
         <source>Bootloader location:</source>
         <comment>@label</comment>
         <translation>Install the boot loader on:</translation>
+    </message>
+</context>
+<context>
+    <name>DiskEditorPage</name>
+    <message numerus="yes">
+        <source>Will create %n new partition(s).</source>
+        <translation>
+            <numerusform>Will create %n new partition.</numerusform>
+            <numerusform>Will create %n new partitions.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>show</name>
+    <message numerus="yes">
+        <source>About %n minute(s) left</source>
+        <translation>
+            <numerusform>About %n minute left</numerusform>
+            <numerusform>About %n minutes left</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Still working on this step, %n minute(s) so far. Some computers take a few minutes here.</source>
+        <translation>
+            <numerusform>Still working on this step, %n minute so far. Some computers take a few minutes here.</numerusform>
+            <numerusform>Still working on this step, %n minutes so far. Some computers take a few minutes here.</numerusform>
+        </translation>
     </message>
 </context>
 <context>

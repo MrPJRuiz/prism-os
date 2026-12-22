@@ -15,6 +15,7 @@ RowLayout {
     spacing: 12
 
     Text {
+        //: The state of a switch.
         text: control.checked ? qsTr("On") : qsTr("Off")
         color: UI.Style.inkMuted
         font.family: UI.Style.fontFamily

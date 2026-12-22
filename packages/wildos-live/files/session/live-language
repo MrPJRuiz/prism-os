@@ -12,7 +12,11 @@ want=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^wildos\.lang=//p' | tail -n 1)
 
 line=$(grep -v '^#' "$list" | awk -F '\t' -v want="$want" '$1 == want { print; exit }')
 [ -n "$line" ] || exit 0
-layout=$(printf '%s' "$line" | cut -f 2)
+keys=$(printf '%s' "$line" | cut -f 2)
+# "us,in:tel" is the layouts "us,in" with the variants ",tel".
+layout=$(printf '%s' "$keys" | sed 's/:[^,]*//g')
+variant=$(printf '%s' "$keys" | sed 's/[^,:]*:\{0,1\}\([^,]*\)/\1/g')
+case $variant in *[!,]*) ;; *) variant= ;; esac
 
 update-locale LANG="$want.UTF-8"
 if [ -f /etc/default/keyboard ]; then
@@ -20,6 +24,8 @@ if [ -f /etc/default/keyboard ]; then
 else
     printf 'XKBMODEL="pc105"\nXKBLAYOUT="%s"\n' "$layout" > /etc/default/keyboard
 fi
+grep -q '^XKBVARIANT=' /etc/default/keyboard || echo 'XKBVARIANT=""' >> /etc/default/keyboard
+sed -i "s/^XKBVARIANT=.*/XKBVARIANT=\"$variant\"/" /etc/default/keyboard
 # A second layout is only there for typing addresses and passwords in Latin
 # letters; Alt+Shift switches, as on Windows.
 case $layout in

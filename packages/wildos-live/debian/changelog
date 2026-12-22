@@ -1,3 +1,10 @@
+wildos-live (0.1.3) trixie; urgency=medium
+
+  * The USB start-up menu offers every language Wild OS speaks, 45 in all,
+    each with its keyboard layout.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:00:00 +0000
+
 wildos-live (0.1.2) trixie; urgency=medium
 
   * The live desktop follows the keyboard layout picked in the installer,

@@ -74,6 +74,8 @@ Rectangle {
                 font.pixelSize: 17
                 font.weight: UI.Style.weightSemiBold
                 Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                maximumLineCount: 2
                 elide: Text.ElideRight
             }
         }
@@ -139,6 +141,8 @@ Rectangle {
                         Text {
                             Layout.fillWidth: true
                             text: row.modelData.label
+                            wrapMode: Text.WordWrap
+                            maximumLineCount: 2
                             elide: Text.ElideRight
                             color: row.isCurrent ? "#eef1f8" : Qt.rgba(232 / 255, 236 / 255, 248 / 255, row.isDone ? 0.8 : 0.75)
                             font.family: "Albert Sans"
@@ -188,7 +192,7 @@ Rectangle {
         property string iconPath
 
         Layout.fillWidth: true
-        implicitHeight: 20
+        implicitHeight: Math.max(20, implicitContentHeight)
         // Qt hands the first link focus when the sheet is clicked, which
         // would show a ring nobody asked for; the pages hold the focus.
         focusPolicy: Qt.NoFocus
@@ -206,6 +210,9 @@ Rectangle {
             }
             Text {
                 Layout.fillWidth: true
+                wrapMode: Text.WordWrap
+                maximumLineCount: 2
+                elide: Text.ElideRight
                 text: link.text
                 color: link.hovered ? "#ffffff" : UI.Style.accentText
                 font.family: UI.Style.fontFamily

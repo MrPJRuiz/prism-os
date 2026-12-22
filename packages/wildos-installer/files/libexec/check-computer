@@ -2,8 +2,13 @@
 """Checks this computer before Wild OS is installed, for the installer's
 "Before we start" page. Prints one JSON object:
 
-  {"checks": [{"id", "status", "title", "detail", "steps", "help"}...],
+  {"checks": [{"id", "status", "title", "detail", "args", "steps", "help"}...],
    "alongsideBlocked": "", "windowsFound": bool}
+
+The texts are English; the page shows them translated, with "args" in place
+of %1, %2 in the detail (Language.text; tools/collect-strings.py hands them to
+the translators). So a sentence is always written out whole here, never put
+together from parts.
 
 status is "ok", "info" or "warn". A warning about a Windows setting (BitLocker,
 Fast Startup or hibernation, too little free space in Windows) blocks only
@@ -33,7 +38,7 @@ def run(*args):
 
 
 def gb(n):
-    return "%d GB" % round(n / GB)
+    return round(n / GB)
 
 
 def live_medium():
@@ -197,12 +202,13 @@ def main():
         free = ntfs_free(windows["name"])
         if free is not None and free >= NEEDED + MARGIN:
             checks.append({"id": "space", "status": "ok", "title": "Enough space",
-                           "detail": "%s free on Windows (C:). Wild OS needs 40 GB." % gb(free)})
+                           "detail": "%1 GB free on Windows (C:). Wild OS needs 40 GB.", "args": [gb(free)]})
         elif free is not None:
             blocked = blocked or "space"
             checks.append({
                 "id": "space", "status": "warn", "title": "Windows (C:) is nearly full",
-                "detail": "Windows has %s free. Wild OS needs 40 GB of it to sit alongside Windows." % gb(free),
+                "detail": "Windows has %1 GB free. Wild OS needs 40 GB of it to sit alongside Windows.",
+                "args": [gb(free)],
                 "steps": ["In Windows, open Settings, then System, then Storage",
                           "Use Cleanup recommendations, or move big files to another drive",
                           "Restart into this installer when there is 45 GB free"],
@@ -211,12 +217,11 @@ def main():
         biggest = max((int(d.get("size") or 0) for d in disks), default=0)
         if biggest >= NEEDED:
             checks.append({"id": "space", "status": "ok", "title": "Enough space",
-                           "detail": "Your %s disk has room. Wild OS needs 40 GB." % gb(biggest)})
+                           "detail": "Your %1 GB disk has room. Wild OS needs 40 GB.", "args": [gb(biggest)]})
         else:
             checks.append({"id": "space", "status": "warn", "title": "Not enough space",
-                           "detail": "Wild OS needs a disk of at least 40 GB. The biggest one here has %s."
-                                     % gb(biggest),
-                           "steps": [], "help": "space"})
+                           "detail": "Wild OS needs a disk of at least 40 GB. The biggest one here has %1 GB.",
+                           "args": [gb(biggest)], "steps": [], "help": "space"})
 
     sb = secure_boot()
     if sb is True:

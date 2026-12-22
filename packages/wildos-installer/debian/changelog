@@ -1,3 +1,17 @@
+wildos-installer (0.1.18) trixie; urgency=medium
+
+  * The installer can be translated into every language Wild OS speaks, and
+    is in French.
+  * The first page has a language button. Picking one switches the whole
+    installer at once, and sets the installed system's language, formats,
+    time zone and suggested keyboard.
+  * Pages scroll when a language needs more room than the window has, and
+    long texts wrap instead of being cut off.
+  * The pages load one after another, which stops the installer now and then
+    closing by itself as it opens.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:00:00 +0000
+
 wildos-installer (0.1.17) trixie; urgency=medium
 
   * The recovery key goes only on the encrypted partition this install

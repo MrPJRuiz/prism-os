@@ -1,0 +1,411 @@
+Description: Wild OS's own words, in every language Wild OS speaks
+ Calamares asks its own catalogue before the branding's, so a branding
+ could add translations but never reword a string. The branding's is now
+ asked first, and its English one is used for a language it lacks.
+ .
+ The list of languages gains the five Wild OS speaks that Calamares leaves
+ out as barely translated (Latvian, Tamil, Telugu) or never had (Filipino,
+ Malay), and the model carries each language's id, so a QML page can find
+ the one it wants.
+ .
+ On the disk page: sizes are translated (French writes Go, not GB), long
+ labels wrap, the role buttons take as many rows as the words need, and a
+ language picked after the disks were read keeps the right message.
+ .
+ The pages load one after another. Loaded all at once, each by a thread of its
+ own, they crashed the installer as it opened, now and then: 1 start in 80, and
+ 8 in 80 with pages that share more of WildOS.UI.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -175,6 +175,10 @@ set( _tx_incomplete bqi es_PR gu ie ja-Hira kk kn lo lv mk ne_NP
+     ro_RO ta_IN te ur uz zh zh_HK )
+ # Total 80 languages
+ 
++# Wild OS's own translations cover these fully, so they are offered even
++# where Calamares' own strings are barely translated yet.
++list( APPEND _tx_ok fil lv ms ta_IN te )
++
+ ### Required versions
+ #
+ # See DEPENDENCIES section below.
+--- /dev/null
++++ b/lang/calamares_fil.ts
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!DOCTYPE TS>
++<TS language="fil" version="2.1">
++</TS>
+--- /dev/null
++++ b/lang/calamares_ms.ts
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!DOCTYPE TS>
++<TS language="ms" version="2.1">
++</TS>
+--- /dev/null
++++ b/lang/python/fil/LC_MESSAGES/python.po
+@@ -0,0 +1,6 @@
++msgid ""
++msgstr ""
++"MIME-Version: 1.0\n"
++"Content-Type: text/plain; charset=UTF-8\n"
++"Content-Transfer-Encoding: 8bit\n"
++"Language: fil\n"
+--- /dev/null
++++ b/lang/python/ms/LC_MESSAGES/python.po
+@@ -0,0 +1,6 @@
++msgid ""
++msgstr ""
++"MIME-Version: 1.0\n"
++"Content-Type: text/plain; charset=UTF-8\n"
++"Content-Transfer-Encoding: 8bit\n"
++"Language: ms\n"
+--- a/src/libcalamares/locale/TranslationsModel.cpp
++++ b/src/libcalamares/locale/TranslationsModel.cpp
+@@ -44,7 +44,7 @@ TranslationsModel::rowCount( const QModelIndex& ) const
+ QVariant
+ TranslationsModel::data( const QModelIndex& index, int role ) const
+ {
+-    if ( ( role != LabelRole ) && ( role != EnglishLabelRole ) )
++    if ( ( role != LabelRole ) && ( role != EnglishLabelRole ) && ( role != IdRole ) )
+     {
+         return QVariant();
+     }
+@@ -61,6 +61,8 @@ TranslationsModel::data( const QModelIndex& index, int role ) const
+         return locale->label();
+     case EnglishLabelRole:
+         return locale->englishLabel();
++    case IdRole:
++        return locale->id().name;
+     default:
+         return QVariant();
+     }
+@@ -69,7 +71,7 @@ TranslationsModel::data( const QModelIndex& index, int role ) const
+ QHash< int, QByteArray >
+ TranslationsModel::roleNames() const
+ {
+-    return { { LabelRole, "label" }, { EnglishLabelRole, "englishLabel" } };
++    return { { LabelRole, "label" }, { EnglishLabelRole, "englishLabel" }, { IdRole, "id" } };
+ }
+ 
+ const Translation&
+--- a/src/libcalamares/locale/TranslationsModel.h
++++ b/src/libcalamares/locale/TranslationsModel.h
+@@ -31,7 +31,8 @@ public:
+     enum
+     {
+         LabelRole = Qt::DisplayRole,
+-        EnglishLabelRole = Qt::UserRole + 1
++        EnglishLabelRole = Qt::UserRole + 1,
++        IdRole = Qt::UserRole + 2
+     };
+ 
+     TranslationsModel( const QStringList& locales, QObject* parent = nullptr );
+--- a/src/libcalamares/utils/Retranslator.cpp
++++ b/src/libcalamares/utils/Retranslator.cpp
+@@ -100,8 +100,7 @@ BrandingLoader::tryLoad( QTranslator* translator )
+         else
+         {
+             cDebug() << Logger::SubEntry << "Branding no translation for" << m_localeName << "using default (en)";
+-            // TODO: this loads something completely different
+-            return translator->load( m_prefix + "en" );
++            return translator->load( m_prefix + "_en" );
+         }
+     }
+     return false;
+@@ -181,9 +180,11 @@ installTranslator( const Calamares::Locale::Translation::Id& locale, const QStri
+ {
+     s_translatorLocaleName = locale.name;
+ 
+-    loadSingletonTranslator( BrandingLoader( locale.name, brandingTranslationsPrefix ), s_brandingTranslator );
++    // Qt asks the translator installed last first, so the branding one can
++    // reword Calamares' own strings. What it lacks falls through to them.
+     loadSingletonTranslator( TZLoader( locale.name ), s_tztranslator );
+     loadSingletonTranslator( CalamaresLoader( locale.name ), s_translator );
++    loadSingletonTranslator( BrandingLoader( locale.name, brandingTranslationsPrefix ), s_brandingTranslator );
+ }
+ 
+ void
+--- a/src/libcalamaresui/viewpages/QmlViewStep.cpp
++++ b/src/libcalamaresui/viewpages/QmlViewStep.cpp
+@@ -27,6 +27,7 @@
+ #include <QQuickWidget>
+ #if QT_VERSION >= QT_VERSION_CHECK( 6, 0, 0 )
+ #include <QQuickWindow>
++#include <QTimer>
+ #endif
+ 
+ #include <QVBoxLayout>
+@@ -274,13 +275,19 @@ QmlViewStep::setConfigurationMap( const QVariantMap& configurationMap )
+         }
+ 
+         cDebug() << "QmlViewStep" << moduleInstanceKey() << "loading" << m_qmlFileName;
+-        m_qmlComponent
+-            = new QQmlComponent( m_qmlEngine, QUrl( m_qmlFileName ), QQmlComponent::CompilationMode::Asynchronous );
++        // Not all pages at once: each has an engine, whose thread reads the
++        // same compiled types as the others', and Qt crashes on that.
++        m_qmlComponent = new QQmlComponent(
++            m_qmlEngine, QUrl( m_qmlFileName ), QQmlComponent::CompilationMode::PreferSynchronous );
+         connect( m_qmlComponent, &QQmlComponent::statusChanged, this, &QmlViewStep::loadComplete );
+         if ( m_qmlComponent->status() == QQmlComponent::Error )
+         {
+             showFailedQml();
+         }
++        else if ( m_qmlComponent->isReady() )
++        {
++            QTimer::singleShot( 0, this, &QmlViewStep::loadComplete );
++        }
+     }
+     else
+     {
+--- a/src/libcalamaresui/viewpages/Slideshow.cpp
++++ b/src/libcalamaresui/viewpages/Slideshow.cpp
+@@ -85,8 +85,12 @@ SlideshowQML::loadQmlV2()
+     {
+         m_qmlComponent = new QQmlComponent( m_qmlShow->engine(),
+                                             QUrl::fromLocalFile( Calamares::Branding::instance()->slideshowPath() ),
+-                                            QQmlComponent::CompilationMode::Asynchronous );
++                                            QQmlComponent::CompilationMode::PreferSynchronous );
+         connect( m_qmlComponent, &QQmlComponent::statusChanged, this, &SlideshowQML::loadQmlV2Complete );
++        if ( m_qmlComponent->isReady() )
++        {
++            QTimer::singleShot( 0, this, &SlideshowQML::loadQmlV2Complete );
++        }
+     }
+ }
+ 
+--- a/src/modules/partition/gui/ChoicePage.cpp
++++ b/src/modules/partition/gui/ChoicePage.cpp
+@@ -218,7 +218,17 @@ ChoicePage::retranslate()
+ 
+     updateSwapChoicesTr();
+     updateChoiceButtonsTr();
+-    updateActionDescriptionsTr();
++    // The disks are read while the first page, which changes the language,
++    // is still showing. A disk nothing can be installed on says why in the
++    // same label, which only setupActions() knows.
++    if ( m_core && m_drivesCombo->currentIndex() >= 0 && selectedDevice() )
++    {
++        setupActions();
++    }
++    else
++    {
++        updateActionDescriptionsTr();
++    }
+ }
+ 
+ /** @brief Sets the @p model for the given @p box and adjusts UI sizes to match.
+@@ -760,9 +770,11 @@ ChoicePage::doAlongsideSetupSplitter( const QModelIndex& current, const QModelIn
+     {
+         keptName = part->label().isEmpty() ? part->fileSystem().name() : part->label();
+     }
+-    const auto gb = []( qint64 bytes ) { return QStringLiteral( "%1 GB" ).arg( qRound64( bytes / 1e9 ) ); };
++    const auto gb = []( qint64 bytes ) { return tr( "%1 GB" ).arg( qRound64( bytes / 1e9 ) ); };
+     m_afterPartitionSplitterWidget->setFocusLabels( keptName,
+                                                     Calamares::Branding::instance()->shortProductName() );
++    // Labels that wrap would otherwise be given its room.
++    m_afterPartitionSplitterWidget->setFixedHeight( m_afterPartitionSplitterWidget->sizeHint().height() );
+     if ( auto* used = m_previewAfterFrame->findChild< QLabel* >( "alongsideUsed" ) )
+     {
+         used->setText( tr( "%1 is using %2 of its space" ).arg( keptName, gb( part->used() ) ) );
+@@ -772,6 +784,23 @@ ChoicePage::doAlongsideSetupSplitter( const QModelIndex& current, const QModelIn
+         Device* device = selectedDevice();
+         disk->setText( device ? tr( "%1, %2" ).arg( friendlyDiskName( device ), gb( device->capacity() ) ) : QString() );
+     }
++    // Side by side, or one under the other in a language that needs the room.
++    static constexpr int cardInside = 600;
++    auto* caption = m_previewAfterFrame->findChild< QBoxLayout* >( "alongsideCaption" );
++    auto* used = m_previewAfterFrame->findChild< QLabel* >( "alongsideUsed" );
++    auto* disk = m_previewAfterFrame->findChild< QLabel* >( "alongsideDisk" );
++    if ( caption && used && disk )
++    {
++        const int needed = used->sizeHint().width() + disk->sizeHint().width() + 24;
++        caption->setDirection( needed > cardInside ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight );
++        // The card goes on using the height it worked out for this width before
++        // there was any text, so give it a new layout item to ask.
++        if ( auto* card = m_previewAfterFrame->parentWidget() ? m_previewAfterFrame->parentWidget()->layout() : nullptr )
++        {
++            card->removeWidget( m_previewAfterFrame );
++            card->addWidget( m_previewAfterFrame );
++        }
++    }
+ 
+     if ( m_isEfi )
+     {
+@@ -1234,6 +1263,7 @@ ChoicePage::updateActionChoicePreview( InstallChoice choice )
+ 
+         layout->setSpacing( 8 );
+         QHBoxLayout* caption = new QHBoxLayout;
++        caption->setObjectName( "alongsideCaption" );
+         QLabel* usedLabel = new QLabel( m_previewAfterFrame );
+         usedLabel->setObjectName( "alongsideUsed" );
+         QLabel* diskLabel = new QLabel( m_previewAfterFrame );
+--- a/src/modules/partition/gui/DiskEditorPage.cpp
++++ b/src/modules/partition/gui/DiskEditorPage.cpp
+@@ -41,6 +41,7 @@
+ #include <QPainter>
+ #include <QPainterPath>
+ #include <QPushButton>
++#include <QRegularExpression>
+ #include <QScrollArea>
+ #include <QSlider>
+ 
+@@ -71,9 +72,9 @@ gbText( qint64 bytes )
+ {
+     if ( bytes < GB )
+     {
+-        return QStringLiteral( "%1 MB" ).arg( qMax< qint64 >( 1, qRound64( bytes / 1e6 ) ) );
++        return DiskEditorPage::tr( "%1 MB" ).arg( qMax< qint64 >( 1, qRound64( bytes / 1e6 ) ) );
+     }
+-    return QStringLiteral( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
++    return DiskEditorPage::tr( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
+ }
+ 
+ /// The roles people pick, in the order of the buttons.
+@@ -371,7 +372,9 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+     titles->setSpacing( 6 );
+     auto* title = makeLabel( "editorTitle", this );
+     title->setText( tr( "Set up disks yourself" ) );
++    title->setWordWrap( true );
+     m_subtitle = makeLabel( "editorSubtitle", this );
++    m_subtitle->setWordWrap( true );
+     titles->addWidget( title );
+     titles->addWidget( m_subtitle );
+     header->addLayout( titles, 1 );
+@@ -423,6 +426,7 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+     panelLayout->setContentsMargins( 18, 18, 18, 18 );
+     panelLayout->setSpacing( 12 );
+     m_panelTitle = makeLabel( "panelTitle", panel );
++    m_panelTitle->setWordWrap( true );
+     panelLayout->addWidget( m_panelTitle );
+     m_panelNote = makeLabel( "panelNote", panel );
+     m_panelNote->setWordWrap( true );
+@@ -439,12 +443,14 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+     chips->setSpacing( 6 );
+     const QStringList roleNames { tr( "Wild OS system" ), tr( "Your files" ), tr( "Swap" ),
+                                   tr( "Shared with Windows" ), tr( "Don't use" ) };
++    int widest = 0;
+     for ( int i = 0; i < pickableRoles.count(); ++i )
+     {
+         auto* chip = new QPushButton( roleNames[ i ], m_roleBox );
+         chip->setObjectName( "roleChip" );
+         chip->setCheckable( true );
+-        chips->addWidget( chip, i / 3, i % 3 );
++        chip->ensurePolished();
++        widest = qMax( widest, chip->sizeHint().width() );
+         m_roleButtons.append( chip );
+         const QString role = pickableRoles[ i ];
+         connect( chip,
+@@ -457,6 +463,13 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+                      apply( role, -1, m_encrypt->isChecked(), m_erase->isChecked() );
+                  } );
+     }
++    // Three to a row, or fewer where a language's words need the room.
++    static constexpr int panelInside = 266;
++    const int columns = qBound( 1, ( panelInside + chips->spacing() ) / ( widest + chips->spacing() ), 3 );
++    for ( int i = 0; i < m_roleButtons.count(); ++i )
++    {
++        chips->addWidget( m_roleButtons[ i ], i / columns, i % columns );
++    }
+     roleLayout->addLayout( chips );
+     panelLayout->addWidget( m_roleBox );
+ 
+@@ -488,7 +501,9 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+         texts->setSpacing( 2 );
+         auto* t = makeLabel( "switchTitle", row );
+         t->setText( title );
++        t->setWordWrap( true );
+         detail = makeLabel( "switchDetail", row );
++        detail->setWordWrap( true );
+         texts->addWidget( t );
+         texts->addWidget( detail );
+         l->addLayout( texts, 1 );
+@@ -504,6 +519,7 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+     m_eraseRow = switchRow( tr( "Erase and format" ), m_eraseDetail, m_erase );
+     panelLayout->addWidget( m_eraseRow );
+     m_path = makeLabel( "devicePath", panel );
++    m_path->setWordWrap( true );
+     panelLayout->addWidget( m_path );
+     panelLayout->addStretch();
+     body->addWidget( panel, 100 );
+@@ -537,7 +553,7 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+     connect( m_size, &QSlider::valueChanged, this, [ this ]( int gb ) {
+         if ( !m_updating )
+         {
+-            m_sizeField->setText( QStringLiteral( "%1 GB" ).arg( gb ) );
++            m_sizeField->setText( tr( "%1 GB" ).arg( gb ) );
+         }
+     } );
+     connect( m_size, &QSlider::sliderReleased, this, [ this ] {
+@@ -545,7 +561,9 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+     } );
+     connect( m_sizeField, &QLineEdit::editingFinished, this, [ this ] {
+         bool ok = false;
+-        const qint64 gb = m_sizeField->text().remove( QStringLiteral( "GB" ) ).trimmed().toLongLong( &ok );
++        // The unit is in the language of the installer; only the number counts.
++        static const QRegularExpression number( QStringLiteral( "[0-9]+" ) );
++        const qint64 gb = number.match( m_sizeField->text() ).captured().toLongLong( &ok );
+         if ( ok && gb > 0 )
+         {
+             apply( roleOf( nullptr ), gb * GB, m_encrypt->isChecked(), m_erase->isChecked() );
+@@ -793,7 +811,8 @@ DiskEditorPage::rebuild()
+         }
+         else if ( e.role == "swap" )
+         {
+-            e.detail = encrypted ? tr( "used when memory is full, encrypted" ) : tr( "used when memory is full" );
++            e.kind = tr( "used when memory is full" );
++            e.detail = encrypted ? tr( "used when memory is full, encrypted" ) : e.kind;
+         }
+         else if ( e.role.isEmpty() )
+         {
+@@ -810,6 +829,7 @@ DiskEditorPage::rebuild()
+             {
+                 fsName = tr( "no file system Wild OS knows" );
+             }
++            e.kind = fsName;
+             e.detail = encrypted ? tr( "%1, encrypted" ).arg( fsName ) : fsName;
+         }
+         m_entries.append( e );
+@@ -985,7 +1005,7 @@ DiskEditorPage::showSelected()
+     const QString mount = PartitionInfo::mountPoint( p );
+     QString path = p->partitionPath().isEmpty() ? device()->deviceNode() : p->partitionPath();
+     path += QStringLiteral( " · " )
+-        + ( sel->role.isEmpty() ? tr( "not formatted yet" ) : sel->detail.section( ',', 0, 0 ) );
++        + ( sel->role.isEmpty() ? tr( "not formatted yet" ) : ( sel->kind.isEmpty() ? sel->detail : sel->kind ) );
+     if ( !mount.isEmpty() )
+     {
+         path += QStringLiteral( " · " ) + tr( "mounted at %1" ).arg( mount );
+@@ -1330,8 +1350,7 @@ DiskEditorPage::summaryText( QStringList* erasedOut ) const
+     if ( created > 0 )
+     {
+         text += QStringLiteral( " " )
+-            + ( created == 1 ? tr( "Will create 1 new partition." )
+-                             : tr( "Will create %1 new partitions." ).arg( created ) );
++            + tr( "Will create %n new partition(s).", "", int( created ) );
+     }
+     if ( windowsKept )
+     {
+--- a/src/modules/partition/gui/DiskEditorPage.h
++++ b/src/modules/partition/gui/DiskEditorPage.h
+@@ -61,6 +61,7 @@ public:
+         qint64 last = 0;
+         QString name;
+         QString detail;
++        QString kind;  ///< The detail, without whether it is encrypted
+         QString role;
+         QColor colour;
+         bool isNew = false;
+--- a/src/modules/partition/gui/PartitionSplitterWidget.cpp
++++ b/src/modules/partition/gui/PartitionSplitterWidget.cpp
+@@ -319,7 +319,7 @@ static constexpr int FOCUSED_GAP = 6;
+ static QString
+ decimalGB( qint64 bytes )
+ {
+-    return QStringLiteral( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
++    return PartitionSplitterWidget::tr( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
+ }
+ 
+ QRectF

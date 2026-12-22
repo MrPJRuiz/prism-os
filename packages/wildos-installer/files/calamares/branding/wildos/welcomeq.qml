@@ -9,9 +9,10 @@
  * Calamares' own requirements (welcomeq.conf) still block the install
  * outright, and show here as a red card.
  *
- * The language comes from the boot menu. This page also sets the time zone
- * from the language's country, through localeq (no page of its own); the
- * first start of the installed system lets people change it.
+ * The language comes from the boot menu or the first page. This page also
+ * sets the installed system's language and formats, and the time zone from
+ * the language's country, through localeq (no page of its own); the first
+ * start of the installed system lets people change them.
  */
 import io.calamares.core 1.0
 import io.calamares.ui 1.0
@@ -39,9 +40,10 @@ WPage {
             return qsTr("Checking this computer.");
         if (windowsWarnings === 1)
             return qsTr("We checked this computer. One thing in Windows needs changing before Wild OS can safely sit alongside it.");
-        if (windowsWarnings > 1)
-            return qsTr("We checked this computer. %1 things in Windows need changing before Wild OS can safely sit alongside it.")
-                .arg(windowsWarnings === 2 ? qsTr("Two") : qsTr("Three"));
+        if (windowsWarnings === 2)
+            return qsTr("We checked this computer. Two things in Windows need changing before Wild OS can safely sit alongside it.");
+        if (windowsWarnings > 2)
+            return qsTr("We checked this computer. Three things in Windows need changing before Wild OS can safely sit alongside it.");
         if (warnings.length > 0)
             return qsTr("We checked this computer. One thing needs your attention.");
         return qsTr("We checked this computer. Everything is ready for Wild OS.");
@@ -62,7 +64,12 @@ WPage {
         }
     }
 
-    // The time zone follows the country of the boot language.
+    // What check-computer found, in the language on screen now.
+    function said(sentence, args) {
+        return Language.current ? Language.text("check-computer", sentence, args || []) : sentence;
+    }
+
+    // The time zone follows the country of the language.
     readonly property string fallbackZone: "Europe/London"
     readonly property var countryFor: ({
         "en": "US", "de": "DE", "fr": "FR", "es": "ES", "it": "IT", "nl": "NL", "pt": "PT", "ja": "JP",
@@ -89,15 +96,31 @@ WPage {
         "SA": "Asia/Riyadh", "AE": "Asia/Dubai", "EG": "Africa/Cairo", "JP": "Asia/Tokyo", "KR": "Asia/Seoul",
         "CN": "Asia/Shanghai", "TW": "Asia/Taipei", "HK": "Asia/Hong_Kong", "VN": "Asia/Ho_Chi_Minh",
         "TH": "Asia/Bangkok", "ID": "Asia/Jakarta", "GE": "Asia/Tbilisi", "TJ": "Asia/Dushanbe",
-        "LK": "Asia/Colombo", "NG": "Africa/Lagos", "MA": "Africa/Casablanca"
+        "LK": "Asia/Colombo", "BD": "Asia/Dhaka", "MY": "Asia/Kuala_Lumpur", "PH": "Asia/Manila", "NG": "Africa/Lagos", "MA": "Africa/Casablanca"
     })
-    onTzChanged: {
+    onTzChanged: setRegion()
+    Connections {
+        target: Language
+        function onChanged() {
+            page.setRegion();
+            // The model does not say that its sentences changed.
+            refused.model = null;
+            refused.model = Qt.binding(function() { return page.requirements; });
+        }
+    }
+    function setRegion() {
         if (!tz)
             return;
         var conf = Global.value("localeConf");
-        var lang = conf && conf.LANG ? String(conf.LANG).split(".")[0] : "";
+        var lang = Language.code || (conf && conf.LANG ? String(conf.LANG).split(".")[0] : "");
         var country = lang.split("_")[1] || countryFor[lang.split("_")[0]] || "";
         tz.setCurrentLocation(zoneFor[country] || fallbackZone);
+        // Said outright: Calamares works the formats out from the time zone,
+        // which Catalan shares with Spanish and Tamil with Hindi.
+        if (Language.code) {
+            tz.currentLanguageCode = Language.code + ".UTF-8";
+            tz.currentLCCode = Language.code + ".UTF-8";
+        }
     }
 
     HelpWindow { id: help }
@@ -122,6 +145,7 @@ WPage {
             Text {
                 Layout.fillWidth: true
                 text: qsTr("Wild OS cannot be installed on this computer")
+                wrapMode: Text.WordWrap
                 color: UI.Style.ink
                 font.family: UI.Style.fontFamily
                 font.letterSpacing: UI.Style.tracking(14)
@@ -129,6 +153,7 @@ WPage {
                 font.weight: UI.Style.weightSemiBold
             }
             Repeater {
+                id: refused
                 model: page.requirements
                 delegate: Text {
                     required property bool satisfied
@@ -186,7 +211,7 @@ WPage {
                     spacing: 6
                     Text {
                         Layout.fillWidth: true
-                        text: modelData.title
+                        text: page.said(modelData.title)
                         color: UI.Style.ink
                         font.family: UI.Style.fontFamily
                         font.letterSpacing: UI.Style.tracking(14)
@@ -196,7 +221,7 @@ WPage {
                     }
                     Text {
                         Layout.fillWidth: true
-                        text: modelData.detail
+                        text: page.said(modelData.detail, modelData.args)
                         color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.82)
                         font.family: UI.Style.fontFamily
                         font.letterSpacing: UI.Style.tracking(13)
@@ -216,7 +241,7 @@ WPage {
                                 required property string modelData
                                 required property int index
                                 Layout.fillWidth: true
-                                text: (index + 1) + ".  " + modelData
+                                text: (index + 1) + ".  " + page.said(modelData)
                                 color: UI.Style.inkStatus
                                 font.family: UI.Style.fontFamily
                                 font.letterSpacing: UI.Style.tracking(12)
@@ -297,7 +322,9 @@ WPage {
                             Layout.fillWidth: true
                             spacing: 2
                             Text {
-                                text: modelData.title
+                                Layout.fillWidth: true
+                                wrapMode: Text.WordWrap
+                                text: page.said(modelData.title)
                                 color: UI.Style.ink
                                 font.family: UI.Style.fontFamily
                                 font.letterSpacing: UI.Style.tracking(14)
@@ -305,7 +332,7 @@ WPage {
                             }
                             Text {
                                 Layout.fillWidth: true
-                                text: modelData.detail
+                                text: page.said(modelData.detail, modelData.args)
                                 color: UI.Style.inkMuted
                                 font.family: UI.Style.fontFamily
                                 font.letterSpacing: UI.Style.tracking(12)
