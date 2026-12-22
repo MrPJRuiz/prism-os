@@ -6,7 +6,7 @@
 # environment block, it decides where this start goes:
 #
 #   wsm_mode       "always": the manager shows at every start. "off": never.
-#                  Anything else: only when Space is held (the manager's
+#                  "hold": only when Space is held (the manager's
 #                  entry in 10_prismos has Space as its key).
 #   wsm_def_*      another system starts by default: the file system its
 #                  boot loader is on, the loader's path and kind.
@@ -69,6 +69,10 @@ if [ -n "\${wsm_def_uuid}" -a "\${wsm_lock}" != 1 ]; then
 	}
 fi
 
+# Missing mode on an older install means the normal timed selector.
+if [ -z "\${wsm_mode}" ]; then
+    set wsm_mode=always
+fi
 set wsm_how=
 if [ "\${boot_once}" = true ]; then
 	# Start-up recovery's count may have taken the start for itself.

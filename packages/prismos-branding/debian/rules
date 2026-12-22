@@ -101,6 +101,8 @@ execute_after_dh_install:
 	rm -rf debian/breeze-light
 	# The start-up animation and disk unlock screen, every frame drawn from
 	# the logo masters and Albert Sans at each screen scale (see the tool for why).
+	# The selector supplies its own static frame. Keep the sign-out assets.
+	rm -f debian/prismos-branding/usr/share/plymouth/themes/prismos/v5/mark*.png debian/prismos-branding/usr/share/plymouth/themes/prismos/v5/rail*.png
 	python3 tools/render-boot-assets.py debian/prismos-branding/usr/share/plymouth/themes/prismos \
 		debian/prismos-branding/usr/share/prismos/boot-handoff
 	install -m644 branding/prism/greeting.png branding/prism/track.png branding/prism/light.png branding/prism/blink.png branding/prism/wave-*.png debian/prismos-branding/usr/share/plymouth/themes/prismos/

@@ -11,7 +11,7 @@ WORD_FRAMES = 41;
 BULLET_MAX = 25;
 # One lap of the light, and the frames it is drawn in, wherever the W is.
 LAP = 1.2; LAP_FRAMES = 60;
-# The opening's length: the wait, or the unlock prompt, starts after it.
+# Non-boot modes use the static mark.
 OPEN = 0.9;
 # The flash is drawn at 1.9 times the board's circle (render-boot-assets.py).
 FLASH_GROW = 1.9;
@@ -372,73 +372,24 @@ fun set_background(alpha) {
     }
 }
 
-# First Light V5. Only the small animated regions change after the fade.
+# The selector hands off a sanitized static frame. Recovery and one-shot
+# starts without a frame use the plain background, with prompts still active.
 sky = Sprite();
-emblem = Sprite();
-rail = Sprite();
-glint = Sprite();
-sky.SetZ(4);
-emblem.SetZ(5);
-rail.SetZ(6);
-glint.SetZ(5);
 sky.SetOpacity(0);
-emblem.SetOpacity(0);
-rail.SetOpacity(0);
-glint.SetOpacity(0);
 scene_width = 0;
 scene_height = 0;
 boot_fraction = 0;
 
-fun layout_v5() {
-    global.scene_width = global.screen_w;
-    global.scene_height = global.screen_h;
-    global.unit = Math.Min(global.screen_w / 960, global.screen_h / 540);
-    global.left = Math.Int((global.screen_w - 960 * global.unit) / 2);
-    global.top = Math.Int((global.screen_h - 540 * global.unit) / 2);
-    sky.SetPosition(left, top, 4);
-    # Keep the confirmed OS tile in place until the display manager paints.
-    # Older selectors left a one-pixel marker instead of a public frame.
-    if (global.selected) {
+fun draw_greeting(elapsed, alpha) {
+    if (!global.selected)
+        return;
+    if (global.scene_width != global.screen_w || global.scene_height != global.screen_h) {
+        global.scene_width = global.screen_w;
+        global.scene_height = global.screen_h;
         sky.SetPosition(0, 0, 4);
         sky.SetImage(global.selection.Scale(global.screen_w, global.screen_h));
-    } else {
-        sky.SetImage(Image("v5/sky.png").Scale(Math.Int(960 * unit), Math.Int(540 * unit)));
     }
-    emblem.SetPosition(left + Math.Int(104 * unit), top + Math.Int(90 * unit), 5);
-    rail.SetPosition(left + Math.Int(170 * unit), top + Math.Int(329 * unit), 6);
-    glint.SetImage(Image("v5/flare.png").Scale(Math.Int(120 * unit), Math.Int(60 * unit)));
-    global.mark_index = -1;
-    global.rail_index = -1;
-}
-
-fun draw_greeting(seconds, alpha) {
-    if (scene_width != screen_w || scene_height != screen_h)
-        layout_v5();
     sky.SetOpacity(alpha);
-    if (global.selected) {
-        emblem.SetOpacity(0);
-        rail.SetOpacity(0);
-        glint.SetOpacity(0);
-        return;
-    }
-    idx = Math.Min(21, Math.Int(seconds * 24));
-    if (idx != global.mark_index) {
-        emblem.SetImage(Image("v5/mark" + idx + ".png").Scale(Math.Int(290 * unit), Math.Int(230 * unit)));
-        global.mark_index = idx;
-    }
-    emblem.SetOpacity(alpha);
-    k = Math.Int(cycle(seconds - 0.58, 1.56) * 40);
-    if (k != global.rail_index) {
-        if (!global.beams[k])
-            global.beams[k] = Image("v5/rail" + k + ".png");
-        rail.SetImage(global.beams[k].Scale(Math.Int(158 * unit), Math.Max(1, Math.Int(6 * unit))));
-        global.rail_index = k;
-    }
-    rail.SetOpacity(alpha * segment(seconds, 0.48, 0.94));
-    phase = cycle(seconds + 0.04, 2.65);
-    x = 410 + 565 * phase * (2 - phase);
-    glint.SetPosition(left + Math.Int((x - 60) * unit), top + Math.Int((356 - (x - 410) * 0.119) * unit), 5);
-    glint.SetOpacity(alpha * (1 - segment(x, 549, 576) + segment(x, 864, 878)) * (1 - segment(phase, 0.74, 0.96)));
 }
 
 fun refresh_callback() {
@@ -464,9 +415,8 @@ fun refresh_callback() {
         return;
     }
 
-    # The prompt takes the wait's place once the opening has played; keys
-    # typed before then still count.
-    if (global.want_unlock && global.t >= OPEN)
+    # Show disk unlock without waiting for an intro.
+    if (global.want_unlock)
         global.unlock_alpha = approach(global.unlock_alpha, 1, step / 0.25);
     else
         global.unlock_alpha = approach(global.unlock_alpha, 0, step / 0.25);

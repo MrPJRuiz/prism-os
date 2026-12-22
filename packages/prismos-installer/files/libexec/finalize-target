@@ -85,10 +85,10 @@ if [ -n "$entry" ]; then
     chmod 0755 "$root/etc/grub.d/30_windows"
 fi
 
-# Play First Light, then offer the OS selector on every normal boot.
+# Offer the timed OS selector on every normal boot.
 if [ -x "$root/usr/libexec/prismos/startup-ctl" ]; then
     in_target /usr/libexec/prismos/startup-ctl mode always
-    in_target /usr/libexec/prismos/startup-ctl wait 3
+    in_target /usr/libexec/prismos/startup-ctl wait 5
 fi
 
 # SDDM reads /etc/sddm.conf after sddm.conf.d, so anything there would

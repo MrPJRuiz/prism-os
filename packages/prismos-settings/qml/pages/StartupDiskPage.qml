@@ -228,7 +228,7 @@ PageScroll {
                         anchors.verticalCenter: parent.verticalCenter
                         checked: page.managerOn
                         enabled: !StartupDisk.busy
-                        onToggled: StartupDisk.setMode(checked ? "hold" : "off")
+                        onToggled: StartupDisk.setMode(checked ? "always" : "off")
                     }
                 }
 
@@ -261,7 +261,7 @@ PageScroll {
                         opacity: waitRow.enabled ? 1 : UI.Style.disabledOpacity
                     }
                     title: qsTr("Wait before starting the default")
-                    description: qsTr("Only used when the manager shows at every start.")
+                    description: qsTr("The default is 5 seconds. Press a key to stop the countdown.")
                     enabled: StartupDisk.mode === "always"
 
                     UI.ComboBox {

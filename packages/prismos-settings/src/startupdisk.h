@@ -88,7 +88,7 @@ private:
     bool m_loaded = false;
     bool m_unreadable = false;
     bool m_efi = false;
-    QString m_mode = QStringLiteral("hold");
+    QString m_mode = QStringLiteral("always");
     int m_wait = 5;
     bool m_restore = true;
     bool m_restoreAvailable = false;

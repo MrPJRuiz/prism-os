@@ -33,13 +33,17 @@ class Controls(unittest.TestCase):
     def test_unconfigured_grub_and_preserving_explicit_choices(self):
         self.ns["systems"] = lambda: [dict(kind="prismos"), dict(kind="windows")]
         self.call("sync")
-        self.assertEqual(self.call("status")["mode"], "hold")
+        self.assertEqual(self.call("status")["mode"], "always")
+        self.assertEqual(self.call("status")["wait"], 5)
         self.assertNotIn("wsm_mode", self.ns["env_list"]())
         self.call("mode", "always")
         self.call("sync")
         self.assertEqual(self.call("status")["mode"], "always")
         self.call("mode", "hold")
-        self.assertNotIn("wsm_mode", self.ns["env_list"]())
+        self.call("wait", "10")
+        self.call("sync")
+        self.assertEqual(self.call("status")["mode"], "hold")
+        self.assertEqual(self.call("status")["wait"], 10)
 
     def test_controls(self):
         for key, values in [("mode", ["always", "off", "hold"]),

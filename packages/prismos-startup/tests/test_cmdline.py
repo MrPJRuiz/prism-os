@@ -6,7 +6,7 @@ import unittest
 
 
 class CommandLine(unittest.TestCase):
-    def test_animation_preserves_first_arrow(self):
+    def test_pending_preserves_first_arrow(self):
         src = Path(__file__).parents[1] / "src"
         code = r"""
 #include "keys.c"

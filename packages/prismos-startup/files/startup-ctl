@@ -30,7 +30,7 @@ MANAGER = "/usr/lib/prismos/startup-manager"
 ENV = "/boot/grub/grubenv"
 DIR = "/boot/prismos-startup"
 CONFIG = DIR + "/config"
-DEFAULTS = {"mode": "hold", "wait": "5", "restore": "1", "password": "0"}
+DEFAULTS = {"mode": "always", "wait": "5", "restore": "1", "password": "0"}
 WAITS = ("3", "5", "10", "15", "30")
 
 
@@ -74,7 +74,7 @@ def read_config():
 
 def write_config(config):
     env = env_list()
-    config["mode"] = env.get("wsm_mode") or "hold"
+    config["mode"] = env.get("wsm_mode") or "always"
     config["password"] = "1" if env.get("wsm_lock") == "1" else "0"
     os.makedirs(DIR, exist_ok=True)
     lang = re.search(r"^LANG=\"?([^.\"\n]*)", open_text("/etc/default/locale"), re.M)
@@ -129,8 +129,8 @@ def status():
     points = open_text(DIR + "/points").strip()
     print(json.dumps({
         "efi": os.path.isdir("/sys/firmware/efi"),
-        "mode": "always" if env.get("wsm_mode") == "always"
-                else "off" if env.get("wsm_mode") == "off" else "hold",
+        "mode": "hold" if env.get("wsm_mode") == "hold"
+                else "off" if env.get("wsm_mode") == "off" else "always",
         "wait": int(config["wait"]) if config["wait"] in WAITS else 5,
         "restore": config["restore"] == "1",
         "restore_available": bool(points) or config.get("recovery") == "1",
@@ -175,7 +175,7 @@ def main():
     elif what == "default":
         set_default(value)
     elif what == "mode" and value in ("hold", "always", "off"):
-        env_set(wsm_mode="" if value == "hold" else value)
+        env_set(wsm_mode=value)
         config = read_config()
         config["mode"] = value
         write_config(config)

@@ -1,20 +1,5 @@
 #!/bin/sh
-# Ends the boot screen. Runs as plymouth-quit.service in place of a plain
-# "plymouth quit".
-#
-# Plymouth keeps playing the start-up animation's wait until it quits, and
-# the screen is black for a moment while KWin takes the display over. The
-# sign-in screen or the session splash then carries the same wait on, the pair
-# in the same place and at the same size, and fades into the
-# lock screen or desktop (sddm/prismos/components/BootHandoff.qml).
-#
-# A marker in /run tells those screens to carry the animation on, for one
-# minute (handoff-markers); signing out leaves the sign-in screen's marker
-# too (signout-handoff). When the system signs in by itself the session
-# splash plays the animation instead, so it gets its own marker.
-#
-# Nothing waits for the animation: this returns as soon as Plymouth has quit.
-
+# Keep the static selector until the display manager takes over.
 export LC_ALL=C
 PATH=/usr/sbin:/usr/bin:/sbin:/bin
 
@@ -27,25 +12,4 @@ if ! systemctl list-jobs --no-legend --plain 2>/dev/null |
     exec plymouth quit
 fi
 
-# The OS picker already played First Light. Keep its background until
-# the greeter paints, without starting the greeter animation again.
-if [ -e /run/prismos-startup/selected ]; then
-    exec plymouth quit --retain-splash
-fi
-
-# SDDM reads these in order and the last [Autologin] User= wins.
-autologin=$(cat /usr/lib/sddm/sddm.conf.d/*.conf /etc/sddm.conf.d/*.conf /etc/sddm.conf 2>/dev/null |
-    awk '/^\[/ { section = $0 } section == "[Autologin]" && /^User=/ { user = substr($0, 6) } END { print user }')
-if [ -n "$autologin" ]; then
-    marker=/run/prismos/boot-handoff-session.png
-else
-    marker=/run/prismos/boot-handoff-greeter.png
-fi
-
-# Keep the unlock marker for compatibility with earlier handoff components.
-unlocked=
-grep -qs "^CRYPT-" /sys/block/dm-*/dm/uuid && unlocked=unlocked
-/usr/libexec/prismos/handoff-markers "$marker" $unlocked || marker=
-
-# The greeter continues the light sweep. Never hold startup for a frame.
 exec plymouth quit --retain-splash

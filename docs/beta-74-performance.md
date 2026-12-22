@@ -4,7 +4,7 @@
 
 The Beta merge integrates 87 upstream commits from `e993e10a..b5ddf6ef` against Prism `3ccc716d`. Run `git log --reverse --oneline e993e10a..b5ddf6ef` to see the complete list. The changes cover localization, installer and live media, Files, network profiles, driver enrollment, Windows Mode, controller support, office integration and build isolation.
 
-Prism keeps its package and service names, artwork, US default, encryption choice, account selector and First Light handoff. The browser workaround for affected Radeon and nouveau displays runs through Chromium. The two upstream lock clocks map to the shared Prism header. SSH remains restricted to Home by the Prism helper. Calamares builds its translations from source. The old kernel and boot selector remain available.
+Prism keeps its package and service names, artwork, US default, encryption choice, account selector and [static boot selector](beta-boot.md). The browser workaround for affected Radeon and nouveau displays runs through Chromium. The two upstream lock clocks map to the shared Prism header. SSH remains restricted to Home by the Prism helper. Calamares builds its translations from source. The old kernel and boot selector remain available.
 
 For 7.4 and newer, the base package enables Intel HWP dynamic boost at startup with AC power, an active Intel P-state driver and writable hardware support. This allows a short boost when work resumes after I/O. The development PC already has the local override, so the packaged unit skips that machine. This feature predates 7.4. No kernel-to-kernel speedup was measured. The test host had MGLRU enabled (0x7), 8 GiB zstd zram, NVMe scheduler none, and Btrfs with noatime and zstd:1 compression.
 

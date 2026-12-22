@@ -1,9 +1,4 @@
-/* Draws the start-up manager: the StartupManager and StartupManagerCountdown
- * artboards (1440x900), scaled to the screen it finds.
- *
- * Everything is drawn here rather than loaded as pictures, so one copy looks
- * right at any size from 1024x768 to 4K and the start-up files stay small.
- */
+/* The selector uses a 1280x720 artboard. Text, targets and focus are live. */
 #include "sm.h"
 
 #include <math.h>
@@ -63,62 +58,6 @@ static void accent(cairo_pattern_t *p)
     stop(p, 1, 0xf0a3ae, 1);
 }
 
-/* Three box blurs come close to the Gaussian a CSS shadow uses. */
-static void blur(unsigned char *data, int w, int h, int stride, int radius)
-{
-    if (radius < 1)
-        return;
-    unsigned char *tmp = malloc((size_t)(w > h ? w : h));
-    for (int pass = 0; pass < 3; pass++) {
-        for (int y = 0; y < h; y++) {
-            unsigned char *row = data + (size_t)y * stride;
-            int sum = 0;
-            for (int i = -radius; i <= radius; i++)
-                sum += row[i < 0 ? 0 : (i >= w ? w - 1 : i)];
-            for (int x = 0; x < w; x++) {
-                tmp[x] = (unsigned char)(sum / (2 * radius + 1));
-                int out = x - radius, in = x + radius + 1;
-                sum += row[in >= w ? w - 1 : in] - row[out < 0 ? 0 : out];
-            }
-            memcpy(row, tmp, (size_t)w);
-        }
-        for (int x = 0; x < w; x++) {
-            int sum = 0;
-            for (int i = -radius; i <= radius; i++)
-                sum += data[(size_t)(i < 0 ? 0 : (i >= h ? h - 1 : i)) * stride + x];
-            for (int y = 0; y < h; y++) {
-                tmp[y] = (unsigned char)(sum / (2 * radius + 1));
-                int out = y - radius, in = y + radius + 1;
-                sum += data[(size_t)(in >= h ? h - 1 : in) * stride + x]
-                     - data[(size_t)(out < 0 ? 0 : out) * stride + x];
-            }
-            for (int y = 0; y < h; y++)
-                data[(size_t)y * stride + x] = tmp[y];
-        }
-    }
-    free(tmp);
-}
-
-/* box-shadow: 0 <dy> <spread> rgba(0,0,0,alpha) under a rounded square. */
-static void shadow(cairo_t *cr, double x, double y, double size, double r, double dy,
-                   double spread, double alpha)
-{
-    int pad = (int)ceil(spread * 1.5);
-    int dim = (int)ceil(size) + 2 * pad;
-    cairo_surface_t *m = cairo_image_surface_create(CAIRO_FORMAT_A8, dim, dim);
-    cairo_t *c = cairo_create(m);
-    rounded(c, pad, pad, size, size, r);
-    cairo_fill(c);
-    cairo_destroy(c);
-    cairo_surface_flush(m);
-    blur(cairo_image_surface_get_data(m), dim, dim, cairo_image_surface_get_stride(m),
-         (int)(spread / 4));
-    cairo_surface_mark_dirty(m);
-    cairo_set_source_rgba(cr, 0, 0, 0, alpha);
-    cairo_mask_surface(cr, m, x - pad, y - pad + dy);
-    cairo_surface_destroy(m);
-}
-
 struct text {
     PangoLayout *layout;
     int w, h;
@@ -173,28 +112,29 @@ static double line(cairo_t *cr, const char *str, double size, int weight, double
 
 static void logo(cairo_t *cr, double x, double y, double size)
 {
-    static const double a[] = { 37, 17, 50.34, 40, 64.75, 64.84, 79.16, 40, 92.5, 17, 105.84, 40,
-                                134.26, 89, 120.76, 112.28, 92.5, 63.55, 64.91, 111.12, 23.66, 40 };
-    static const double b[] = { 148.5, 17, 162, 40, 148.5, 63, 135, 40 };
     cairo_save(cr);
     cairo_translate(cr, x, y);
-    cairo_scale(cr, size / 150.0, size / 150.0);
-    cairo_translate(cr, -18, 10.5);
-    cairo_move_to(cr, a[0], a[1]);
-    for (unsigned i = 2; i < sizeof a / sizeof *a; i += 2)
-        cairo_line_to(cr, a[i], a[i + 1]);
-    cairo_close_path(cr);
-    cairo_move_to(cr, b[0], b[1]);
-    for (unsigned i = 2; i < sizeof b / sizeof *b; i += 2)
-        cairo_line_to(cr, b[i], b[i + 1]);
-    cairo_close_path(cr);
-    cairo_pattern_t *p = cairo_pattern_create_linear(0, 17, 0, 113);
-    stop(p, 0, 0xb4caff, 1);
-    stop(p, 0.5, 0x7d97ec, 1);
-    stop(p, 1, 0xf0a3ae, 1);
-    cairo_set_source(cr, p);
+    cairo_scale(cr, size / 80, size / 80);
+    cairo_pattern_t *ice = cairo_pattern_create_linear(0, 0, 0, 80);
+    stop(ice, 0, 0xffffff, 1);
+    stop(ice, 1, 0x68d6ff, 1);
+    cairo_set_source(cr, ice);
+    const double faces[][8] = {
+        { 14, 10, 31, 1, 69, 20, 51, 29 },
+        { 11, 12, 28, 21, 28, 70, 11, 80 },
+        { 30, 40, 70, 21, 70, 39, 30, 60 },
+    };
+    for (int i = 0; i < 3; ++i) {
+        cairo_move_to(cr, faces[i][0], faces[i][1]);
+        for (int j = 2; j < 8; j += 2)
+            cairo_line_to(cr, faces[i][j], faces[i][j + 1]);
+        cairo_close_path(cr);
+    }
     cairo_fill(cr);
-    cairo_pattern_destroy(p);
+    cairo_pattern_destroy(ice);
+    cairo_set_source_rgb(cr, .88, 1, .03);
+    cairo_rectangle(cr, 41, 66, 29, 8);
+    cairo_fill(cr);
     cairo_restore(cr);
 }
 
@@ -202,7 +142,11 @@ static void logo(cairo_t *cr, double x, double y, double size)
 static void windows_mark(cairo_t *cr, double x, double y, double size)
 {
     double gap = size * 0.055, pane = (size - gap) / 2;
-    cairo_set_source_rgb(cr, 1, 1, 1);
+    cairo_pattern_t *blue = cairo_pattern_create_linear(x, y, x, y + size);
+    stop(blue, 0, 0x44cdff, 1);
+    stop(blue, 1, 0x008cff, 1);
+    cairo_set_source(cr, blue);
+    cairo_pattern_destroy(blue);
     for (int i = 0; i < 4; i++)
         cairo_rectangle(cr, x + (i % 2) * (pane + gap), y + (i / 2) * (pane + gap), pane, pane);
     cairo_fill(cr);
@@ -239,119 +183,105 @@ static void icon(cairo_t *cr, const char *name, double x, double y, double size,
     cairo_translate(cr, x, y);
     cairo_scale(cr, k, k);
     cairo_set_source_rgba(cr, 1, 1, 1, alpha);
+    if (!strcmp(name, "restore"))
+        cairo_set_source_rgb(cr, .92, .68, 1);
     cairo_mask_surface(cr, s, 0, 0);
     cairo_restore(cr);
 }
 
-/* The soft glow behind everything. Worked out per pixel with a little noise
- * before rounding: on a dark screen this size, plain 8-bit gradients show
- * as rings. */
+/* Fit the artwork by width on tall screens. Extend the edges into the
+ * letterbox area so the figures and the central controls never collide. */
 static cairo_surface_t *backdrop(int w, int h)
 {
     static cairo_surface_t *cached;
-    static int cw, ch;
-    if (cached && cw == w && ch == h)
+    if (cached && cairo_image_surface_get_width(cached) == w &&
+        cairo_image_surface_get_height(cached) == h)
         return cached;
     if (cached)
         cairo_surface_destroy(cached);
     cached = cairo_image_surface_create(CAIRO_FORMAT_RGB24, w, h);
-    cw = w;
-    ch = h;
-    static const struct { double cx, cy, rx, ry, r, g, b, a, end; } glow[] = {
-        { 0.55, 0.52, 0.50, 0.45, 150, 120, 240, 0.16, 0.72 },
-        { 0.82, 0.96, 0.55, 0.50, 240, 120, 170, 0.24, 0.70 },
-        { 0.22, 0.08, 0.60, 0.55, 88, 120, 255, 0.30, 0.70 },
-    };
-    unsigned char *data = cairo_image_surface_get_data(cached);
-    int stride = cairo_image_surface_get_stride(cached);
-    unsigned seed = 12345;
-    for (int y = 0; y < h; y++) {
-        uint32_t *row = (uint32_t *)(data + (size_t)y * stride);
-        for (int x = 0; x < w; x++) {
-            double c[3] = { 5, 6, 11 };
-            for (int i = 0; i < 3; i++) {
-                double dx = (x - glow[i].cx * w) / (glow[i].rx * w);
-                double dy = (y - glow[i].cy * h) / (glow[i].ry * h);
-                double t = sqrt(dx * dx + dy * dy) / glow[i].end;
-                if (t >= 1)
-                    continue;
-                double a = glow[i].a * (1 - t);
-                c[0] += (glow[i].r - c[0]) * a;
-                c[1] += (glow[i].g - c[1]) * a;
-                c[2] += (glow[i].b - c[2]) * a;
-            }
-            seed = seed * 1664525u + 1013904223u;
-            double n = ((seed >> 8) & 0xffff) / 65536.0;
-            int r = (int)(c[0] + n), g = (int)(c[1] + n), b = (int)(c[2] + n);
-            row[x] = (uint32_t)(r << 16 | g << 8 | b);
-        }
+    cairo_t *cr = cairo_create(cached);
+    cairo_set_source_rgb(cr, .025, .05, .24);
+    cairo_paint(cr);
+    char path[400];
+    snprintf(path, sizeof path, "%s/selector.png", assets_dir);
+    cairo_surface_t *image = cairo_image_surface_create_from_png(path);
+    if (cairo_surface_status(image) == CAIRO_STATUS_SUCCESS) {
+        double scale = fmin((double)w / cairo_image_surface_get_width(image),
+                            (double)h / cairo_image_surface_get_height(image));
+        cairo_translate(cr, (w - scale * cairo_image_surface_get_width(image)) / 2,
+                            (h - scale * cairo_image_surface_get_height(image)) / 2);
+        cairo_scale(cr, scale, scale);
+        cairo_set_source_surface(cr, image, 0, 0);
+        cairo_pattern_set_extend(cairo_get_source(cr), CAIRO_EXTEND_PAD);
+        cairo_paint(cr);
     }
-    cairo_surface_mark_dirty(cached);
+    cairo_surface_destroy(image);
+    cairo_destroy(cr);
     return cached;
 }
 
-static const struct { unsigned from, to; double to_at; } tile_fill[] = {
-    [K_PRISMOS] = { 0x262b4a, 0x10121f, 0.7 },
-    [K_WINDOWS] = { 0x58b6ff, 0x1565d8, 1 },
-    [K_LINUX] = { 0x4fc3a1, 0x1c6b63, 1 },
-    [K_USB] = { 0x8b93a8, 0x454b5e, 1 },
-    [K_RESTORE] = { 0xa98bff, 0x5b3fd0, 1 },
-};
-
-static void tile(cairo_t *cr, enum sm_kind kind, double x, double y, double size, bool selected)
+static void fitted(cairo_t *cr, const char *str, double size, int weight,
+                   double cx, double cy, double width, double alpha)
 {
-    double r = size * (selected ? 39.0 / 168 : 31.0 / 132);
-    shadow(cr, x, y, size, r, px(selected ? 20 : 16), px(selected ? 50 : 40), 0.55);
-
-    cairo_save(cr);
-    rounded(cr, x, y, size, size, r);
-    cairo_clip(cr);
-    cairo_pattern_t *p = css_linear(x, y, size, size, 150);
-    stop(p, 0, tile_fill[kind].from, 1);
-    stop(p, tile_fill[kind].to_at, tile_fill[kind].to, 1);
-    cairo_set_source(cr, p);
-    cairo_paint(cr);
-    cairo_pattern_destroy(p);
-
-    switch (kind) {
-    case K_PRISMOS: {
-        double s = size * (selected ? 104.0 / 168 : 82.0 / 132);
-        logo(cr, x + (size - s) / 2, y + (size - s) / 2, s);
-        break;
+    struct text t = text_make(cr, str, size, weight, -.008);
+    if (t.w > width) {
+        double adjusted = size * fmax(.82, width / t.w);
+        g_object_unref(t.layout);
+        t = text_make(cr, str, adjusted, weight, -.008);
     }
-    case K_WINDOWS: {
-        double s = size * 0.43;
-        windows_mark(cr, x + (size - s) / 2, y + (size - s) / 2, s);
-        break;
+    if (t.w > width) {
+        pango_layout_set_width(t.layout, (int)(width * PANGO_SCALE));
+        pango_layout_set_ellipsize(t.layout, PANGO_ELLIPSIZE_END);
+        pango_layout_get_pixel_size(t.layout, &t.w, &t.h);
     }
-    default: {
-        double s = size * (selected ? 77.0 / 168 : 58.0 / 132);
-        icon(cr, kind == K_USB ? "usb" : kind == K_RESTORE ? "restore" : "disk",
-             x + (size - s) / 2, y + (size - s) / 2, s, 1);
-    }
-    }
+    text_show(cr, &t, cx - t.w / 2., cy - t.h / 2., alpha);
+}
 
-    /* The light across the top, the darker foot and the hairline rim. */
-    p = css_linear(x, y, size, size, 160);
-    stop(p, 0, 0xffffff, 0.28);
-    stop(p, 0.42, 0xffffff, 0);
-    cairo_set_source(cr, p);
-    cairo_paint(cr);
-    cairo_pattern_destroy(p);
-    double foot = size * (selected ? 34.0 / 168 : 26.0 / 132);
-    p = cairo_pattern_create_linear(0, y + size - foot, 0, y + size);
-    stop(p, 0, 0x000000, 0);
-    stop(p, 1, 0x000000, 0.2);
-    cairo_set_source(cr, p);
-    cairo_paint(cr);
-    cairo_pattern_destroy(p);
-    cairo_restore(cr);
-
-    double rim = px(1.5);
-    rounded(cr, x + rim / 2, y + rim / 2, size - rim, size - rim, r - rim / 2);
-    cairo_set_source_rgba(cr, 1, 1, 1, 0.2);
-    cairo_set_line_width(cr, rim);
+static void card(cairo_t *cr, const struct sm_target *t, double cx, double cy,
+                 double k, bool focused, bool is_default)
+{
+    double u = px(k), w = 164*u, h = 190*u, x = cx - w/2, y = cy - h/2;
+    if (focused) {
+        rounded(cr, x-5*u, y-5*u, w+10*u, h+10*u, 34*u);
+        for (int i = 18; i >= 1; --i) {
+            double opacity = .62 / (1 + i*i*.25);
+            cairo_pattern_t *rim = css_linear(x, y, w, h, 130);
+            stop(rim, 0, 0x28ecff, opacity);
+            stop(rim, .35, 0x558cff, opacity);
+            stop(rim, .7, 0xd476ff, opacity);
+            stop(rim, 1, 0xffab72, opacity);
+            cairo_set_line_width(cr, 2*i*u);
+            cairo_set_source(cr, rim);
+            cairo_stroke_preserve(cr);
+            cairo_pattern_destroy(rim);
+        }
+        cairo_set_line_width(cr, 2.2*u);
+        cairo_set_source_rgb(cr, .92, .97, 1);
+        cairo_stroke(cr);
+    }
+    rounded(cr, x, y, w, h, 29*u);
+    cairo_pattern_t *glass = css_linear(x, y, w, h, 150);
+    stop(glass, 0, focused ? 0x85cfff : 0x435daa, .92);
+    stop(glass, .28, focused ? 0x354ec6 : 0x182879, .85);
+    stop(glass, .75, 0x050e48, .82);
+    stop(glass, 1, focused ? 0x9e659c : 0x223087, .7);
+    cairo_set_source(cr, glass);
+    cairo_fill_preserve(cr);
+    cairo_pattern_destroy(glass);
+    cairo_set_source_rgba(cr, .82, .91, 1, focused ? .95 : .55);
+    cairo_set_line_width(cr, 1.2*u);
     cairo_stroke(cr);
+    if (t->kind == K_PRISMOS)
+        logo(cr, cx-38*u, y+29*u, 76*u);
+    else if (t->kind == K_WINDOWS)
+        windows_mark(cr, cx-30*u, y+41*u, 60*u);
+    else
+        icon(cr, t->kind == K_RESTORE ? "restore" : t->kind == K_USB ? "usb" : "disk",
+             cx-35*u, y+35*u, 70*u, 1);
+    fitted(cr, t->name, 18*k, 600, cx, y+134*u, w-12*u, 1);
+    fitted(cr, is_default ? tr("Starts by default") : t->where,
+           13*k, 450, cx, y+156*u, w-10*u, .91);
 }
 
 struct piece {
@@ -384,10 +314,10 @@ static double piece_width(cairo_t *cr, const struct piece *p)
 static void cap_box(cairo_t *cr, double x, double y, double w)
 {
     rounded(cr, x, y + px(1), w, px(26), px(7));
-    cairo_set_source_rgba(cr, 0, 0, 0, 0.5);
+    cairo_set_source_rgba(cr, 0, 0, 0, 0.17);
     cairo_fill(cr);
     rounded(cr, x, y, w, px(26), px(7));
-    cairo_set_source_rgba(cr, 0.105, 0.11, 0.13, 1);
+    cairo_set_source_rgba(cr, 0.12, 0.21, 0.54, .66);
     cairo_fill(cr);
     rounded(cr, x, y, w, px(26), px(7));
     cairo_set_source_rgba(cr, 1, 1, 1, 0.10);
@@ -496,87 +426,39 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
             snprintf(sub, sizeof sub, tr("This PC will start %s this once, then go back to %s."),
                      sel->name, def->name);
     }
-    header(cr, ui, top + px(96), title, sub);
-
-    /* The row keeps the artboard's spacing until there are more tiles than
-     * the screen is wide, then every tile shrinks together. */
-    double col = px(210), gap = px(34);
-    double total = ui->count * col + (ui->count - 1) * gap;
-    double room = ui->w - px(88), k = total > room ? room / total : 1;
-    col *= k;
-    gap *= k;
-    total *= k;
-    double x = (ui->w - total) / 2, y = top + px(346);
-    for (int i = 0; i < ui->count; i++, x += col + gap) {
-        const struct sm_target *t = &ui->targets[i];
-        bool on = i == ui->selected && ui->focus == F_TILES;
-        bool is_default = i == ui->default_index;
-        double cx = x + col / 2, ty = y;
-        const char *where = is_default ? tr("Starts by default") : t->where;
-        if (on) {
-            double size = px(168) * k;
-            cairo_pattern_t *p = cairo_pattern_create_radial(cx, y + px(84) * k, 0, cx,
-                                                             y + px(84) * k, px(159) * k);
-            stop(p, 0, 0x8fb4ff, 0.36);
-            stop(p, 0.55, 0x9d8ff0, 0.16);
-            stop(p, 1, 0x9d8ff0, 0);
-            cairo_set_source(cr, p);
-            cairo_paint(cr);
-            cairo_pattern_destroy(p);
-
-            double ring = px(186) * k, line_w = px(3) * k;
-            p = css_linear(cx - ring / 2, y - px(9) * k, ring, ring, 135);
-            accent(p);
-            rounded(cr, cx - ring / 2 + line_w / 2, y - px(9) * k + line_w / 2, ring - line_w,
-                    ring - line_w, px(48) * k - line_w / 2);
-            cairo_set_source(cr, p);
-            cairo_set_line_width(cr, line_w);
-            cairo_stroke(cr);
-            cairo_pattern_destroy(p);
-
-            tile(cr, t->kind, cx - size / 2, y, size, true);
-            ty = y + size + px(26) * k;
-            ty += line(cr, t->name, 21 * k, 600, 1, cx, ty, -0.006) + px(4) * k;
-            ty += line(cr, where, 13 * k, 400, 0.72, cx, ty, -0.006);
-            if (ui->countdown >= 0 && is_default) {
-                double bw = px(150) * k, bh = px(4) * k, by = ty + px(8) * k;
-                rounded(cr, cx - bw / 2, by, bw, bh, bh / 2);
-                cairo_set_source_rgba(cr, 1, 1, 1, 0.14);
-                cairo_fill(cr);
-                double done = 1 - ui->countdown / ui->countdown_total;
-                done = done < 0 ? 0 : done > 1 ? 1 : done;
-                if (done * bw >= bh) {
-                    p = cairo_pattern_create_linear(cx - bw / 2, 0, cx + bw / 2, 0);
-                    accent(p);
-                    rounded(cr, cx - bw / 2, by, done * bw, bh, bh / 2);
-                    cairo_set_source(cr, p);
-                    cairo_fill(cr);
-                    cairo_pattern_destroy(p);
-                }
-            }
-        } else {
-            double size = px(132) * k;
-            ty = y + px(18) * k;
-            tile(cr, t->kind, cx - size / 2, ty, size, false);
-            ty += size + px(20) * k;
-            ty += line(cr, t->name, 17 * k, 450, 0.72, cx, ty, -0.006) + px(4) * k;
-            line(cr, where, 13 * k, 400, 0.5, cx, ty, -0.006);
-        }
+    double cx = ui->w / 2.;
+    logo(cr, cx - px(40), top + px(48), px(80));
+    fitted(cr, title, 40, 600, cx, top + px(160), px(740), 1);
+    /* Keep long device lists legible. Arrow keys scroll the visible window. */
+    int shown = ui->count < 4 ? ui->count : 4;
+    int first = ui->selected > 1 ? ui->selected - 1 : 0;
+    if (first + shown > ui->count)
+        first = ui->count - shown;
+    double k = fmin(1, 600. / (202 * shown - 38));
+    for (int i = first; i < first + shown; i++) {
+        double x = cx + px((i - first - (shown - 1) / 2.) * 202 * k);
+        card(cr, &ui->targets[i], x, top + px(342), k,
+             i == ui->selected && ui->focus == F_TILES, i == ui->default_index);
     }
 
     if (ui->starting)
         return;
+    if (shown < ui->count) {
+        char position[32];
+        snprintf(position, sizeof position, "%d / %d", ui->selected + 1, ui->count);
+        line(cr, position, 16, 500, .9, cx, top + px(456), 0);
+    }
 
     const struct piece keys[] = {
         { P_ARROW_L, NULL, 0 }, { P_GAP, NULL, 8 }, { P_ARROW_R, NULL, 0 }, { P_GAP, NULL, 8 },
-        { P_TEXT, tr("choose"), 0 }, { P_GAP, NULL, 34 },
-        { P_CAP, "Enter", 54 }, { P_GAP, NULL, 8 }, { P_TEXT, tr("start"), 0 }, { P_GAP, NULL, 34 },
+        { P_TEXT, tr("Choose"), 0 }, { P_GAP, NULL, 34 },
+        { P_CAP, "Enter", 54 }, { P_GAP, NULL, 8 }, { P_TEXT, tr("Start"), 0 }, { P_GAP, NULL, 34 },
         { P_CAP, "Ctrl", 46 }, { P_GAP, NULL, 8 }, { P_TEXT, "+", 0 }, { P_GAP, NULL, 8 },
-        { P_CAP, "Enter", 54 }, { P_GAP, NULL, 8 }, { P_TEXT, tr("start here every time"), 0 },
+        { P_CAP, "Enter", 54 }, { P_GAP, NULL, 8 }, { P_TEXT, tr("Set as default"), 0 },
     };
-    hints(cr, keys, sizeof keys / sizeof *keys, ui->w / 2.0, ui->h - px(96) - px(26));
+    hints(cr, keys, sizeof keys / sizeof *keys, ui->w / 2.0, top + px(572));
 
-    double fy = ui->h - px(34) - px(16);
+    double fy = ui->h - px(60);
     /* The middle line sits halfway between the two corner buttons, which
      * are not the same width. */
     double left_end = px(44), right_start;
@@ -586,11 +468,9 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
     right_start = ui->w - px(44)
                 - corner(cr, "power", tr("Shut down"), ui->w - px(44), fy, true,
                          ui->focus == F_SHUTDOWN);
-    if (ui->hold_hint) {
-        struct text t = text_make(cr, tr("Hold Space while the PC starts to see this screen"),
-                                  12.5, 400, -0.006);
-        text_show(cr, &t, (left_end + right_start - t.w) / 2.0, fy + (px(16) - t.h) / 2, 0.5);
-    }
+    double room = 2 * fmin(cx - left_end, right_start - cx) - px(22);
+    if (room > 0)
+        fitted(cr, sub, 16, 500, cx, fy + px(8), room, .95);
 }
 
 static void points_view(cairo_t *cr, const struct sm_ui *ui, double top)
@@ -625,7 +505,7 @@ static void points_view(cairo_t *cr, const struct sm_ui *ui, double top)
         { P_CAP, "Enter", 54 }, { P_GAP, NULL, 8 }, { P_TEXT, tr("start"), 0 }, { P_GAP, NULL, 34 },
         { P_CAP, "Esc", 46 }, { P_GAP, NULL, 8 }, { P_TEXT, tr("back"), 0 },
     };
-    hints(cr, keys, sizeof keys / sizeof *keys, ui->w / 2.0, ui->h - px(96) - px(26));
+    hints(cr, keys, sizeof keys / sizeof *keys, ui->w / 2.0, top + px(572));
 }
 
 static void password_view(cairo_t *cr, const struct sm_ui *ui, double top)
@@ -656,7 +536,7 @@ static void password_view(cairo_t *cr, const struct sm_ui *ui, double top)
         { P_CAP, "Enter", 54 }, { P_GAP, NULL, 8 }, { P_TEXT, tr("start"), 0 }, { P_GAP, NULL, 34 },
         { P_CAP, "Esc", 46 }, { P_GAP, NULL, 8 }, { P_TEXT, tr("back"), 0 },
     };
-    hints(cr, keys, sizeof keys / sizeof *keys, ui->w / 2.0, ui->h - px(96) - px(26));
+    hints(cr, keys, sizeof keys / sizeof *keys, ui->w / 2.0, top + px(572));
 }
 
 void sm_ui_draw(cairo_t *cr, const struct sm_ui *ui)
@@ -668,9 +548,14 @@ void sm_ui_draw(cairo_t *cr, const struct sm_ui *ui)
     cairo_set_source_surface(cr, backdrop(ui->w, ui->h), 0, 0);
     cairo_paint(cr);
 
+    if (ui->view != V_TILES) {
+        cairo_set_source_rgba(cr, .015, .025, .13, .68);
+        cairo_paint(cr);
+    }
     switch (ui->view) {
     case V_TILES:
-        tiles_view(cr, ui, top);
+        S = fmin(ui->w / 1280., ui->h / 720.);
+        tiles_view(cr, ui, (ui->h - 720 * S) / 2);
         break;
     case V_POINTS:
         points_view(cr, ui, top);

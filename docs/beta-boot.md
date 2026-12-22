@@ -1,12 +1,14 @@
-# Beta boot test · December 22, 2026
+# Beta boot selector · December 22, 2026
 
-The development PC starts First Light, then displays **Choose what to start**. The selector uses the existing Prism OS, Windows and Restore points tiles according to what is available. Select a tile with the arrow keys and press Enter. Pressing an arrow during First Light advances to the selector and preserves that input.
+Normal starts go directly to **Choose what to start** after firmware, hidden GRUB and early hardware initialization. There is no opening animation. The selector uses the PC's available systems and recovery options. The background is static. The countdown at the bottom names the default system.
 
-The animation runs for up to 0.96 seconds once the graphics driver is ready. The default three-second countdown overlaps external display sync. A slow display can extend the wait to allow at least 1.5 seconds after the estimated sync time. Longer configured timers retain their full duration. After selection, Plymouth keeps the confirmed selector frame and handles disk unlock. The greeter skips its extra animated overlay.
+Under **Settings → System → Start-up disk**, choose the default system and select a delay of 3, 5, 10, 15 or 30 seconds. New installations use **At every start** and **5 seconds**. The timer runs after the first frame and the estimated display-ready time. A key stops automatic startup. Use ← or → and Enter to start once, or Ctrl+Enter to save a supported system as the default. Down selects the bottom controls.
 
-New installations use this flow. Existing PCs keep their preferences in **Settings → System → Start-up disk**. Set the selector to appear every start with a three-second wait to match this test.
+An unset GRUB mode now means every start. Older installations represented the Space-only setting with an empty mode. Select that setting again to save it explicitly. An explicit off setting and saved delays are preserved. One-shot requests and recovery keep their existing routes.
 
-On NVIDIA systems with a suitable firmware framebuffer, First Light and the picker share that display. This avoids changing modes during the reveal. If the firmware display is unavailable or too small, the selector still uses native graphics. After selection the picker redraws the public tiles without interactive hints and passes that image to Plymouth. Password entry screens are never saved.
+After choosing Prism OS the selector supplies a static public frame to Plymouth while the system starts. Password entry and restore details are never saved. Disk unlock remains available. The greeter receives no boot animation marker.
+
+Seven tests cover the Settings helper, command line, keyboard input and menu timing with a simulated clock. The development PC has the five-second timer, Prism OS as default, Windows 11 and recovery available. The installed boot image and generated GRUB configuration were inspected. A physical restart is still needed to measure this revision.
 
 ## Recovery and measured boot
 
@@ -14,7 +16,7 @@ The default is now two system restore points. Change the limit under Recovery in
 
 GRUB records menu bodies in the TPM event log. Sharing kernel setup across entries and snapshot commands across restore points leaves room for the EFI stub to log the load options and initrd. The development PC also has two locally configured legacy rollback entries. Their repeated arguments were consolidated on that machine only. Both entries remain available.
 
-## Development PC
+## Historical measurements before animation removal
 
 The comparison uses the original Beta selector boot and the revised one with the same kernel and NVIDIA driver. Times are seconds since kernel start, excluding firmware and GRUB. The earlier direct-to-sign-in experiment skipped the OS chooser and is excluded from this comparison.
 

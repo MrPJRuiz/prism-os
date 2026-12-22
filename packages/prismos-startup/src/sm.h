@@ -91,10 +91,8 @@ struct sm_ui {
     enum sm_view view;
     enum sm_focus focus;
     bool firmware;
-    bool hold_hint;
     /* Seconds left, or a negative number when nothing counts down. */
     double countdown;
-    double countdown_total;
     bool starting;
     struct sm_point points[SM_MAX_POINTS];
     int point_count;
