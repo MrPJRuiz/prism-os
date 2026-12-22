@@ -16,7 +16,7 @@ def mok(*args, **kwargs):
                           env={'LC_ALL': 'C', 'PATH': '/usr/sbin:/usr/bin:/sbin:/bin'}, **kwargs)
 
 
-def queue(certs, code):
+def queue(certs, code, esp):
     if not re.fullmatch('[0-9]{8}', code) or not certs:
         raise ValueError('Invalid enrollment request')
     if any(EFI.glob('MokNew-*')) or any(EFI.glob('MokDel-*')):
@@ -31,6 +31,7 @@ def queue(certs, code):
     if not pending:
         return False
     mok('--timeout', '30', check=True)
+    subprocess.run(['/usr/libexec/prismos/prism-efi', '--enroll-next', esp], check=True)
     mok('--import', *pending, input=code + '\n' + code + '\n', check=True)
     for cert in pending:
         if 'in the enrollment request' not in mok('--test-key', cert).stdout:
@@ -42,17 +43,17 @@ if __name__ == '__main__':
     if os.geteuid():
         sys.exit('Run sudo prism-enroll')
     if sys.argv[1:2] == ['--installer']:
-        queue([Path(p) for p in sys.argv[2:]], sys.stdin.readline().strip())
+        queue([Path(p) for p in sys.argv[3:]], sys.stdin.readline().strip(), sys.argv[2])
     elif len(sys.argv) == 1 and sys.stdout.isatty():
         certs = [KEYS / 'kernel.der']
         if (KEYS / 'driver.der').exists():
             certs.append(KEYS / 'driver.der')
         code = ''.join(secrets.choice('0123456789') for _ in range(8))
-        if queue(certs, code):
+        if queue(certs, code, '/boot/efi'):
             print('Restart and press a key within 30 seconds. Choose Enroll MOK, Continue, Yes.')
             print('One-time code:', code)
         else:
             print('The certificates are already enrolled.')
-        subprocess.run(['grub-editenv', '/boot/grub/grubenv', 'unset', 'prismos_kernel_tried'], check=True)
+        subprocess.run(['grub-editenv', '/boot/grub/grubenv', 'unset', 'prismos_kernel_tried', 'prismos_mok_skipped'], check=True)
     else:
         sys.exit('Run sudo prism-enroll from a terminal.')

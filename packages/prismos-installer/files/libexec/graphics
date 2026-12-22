@@ -157,11 +157,12 @@ def finish(root):
         certs = [keys / 'kernel.der']
         if plan['nvidia']:
             certs.append(keys / 'driver.der')
-        result = subprocess.run(['/usr/sbin/prism-enroll', '--installer', *certs],
+        result = subprocess.run(['/usr/sbin/prism-enroll', '--installer', root / 'boot/efi', *certs],
                                 input=plan['code'] + '\n', text=True, capture_output=True)
         if result.returncode:
             # Boot files are complete. Do not discard the installation or
             # overwrite another OS's pending request when EFI refuses writes.
+            run('chroot', root, 'grub-editenv', '/boot/grub/grubenv', 'set', 'prismos_mok_skipped=1')
             (STATE / 'retry').touch()
             print('Enrollment unavailable. Retry with sudo prism-enroll after startup.', file=sys.stderr)
     (STATE / 'plan').unlink()

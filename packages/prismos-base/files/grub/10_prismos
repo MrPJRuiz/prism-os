@@ -70,7 +70,10 @@ entry() {
     # shim can reject a locally signed kernel before Linux runs. Load a
     # complete Debian kernel/initrd pair in this same menu selection.
     if [ "$kernel" = vmlinuz-7.4.0-prism-beta2 ] && [ -n "$rescue" ]; then
-        echo "	if prismos_linux $dir/$kernel $root \"$4\"; then"
+        echo '	if [ "$prismos_mok_skipped" = 1 ]; then'
+        echo "		prismos_linux $dir/vmlinuz-$rescue $root \"$4 prismos.mok_fallback=1\""
+        echo "		initrd $dir/initrd.img-$rescue"
+        echo "	elif prismos_linux $dir/$kernel $root \"$4\"; then"
         echo "		initrd ${initrd# }"
         echo "	else"
         echo "		prismos_linux $dir/vmlinuz-$rescue $root \"$4 prismos.mok_fallback=1\""
@@ -141,6 +144,17 @@ echo "	linux	\$1 root=\$2 ro $args \$3"
 echo '}'
 
 use_kernel "$(echo "$kernels" | sed -n 1p)"
+# BootNext is consumed before MokManager runs. Enrollment reboots to
+# the regular entry. Only timeout or Continue boot reaches this path.
+if [ "$kernel" = vmlinuz-7.4.0-prism-beta2 ] && [ -n "$rescue" ]; then
+    echo 'if [ "$prismos_mok_pending" = 1 ]; then'
+    echo '    set prismos_mok_skipped=1'
+    echo '    save_env prismos_mok_skipped'
+    echo "    if prismos_linux $dir/vmlinuz-$rescue $root \"$quiet prismos.mok_fallback=1\"; then"
+    echo "        if initrd $dir/initrd.img-$rescue; then boot; fi"
+    echo '    fi'
+    echo 'fi'
+fi
 # The id Debian gives its default entry, so a saved default or grub-reboot
 # from before Prism OS took over the menu still finds it.
 entry "Prism OS" prismos "gnulinux-simple-$device_id" "$quiet"

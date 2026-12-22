@@ -16,6 +16,37 @@ OTHER = "Boot0003* Windows Boot Manager  HD(1,GPT,other,0,0)"
 
 
 class TestPrismEFI(unittest.TestCase):
+    def test_enrollment_uses_only_bootnext(self):
+        request = rf"Boot000C* Prism Enrollment  HD(7,GPT,{GUID},0x1,0x2)/\EFI\prismos-mok\shimx64.efi"
+        for reuse in (False, True):
+            with self.subTest(reuse=reuse), tempfile.TemporaryDirectory() as tmp:
+                esp = Path(tmp)
+                src = esp / "EFI/prismos"
+                src.mkdir(parents=True)
+                for name in ("shimx64.efi", "mmx64.efi", "grubx64.efi", "grub.cfg"):
+                    (src / name).write_text(name)
+                responses = [request] if reuse else [OTHER, "", request]
+                with patch.object(efi.os.path, "ismount", return_value=True), \
+                        patch.object(efi, "partition", return_value=("/dev/vda", "7", GUID)), \
+                        patch.object(efi, "output", side_effect=responses + ["", "BootNext: 000C"]) as cmd:
+                    efi.enrollment_next(esp)
+                commands = [call.args[1] for call in cmd.call_args_list if len(call.args) > 1]
+                self.assertEqual(commands.count("--create-only"), int(not reuse))
+                self.assertNotIn("--bootorder", commands)
+                cmd.assert_any_call("efibootmgr", "--bootnext", "000C")
+                dest = esp / "EFI/prismos-mok"
+                self.assertEqual((dest / "shimx64.efi").read_bytes(), (src / "shimx64.efi").read_bytes())
+                self.assertTrue((dest / "grub.cfg").read_text().startswith("set prismos_mok_pending=1"))
+                self.assertEqual((src / "grub.cfg").read_text(), "grub.cfg")
+
+    def test_preserve_foreign_bootnext(self):
+        with patch.object(efi.os.path, "ismount", return_value=True), \
+                patch.object(efi, "partition", return_value=("/dev/vda", "7", GUID)), \
+                patch.object(efi, "output", return_value="BootNext: 0003") as cmd:
+            with self.assertRaises(ValueError):
+                efi.enrollment_next(Path("/test"))
+            cmd.assert_called_once_with("efibootmgr", "-v")
+
     def test_register_nvme_partition(self):
         before = f"BootOrder: 0003\n{OTHER}"
         after = f"BootOrder: 000A,0003\n{ENTRY}\n{OTHER}"

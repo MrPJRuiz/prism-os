@@ -12,76 +12,129 @@ WPage {
 
     title: qsTr("Graphics")
     subtitle: plan.error ? qsTr("Unable to check Secure Boot. Restart the installer before continuing.")
-              : plan.beta ? qsTr("The installer selected these settings for your hardware.")
-              : qsTr("This image uses the Debian kernel and built-in graphics drivers.")
-    gap: 14
+              : !plan.beta ? qsTr("This image uses the Debian kernel and built-in graphics drivers.")
+              : plan.nvidia ? qsTr("Prism will install Linux 7.4 Final and the NVIDIA 620 driver automatically.")
+              : hasNvidia ? qsTr("NVIDIA 620 does not support every card in this PC. Linux 7.4 Final will use built-in drivers.")
+              : qsTr("Prism will install Linux 7.4 Final with built-in graphics drivers.")
+    gap: 16
 
     component Detail: Text {
         Layout.fillWidth: true
         font.family: UI.Style.fontFamily
         font.pixelSize: 15
-        color: UI.Style.ink
+        color: "#eef1f8"
         wrapMode: Text.WordWrap
         textFormat: Text.PlainText
     }
 
-    Rectangle {
+    component Step: RowLayout {
+        required property int number
+        required property string instruction
         Layout.fillWidth: true
-        visible: !!page.plan.beta
-        implicitHeight: rows.implicitHeight + 36
-        color: UI.Style.accentTint
-        border.color: UI.Style.accentBorder
-        radius: UI.Style.radiusMd
-
-        ColumnLayout {
-            id: rows
-            anchors.fill: parent
-            anchors.margins: 18
-            spacing: 12
-
-            Detail {
+        spacing: 12
+        Rectangle {
+            implicitWidth: 26
+            implicitHeight: 26
+            radius: 13
+            color: "#293d59"
+            Text {
+                anchors.centerIn: parent
+                text: parent.parent.number
+                font.family: UI.Style.fontFamily
+                font.pixelSize: 14
                 font.weight: Font.DemiBold
-                text: qsTr("Linux 7.4 Final  ·  Beta")
+                color: "#b9d8ff"
             }
-            Detail {
-                text: page.plan.nvidia ? qsTr("NVIDIA detected. The compatible NVIDIA 620 driver will be installed automatically.")
-                    : page.hasNvidia ? qsTr("The bundled NVIDIA driver does not support every card in this PC. Prism will use built-in drivers.")
-                    : qsTr("Prism will use the graphics drivers included with Linux.")
-            }
-            Detail {
-                color: UI.Style.inkMuted
-                text: page.secure ? qsTr("Secure Boot is on. Save this one-time enrollment code.")
-                                  : qsTr("Secure Boot is off. No enrollment code is needed.")
-            }
-            Detail {
-                visible: page.secure
-                text: page.plan.code || ""
-                font.family: "monospace"
-                font.pixelSize: 32
-                font.letterSpacing: 5
-                font.weight: Font.DemiBold
-                Accessible.name: qsTr("Enrollment code") + " " + text
-            }
+        }
+        Detail {
+            text: parent.instruction
+            textFormat: Text.StyledText
         }
     }
 
     Detail {
+        visible: !!page.plan.beta && !page.secure
+        text: qsTr("Secure Boot is off. No enrollment code is needed.")
+    }
+
+    Rectangle {
+        Layout.fillWidth: true
         visible: page.secure
-        text: qsTr("After restarting, press a key within 30 seconds. Choose Enroll MOK → Continue → Yes. Enter the code once, then reboot.")
+        implicitHeight: codePanel.implicitHeight + 32
+        color: "#342c21"
+        border.color: "#bb904f"
+        radius: UI.Style.radiusMd
+        ColumnLayout {
+            id: codePanel
+            anchors.fill: parent
+            anchors.margins: 16
+            spacing: 6
+            Detail {
+                text: qsTr("Secure Boot is on. Write down this one-time code.")
+                color: "#ffda93"
+                font.pixelSize: 18
+                font.weight: Font.DemiBold
+            }
+            Detail {
+                text: page.plan.code || ""
+                font.family: "monospace"
+                font.pixelSize: 34
+                font.letterSpacing: 5
+                font.weight: Font.DemiBold
+                Accessible.name: qsTr("Enrollment code") + " " + text.split("").join(" ")
+            }
+            Detail {
+                text: page.plan.nvidia ? qsTr("Use this code once to approve both Linux 7.4 and the NVIDIA driver.")
+                                       : qsTr("Use this code to approve Linux 7.4 on this PC.")
+            }
+        }
+    }
+
+    ColumnLayout {
+        visible: page.secure
+        Layout.fillWidth: true
+        spacing: 10
+        Detail {
+            text: qsTr("After installation, on the blue MOK screen")
+            font.pixelSize: 18
+            font.weight: Font.DemiBold
+        }
+        Step { number: 1; instruction: qsTr("Press <b>any key within 30 seconds</b> to open MOK management.") }
+        Step { number: 2; instruction: qsTr("Use the arrow keys and Enter to choose <b>Enroll MOK → Continue → Yes</b>.") }
+        Step { number: 3; instruction: qsTr("At <b>Password</b>, type the 8 digits above. Press <b>Enter</b>, then choose <b>Reboot</b>.") }
     }
     Detail {
         visible: page.secure
-        color: UI.Style.inkMuted
-        text: qsTr("If you skip enrollment, Prism starts with the signed Debian kernel. Run sudo prism-enroll in Terminal to try again.")
+        color: "#bdc9dc"
+        text: qsTr("Skipping starts Prism with the signed Debian kernel.\nFor a new code, open Terminal and run sudo prism-enroll.")
     }
     Controls.CheckBox {
         id: saved
+        indicator: Rectangle {
+            implicitWidth: 21
+            implicitHeight: 21
+            x: saved.leftPadding
+            y: (saved.height - height) / 2
+            radius: 5
+            color: saved.checked ? "#98bcff" : "#121720"
+            border.width: saved.visualFocus ? 2 : 1
+            border.color: saved.visualFocus || saved.hovered ? "#ffda93" : "#98bcff"
+            Text {
+                anchors.centerIn: parent
+                text: saved.checked ? "✓" : ""
+                color: "#121720"
+                font.pixelSize: 16
+            }
+        }
         visible: page.secure
         Layout.fillWidth: true
         text: qsTr("I saved my enrollment code")
         checked: Installer.graphicsSaved
         onToggled: Installer.graphicsSaved = checked
-        palette.windowText: UI.Style.ink
-        palette.text: UI.Style.ink
+        palette.windowText: "#eef1f8"
+        palette.text: "#eef1f8"
+        font.pixelSize: 15
+        font.weight: Font.DemiBold
     }
+    Item { Layout.fillHeight: true }
 }

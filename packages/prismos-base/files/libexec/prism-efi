@@ -27,19 +27,59 @@ def label_csv():
         tmp.replace(csv)
 
 
-def entry_id(listing, partuuid):
+def entry_id(listing, partuuid, label=LABEL, loader=LOADER):
     for line in listing.splitlines():
-        match = re.match(r"^Boot([0-9A-Fa-f]{4})\*\s+Prism OS\s+", line)
-        if match and f",{partuuid},".lower() in line.lower() and LOADER.lower() in line.lower():
+        match = re.match(r"^Boot([0-9A-Fa-f]{4})\*\s+" + re.escape(label) + r"\s+", line)
+        if match and f",{partuuid},".lower() in line.lower() and loader.lower() in line.lower():
             return match[1].upper()
 
 
-def register():
-    device = output("findmnt", "-nro", "SOURCE", "--mountpoint", str(ESP))
+def partition(esp):
+    device = output("findmnt", "-nro", "SOURCE", "--mountpoint", str(esp))
     parent, number, uuid = output("lsblk", "-dnro", "PKNAME,PARTN,PARTUUID", device).split()
     if not number.isdigit() or not re.fullmatch(r"[0-9a-fA-F-]+", uuid):
         raise ValueError("cannot identify EFI partition")
-    disk = "/dev/" + parent
+    return "/dev/" + parent, number, uuid
+
+
+def enrollment_next(esp):
+    """Only a skipped MokManager request reaches GRUB on this one-shot path."""
+    if not os.path.ismount(esp):
+        raise ValueError("EFI partition is not mounted")
+    disk, number, uuid = partition(esp)
+    label = "Prism Enrollment"
+    loader = r"\EFI\prismos-mok\shimx64.efi"
+    listing = output("efibootmgr", "-v")
+    if re.search(r"^BootNext:", listing, re.M):
+        raise ValueError("Another one-time boot is pending")
+    src = esp / "EFI/prismos"
+    dest = esp / "EFI/prismos-mok"
+    dest.mkdir(exist_ok=True)
+    # Use the installed signed chain and its own /boot UUID, including
+    # separate /boot partitions. Refresh the copies on every retry.
+    for name in ("shimx64.efi", "mmx64.efi", "grubx64.efi", "grub.cfg"):
+        tmp = dest / (name + ".new")
+        with tmp.open("wb") as out, (src / name).open("rb") as inp:
+            if name == "grub.cfg":
+                out.write(b"set prismos_mok_pending=1\nexport prismos_mok_pending\n")
+            shutil.copyfileobj(inp, out)
+            out.flush()
+            os.fsync(out.fileno())
+        tmp.replace(dest / name)
+    boot = entry_id(listing, uuid, label, loader)
+    if not boot:
+        output("efibootmgr", "--create-only", "--disk", disk, "--part", number,
+               "--label", label, "--loader", loader)
+        boot = entry_id(output("efibootmgr", "-v"), uuid, label, loader)
+    if not boot:
+        raise ValueError("Firmware did not keep the enrollment loader")
+    output("efibootmgr", "--bootnext", boot)
+    if not re.search(r"^BootNext:\s*" + boot + r"\s*$", output("efibootmgr"), re.M | re.I):
+        raise ValueError("Firmware did not keep BootNext")
+
+
+def register():
+    disk, number, uuid = partition(ESP)
     listing = output("efibootmgr", "-v")
     existing = entry_id(listing, uuid)
     if not existing:
@@ -53,10 +93,13 @@ def register():
                   for line in listing.splitlines() if line.startswith("BootOrder:")), [])
     if boot not in order:
         subprocess.run(["efibootmgr", "--bootorder", ",".join([boot] + order)], check=True)
-    print(f"Registered {LABEL} as Boot{boot} on {device}")
+    print(f"Registered {LABEL} as Boot{boot} on {disk} partition {number}")
 
 
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == "--enroll-next":
+        enrollment_next(Path(sys.argv[2]))
+        return
     if not os.path.ismount(ESP):
         sys.exit("EFI partition is not mounted")
     if sys.argv[1:] == ["--label-only"]:

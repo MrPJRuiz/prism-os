@@ -76,8 +76,13 @@ module-only key stays on the machine for DKMS rebuilds.
 Test with OVMF and enrolled Microsoft keys. Verify both certificates with
 mokutil --test-key against /var/lib/prismos/boot-keys/*.der, kernel lockdown,
 uname -r, and modinfo for both kernel releases. Repeat without pressing a key.
-GRUB may report a rejected local signature before loading the signed Debian
-kernel. Check Secure Boot remains enabled and use sudo prism-enroll in a
+Enrollment uses BootNext with copies of the installed signed shim, MokManager
+and GRUB in EFI/prismos-mok. Skipping or timing out should go directly to
+the signed Debian kernel with no signature rejection. A completed enrollment
+reboots to the usual loader. Check the permanent boot order is unchanged.
+Firmware that refuses a one-time entry or already has another BootNext
+request should defer enrollment. Check Secure Boot remains enabled and use
+sudo prism-enroll in a
 terminal to request a new code. A pending unrelated request must be resolved
 first. Also test with Secure Boot off and verify that no code is requested.
 Physical NVIDIA validation requires an actual supported GPU and nvidia-smi.

@@ -1,3 +1,9 @@
+prismos-base (0.1.42+prism2+r1687+beta1) trixie; urgency=medium
+
+  * Use a one-time EFI entry for enrollment and boot Debian immediately on skip.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 16:31:00 +0000
+
 prismos-base (0.1.42+prism2+r1687) trixie; urgency=medium
 
   * Fall back to Debian if shim rejects the Beta kernel and support enrollment retry.

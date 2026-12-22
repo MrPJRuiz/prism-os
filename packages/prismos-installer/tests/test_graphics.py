@@ -41,14 +41,15 @@ class Graphics(unittest.TestCase):
             c.touch()
         mok = Mock(side_effect=[Mock(stdout=s) for s in
                    ['not enrolled'] * 2 + ['', ''] + ['in the enrollment request'] * 2])
-        with patch.dict(queue.__globals__, EFI=self.root, mok=mok):
-            self.assertTrue(queue(certs, '01234567'))
+        with patch.dict(queue.__globals__, EFI=self.root, mok=mok), patch.object(subprocess, 'run') as boot:
+            self.assertTrue(queue(certs, '01234567', '/boot/efi'))
+            boot.assert_called_once_with(['/usr/libexec/prismos/prism-efi', '--enroll-next', '/boot/efi'], check=True)
             mok.assert_any_call('--timeout', '30', check=True)
             mok.assert_any_call('--import', *certs, input='01234567\n01234567\n', check=True)
             self.assertEqual(mok.call_count, 6)
             (self.root / 'MokNew-existing').touch()
             with self.assertRaises(RuntimeError):
-                queue(certs, '01234567')
+                queue(certs, '01234567', '/boot/efi')
             self.assertEqual(mok.call_count, 6)
 
     def test_firmware_refusal(self):
