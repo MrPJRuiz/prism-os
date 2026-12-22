@@ -78,7 +78,7 @@ Row {
         onClicked: chooser.show(System.accent)
     }
 
-    ColourPickerDialog {
+    UI.ColourPickerDialog {
         id: chooser
         title: qsTr("Your own accent colour")
         onPicked: colour => System.setAccent(colour)

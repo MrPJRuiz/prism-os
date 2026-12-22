@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bg">
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Използване на този цвят</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Изберете цвят</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отказ</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Нюанс</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Оттенък</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Шестнадесетичен код</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Червен</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Зелен</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Син</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>

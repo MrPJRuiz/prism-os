@@ -172,6 +172,11 @@ void RemoteSettings::readTerminal()
     // Terminal's settings, with Terminal's defaults for anything not set
     // there, so a session looks and behaves like Terminal.
     m_schemePath = terminalScheme(g.readEntry("ColourScheme", QStringLiteral("Homebrew")));
+    // Colours of the user's own on top of the scheme, as Terminal wrote them.
+    const QString customised = g.readEntry("ColourSchemeFile", QString());
+    if (!customised.isEmpty() && !m_schemePath.isEmpty() && QFileInfo::exists(customised)) {
+        m_schemePath = customised;
+    }
     if (m_schemePath.isEmpty()) {
         m_schemePath = ownScheme();
     }

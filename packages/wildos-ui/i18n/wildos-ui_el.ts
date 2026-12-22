@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="el">
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Χρήση αυτού του χρώματος</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Επιλογή χρώματος</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Σκίαση</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Απόχρωση</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Δεκαεξαδικός κωδικός</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Κόκκινο</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Πράσινο</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Μπλε</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>

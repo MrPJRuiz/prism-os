@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Замъглява работния плот зад текста, така че да остава лесен за четене.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Цветове</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Променете всеки от тези цветове в избраната схема. Изборът на друга схема носи нейните цветове.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Цвят на текста</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Това, което пишете, и повечето от това, което програмите извеждат.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Цвят на фона</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Цвят на подканата</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Вашето име и името на този компютър преди всяка команда. Всичко друго, което програмите извеждат в зелено, се променя заедно с него.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Връщане към стандартните</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Връща всички настройки на тази страница към първоначалните.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Нулиране</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>Отпечатване на избраното</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Използване на цвета от схемата</translation>
         </message>
     </context>
     <context>

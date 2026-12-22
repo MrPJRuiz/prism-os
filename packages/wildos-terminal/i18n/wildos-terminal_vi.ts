@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Làm mờ màn hình nền phía sau chữ để chữ luôn dễ đọc.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Màu</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Thay đổi bất kỳ màu nào trong bảng màu bạn đã chọn. Chọn bảng màu khác sẽ dùng màu riêng của bảng đó.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Màu chữ</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Những gì bạn nhập và phần lớn những gì chương trình in ra.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Màu nền</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Màu dấu nhắc</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Tên của bạn và tên PC này trước mỗi lệnh. Mọi nội dung khác mà chương trình in bằng màu xanh lá cũng thay đổi theo.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Đặt lại về mặc định</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Đưa mọi cài đặt trên trang này về như ban đầu.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Đặt lại</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -237,6 +277,13 @@
         <message>
             <source>Print selection</source>
             <translation>In vùng chọn</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Dùng màu của bảng màu</translation>
         </message>
     </context>
     <context>

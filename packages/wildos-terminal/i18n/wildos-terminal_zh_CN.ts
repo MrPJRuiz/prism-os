@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>模糊文字后面的桌面，使其保持易读。</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>颜色</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>更改所选方案中的任意颜色。选择其他方案会使用该方案自己的颜色。</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>文本颜色</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>你输入的内容，以及程序输出的大部分内容。</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>背景颜色</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>提示符颜色</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>每条命令前显示的你的名称和这台电脑的名称。程序以绿色输出的其他内容也会随之改变。</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>重置为默认值</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>将此页面上的所有设置恢复为最初的状态。</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>重置</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -237,6 +277,13 @@
         <message>
             <source>Print selection</source>
             <translation>打印所选内容</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>使用方案的颜色</translation>
         </message>
     </context>
     <context>

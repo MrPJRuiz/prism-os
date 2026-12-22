@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ro">
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Utilizați această culoare</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Alegeți o culoare</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Nuanță</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Tentă</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Cod hexazecimal</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Roșu</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Verde</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Albastru</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>

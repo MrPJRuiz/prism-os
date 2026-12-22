@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Estompează desktopul din spatele textului ca acesta să rămână ușor de citit.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Culori</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Modificați oricare dintre aceste culori în schema aleasă. Alegerea altei scheme aduce culorile ei.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Culoare text</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Ce tastați și cea mai mare parte din ce afișează programele.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Culoare fundal</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Culoare prompt</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Numele dvs. și al acestui PC înaintea fiecărei comenzi. Se schimbă și orice altceva afișează programele cu verde.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Revenire la valorile implicite</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Readuce toate setările din această pagină la starea inițială.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Resetare</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -241,6 +281,13 @@
         <message>
             <source>Print selection</source>
             <translation>Imprimare selecție</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Utilizați culoarea schemei</translation>
         </message>
     </context>
     <context>

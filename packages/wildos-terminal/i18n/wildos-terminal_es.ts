@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Desenfoca el escritorio detrás del texto para que siga siendo fácil de leer.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Colores</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Cambia cualquiera de estos colores en la combinación que elegiste. Si eliges otra, trae sus propios colores.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Color del texto</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Lo que escribes y la mayor parte de lo que muestran los programas.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Color de fondo</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Color del símbolo del sistema</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Tu nombre y el de este PC antes de cada comando. También cambia todo lo demás que los programas muestran en verde.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Restablecer valores predeterminados</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Devuelve todos los ajustes de esta página a como venían.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Restablecer</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>Imprimir selección</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Usar el color de la combinación</translation>
         </message>
     </context>
     <context>

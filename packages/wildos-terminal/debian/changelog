@@ -1,3 +1,11 @@
+wildos-terminal (0.1.16) trixie; urgency=medium
+
+  * Settings, Appearance has the text, background and prompt colours of the
+    scheme you chose, each with a colour picker, and Reset to defaults.
+    Open tabs change at once and .bashrc is left alone.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:00:00 +0000
+
 wildos-terminal (0.1.15) trixie; urgency=medium
 
   * Text you select in the command you are typing can be deleted with

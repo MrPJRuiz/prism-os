@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lv">
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Izmantot šo krāsu</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Izvēlieties krāsu</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Tonis</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Nokrāsa</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Heksadecimālais kods</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Sarkana</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zaļa</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Zila</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>

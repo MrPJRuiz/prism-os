@@ -119,7 +119,7 @@ WILDOS_APP_FOLDERS = {
     "wildos-pdf": [".config/wildos-pdf.conf", ".local/share/wildos-pdf", ".cache/wildos-pdf"],
     "wildos-remote": [".config/wildos-remote", ".local/share/wildos-remote", ".cache/wildos-remote"],
     "wildos-capture": [".config/wildosscreenshotrc"],
-    "wildos-terminal": [".config/wildosterminalrc"],
+    "wildos-terminal": [".config/wildosterminalrc", ".local/share/wildos-terminal"],
     "wildos-office": [".local/share/wildos-office"],
 }
 

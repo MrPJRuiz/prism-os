@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ca">
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Utilitza aquest color</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Tria un color</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Matís</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>To</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Codi hexadecimal</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Vermell</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Verd</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blau</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>

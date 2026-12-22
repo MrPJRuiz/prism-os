@@ -681,7 +681,7 @@ void TerminalWindow::paintEvent(QPaintEvent *)
     // The terminal's own background, under the gap around it, so the
     // terminal and the edge read as one surface with rounded corners.
     Config *config = Config::instance();
-    QColor bg = config->schemeBackground();
+    QColor bg = config->currentScheme().background;
     bg.setAlphaF(config->opacity() / 100.0);
     p.setRenderHint(QPainter::Antialiasing);
     const qreal r = maximised() ? 0 : radius;

@@ -35,9 +35,61 @@ PageScroll {
 
                 SchemeCard {
                     required property var modelData
-                    scheme: modelData
+                    // The chosen card shows colours of your own too.
+                    scheme: checked ? Config.currentScheme : modelData
                     checked: Config.scheme === modelData.id
                     onClicked: Config.scheme = modelData.id
+                }
+            }
+        }
+    }
+
+    ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 10
+
+        SectionTitle {
+            text: qsTr("Colours")
+        }
+
+        UI.Label {
+            Layout.fillWidth: true
+            text: qsTr("Change any of these in the scheme you chose. Choosing another scheme brings its own colours.")
+            color: UI.Style.inkMuted
+            wrapMode: Text.Wrap
+            elide: Text.ElideNone
+        }
+
+        UI.Card {
+            Layout.fillWidth: true
+
+            Column {
+                width: parent.width
+
+                ColourRow {
+                    iconName: "font"
+                    title: qsTr("Text colour")
+                    description: qsTr("What you type, and most of what programs print.")
+                    own: Config.textColour
+                    colour: Config.currentScheme.foreground
+                    onChosen: c => Config.textColour = c
+                }
+
+                ColourRow {
+                    iconName: "drop"
+                    title: qsTr("Background colour")
+                    own: Config.backgroundColour
+                    colour: Config.currentScheme.background
+                    onChosen: c => Config.backgroundColour = c
+                }
+
+                ColourRow {
+                    iconName: "terminal"
+                    title: qsTr("Prompt colour")
+                    description: qsTr("Your name and this PC's before each command. Anything else that programs print in green changes with it.")
+                    own: Config.promptColour
+                    colour: Config.currentScheme.colours[10]
+                    onChosen: c => Config.promptColour = c
                 }
             }
         }
@@ -188,6 +240,22 @@ PageScroll {
                     value: Config.blur
                     onSwitched: v => Config.blur = v
                 }
+            }
+        }
+    }
+
+    UI.Card {
+        Layout.fillWidth: true
+
+        UI.SettingRow {
+            iconName: "restore"
+            title: qsTr("Reset to defaults")
+            description: qsTr("Puts every setting on this page back to how it came.")
+
+            UI.Button {
+                anchors.verticalCenter: parent.verticalCenter
+                text: qsTr("Reset")
+                onClicked: Config.resetAppearance()
             }
         }
     }

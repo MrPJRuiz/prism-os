@@ -1,12 +1,11 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
 
 // Any colour: a square of shades (saturation across, brightness down) for
 // the hue picked on the strip under it, with the colour also typed as a hex
 // code or as red, green and blue from 0 to 255. Nothing is applied until
-// the main button is pressed, as every app redraws when the accent changes.
-UI.Dialog {
+// the main button is pressed.
+Dialog {
     id: dialog
 
     property color initial: "#8fb4ff"
@@ -40,7 +39,7 @@ UI.Dialog {
 
     title: qsTr("Choose a colour")
     buttons: [
-        UI.Button {
+        Button {
             text: dialog.applyText
             kind: "primary"
             onClicked: {
@@ -48,7 +47,7 @@ UI.Dialog {
                 dialog.close();
             }
         },
-        UI.Button {
+        Button {
             text: qsTr("Cancel")
             onClicked: dialog.close()
         }
@@ -91,7 +90,7 @@ UI.Dialog {
                     radius: parent.radius
                     color: "transparent"
                     border.width: 1
-                    border.color: UI.Style.tone(0.16)
+                    border.color: Style.tone(0.16)
                 }
             }
 
@@ -203,7 +202,7 @@ UI.Dialog {
                 }
             }
 
-            UI.TextField {
+            TextField {
                 id: hexField
                 Layout.preferredWidth: 104
                 placeholderText: "#RRGGBB"
@@ -229,12 +228,12 @@ UI.Dialog {
                     required property var modelData
                     spacing: 4
 
-                    UI.Label {
+                    Label {
                         text: channel.modelData.label
-                        color: UI.Style.inkMuted
+                        color: Style.inkMuted
                     }
 
-                    UI.TextField {
+                    TextField {
                         id: number
                         Layout.preferredWidth: 52
                         maximumLength: 3

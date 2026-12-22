@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>텍스트 뒤의 바탕 화면을 흐리게 하여 읽기 쉽게 합니다.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>선택한 구성표에서 원하는 색을 바꾸세요. 다른 구성표를 선택하면 그 구성표의 색이 적용됩니다.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>글자 색</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>입력하는 내용과 프로그램이 출력하는 대부분의 텍스트입니다.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>배경 색</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>프롬프트 색</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>각 명령 앞에 나오는 사용자 이름과 이 PC의 이름입니다. 프로그램이 녹색으로 출력하는 다른 텍스트도 함께 바뀝니다.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>기본값으로 재설정</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>이 페이지의 모든 설정을 처음 상태로 되돌립니다.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>초기화</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -237,6 +277,13 @@
         <message>
             <source>Print selection</source>
             <translation>선택 영역 인쇄</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>구성표 색 사용</translation>
         </message>
     </context>
     <context>

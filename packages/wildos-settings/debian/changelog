@@ -5,8 +5,10 @@ wildos-settings (0.1.293) trixie; urgency=medium
     (D415). The chip keeps its own address, networks already saved with a
     private one are put right, and Advanced network settings shows Private
     hardware address off for them.
+  * The colour picker comes from the shared controls. Free up space also
+    finds the colours Terminal leaves behind once it is uninstalled.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:00:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:00:00 +0000
 
 wildos-settings (0.1.292) trixie; urgency=medium
 

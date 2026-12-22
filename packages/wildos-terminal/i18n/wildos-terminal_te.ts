@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>టెక్స్ట్ సులభంగా చదవగలిగేలా దాని వెనుక డెస్క్‌టాప్‌ను మసకబారుస్తుంది.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>రంగులు</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>మీరు ఎంచుకున్న పథకంలో వీటిలో దేనినైనా మార్చండి. మరో పథకాన్ని ఎంచుకుంటే దాని సొంత రంగులు వస్తాయి.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>టెక్స్ట్ రంగు</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>మీరు టైప్ చేసేది, ప్రోగ్రామ్‌లు చూపే వాటిలో ఎక్కువ భాగం.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>నేపథ్య రంగు</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>ప్రాంప్ట్ రంగు</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>ప్రతి కమాండ్‌కు ముందు మీ పేరు, ఈ PC పేరు. ప్రోగ్రామ్‌లు ఆకుపచ్చలో చూపే మిగతావి కూడా దీనితో మారుతాయి.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>డిఫాల్ట్‌లకు రీసెట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>ఈ పేజీలోని ప్రతి సెట్టింగ్‌ను మొదట ఉన్న స్థితికి తెస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>రీసెట్ చేయి</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>ఎంపికను ప్రింట్ చేయి</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>పథకం రంగును ఉపయోగించు</translation>
         </message>
     </context>
     <context>

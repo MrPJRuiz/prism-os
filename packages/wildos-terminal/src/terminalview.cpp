@@ -1,6 +1,5 @@
 #include "terminalview.h"
 #include "config.h"
-#include "schemes.h"
 #include "termlinks.h"
 
 #include <QApplication>
@@ -184,7 +183,7 @@ TerminalView::TerminalView(const QVariantMap &profile, const QString &directory,
     if (m_display) {
         m_display->installEventFilter(this);
         m_links = new TermLinks(this, m_display);
-        m_links->setColour(Schemes::find(config->scheme()).foreground);
+        m_links->setColour(config->currentScheme().foreground);
         connect(m_links, &TermLinks::activated, this, [](const QUrl &url) {
             QDesktopServices::openUrl(url);
         });
@@ -317,7 +316,7 @@ QWidget *TerminalView::display() const
 void TerminalView::applyConfig()
 {
     Config *config = Config::instance();
-    setColorScheme(config->schemePath());
+    setColorScheme(config->currentScheme().path);
     setTerminalOpacity(config->opacity() / 100.0);
     QFont font = config->terminalFont();
     if (m_zoom != 0) {
@@ -332,7 +331,7 @@ void TerminalView::applyConfig()
     setBoldIntense(config->boldBright());
     setHistorySize(config->scrollback());
     if (m_links) {
-        m_links->setColour(Schemes::find(config->scheme()).foreground);
+        m_links->setColour(config->currentScheme().foreground);
     }
 }
 

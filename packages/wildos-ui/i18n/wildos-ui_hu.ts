@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu">
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Szín használata</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Szín kiválasztása</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Tónus</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Színárnyalat</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Hexadecimális kód</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Piros</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zöld</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Kék</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>

@@ -2,6 +2,57 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ta">
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>இந்த நிறத்தைப் பயன்படுத்து</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>நிறத்தைத் தேர்வுசெய்</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>நிழல்</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>சாயல்</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>ஹெக்ஸ் குறியீடு</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>சிவப்பு</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>பச்சை</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>நீலம்</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
