@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QColor>
 #include <QObject>
 #include <QQmlEngine>
 #include <QVariantMap>
@@ -33,6 +34,11 @@ class WindowsMode : public QObject
     // Remove Windows mode is under way: the administrator's password, then
     // deleting Windows.
     Q_PROPERTY(bool removing READ removing NOTIFY removingChanged)
+    // The coloured border KWin draws round Windows mode's windows. Supported
+    // is false where KWin draws without OpenGL.
+    Q_PROPERTY(bool borderSupported READ borderSupported CONSTANT)
+    Q_PROPERTY(bool border READ border WRITE setBorder NOTIFY borderChanged)
+    Q_PROPERTY(QColor borderColour READ borderColour WRITE setBorderColour NOTIFY borderChanged)
 
 public:
     explicit WindowsMode(QObject *parent = nullptr);
@@ -44,6 +50,11 @@ public:
     bool activating() const { return m_activating; }
     QString powerAction() const { return m_powerAction; }
     bool removing() const { return m_removing; }
+    bool borderSupported() const;
+    bool border() const;
+    void setBorder(bool on);
+    QColor borderColour() const;
+    void setBorderColour(const QColor &colour);
 
     Q_INVOKABLE QString setOption(const QString &key, const QString &value);
     // Answers with productKeyDone: "" once activated, or why not.
@@ -94,6 +105,7 @@ Q_SIGNALS:
     void powerActionChanged();
     void powerDone(const QString &result);
     void removingChanged();
+    void borderChanged();
     void removeDone(const QString &result);
     void detailsCopied(const QString &launchId, const QString &result);
 

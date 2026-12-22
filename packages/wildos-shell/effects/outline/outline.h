@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include "../ring/ring.h"
+
 #include <effect/effect.h>
 
 #include <KConfigWatcher>
@@ -15,12 +17,10 @@
 #include <QVector4D>
 
 #include <chrono>
-#include <memory>
 
 namespace KWin
 {
 
-class GLShader;
 class EffectWindow;
 
 // Settings > Accessibility > Outline windows, for people who cannot see
@@ -66,10 +66,8 @@ private:
     void repaintRing(EffectWindow *w);
     void setFocus(EffectWindow *w);
     void readColours();
-    bool ensureShader();
 
-    std::unique_ptr<GLShader> m_shader;
-    bool m_shaderFailed = false;
+    WildOS::RingPainter m_ring;
     KConfigWatcher::Ptr m_globalsWatcher;
 
     EffectWindow *m_focus = nullptr;
@@ -85,15 +83,6 @@ private:
     QVector4D m_accent;
     QVector4D m_line;
     QVector4D m_edge;
-
-    int m_frameSizeLocation = -1;
-    int m_radiusLocation = -1;
-    int m_insetLocation = -1;
-    int m_mainWidthLocation = -1;
-    int m_edgeWidthLocation = -1;
-    int m_mainColourLocation = -1;
-    int m_edgeColourLocation = -1;
-    int m_devicePixelLocation = -1;
 };
 
 } // namespace KWin

@@ -3488,57 +3488,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Uporabi to barvo</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Izberite barvo</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Prekliči</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Odtenek</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Barvni ton</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Šestnajstiška koda</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Rdeča</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Zelena</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Modra</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24385,6 +24334,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, aktivirano</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Obroba okoli aplikacij za Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>Barvni rob okoli vsake aplikacije za Windows, da jo ločite od iste aplikacije v sistemu Wild OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>To zahteva grafični pospešek, ki ga ta računalnik ne uporablja</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Barva obrobe</translation>
         </message>
     </context>
     <context>

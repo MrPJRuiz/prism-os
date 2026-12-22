@@ -3479,57 +3479,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Dùng màu này</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Chọn màu</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Hủy</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Sắc độ</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Sắc màu</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Mã hex</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Đỏ</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Xanh lá</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Xanh dương</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24331,6 +24280,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, đã kích hoạt</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Viền quanh ứng dụng Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>Viền màu quanh mỗi ứng dụng Windows, để bạn phân biệt với cùng ứng dụng đó trong Wild OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Cần tăng tốc đồ họa, mà máy tính này không dùng</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Màu viền</translation>
         </message>
     </context>
     <context>

@@ -1,3 +1,15 @@
+wildos-shell (0.1.119) trixie; urgency=medium
+
+  * A KWin effect draws a coloured border round every window of Windows
+    mode while Settings, Windows apps, Windows mode has it on, so a Windows
+    app can be told from the same app in Wild OS. It sits outside the
+    window, or just inside a maximised or snapped one, and is not loaded
+    while the setting is off (D422).
+  * The window outline in Accessibility follows the round corners of
+    Windows apps exactly.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:30:00 +0000
+
 wildos-shell (0.1.118) trixie; urgency=medium
 
   * Resizing a window by its top or bottom edge no longer leaves it at full

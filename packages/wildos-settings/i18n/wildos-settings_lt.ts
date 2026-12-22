@@ -3485,57 +3485,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Naudoti šią spalvą</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Pasirinkite spalvą</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atšaukti</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Atspalvis</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Spalvos tonas</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Šešioliktainis kodas</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Raudona</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Žalia</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Mėlyna</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24367,6 +24316,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, suaktyvinta</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Rėmelis aplink „Windows“ programas</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>Spalvotas kraštas aplink kiekvieną „Windows“ programą, kad atskirtumėte ją nuo tos pačios programos sistemoje „Wild OS“</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Tam reikia grafikos spartinimo, kurio šis kompiuteris nenaudoja</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Rėmelio spalva</translation>
         </message>
     </context>
     <context>

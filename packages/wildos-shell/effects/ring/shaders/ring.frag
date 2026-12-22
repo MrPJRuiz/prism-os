@@ -8,6 +8,8 @@ uniform vec2 frameSize;
 uniform float radius;
 // 1 when the ring sits inside the frame (maximised and snapped windows).
 uniform float inset;
+// Left free between the frame and the ring.
+uniform float offset;
 uniform float mainWidth;
 uniform float edgeWidth;
 // Straight alpha, already multiplied by the window's opacity.
@@ -38,7 +40,7 @@ void main()
     // Distance away from the window's content: outwards for a ring round
     // the frame, inwards for one inside it, so the contrasting edge is
     // always on the far side of the coloured line.
-    float s = inset > 0.5 ? -d : d;
+    float s = (inset > 0.5 ? -d : d) - offset;
     float m = band(s, 0.0, mainWidth);
     float e = band(s, mainWidth, mainWidth + edgeWidth);
     vec4 colour = vec4(mainColour.rgb * mainColour.a, mainColour.a) * m

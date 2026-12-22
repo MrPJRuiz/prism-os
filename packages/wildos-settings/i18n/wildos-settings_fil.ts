@@ -3482,57 +3482,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Gamitin ang kulay na ito</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Pumili ng kulay</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Kanselahin</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Shade</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Hue</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Hex code</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Pula</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Berde</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Asul</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24349,6 +24298,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, naka-activate</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Border sa paligid ng mga Windows app</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>May kulay na gilid sa paligid ng bawat Windows app, para makilala mo ito sa kaparehong app sa Wild OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Kailangan nito ng graphics acceleration, na hindi ginagamit ng computer na ito</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Kulay ng border</translation>
         </message>
     </context>
     <context>

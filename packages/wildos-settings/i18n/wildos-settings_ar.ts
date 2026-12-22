@@ -3494,57 +3494,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>استخدام هذا اللون</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>اختيار لون</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>إلغاء الأمر</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>الظل</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>تدرج اللون</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>الرمز السداسي العشري</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>أحمر</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>أخضر</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>أزرق</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24421,6 +24370,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1، مفعّل</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>إطار حول تطبيقات Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>حافة ملونة حول كل تطبيق Windows، لتمييزه عن التطبيق نفسه في Wild OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>يتطلب هذا تسريع الرسومات، وهو غير مستخدم على هذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>لون الإطار</translation>
         </message>
     </context>
     <context>

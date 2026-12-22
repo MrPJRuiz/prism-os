@@ -3482,57 +3482,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>இந்த நிறத்தைப் பயன்படுத்து</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>நிறத்தைத் தேர்வுசெய்</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>ரத்துசெய்</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>நிழல்</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>சாயல்</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>ஹெக்ஸ் குறியீடு</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>சிவப்பு</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>பச்சை</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>நீலம்</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24349,6 +24298,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, செயல்படுத்தப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows பயன்பாடுகளைச் சுற்றி எல்லைக்கோடு</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>ஒவ்வொரு Windows பயன்பாட்டைச் சுற்றியும் வண்ண விளிம்பு, Wild OS-இல் உள்ள அதே பயன்பாட்டிலிருந்து அதை வேறுபடுத்தி அறிய</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>இதற்கு வரைகலை முடுக்கம் தேவை, இந்தக் கணினி அதைப் பயன்படுத்தவில்லை</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>எல்லைக்கோட்டின் நிறம்</translation>
         </message>
     </context>
     <context>

@@ -3485,57 +3485,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Izmantot šo krāsu</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Izvēlieties krāsu</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atcelt</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Tonis</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Nokrāsa</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Heksadecimālais kods</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Sarkana</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Zaļa</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Zila</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24367,6 +24316,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, aktivizēts</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Apmale ap Windows lietotnēm</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>Krāsaina mala ap katru Windows lietotni, lai to varētu atšķirt no tās pašas lietotnes sistēmā Wild OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Tam nepieciešama grafikas paātrināšana, ko šis dators neizmanto</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Apmales krāsa</translation>
         </message>
     </context>
     <context>

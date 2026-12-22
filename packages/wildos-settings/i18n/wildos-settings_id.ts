@@ -3479,57 +3479,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Gunakan warna ini</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Pilih warna</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Batal</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Gradasi</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Rona</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Kode heksa</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Merah</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Hijau</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Biru</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24331,6 +24280,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, diaktifkan</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Bingkai di sekeliling aplikasi Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>Tepi berwarna di sekeliling setiap aplikasi Windows, agar Anda dapat membedakannya dari aplikasi yang sama di Wild OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Ini memerlukan akselerasi grafis, yang tidak digunakan komputer ini</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Warna bingkai</translation>
         </message>
     </context>
     <context>

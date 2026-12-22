@@ -5,7 +5,8 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
 find_package(KWin 6.3 REQUIRED)
 find_package(KF6 6.10 REQUIRED COMPONENTS Config)
 
-add_library(wildos_outline MODULE outline.cpp outline.h ../focus/focus.h outline.qrc)
+add_library(wildos_outline MODULE outline.cpp outline.h ../focus/focus.h
+    ../ring/ring.cpp ../ring/ring.h ../ring/ring.qrc)
 set_target_properties(wildos_outline PROPERTIES AUTOMOC ON AUTORCC ON PREFIX "")
 set_property(TARGET wildos_outline APPEND PROPERTY AUTOMOC_MACRO_NAMES KWIN_EFFECT_FACTORY_SUPPORTED)
 target_link_libraries(wildos_outline PRIVATE KWin::kwin KF6::ConfigCore Qt6::Core Qt6::Gui)

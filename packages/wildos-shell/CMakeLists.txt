@@ -63,6 +63,7 @@ endif()
 
 add_subdirectory(effects/roundcorners)
 add_subdirectory(effects/outline)
+add_subdirectory(effects/windowsborder)
 add_subdirectory(effects/blurinactive)
 add_subdirectory(effects/crossfade)
 add_subdirectory(effects/gestures)

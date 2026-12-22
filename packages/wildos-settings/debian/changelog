@@ -1,3 +1,11 @@
+wildos-settings (0.1.294) trixie; urgency=medium
+
+  * Settings, Windows apps, Windows mode has a new switch, "Border round
+    Windows apps", with a choice of colour. It is off until turned on
+    (D422).
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:30:00 +0000
+
 wildos-settings (0.1.293) trixie; urgency=medium
 
   * Wi-Fi with Broadcom's own driver (wl) connects again on chips that

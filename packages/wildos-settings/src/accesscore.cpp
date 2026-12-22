@@ -208,6 +208,8 @@ const QString outlineEffect = QStringLiteral("wildos_outline");
 const QString blurEffect = QStringLiteral("wildos_blurinactive");
 const QString blurGroup = QStringLiteral("Effect-wildos_blurinactive");
 const QString outlineGroup = QStringLiteral("Effect-wildos_outline");
+const QString borderEffect = QStringLiteral("wildos_windowsborder");
+const QString borderGroup = QStringLiteral("Effect-wildos_windowsborder");
 
 void callEffects(const QString &method, const QString &effect)
 {
@@ -219,6 +221,17 @@ void callEffects(const QString &method, const QString &effect)
 bool effectEnabled(const QString &effect)
 {
     return fresh(QStringLiteral("kwinrc"))->group(QStringLiteral("Plugins")).readEntry(effect + QStringLiteral("Enabled"), false);
+}
+
+bool effectSupported(const QString &effect)
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(kwinService, QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"),
+                                                          QStringLiteral("isEffectSupported"));
+    message << effect;
+    const QDBusReply<bool> reply = QDBusConnection::sessionBus().call(message, QDBus::Block, 2000);
+    // No answer (KWin busy or not running) is not a reason to lock the
+    // switches; KWin refuses to load an effect it cannot run anyway.
+    return !reply.isValid() || reply.value();
 }
 
 // What System Settings' effects page does: the Plugins key is what KWin
@@ -780,13 +793,35 @@ bool windowEffectsInstalled()
 
 bool windowEffectsSupported()
 {
-    QDBusMessage message = QDBusMessage::createMethodCall(kwinService, QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"),
-                                                          QStringLiteral("isEffectSupported"));
-    message << outlineEffect;
-    const QDBusReply<bool> reply = QDBusConnection::sessionBus().call(message, QDBus::Block, 2000);
-    // No answer (KWin busy or not running) is not a reason to lock the
-    // switches; KWin refuses to load an effect it cannot run anyway.
-    return !reply.isValid() || reply.value();
+    return effectSupported(outlineEffect);
+}
+
+bool windowsBorderSupported()
+{
+    return effectSupported(borderEffect);
+}
+
+bool windowsBorder()
+{
+    return effectEnabled(borderEffect);
+}
+
+void setWindowsBorder(bool on)
+{
+    setEffectEnabled(borderEffect, on);
+}
+
+QColor windowsBorderColour()
+{
+    const QColor colour(fresh(QStringLiteral("kwinrc"))->group(borderGroup).readEntry("Colour", QString()));
+    // Dusk, unlike the usual accent (Glacier), so the border doesn't look
+    // like the ring round the window in use. The effect's default too.
+    return colour.isValid() ? colour : QColor(0xf2, 0xa0, 0x8a);
+}
+
+void setWindowsBorderColour(const QColor &colour)
+{
+    writeEffectSetting(borderEffect, borderGroup, "Colour", colour.name());
 }
 
 bool outlineWindows()

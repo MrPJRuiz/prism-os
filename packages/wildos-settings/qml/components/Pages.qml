@@ -217,7 +217,7 @@ QtObject {
             keywords: "windows exe msi programs wine run windows programs compatibility sandbox" },
         "windowsmode": { title: QT_TR_NOOP("Windows mode"), parent: "windowsapps", icon: "windowsapps", component: "WindowsModePage",
             description: QT_TR_NOOP("Real Windows in the background, for Office and other programs"),
-            keywords: "windows mode virtual machine vm office word excel licence product key activation remoteapp memory repair" },
+            keywords: "windows mode virtual machine vm office word excel licence product key activation remoteapp memory repair border frame colour color edge qubes" },
 
         "accounts": { title: QT_TR_NOOP("Accounts"), icon: "account", component: "AccountsPage",
             keywords: "account accounts user users profile" },

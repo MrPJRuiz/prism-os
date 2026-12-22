@@ -3479,57 +3479,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>이 색 사용</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>색 선택</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>취소</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>음영</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>색조</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>16진수 코드</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>빨강</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>초록</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>파랑</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24331,6 +24280,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, 정품 인증됨</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows 앱 테두리</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>모든 Windows 앱에 색 테두리를 표시하여 Wild OS의 같은 앱과 구별할 수 있게 합니다</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>그래픽 가속이 필요한데 이 PC에서는 사용하고 있지 않습니다</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>테두리 색</translation>
         </message>
     </context>
     <context>

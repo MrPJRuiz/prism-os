@@ -8,16 +8,21 @@ import WildOS.UI as UI
 // window between. Home, Personalisation and Colours all use this one picker.
 // Picking writes kdeglobals through System.setAccent, so every app follows.
 // The seventh disc is any colour: a rainbow that opens the colour picker,
-// filled with that colour once one of your own is in use.
+// filled with that colour once one of your own is in use. Windows mode's
+// border picks from the same discs, with its own colour and apply.
 Row {
     id: picker
 
     property int size: 32
-    readonly property bool ownColour: !UI.Style.accents.some(a => Qt.colorEqual(a.colour, System.accent))
+    property color colour: System.accent
+    property var apply: colour => System.setAccent(colour)
+    property string name: qsTr("Accent colour")
+    property alias chooserTitle: chooser.title
+    readonly property bool ownColour: !UI.Style.accents.some(a => Qt.colorEqual(a.colour, picker.colour))
 
     spacing: 12
     Accessible.role: Accessible.Grouping
-    Accessible.name: qsTr("Accent colour")
+    Accessible.name: name
 
     Repeater {
         model: UI.Style.accents
@@ -26,7 +31,7 @@ Row {
             id: swatch
 
             required property var modelData
-            readonly property bool selected: Qt.colorEqual(System.accent, modelData.colour)
+            readonly property bool selected: Qt.colorEqual(picker.colour, modelData.colour)
 
             width: picker.size
             height: picker.size
@@ -36,7 +41,7 @@ Row {
             Accessible.role: Accessible.RadioButton
             Accessible.name: modelData.name
             Accessible.checked: selected
-            onClicked: System.setAccent(modelData.colour)
+            onClicked: picker.apply(modelData.colour)
 
             background: Rectangle {
                 radius: width / 2
@@ -73,14 +78,14 @@ Row {
 
     CustomColourSwatch {
         size: picker.size
-        colour: System.accent
+        colour: picker.colour
         chosen: picker.ownColour
-        onClicked: chooser.show(System.accent)
+        onClicked: chooser.show(picker.colour)
     }
 
     UI.ColourPickerDialog {
         id: chooser
         title: qsTr("Your own accent colour")
-        onPicked: colour => System.setAccent(colour)
+        onPicked: colour => picker.apply(colour)
     }
 }

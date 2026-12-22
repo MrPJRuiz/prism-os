@@ -3482,57 +3482,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Använd den här färgen</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Välj en färg</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Avbryt</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Nyans</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Färgton</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Hexkod</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Röd</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Grön</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Blå</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24349,6 +24298,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, aktiverad</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Ram runt Windows-appar</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>En färgad kant runt varje Windows-app, så att du kan skilja den från samma app i Wild OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Det här kräver grafikacceleration, som den här datorn inte använder</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Ramfärg</translation>
         </message>
     </context>
     <context>

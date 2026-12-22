@@ -3482,57 +3482,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>এই রং ব্যবহার করুন</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>একটি রং বেছে নিন</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>বাতিল</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>শেড</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>হিউ</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>হেক্স কোড</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>লাল</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>সবুজ</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>নীল</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24349,6 +24298,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, সক্রিয়</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows অ্যাপের চারপাশে বর্ডার</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>প্রতিটি Windows অ্যাপের চারপাশে রঙিন প্রান্ত, যাতে আপনি Wild OS-এর একই অ্যাপ থেকে সেটিকে আলাদা করতে পারেন</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>এর জন্য গ্রাফিক্স অ্যাক্সেলারেশন লাগে, যা এই কম্পিউটার ব্যবহার করছে না</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>বর্ডারের রং</translation>
         </message>
     </context>
     <context>

@@ -3485,57 +3485,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Использовать этот цвет</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Выберите цвет</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Отмена</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Оттенок</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Тон</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Шестнадцатеричный код</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Красный</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Зелёный</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Синий</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24367,6 +24316,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, активировано</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Рамка вокруг приложений Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>Цветная граница вокруг каждого приложения Windows, чтобы отличать его от такого же приложения в Wild OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Для этого нужно графическое ускорение, которое этот компьютер не использует</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Цвет рамки</translation>
         </message>
     </context>
     <context>

@@ -1,0 +1,5 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/wildos/ring/">
+    <file alias="ring.frag">shaders/ring.frag</file>
+</qresource>
+</RCC>

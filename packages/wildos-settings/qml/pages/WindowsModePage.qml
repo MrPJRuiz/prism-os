@@ -435,6 +435,36 @@ PageScroll {
 
             UI.ListRow {
                 minHeight: 54
+                title: qsTr("Border round Windows apps")
+                description: qsTr("A coloured edge round every Windows app, so you can tell it from the same app in Wild OS")
+
+                UI.Toggle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Border round Windows apps")
+                    checked: WindowsMode.border
+                    locked: !WindowsMode.borderSupported
+                    lockedReason: qsTr("This needs graphics acceleration, which this computer isn't using")
+                    onToggled: WindowsMode.border = checked
+                }
+            }
+
+            UI.ListRow {
+                minHeight: 54
+                visible: WindowsMode.border && WindowsMode.borderSupported
+                title: qsTr("Border colour")
+
+                AccentPicker {
+                    anchors.verticalCenter: parent.verticalCenter
+                    size: 24
+                    colour: WindowsMode.borderColour
+                    apply: colour => WindowsMode.borderColour = colour
+                    name: qsTr("Border colour")
+                    chooserTitle: qsTr("Border colour")
+                }
+            }
+
+            UI.ListRow {
+                minHeight: 54
                 title: qsTr("Windows and Office updates")
                 description: qsTr("Monthly updates install a week after Microsoft releases them.")
                     + (page.status.officeVersion ? " Microsoft 365 " + page.status.officeVersion + "." : "")

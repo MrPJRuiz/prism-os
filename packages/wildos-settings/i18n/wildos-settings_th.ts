@@ -3479,57 +3479,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>ใช้สีนี้</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>เลือกสี</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>ยกเลิก</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>เฉดสี</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>โทนสี</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>รหัสฐานสิบหก</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>แดง</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>เขียว</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>น้ำเงิน</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24331,6 +24280,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1 เปิดใช้งานแล้ว</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>เส้นขอบรอบแอป Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>ขอบสีรอบแอป Windows ทุกแอป เพื่อให้คุณแยกออกจากแอปเดียวกันใน Wild OS ได้</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>ต้องใช้การเร่งความเร็วกราฟิก ซึ่งคอมพิวเตอร์เครื่องนี้ไม่ได้ใช้</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>สีเส้นขอบ</translation>
         </message>
     </context>
     <context>

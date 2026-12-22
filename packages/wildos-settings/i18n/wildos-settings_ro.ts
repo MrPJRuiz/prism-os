@@ -3485,57 +3485,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Utilizați această culoare</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Alegeți o culoare</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Anulare</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Nuanță</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Tentă</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Cod hexazecimal</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Roșu</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Verde</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Albastru</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24367,6 +24316,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, activat</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Chenar în jurul aplicațiilor Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>O margine colorată în jurul fiecărei aplicații Windows, ca să o deosebiți de aceeași aplicație din Wild OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Necesită accelerare grafică, pe care acest calculator nu o folosește</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Culoarea chenarului</translation>
         </message>
     </context>
     <context>

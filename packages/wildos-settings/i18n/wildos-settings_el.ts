@@ -3482,57 +3482,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Χρήση αυτού του χρώματος</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Επιλογή χρώματος</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Άκυρο</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Σκίαση</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Απόχρωση</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Δεκαεξαδικός κωδικός</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Κόκκινο</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Πράσινο</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Μπλε</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24349,6 +24298,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, ενεργοποιημένο</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Περίγραμμα γύρω από τις εφαρμογές Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>Χρωματιστό περίγραμμα γύρω από κάθε εφαρμογή Windows, για να την ξεχωρίζετε από την ίδια εφαρμογή στο Wild OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Απαιτείται επιτάχυνση γραφικών, την οποία δεν χρησιμοποιεί αυτός ο υπολογιστής</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Χρώμα περιγράμματος</translation>
         </message>
     </context>
     <context>

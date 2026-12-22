@@ -3479,57 +3479,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>使用此色彩</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>選擇色彩</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>取消</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>深淺</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>色調</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>十六進位碼</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>紅色</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>綠色</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>藍色</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24331,6 +24280,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1，已啟用</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows 應用程式邊框</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>為每個 Windows 應用程式加上彩色邊框，方便與 Wild OS 中的相同應用程式區分</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>這需要圖形加速，但這部電腦並未使用</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>邊框色彩</translation>
         </message>
     </context>
     <context>

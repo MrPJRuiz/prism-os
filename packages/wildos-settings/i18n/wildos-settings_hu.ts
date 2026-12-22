@@ -3479,57 +3479,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Szín használata</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Szín kiválasztása</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Mégse</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Tónus</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Színárnyalat</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Hexadecimális kód</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Piros</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Zöld</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Kék</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24331,6 +24280,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, aktiválva</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Szegély a Windows-alkalmazások körül</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>Színes szegély minden Windows-alkalmazás körül, hogy megkülönböztethesse ugyanattól az alkalmazástól a Wild OS-ben</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Ehhez grafikus gyorsítás szükséges, amelyet ez a számítógép nem használ</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Szegély színe</translation>
         </message>
     </context>
     <context>

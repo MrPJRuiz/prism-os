@@ -3479,57 +3479,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>この色を使用</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>色の選択</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>キャンセル</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>濃淡</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>色相</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>16 進コード</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>赤</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>緑</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>青</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24331,6 +24280,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1、アクティブ化済み</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows アプリの枠線</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>すべての Windows アプリに色付きの枠線を付け、Wild OS の同じアプリと見分けられるようにします</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>グラフィックス アクセラレーションが必要ですが、この PC では使用されていません</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>枠線の色</translation>
         </message>
     </context>
     <context>

@@ -3482,57 +3482,6 @@
         </message>
     </context>
     <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>हा रंग वापरा</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>रंग निवडा</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>रद्द करा</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>शेड</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>ह्यू</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>हेक्स कोड</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>लाल</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>हिरवा</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>निळा</translation>
-        </message>
-    </context>
-    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -24349,6 +24298,22 @@
         <message>
             <source>%1, activated</source>
             <translation>%1, सक्रिय केले</translation>
+        </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows ॲप्सभोवती बॉर्डर</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Wild OS</source>
+            <translation>प्रत्येक Windows ॲपभोवती रंगीत कड, जेणेकरून तुम्ही ते Wild OS मधील त्याच ॲपपासून वेगळे ओळखू शकाल</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>यासाठी ग्राफिक्स ॲक्सिलरेशन आवश्यक आहे, जे हा संगणक वापरत नाही</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>बॉर्डरचा रंग</translation>
         </message>
     </context>
     <context>

@@ -47,6 +47,8 @@ Description: Wild OS changes to Plasma and KWin
     there: an outline round every window with a thick accent ring round
     the one in use, and a blur that softens and dims every window but the
     one in use;
+  * a KWin effect that draws a coloured border round the windows of Windows
+    mode, off until turned on in Settings > Windows apps;
   * a KWin plugin for hot corners: an action for each outer corner of the
     screen, optionally only while a key is held, and the toast that says
     when a corner turned something on or off;
