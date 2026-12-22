@@ -1,6 +1,33 @@
 {
   "builds": [
     {
+      "build": 1689,
+      "date": "2026-12-22T22:53:50Z",
+      "source": "c3568fba9cfbd59fe1249d820c917a30aec3323c",
+      "items": [
+        {
+          "category": "fixed",
+          "text": "Quick Settings opens offline, and selecting Open on a network disconnection notice takes you to Network settings."
+        },
+        {
+          "category": "fixed",
+          "text": "Gaming setup closes when you sign out or restart, even while Steam is waiting for a connection. Its taskbar icon now uses the Prism triangle."
+        },
+        {
+          "category": "fixed",
+          "text": "The power button menu uses the same session controls as Start and shows an error if Task Manager fails to launch."
+        },
+        {
+          "category": "fixed",
+          "text": "Remote Desktop is available again in Settings. This update also fixes Flatpak launches, phone pairing, clipboard sharing and recovery."
+        },
+        {
+          "category": "improved",
+          "text": "More video and image formats work out of the box. AV1 playback can fall back to software decoding when the graphics driver rejects a stream."
+        }
+      ]
+    },
+    {
       "build": 1688,
       "date": "2026-12-22T19:02:00Z",
       "source": "2a502bc62179ee54d9a4f3b981c2cbaf0a9e0079",
