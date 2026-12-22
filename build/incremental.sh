@@ -44,6 +44,8 @@ inc_build_packages() {
     builder=$(dpkg-query -W | sha256sum | cut -c1-16)
     for pkg in "$WORK"/pkgsrc/*/; do
         [ -e "$pkg/NOT-READY" ] && continue
+        # Already in the image as published (WILDOS_PACKAGES_FROM).
+        [ -e "$pkg/PUBLISHED" ] && continue
         name=$(basename "$pkg")
         key=$( (cd "$pkg" && find . -type f -print0 | sort -z | xargs -0 sha256sum; echo "$builder") \
             | sha256sum | cut -c1-16)
