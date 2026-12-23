@@ -215,6 +215,9 @@ public Q_SLOTS:
     void notificationAction(uint notification, const QString &action);
 
 private:
+    RailWindow *createWindow(const QString &appId);
+    QSet<RailWindow *> m_ownedWindows;
+
     void order(const RailOrder &order);
     void deleted(quint32 id);
     void icon(quint32 id, const QImage &image, bool big);

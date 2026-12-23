@@ -1,3 +1,9 @@
+prismos-rdp (0.1.51) trixie; urgency=medium
+
+  * Finish closing pending RemoteApp windows before their session goes away.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Wed, 23 Dec 2026 02:08:00 +0000
+
 prismos-rdp (0.1.50) trixie; urgency=medium
 
   * The Windows desktop's title and its Leave full screen bar are

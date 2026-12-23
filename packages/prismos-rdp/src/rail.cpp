@@ -406,6 +406,19 @@ void Rail::relayout(const QList<Monitor> &layout)
 Rail::~Rail()
 {
     closeAll();
+    // A queued expose can arrive before DeferredDelete. Finish teardown
+    // while the Rail and Client that each window calls are still alive.
+    while (!m_ownedWindows.isEmpty()) {
+        delete *m_ownedWindows.begin();
+    }
+}
+
+RailWindow *Rail::createWindow(const QString &appId)
+{
+    auto *window = new RailWindow(this, m_client, appId);
+    m_ownedWindows.insert(window);
+    connect(window, &QObject::destroyed, this, [this, window] { m_ownedWindows.remove(window); });
+    return window;
 }
 
 void Rail::setCursorAll(const QCursor &cursor)
@@ -420,7 +433,7 @@ quint32 Rail::prepare(const QString &appId, const QString &title, const QString 
                       LaunchProgress::Stage stage)
 {
     const quint32 token = m_nextToken++;
-    auto *window = new RailWindow(this, m_client, appId.isEmpty() ? genericAppId : appId);
+    auto *window = createWindow(appId.isEmpty() ? genericAppId : appId);
     window->setProperty("token", token);
     window->setProperty("launch", token);
     const QIcon themed = icon.startsWith(u'/') ? QIcon(icon) : QIcon::fromTheme(icon);
@@ -1271,7 +1284,7 @@ void Rail::realize(quint32 id)
         }
     }
     if (!w) {
-        w = new RailWindow(this, m_client, appIdFor(id));
+        w = createWindow(appIdFor(id));
         if (launch) {
             // It reports the launch as done once it has drawn on screen.
             w->setProperty("launch", launch);

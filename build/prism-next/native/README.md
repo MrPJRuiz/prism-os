@@ -38,14 +38,30 @@ lab=build/prism-next/native
 bash "$lab/build.sh" /tmp/kwin.tar.xz /tmp/native-build
 ```
 
+Build the FreeRDP packages in a disposable sid build root with devscripts,
+deb-src enabled and current APT indexes. The shared-drive patch must apply.
+Build the clients using the same Qt 6.11.2 version as the image. Use the
+2.1.0-1 QTermWidget headers from trixie to match the Prism runtime. Install
+the extra client build dependencies in the build root.
+
+```sh
+bash "$lab/freerdp.sh" /tmp/native-rdp
+apt-get install --no-install-recommends qt6-base-private-dev libmpv-dev \
+    wayland-protocols freerdp3-dev libwinpr3-dev qtkeychain-qt6-dev \
+    libutf8proc-dev libqtermwidget-dev=2.1.0-1 libqtermwidget6-2=2.1.0-1 \
+    qtermwidget-data=2.1.0-1
+bash "$lab/clients.sh" /tmp/native-clients
+```
+
 For bundle assembly use a disposable apt environment with amd64 and i386
-indexes for trixie, sid and experimental. The 520 Debian package hashes are
-pinned. Use an authenticated snapshot if the exact versions have rotated out.
+indexes for trixie, sid and experimental. The Plasma and application stages
+pin 520 and 126 Debian archives respectively. Use an authenticated snapshot
+if the exact versions have rotated out.
 The locker script checks both upstream archives before relocating vendor
 PAM defaults. Keep the resulting bundle local and trusted.
 
 ```sh
-bash "$lab/bundle.sh" /tmp/native-build /tmp/native-bundle
+bash "$lab/bundle.sh" /tmp/native-build /tmp/native-bundle /tmp/native-rdp /tmp/native-clients
 ```
 
 ## Offline test
@@ -58,14 +74,24 @@ requires an unused destination, simulates removals, then installs offline.
 bash "$lab/trial.sh" /work/squashfs.img /tmp/native-bundle /work/guest
 ```
 
-Inspect /work/guest.plan. Repack the root with tmp, run and var/tmp contents
+Inspect /work/guest.plan and /work/guest.updates.plan. Repack the root with tmp, run and var/tmp contents
 excluded. Boot with the matching live kernel and initrd in an offline VM.
 After login run session.sh as root inside the guest with the desktop username
-(default live). Check Quick Settings, taskbar and tray, Settings, Notes, KWrite,
+(default live). Run apps.sh as that user. Check Quick Settings, taskbar and tray, Settings, Notes, KWrite,
 power menu, Task Manager, restart, password unlock and shutdown.
 
-The initial prism30 trial upgraded 426 packages, added 106 and removed 11.
-It left 112 packages at 6.8.4, no installed Plasma 6.3 packages and no
-/opt/prism68. Before promotion also test installed-system upgrades, rollback,
+The initial prism30 transition upgraded 426 packages, added 106 and removed 11.
+The next stage replaces the old FFmpeg, Poppler and Boost dependencies,
+upgrades KeePassXC to Qt 6, and retires Frameworks 5. It removes Brave,
+Spectacle and Plasma System Monitor only from this disposable image. Keep
+Kate for development, KWrite for text, Gwenview for photos and Okular for
+formats beyond PDF. Qt 5 still supports Maliit and the patched Kvantum
+theme. Keep the system Python for APT and Calamares, plus the standalone
+Prism Python. The installer also requires the existing partition library.
+
+The second stage expects the unpatched Debian Office baseline. Do not replace
+a Prism-patched Office build with stock packages. The optional Windows mode
+client is upgraded only when present. Test it on a Windows mode system.
+Before promotion also test installed-system upgrades, rollback,
 sleep and wake on hardware, fingerprint authentication, GPU support, 32-bit
 games, and the notification, file dialog and power customizations.

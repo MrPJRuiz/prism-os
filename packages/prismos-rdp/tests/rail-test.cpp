@@ -196,6 +196,20 @@ private Q_SLOTS:
         QVERIFY(!logged(QStringLiteral("closed without being shown")));
     }
 
+    void loadingWindowCannotOutliveRail()
+    {
+        Client client;
+        QPointer<RailWindow> loading;
+        {
+            Rail rail(&client, 1.0);
+            const auto token = rail.prepare(QStringLiteral("app"), QStringLiteral("Test"), QString(), QStringLiteral("test.exe"));
+            loading = rail.loadingWindow(token);
+            QVERIFY(loading);
+            rail.closeAll();
+        }
+        QVERIFY(!loading);
+    }
+
     // The agent says the app ended: one result, "closed", and Try again
     // closes the window and asks the agent for a new launch.
     void endedThenRetry()

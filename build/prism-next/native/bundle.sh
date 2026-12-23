@@ -5,10 +5,14 @@ set -euo pipefail
 here=$(dirname "$(realpath "$0")")
 built=$(realpath "${1:?native build directory}")
 out=$(realpath -m "${2:?new bundle directory}")
+rdp=$(realpath "${3:?patched FreeRDP build directory}")
+clients=$(realpath "${4:?native Wayland client build directory}")
 mkdir "$out"
 cd "$out"
-mkdir debs
-mapfile -t packages < <(python3 - "$here/debian.sha256" <<'PY'
+mkdir debs updates clients
+download() (
+    cd "$1"
+    mapfile -t packages < <(python3 - "$here/$2" <<'PY'
 from pathlib import Path
 import sys
 from urllib.parse import unquote
@@ -17,10 +21,14 @@ for line in Path(sys.argv[1]).read_text().splitlines():
     print(f"{package}{':i386' if arch == 'i386' else ''}={version}")
 PY
 )
-(
-    cd debs
     apt-get download "${packages[@]}"
 )
+download debs debian.sha256
+download updates lean.sha256
+(cd updates && sha256sum --quiet -c "$here/lean.sha256")
+for pkg in libfreerdp{,-server,-client}3-3 libwinpr3-3; do
+    cp "$rdp/${pkg}_3.34.1+dfsg-2+prismos1_amd64.deb" updates/
+done
 sha256sum --quiet -c "$here/debian.sha256"
 apt-get download libkscreenlocker6=6.8.4-1 kde-config-screenlocker=6.8.4-1
 bash "$here/locker.sh" "$PWD" "$PWD/debs"
@@ -29,4 +37,7 @@ for name in shell overlays taskmanager notes ui settings desktop welcome brandin
     test "${#files[@]}" = 1
     cp "${files[0]}" debs/
 done
-sha256sum debs/*.deb >SHA256SUMS
+for name in videos remote rdp; do
+    cp "$clients/prismos-${name}_"*+plasma684.1_amd64.deb clients/
+done
+sha256sum debs/*.deb updates/*.deb clients/*.deb >SHA256SUMS
