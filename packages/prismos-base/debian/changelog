@@ -1,3 +1,9 @@
+prismos-base (0.1.42+prism2+r1690) trixie; urgency=medium
+
+  * Publish Prism OS build 1690 and its release notes.
+
+ -- Prism OS <updates@sysvoid.com>  Wed, 23 Dec 2026 00:00:38 +0000
+
 prismos-base (0.1.42+prism2+r1689) trixie; urgency=medium
 
   * Publish Prism OS build 1689 and its release notes.

@@ -1,6 +1,21 @@
 {
   "builds": [
     {
+      "build": 1690,
+      "date": "2026-12-23T00:00:38Z",
+      "source": "e29ca67afbd20da187e44d4fdf8d6516ebb3d5fa",
+      "items": [
+        {
+          "category": "fixed",
+          "text": "Open takes you to the relevant Settings page for Bluetooth, battery, storage, printer and other system notifications."
+        },
+        {
+          "category": "improved",
+          "text": "Notification popups show the choices offered by the app. Open stays hidden when there is no available destination."
+        }
+      ]
+    },
+    {
       "build": 1689,
       "date": "2026-12-22T22:53:50Z",
       "source": "c3568fba9cfbd59fe1249d820c917a30aec3323c",
