@@ -66,7 +66,6 @@ $legacy=Split-Path (Get-Content "$sign/server.txt" -Raw).Trim()
 $archive=Join-Path $legacy 'prismos'
 $dists=Join-Path $archive 'dists'
 $web=Split-Path $legacy
-$renew=Get-Content "$sign/prism-renew.ps1" -Raw
 # Publish the companion binaries installed on the desktop together.
 # The optional Windows VM dependency metapackage is unchanged.
 $sources = @{}
@@ -77,6 +76,7 @@ foreach ($name in $names) {
 }
 $names = @($sources.Keys | Sort-Object)
 function Read-Approved($suite) {
+    $renew=Get-Content "$sign/prism-renew.ps1" -Raw
     $approved="$sign/prismos-$suite.approved"
     $pin=(Get-FileHash $approved).Hash
     if (!$renew.Contains("$suite = '$pin'")) {throw "Unapproved $suite"}
@@ -223,6 +223,7 @@ New-Item -ItemType Directory "$backup/main/binary-amd64" -Force | Out-Null
 foreach ($file in $files) { Copy-Item "$dists/$dist/$file" "$backup/$file" }
 Copy-Item "$sign/prismos-$dist.approved","$sign/prism-renew.ps1" $backup
 $oldHash=(Get-FileHash "$backup/prismos-$dist.approved").Hash
+$renew=Get-Content "$backup/prism-renew.ps1" -Raw
 $renew.Replace("$dist = '$oldHash'","$dist = '$($ApprovedRelease.ToUpper())'") | Set-Content "$work/$dist-renew.ps1" -NoNewline
 if ($dist -eq 'beta') { & "$root/tools/prism-release.ps1" -Publish -WebRoot $web }
 try {
