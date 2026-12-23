@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param([ValidateSet('Build','Stage','Publish','Promote')][string]$Action='Build',
       [string]$Builder='prism68-build', [string]$ApprovedRelease,
-      [string]$Baseline, [string]$ReferenceStatus)
+      [string]$Baseline, [string]$ReferenceStatus, [string]$NativePayload)
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
 Set-Location (Split-Path $PSScriptRoot)
@@ -14,6 +14,10 @@ $work="$root/out/beta-$build"
 $dist=if ($Action -eq 'Promote') {'stable'} else {'beta'}
 $linux="/out/beta-$build"
 if ($Builder -notmatch '^[a-zA-Z0-9_-]+$') {throw 'Invalid builder'}
+if ($NativePayload) {
+    if ($NativePayload -notmatch '^/work/[a-zA-Z0-9/_-]+$' -or $dist -ne 'beta' -or
+        (git branch --show-current) -cne 'beta') {throw 'Native migration requires the Beta branch and a builder payload'}
+}
 function Invoke-Builder {
     wsl.exe -d Debian -u root -- docker exec $Builder @args
 }
@@ -27,6 +31,9 @@ function Copy-Verified($file,$dest) {
     Assert-Digest $tmp $hash
     [IO.File]::Move($tmp,$dest,$true)
 }
+if ($NativePayload) {
+    $names=@('prismos-base','prismos-native-transition')
+} else {
 if (!$Baseline) {
     $rev=if (git status --porcelain -- packages/prismos-base/files/notes.json) {0} else {1}
     $Baseline=git log -1 --skip=$rev --format=%H -- packages/prismos-base/files/notes.json
@@ -41,8 +48,13 @@ $names=@(git diff --name-only $Baseline -- packages | ForEach-Object {
 } | Sort-Object -Unique)
 if ('prismos-base' -notin $names) {throw 'Prepare numbered notes before building'}
 Write-Host "Build $build since $Baseline includes $names"
+}
 if ($Action -eq 'Build') {
     if (Test-Path "$work/build/*.deb") {throw 'Use a clean output directory'}
+    if ($NativePayload) {
+        Invoke-Builder bash /src/build/prism-next/native/release/bundle.sh $NativePayload "$linux/build" $build
+        return
+    }
     Invoke-Builder bash /src/tools/prism-update-build.sh "$linux/build" @names
     $sdkPackages = @($names -match '^prismos-(settings|shell|welcome)$')
     if ($sdkPackages.Count) {
@@ -83,6 +95,9 @@ function Read-Approved($suite) {
     }
 }
 $current=@(Read-Approved $dist)
+if ($dist -eq 'stable' -and 'prismos-native-transition' -in (Read-Approved beta).Name) {
+    throw 'The offline migration is for Beta only. Prepare a separate Stable transaction before promotion.'
+}
 if ($current.Count -and 'prismos-base' -notin $current.Name) {
     throw "The $dist channel predates prismos-base. Keep its signed package set separate."
 }
@@ -105,12 +120,17 @@ if ($Action -in 'Stage','Promote' -and !$ApprovedRelease) {
         $versions=[ordered]@{}
         if (@(Get-ChildItem "$work/build/*.deb").Count -ne $names.Count) {throw 'Unexpected build artifacts'}
         foreach ($name in $names) {
-            $version=(Get-Content "packages/$($sources[$name])/debian/changelog" -First 1).Split([char[]]'()')[1]
+            $version=if ($name -eq 'prismos-native-transition') {"1.0+r$build"} else {
+                (Get-Content "packages/$($sources[$name])/debian/changelog" -First 1).Split([char[]]'()')[1]
+            }
             $deb=@(Get-ChildItem "$work/build/$($name)_$($version)_*.deb")
             if ($deb.Count -ne 1) {throw "Expected one package for $name $version"}
             $file="$linux/build/$($deb[0].Name)"
             if ((Invoke-Builder dpkg-deb -f $file Package) -ne $name -or
                 (Invoke-Builder dpkg-deb -f $file Version) -ne $version) {throw "Incorrect package metadata for $name"}
+            if ($name -eq 'prismos-native-transition') {
+                Invoke-Builder bash /src/build/prism-next/native/release/verify-envelope.sh $file
+            }
             $required = switch ($name) {
                 'prismos-settings' { 'bin/prismos-settings'; 'bin/prismos-auto-theme' }
                 'prismos-welcome' { 'bin/prismos-welcome' }
@@ -158,6 +178,11 @@ if ($dist -eq 'stable') {
 } else {
     $base=@($blocks | Where-Object {$_ -match '(?m)^Package: prismos-base$'})
     if ($base.Count -ne 1 -or $base[0] -notmatch "(?m)^Version: .+\+r$build`$") {throw 'Build mismatch'}
+    if ($NativePayload) {
+        $envelope="prismos-native-transition_1.0+r${build}_amd64.deb"
+        if (@($blocks | Where-Object {$_.Contains("Filename: pool/main/$envelope`n")}).Count -ne 1) {throw 'Missing migration package'}
+        Invoke-Builder bash /src/build/prism-next/native/release/verify-envelope.sh "$linux/beta/pool/main/$envelope"
+    }
     Invoke-Builder bash -o pipefail -ec "dpkg-deb --fsys-tarfile $linux/beta/pool/main/prismos-base_*.deb | tar -xOf - ./usr/share/prismos/notes.json | cmp - /src/packages/prismos-base/files/notes.json"
 }
 foreach ($block in $blocks) {
@@ -204,7 +229,8 @@ try {
     foreach ($file in $files) {Copy-Verified "$release/$file" "$dists/$dist/$file"}
     Copy-Verified "$release/Release" "$sign/prismos-$dist.approved"
     Copy-Verified "$work/$dist-renew.ps1" "$sign/prism-renew.ps1"
-    & "$sign/prism-renew.ps1"
+    # The scheduled renewal job traverses both suites. Keep this publish Beta-only.
+    if ($NativePayload) { $null=Read-Approved beta } else { & "$sign/prism-renew.ps1" }
 } catch {
     foreach ($file in $files) {Copy-Verified "$backup/$file" "$dists/$dist/$file"}
     foreach ($file in "prismos-$dist.approved","prism-renew.ps1") {Copy-Verified "$backup/$file" "$sign/$file"}

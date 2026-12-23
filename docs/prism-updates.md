@@ -1,6 +1,6 @@
 # Prism OS update channels
 
-The Stable and Beta installation images share the [Refraction RC6 build 1690 baseline](rc6.md). The [stable branch](https://github.com/MrPJRuiz/prism-os/tree/stable) tracks the published source. The image baseline is separate from incremental package archive revisions.
+[Refraction RC6](rc6.md) ships Stable 1690 and Beta 1691. For native Beta use the [locked multiarch migration and media checks](../build/prism-next/native/release/README.md). The [stable branch](https://github.com/MrPJRuiz/prism-os/tree/stable) tracks the published source. The image baseline is separate from incremental package archive revisions.
 
 RC6 and later use https://updates.sysvoid.com/prism/prismos with the stable and beta suites. Both publish Origin and Label as Prism OS. The source file is /etc/apt/sources.list.d/prismos.sources and the scoped key is /usr/share/keyrings/prism-archive.asc. Debian security updates keep their own keys.
 
@@ -12,7 +12,7 @@ The Prism OS Archive fingerprint is ECF3 6410 5A17 2B4B 9725 D125 7855 FB39 10C4
 
 Develop on [Beta](https://github.com/MrPJRuiz/prism-os/tree/beta). Keep Stable packages, source and media at the approved version until an explicit Stable release request. The installed updater queries the signed APT suites and the sysVoid release feed. GitHub hosts source code, issues, release announcements and copies of the checksum files. A branch change alone never delivers a package update.
 
-Keep the matching `prism-sdk` container available for Settings, Welcome and Shell updates. The channel build attaches the private Plasma components to their Debian packages and staging checks their presence. Use these same packages in the image before installing runtime revision 20. Run `python3 tools/test-prism-security-schedule.py` in the Debian builder to test the background updater without installing anything.
+For the older private runtime only, keep the matching `prism-sdk` container available for Settings, Welcome and Shell updates. The channel build attaches the private Plasma components to their Debian packages and staging checks their presence. Use these same packages in the image before installing runtime revision 20. Run `python3 tools/test-prism-security-schedule.py` in the Debian builder to test the background updater without installing anything.
 
 The [release history](https://updates.sysvoid.com/#whats-new) and Settings use `packages/prismos-base/files/notes.json`. The landing page links to that history. Keep ISO links in `docs/updates/index.html` accurate for the last signed image. The public JSON contains development builds ahead of the ISO. Settings shows installed builds in What's new and previews pending builds from the signed APT package versions.
 

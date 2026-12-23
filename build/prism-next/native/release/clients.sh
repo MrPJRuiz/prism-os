@@ -6,7 +6,7 @@ mkdir "$out"
 cd "$out"
 [[ $(dpkg-query -W -f='${Version}' qt6-base-dev) == 6.11.2+* ]]
 [[ $(dpkg-query -W -f='${Version}' libappstreamqt-dev) == 1.2.4-* ]]
-for name in store welcome cooler desktop-view; do
+for name in store welcome cooler desktop-view installer; do
     cp -r "/src/packages/prismos-$name" .
     (
         cd "prismos-$name"

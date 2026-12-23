@@ -1,4 +1,18 @@
-# Refraction RC6 · 1690
+# Refraction RC6
+
+## Beta 1691
+
+The Beta image uses one native Plasma 6.8.4 session and Qt 6.11.2.
+Setup remembers account details when you go back and displays the Secure
+Boot code with numbered instructions when enrollment is pending. Store
+uses the matching Qt and AppStream libraries. Desktop menus open at the
+pointer and move inward at screen edges.
+
+Existing RC6 Beta users can [review the offline upgrade](../build/prism-next/native/release/README.md)
+before scheduling it. Chromium, Prism Capture and Task Manager remain
+available when Brave, Spectacle and Plasma System Monitor are removed.
+
+## Stable 1690
 
 One amd64 download per channel. USB startup and recovery use the signed
 Debian 7.3.4 kernel. The installer adds Linux 7.4 with matching module

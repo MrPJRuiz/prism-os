@@ -1,0 +1,17 @@
+[Unit]
+Description=Install the reviewed Prism OS Beta desktop migration
+DefaultDependencies=no
+Requires=sysinit.target dbus.socket
+After=sysinit.target dbus.socket system-update-pre.target systemd-journald.socket
+Before=shutdown.target system-update.target
+RequiresMountsFor=/var/lib/prismos-native /boot
+ConditionPathIsSymbolicLink=/system-update
+ConditionPathExists=/var/lib/prismos-native/armed
+SuccessAction=reboot
+FailureAction=reboot
+
+[Service]
+Type=oneshot
+TimeoutStartSec=infinity
+ExecCondition=/bin/sh -c 'test "$(readlink /system-update)" = /var/lib/prismos-native'
+ExecStart=/usr/bin/prismos-native-upgrade apply

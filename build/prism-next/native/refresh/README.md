@@ -85,15 +85,11 @@ cover all installed packages, including foreign architectures.
 The offline migration is a separate transaction from a channel update.
 The RC6 channel staging simulation with `--no-remove` fails even without
 the explicit retirement list. The installed PC also needed i386 archives
-and packages for its existing hardware tools. A replacement channel path
-needs a signed package set for both architectures, a reviewed removal plan
-for each installed inventory, and an upgrade outside the running session.
-Check that an interrupted upgrade can be recovered before rollout.
-
-The standard media checks in `build/offline/media.sh` expect the private
-loader and the RC6 system manifest. A native Beta image needs its own
-reviewed package lock and native checks for the shell, launchers, QML
-modules and installer. Keep the existing checks for older media.
+and packages for its existing hardware tools. The [Beta release tools](../release/README.md)
+bundle both architectures, compare the plan with the installed inventory
+and apply the reviewed changes outside the desktop session. The media
+builder uses release/image.lock for native Beta and retains the private
+loader checks for earlier media.
 
 ## VM checks
 

@@ -1,0 +1,51 @@
+#!/bin/bash
+# Installed by the Beta-only migration package. No automatic reboot.
+set -euo pipefail
+test "$EUID" = 0
+grep -Fxq 'Suites: beta' /etc/apt/sources.list.d/prismos.sources
+test ! -e /usr/libexec/prismos-live/live-session
+state=/var/lib/prismos-native
+src=/usr/share/prismos-native
+case ${1:-review} in
+    review)
+        test ! -e /system-update && test ! -L /system-update || exit 1
+        if [[ -e "$state" ]]; then
+            echo "Existing review in $state. Run prismos-native-upgrade clear to discard an unscheduled review." >&2
+            exit 1
+        fi
+        test -x /usr/libexec/prismos/restore-points
+        test "$(findmnt -no FSTYPE /)" = btrfs
+        test "$(df --output=avail -k / | tail -1)" -gt 12582912
+        test "$(df --output=avail -k /boot | tail -1)" -gt 196608
+        mkdir -m700 "$state"
+        cp -a "$src/." "$state/"
+        bash "$state/transaction.sh" review
+        echo 'Check the removal list above. Save your work and run sudo prismos-native-upgrade schedule to apply at the next restart.'
+        ;;
+    schedule)
+        cd "$state"
+        sha256sum -c reviewed
+        sha256sum --quiet -c SHA256SUMS
+        systemctl is-enabled --quiet prismos-native-upgrade.service
+        touch armed
+        ln -sT "$state" /system-update
+        echo 'Scheduled. Restart when ready. Keep the computer plugged in during both restarts.'
+        ;;
+    apply)
+        test "$(readlink /system-update)" = "$state"
+        trap 'if [[ $(readlink /system-update) == "$state" ]]; then unlink /system-update; fi' EXIT
+        cd "$state"
+        test -f armed
+        unlink armed
+        bash transaction.sh offline >upgrade.log 2>&1
+        touch complete
+        ;;
+    clear)
+        test ! -L /system-update
+        test ! -L "$state"
+        test -d "$state"
+        test ! -e "$state/upgrade.log" || test -f "$state/complete"
+        rm -rf --one-file-system -- "$state"
+        ;;
+    *) exit 2 ;;
+esac
