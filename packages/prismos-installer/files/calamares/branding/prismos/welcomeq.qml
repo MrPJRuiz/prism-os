@@ -1,4 +1,4 @@
-/* Before we start: the first step (InstallerChecks.dc). check-computer, run
+/* Before you start: the first step (InstallerChecks.dc). check-computer, run
  * through the Installer singleton, looks at free space, mains power, Secure
  * Boot, BitLocker and Windows Fast Startup. Windows settings that need
  * changing are amber cards with the steps and a "Show me how" page; passed
@@ -34,7 +34,7 @@ WPage {
         return c.id === "bitlocker" || c.id === "faststartup" || c.id === "dirty" || c.id === "space";
     }).length
 
-    title: qsTr("Before we start")
+    title: qsTr("Before you start")
     subtitle: {
         if (Installer.checking && Installer.checks.length === 0)
             return qsTr("Checking this computer.");
@@ -201,7 +201,7 @@ WPage {
                         anchors.centerIn: parent
                         width: 15
                         height: 15
-                        stroke: "#f5c27a"
+                        stroke: "#995000"
                         strokeWidth: 2.4
                         path: "M12 7v6 M12 16.6v0.4"
                     }
@@ -222,7 +222,7 @@ WPage {
                     Text {
                         Layout.fillWidth: true
                         text: page.said(modelData.detail, modelData.args)
-                        color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.82)
+                        color: Qt.rgba(0.06, 0.11, 0.25, 0.82)
                         font.family: UI.Style.fontFamily
                         font.letterSpacing: UI.Style.tracking(13)
                         font.pixelSize: 13
@@ -310,7 +310,7 @@ WPage {
                                 anchors.centerIn: parent
                                 width: 15
                                 height: 15
-                                stroke: modelData.status === "ok" ? "#7fe0b0" : UI.Style.accentText
+                                stroke: modelData.status === "ok" ? "#007451" : UI.Style.accentText
                                 strokeWidth: modelData.status === "ok" ? 2.4 : 2
                                 // Information: a circled i, as on the board.
                                 path: modelData.status === "ok" ? "M5 12l5 5 9-10"

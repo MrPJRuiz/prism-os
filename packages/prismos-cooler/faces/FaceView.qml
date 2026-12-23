@@ -15,11 +15,9 @@ Item {
     property color ringFrom: "#7fd0ff"
     property color ringTo: "#8d7df0"
     property bool hotRed: true
-    // The clock faces' time and date: the clock and date order chosen in
-    // Settings, which whatever shows the view passes in. The faces are too
-    // small for AM or PM, so the 12-hour clock is "h:mm".
-    property string timeFormat: "HH:mm"
-    property string dateFormat: "dddd d MMMM"
+    property string clockLocale: Qt.locale().name
+    property string timeFormat: Qt.locale(clockLocale).timeFormat(Locale.ShortFormat)
+    property string dateFormat: Qt.locale(clockLocale).dateFormat(Locale.LongFormat)
     // A picture of the person's own (faceId "picture:FILE"): the folder
     // their pictures are kept in, and how this one is shown.
     property url pictureFolder
@@ -51,6 +49,7 @@ Item {
     Binding { target: loader.item; property: "ringFrom"; value: view.ringFrom; when: view.ready }
     Binding { target: loader.item; property: "ringTo"; value: view.ringTo; when: view.ready }
     Binding { target: loader.item; property: "hotRed"; value: view.hotRed; when: view.ready }
+    Binding { target: loader.item; property: "clockLocale"; value: view.clockLocale; when: view.ready && loader.item.clockLocale !== undefined }
     Binding { target: loader.item; property: "timeFormat"; value: view.timeFormat; when: view.ready && loader.item.timeFormat !== undefined }
     Binding { target: loader.item; property: "dateFormat"; value: view.dateFormat; when: view.ready && loader.item.dateFormat !== undefined }
     Binding {

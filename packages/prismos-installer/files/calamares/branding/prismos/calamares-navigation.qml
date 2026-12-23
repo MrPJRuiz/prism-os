@@ -57,14 +57,14 @@ Item {
     readonly property string note: {
         switch (current) {
         case licenceStep:
-            return qsTr("Nothing on this PC has changed yet.");
+            return "";
         case checksStep:
             return Installer.alongsideBlocked !== "" ? qsTr("You can still replace Windows completely without changing anything.") : "";
         case keyboardStep:
             return qsTr("You can add more layouts later in Settings.");
         case diskStep:
             return manual ? qsTr("Every partition must have a role before you can continue.")
-                          : qsTr("Nothing changes on your disk until you press Install on the last step.");
+                          : qsTr("No changes yet.");
         case encryptionStep:
             return qsTr("You will create your account after the restart.");
         case summaryStep:
@@ -84,7 +84,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 1
-        color: Qt.rgba(1, 1, 1, 0.08)
+        color: Qt.rgba(0.06, 0.11, 0.25, 0.08)
     }
 
     RowLayout {
@@ -114,12 +114,6 @@ Item {
             onClicked: Installer.runChecks()
         }
 
-        // Nothing has been chosen yet, so Quit closes without asking.
-        WButton {
-            text: qsTr("Quit")
-            visible: footer.current === footer.licenceStep
-            onClicked: Installer.quitNow()
-        }
 
         WButton {
             text: qsTr("Back")
@@ -132,7 +126,7 @@ Item {
 
         WButton {
             primary: true
-            text: ViewManager.nextIcon === "run-install" ? qsTr("Install") : qsTr("Continue")
+            text: ViewManager.nextIcon === "run-install" ? qsTr("Install") : qsTr("Continue") + "  →"
             visible: ViewManager.backAndNextVisible && footer.current < footer.installStep
             enabled: ViewManager.nextEnabled
                      && (footer.current !== footer.licenceStep || Installer.licenceAccepted)

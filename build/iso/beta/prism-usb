@@ -1,0 +1,9 @@
+#!/bin/sh
+# Only the installed live root can request a dedicated installer display.
+set -eu
+[ ! -e /etc/initrd-release ] || exit 0
+cmd=" $(cat /proc/cmdline) "
+case "$cmd" in *" rd.live.image "*) ;; *) exit 0 ;; esac
+case "$cmd" in *" prismos.mode=install "*) ;; *) exit 0 ;; esac
+# generator.early takes precedence over the packaged display manager alias.
+ln -s /usr/lib/systemd/system/prism-install.service "$2/display-manager.service"

@@ -114,9 +114,8 @@ PageScroll {
         if (changed.getTime() === today.getTime()) {
             return qsTr("Last changed today");
         }
-        //: The locale whose month names this line uses: the code for your language, such as fr_FR
-        const month = Qt.locale(qsTr("en_GB")).monthName(changed.getMonth(), Locale.LongFormat);
-        return changed.getFullYear() === now.getFullYear() ? qsTr("Last changed in %1").arg(month) : qsTr("Last changed in %1 %2").arg(month).arg(changed.getFullYear());
+        const pattern = changed.getFullYear() === now.getFullYear() ? "MMMM" : UI.RegionFormat.monthAndYear;
+        return qsTr("Last changed in %1").arg(changed.toLocaleDateString(Format.dateLocale, pattern));
     }
 
     function fingerprintText() {
@@ -605,7 +604,7 @@ PageScroll {
 
                     UI.Label {
                         Layout.fillWidth: true
-                        text: qsTr("Added %1").arg(new Date(modelData.added).toLocaleDateString(Qt.locale(), Locale.ShortFormat))
+                        text: qsTr("Added %1").arg(Format.shortDate(new Date(modelData.added)))
                         size: 12
                         color: UI.Style.inkMuted
                     }

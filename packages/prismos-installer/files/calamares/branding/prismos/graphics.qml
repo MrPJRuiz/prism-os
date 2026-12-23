@@ -23,7 +23,7 @@ WPage {
         Layout.fillWidth: true
         font.family: UI.Style.fontFamily
         font.pixelSize: 15
-        color: "#eef1f8"
+        color: "#101d40"
         wrapMode: Text.Wrap
         textFormat: Text.PlainText
     }
@@ -37,14 +37,14 @@ WPage {
             implicitWidth: 26
             implicitHeight: 26
             radius: 13
-            color: "#293d59"
+            color: "#e1eeff"
             Text {
                 anchors.centerIn: parent
                 text: parent.parent.number
                 font.family: UI.Style.fontFamily
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
-                color: "#b9d8ff"
+                color: "#1456a2"
             }
         }
         Detail {
@@ -65,8 +65,8 @@ WPage {
                 Layout.fillWidth: true
                 implicitHeight: details.implicitHeight + 20
                 radius: UI.Style.radiusMd
-                color: "#192638"
-                border.color: "#354862"
+                color: "#f5f9ff"
+                border.color: "#c2d5ef"
                 RowLayout {
                     id: details
                     anchors.fill: parent
@@ -84,7 +84,7 @@ WPage {
                             text: card.modelData.slot
                             font.family: "monospace"
                             font.pixelSize: 12
-                            color: "#adbfd8"
+                            color: "#415174"
                         }
                     }
                     ColumnLayout {
@@ -94,11 +94,11 @@ WPage {
                         Detail {
                             text: qsTr("Driver")
                             font.pixelSize: 12
-                            color: "#adbfd8"
+                            color: "#415174"
                         }
                         Detail {
                             text: card.modelData.driver || qsTr("No confirmed driver")
-                            color: card.modelData.driver ? "#abd3ff" : "#ffda93"
+                            color: card.modelData.driver ? "#0055ae" : "#904200"
                             font.weight: Font.DemiBold
                         }
                     }
@@ -116,8 +116,8 @@ WPage {
         Layout.fillWidth: true
         visible: page.secure
         implicitHeight: codePanel.implicitHeight + 32
-        color: "#342c21"
-        border.color: "#bb904f"
+        color: "#fff6e7"
+        border.color: "#d39c4b"
         radius: UI.Style.radiusMd
         ColumnLayout {
             id: codePanel
@@ -126,7 +126,7 @@ WPage {
             spacing: 6
             Detail {
                 text: qsTr("Secure Boot is on. Write down this one-time code.")
-                color: "#ffda93"
+                color: "#904200"
                 font.pixelSize: 18
                 font.weight: Font.DemiBold
             }
@@ -160,7 +160,7 @@ WPage {
     }
     Detail {
         visible: page.secure
-        color: "#bdc9dc"
+        color: "#38486a"
         text: qsTr("Skipping starts Prism with the signed Debian kernel.\nFor a new code, open Terminal and run sudo prism-enroll.")
     }
     Controls.CheckBox {
@@ -171,13 +171,13 @@ WPage {
             x: saved.leftPadding
             y: (saved.height - height) / 2
             radius: 5
-            color: saved.checked ? "#98bcff" : "#121720"
+            color: saved.checked ? "#0864dc" : "#ffffff"
             border.width: saved.visualFocus ? 2 : 1
-            border.color: saved.visualFocus || saved.hovered ? "#ffda93" : "#98bcff"
+            border.color: saved.visualFocus || saved.hovered ? "#904200" : "#0864dc"
             Text {
                 anchors.centerIn: parent
                 text: saved.checked ? "✓" : ""
-                color: "#121720"
+                color: "#ffffff"
                 font.pixelSize: 16
             }
         }
@@ -186,8 +186,8 @@ WPage {
         text: qsTr("I saved my enrollment code")
         checked: Installer.graphicsSaved
         onToggled: Installer.graphicsSaved = checked
-        palette.windowText: "#eef1f8"
-        palette.text: "#eef1f8"
+        palette.windowText: "#101d40"
+        palette.text: "#101d40"
         font.pixelSize: 15
         font.weight: Font.DemiBold
     }

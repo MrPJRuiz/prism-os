@@ -1,0 +1,50 @@
+#!/usr/bin/python3 -I
+"""Own the private X display for exactly one live installer session."""
+import os
+from pathlib import Path
+import select
+import subprocess as sp
+import tempfile
+
+runtime = Path(os.environ["RUNTIME_DIRECTORY"])
+auth = runtime / "Xauthority"
+os.environ.update(XDG_RUNTIME_DIR=str(runtime), XAUTHORITY=str(auth),
+                  PRISMOS_UI_THEME="light", QT_QPA_PLATFORM="xcb",
+                  QT_QUICK_BACKEND="software", LIBGL_ALWAYS_SOFTWARE="1",
+                  TMPDIR="/tmp", HOME="/root")
+auth.touch(mode=0o600)
+cookie = sp.check_output(["mcookie"], text=True).strip()
+if not cookie:
+    raise RuntimeError("Missing display authorization")
+sp.run(["xauth", "-q", "-f", str(auth)], input=f"add :0 . {cookie}\n",
+       text=True, check=True)
+args = ["/usr/lib/xorg/Xorg", ":0", "vt7", "-nolisten", "tcp", "-noreset",
+        "-auth", str(auth), "-logfile", str(runtime / "Xorg.log")]
+if "nomodeset" in Path("/proc/cmdline").read_text().split() and Path("/dev/fb0").exists():
+    config = runtime / "fb.conf"
+    config.write_text('Section "Device"\nIdentifier "Firmware"\nDriver "fbdev"\nEndSection\n')
+    args += ["-config", str(config)]
+with tempfile.TemporaryDirectory(dir=runtime) as work:
+    os.environ["XDG_CONFIG_HOME"] = work
+    r, w = os.pipe()
+    server = sp.Popen(args + ["-displayfd", str(w)], pass_fds=(w,))
+    os.close(w)
+    try:
+        with os.fdopen(r, "rb") as ready:
+            if not select.select([ready], [], [], 30)[0] or ready.readline() != b"0\n":
+                raise RuntimeError("Installer display failed to start")
+        os.environ["DISPLAY"] = ":0"
+        sp.run(["xset", "s", "off", "-dpms"], check=False)
+        with open("/usr/share/prismos-live/loading.bgra", "rb") as background:
+            sp.run(["/usr/libexec/prismos-live/xbackground"], stdin=background, timeout=5)
+        sp.run(["dbus-run-session", "--", "calamares"], check=True)
+    finally:
+        server.terminate()
+        try:
+            server.wait(timeout=5)
+        except sp.TimeoutExpired:
+            server.kill()
+            server.wait()
+# Quit opens the ordinary desktop. This drop-in lives only in the USB overlay.
+Path("/etc/sddm.conf.d/99-prism-live-exit.conf").write_text(
+    "[Autologin]\nUser=live\nSession=prismos.desktop\n")

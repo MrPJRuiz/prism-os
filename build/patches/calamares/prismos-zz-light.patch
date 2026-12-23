@@ -1,0 +1,307 @@
+--- a/src/calamares/CalamaresWindow.cpp
++++ b/src/calamares/CalamaresWindow.cpp
+@@ -50,7 +50,7 @@
+ 
+ namespace
+ {
+-/** @brief The dimmed wallpaper with the installer's glass sheet drawn on it
++/** @brief The light wallpaper with the installer's glass sheet drawn on it
+  *
+  * Used when Branding::windowIsSheet(). The sheet widget paints nothing
+  * itself: this widget draws its shadow, a blurred copy of the wallpaper
+@@ -91,7 +91,7 @@
+     void rebuild( const QRect& sheetRect )
+     {
+         QImage canvas( size(), QImage::Format_ARGB32_Premultiplied );
+-        canvas.fill( QColor( 0x33, 0x35, 0x39 ) );
++        canvas.fill( QColor( 231, 239, 255 ) );
+         QPainter p( &canvas );
+         p.setRenderHint( QPainter::Antialiasing );
+         p.setRenderHint( QPainter::SmoothPixmapTransform );
+@@ -105,7 +105,7 @@
+             const int y = int( ( cover.height() - height() ) * 0.45 );
+             p.drawImage( 0, 0, cover, x, y, width(), height() );
+         }
+-        p.fillRect( rect(), QColor( 12, 14, 18, 102 ) );
++        p.fillRect( rect(), QColor( 221, 235, 255, 35 ) );
+ 
+         if ( sheetRect.isValid() )
+         {
+@@ -117,18 +117,18 @@
+                 QPainter sp( &shadow );
+                 sp.setRenderHint( QPainter::Antialiasing );
+                 sp.setPen( Qt::NoPen );
+-                sp.setBrush( QColor( 10, 12, 16, 140 ) );
++                sp.setBrush( QColor( 23, 59, 144, 65 ) );
+                 sp.drawRoundedRect(
+                     QRectF( spread, spread, sheetRect.width(), sheetRect.height() ), radius, radius );
+             }
+-            p.drawImage( sheetRect.topLeft() + QPoint( -spread, 40 - spread ), blurred( shadow, 28 ) );
++            p.drawImage( sheetRect.topLeft() + QPoint( -spread, 14 - spread ), blurred( shadow, 28 ) );
+ 
+             const QImage behind = blurred( canvas.copy( sheetRect ), 24 );
+             QPainterPath sheet;
+             sheet.addRoundedRect( QRectF( sheetRect ), radius, radius );
+             p.setClipPath( sheet );
+             p.drawImage( sheetRect.topLeft(), behind );
+-            p.fillRect( sheetRect, QColor( 25, 27, 31, 242 ) );
++            p.fillRect( sheetRect, QColor( 255, 255, 255, 251 ) );
+             p.setClipping( false );
+             p.setPen( QPen( QColor( 255, 255, 255, 31 ), 1 ) );
+             p.setBrush( Qt::NoBrush );
+@@ -576,6 +576,10 @@
+ 
+         QWidget* sheet = new QWidget( backdrop );
+         sheet->setObjectName( "sheet" );
++        // Direct USB starts X without a window manager to maximize the backdrop.
++        resize( availableSize );
++        w = qMax( w, qMin( 1340, availableSize.width() * 86 / 100 ) );
++        h = qMax( h, qMin( 900, availableSize.height() * 86 / 100 ) );
+         sheet->setFixedSize( w, h );
+         backdrop->setSheet( sheet );
+         QGridLayout* centred = new QGridLayout( backdrop );
+--- a/src/modules/partition/gui/ChoicePage.cpp
++++ b/src/modules/partition/gui/ChoicePage.cpp
+@@ -53,6 +53,7 @@
+ #include <QDir>
+ #include <QFutureWatcher>
+ #include <QLabel>
++#include <QProgressBar>
+ #include <QListView>
+ #include <QTimer>
+ 
+@@ -161,10 +162,20 @@
+     m_diskLabel->setBuddy( m_drivesCombo );
+     m_drivesLayout->removeWidget( m_drivesCombo );
+     diskLayout->addWidget( m_diskLabel );
+-    diskLayout->addWidget( m_drivesCombo );
+-    diskLayout->addStretch();
++    diskLayout->addWidget( m_drivesCombo, 1 );
+     m_rightLayout->insertWidget( 1, m_diskRow );
+     m_diskRow->hide();
++    auto* allocation = new QProgressBar( this );
++    allocation->setObjectName( "diskAllocation" );
++    allocation->setTextVisible( false );
++    allocation->setRange( 0, 1000 );
++    allocation->setFixedHeight( 12 );
++    allocation->hide();
++    m_rightLayout->insertWidget( 2, allocation );
++    auto* sizes = new QLabel( this );
++    sizes->setObjectName( "diskAllocationLabel" );
++    sizes->hide();
++    m_rightLayout->insertWidget( 3, sizes );
+ 
+     // The cards and the encryption card share the scroll area, which only
+     // scrolls when a long disk list or the boot loader menu needs the room.
+@@ -178,7 +189,7 @@
+         m_itemsLayout->addSpacing( 12 );
+         m_itemsLayout->addWidget( m_encryptWidget );
+     }
+-    m_rightLayout->setSpacing( 22 );
++    m_rightLayout->setSpacing( 14 );
+     m_mainLayout->setSpacing( 6 );
+     m_mainLayout->setContentsMargins( 0, 0, 0, 0 );
+     // Only the title stays in the top row, without the old menu's spacing.
+@@ -272,7 +283,7 @@
+                  m_drivesCombo->setCurrentIndex( m_lastSelectedDeviceIndex );
+              } );
+     setModelToComboBox( m_drivesCombo, core->deviceModel() );
+-    m_diskRow->setVisible( core->deviceModel()->rowCount() > 1 );
++    m_diskRow->setVisible( core->deviceModel()->rowCount() > 0 );
+ 
+     connect( m_drivesCombo, qOverload< int >( &QComboBox::currentIndexChanged ), this, &ChoicePage::applyDeviceChoice );
+     // Queued when the switch alone can make a layout, so a change never
+@@ -507,6 +518,8 @@
+ void
+ ChoicePage::applyDeviceChoice()
+ {
++    findChild< QProgressBar* >( "diskAllocation" )->hide();
++    findChild< QLabel* >( "diskAllocationLabel" )->hide();
+     if ( !selectedDevice() )
+     {
+         hideButtons();
+@@ -1173,6 +1186,26 @@
+     PartitionModel* model = new PartitionModel( m_beforePartitionBarsView );
+     model->init( deviceBefore, m_core->osproberEntries() );
+ 
++    // Measure top-level partitions on the original disk, not filesystem usage.
++    if ( deviceBefore && deviceBefore->partitionTable() && deviceBefore->capacity() > 0 )
++    {
++        qint64 allocated = 0;
++        for ( const auto* part : deviceBefore->partitionTable()->children() )
++        {
++            if ( !isPartitionFreeSpace( part ) )
++                allocated += part->capacity();
++        }
++        const qint64 total = deviceBefore->capacity();
++        auto* bar = findChild< QProgressBar* >( "diskAllocation" );
++        auto* label = findChild< QLabel* >( "diskAllocationLabel" );
++        bar->setValue( qRound( 1000.0 * allocated / total ) );
++        label->setText( tr( "Partitioned  %1     ·     Unpartitioned  %2" )
++                            .arg( QLocale().formattedDataSize( allocated ), QLocale().formattedDataSize( total - allocated ) ) );
++        bar->setAccessibleName( label->text() );
++        bar->show();
++        label->show();
++    }
++
+     m_beforePartitionBarsView->setModel( model );
+     m_beforePartitionLabelsView->setModel( model );
+ 
+@@ -1812,8 +1845,8 @@
+ cardText( const QString& title, const QString& body )
+ {
+     return QStringLiteral( "<div style=\"font-size:15px; font-weight:600;\">%1</div>"
+-                           "<div style=\"margin-top:4px; font-size:13px; color:#c0c4d2;\">%2</div>" )
+-        .arg( title.toHtmlEscaped(), body.toHtmlEscaped() );
++                           "<div style=\"margin-top:4px; font-size:13px; color:%3;\">%2</div>" )
++        .arg( title.toHtmlEscaped(), body.toHtmlEscaped(), body.startsWith( QStringLiteral( "⚠" ) ) ? QStringLiteral( "#934700" ) : QStringLiteral( "#435577" ) );
+ }
+ 
+ void
+@@ -1822,7 +1855,7 @@
+     if ( m_somethingElseButton )
+     {
+         m_somethingElseButton->setText(
+-            cardText( tr( "Something else" ), tr( "Choose disks and partitions yourself. For experienced users." ) ) );
++            cardText( tr( "Manual partitioning" ), tr( "Choose disks and partitions yourself. For experienced users." ) ) );
+     }
+ }
+ 
+@@ -2133,16 +2166,16 @@
+         m_messageLabel->setText( tr( "%1 is already installed on this disk. Installing it again replaces it, "
+                                      "and everything else on the disk." )
+                                      .arg( product ) );
+-        m_eraseButton->setText( cardText( tr( "Replace everything on this disk" ),
+-                                          tr( "Erases the whole disk, the %1 already on it and your files "
++        m_eraseButton->setText( cardText( tr( "Erase disk and install Prism OS" ),
++                                          tr( "⚠  Erases the whole disk, the %1 already on it and your files "
+                                               "included. Copy anything you want to keep somewhere safe first." )
+                                               .arg( product ) ) );
+     }
+     else if ( m_osproberEntriesCount <= 0 )
+     {
+         m_messageLabel->setText( tr( "There is no other system on this disk, so %1 can use all of it." ).arg( product ) );
+-        m_eraseButton->setText( cardText( tr( "Replace everything on this disk" ),
+-                                          tr( "Erases the whole disk. Copy anything you want to keep somewhere "
++        m_eraseButton->setText( cardText( tr( "Erase disk and install Prism OS" ),
++                                          tr( "⚠  Erases the whole disk. Copy anything you want to keep somewhere "
+                                               "safe first." ) ) );
+     }
+     else if ( !other.isEmpty() )
+@@ -2156,7 +2189,7 @@
+                                .arg( other, product ) );
+         m_eraseButton->setText(
+             cardText( tr( "Replace %1 with %2" ).arg( other, product ),
+-                      tr( "Erases the whole disk, %1 and your files included. Copy anything you want to keep "
++                      tr( "⚠  Erases the whole disk, %1 and your files included. Copy anything you want to keep "
+                           "somewhere safe first." )
+                           .arg( other ) ) );
+         m_alongsideButton->setText(
+@@ -2178,8 +2211,8 @@
+                                "use each time you start up." )
+                          : tr( "We found other systems on this computer, but %1 cannot make room beside them." )
+                                .arg( product ) );
+-        m_eraseButton->setText( cardText( tr( "Replace everything on this disk" ),
+-                                          tr( "Erases the whole disk, the other systems and your files "
++        m_eraseButton->setText( cardText( tr( "Erase disk and install Prism OS" ),
++                                          tr( "⚠  Erases the whole disk, the other systems and your files "
+                                               "included. Copy anything you want to keep somewhere safe first." ) ) );
+         m_alongsideButton->setText(
+             cardText( tr( "Install alongside the other systems" ),
+--- a/src/modules/partition/gui/DiskEditorPage.cpp
++++ b/src/modules/partition/gui/DiskEditorPage.cpp
+@@ -179,8 +179,8 @@
+             const QRectF r = rects[ i ];
+             if ( !e.partition )
+             {
+-                p.fillRect( r, QColor( 255, 255, 255, 15 ) );
+-                p.setPen( QPen( QColor( 255, 255, 255, 60 ), 1, Qt::DashLine ) );
++                p.fillRect( r, QColor( 24, 45, 88, 15 ) );
++                p.setPen( QPen( QColor( 24, 45, 88, 60 ), 1, Qt::DashLine ) );
+                 p.drawRect( r.adjusted( 0.5, 0.5, -0.5, -0.5 ) );
+             }
+             else
+@@ -195,7 +195,7 @@
+             const QString label = e.partition ? e.name : tr( "Free space" );
+             if ( r.width() > 70 )
+             {
+-                p.setPen( e.partition ? QColor( 0x0f, 0x15, 0x30 ) : QColor( 232, 236, 248, 180 ) );
++                p.setPen( e.partition ? QColor( 0x0f, 0x15, 0x30 ) : QColor( 16, 29, 64, 180 ) );
+                 p.drawText( r.adjusted( 8, 0, -4, -6 ),
+                             Qt::AlignLeft | Qt::AlignBottom,
+                             inReadingOrder( p.fontMetrics().elidedText( label, Qt::ElideRight, int( r.width() ) - 12 ) ) );
+@@ -270,9 +270,9 @@
+             const bool selected = e.first == m_selected;
+             if ( selected )
+             {
+-                p.fillRect( row, QColor( 143, 180, 255, 31 ) );
++                p.fillRect( row, QColor( 8, 100, 220, 31 ) );
+             }
+-            p.setPen( QColor( 255, 255, 255, 15 ) );
++            p.setPen( QColor( 24, 45, 88, 15 ) );
+             p.drawLine( row.bottomLeft() - QPointF( 0, 0.5 ), row.bottomRight() - QPointF( 0, 0.5 ) );
+ 
+             p.setPen( Qt::NoPen );
+@@ -288,28 +288,28 @@
+             p.setFont( tagFont );
+             const qreal tagW = p.fontMetrics().horizontalAdvance( tag ) + 16;
+             const QRectF tagRect( width() - 14 - tagW, row.center().y() - 11, tagW, 22 );
+-            p.setBrush( e.isNew ? QColor( 143, 180, 255, 46 ) : QColor( 255, 255, 255, 20 ) );
++            p.setBrush( e.isNew ? QColor( 8, 100, 220, 46 ) : QColor( 24, 45, 88, 20 ) );
+             p.drawRoundedRect( tagRect, 11, 11 );
+-            p.setPen( e.isNew ? QColor( 0xc9, 0xd8, 0xff ) : QColor( 232, 236, 248, 204 ) );
++            p.setPen( e.isNew ? QColor( 8, 80, 179 ) : QColor( 16, 29, 64, 204 ) );
+             p.drawText( tagRect, Qt::AlignCenter, tag );
+ 
+             p.setFont( size );
+             const QString sizeText = gbText( ( e.last - e.first + 1 ) * m_sectorSize );
+             const qreal sizeW = p.fontMetrics().horizontalAdvance( sizeText );
+             const QRectF sizeRect( tagRect.left() - 12 - sizeW, row.top(), sizeW, rowHeight );
+-            p.setPen( QColor( 232, 236, 248, 204 ) );
++            p.setPen( QColor( 16, 29, 64, 204 ) );
+             p.drawText( sizeRect, Qt::AlignVCenter | Qt::AlignRight, sizeText );
+ 
+             const qreal textLeft = 38;
+             const qreal textWidth = sizeRect.left() - 12 - textLeft;
+             name.setWeight( selected ? QFont::DemiBold : QFont::Normal );
+             p.setFont( name );
+-            p.setPen( QColor( 0xee, 0xf1, 0xf8 ) );
++            p.setPen( QColor( 16, 29, 64 ) );
+             p.drawText( QRectF( textLeft, row.top() + 7, textWidth, 18 ),
+                         Qt::AlignLeft | Qt::AlignVCenter,
+                         inReadingOrder( p.fontMetrics().elidedText( e.name, Qt::ElideRight, int( textWidth ) ) ) );
+             p.setFont( small );
+-            p.setPen( QColor( 232, 236, 248, 184 ) );
++            p.setPen( QColor( 16, 29, 64, 184 ) );
+             p.drawText( QRectF( textLeft, row.top() + 25, textWidth, 15 ),
+                         Qt::AlignLeft | Qt::AlignVCenter,
+                         inReadingOrder( p.fontMetrics().elidedText( e.detail, Qt::ElideRight, int( textWidth ) ) ) );
+@@ -798,7 +798,7 @@
+             {
+                 continue;  // Alignment slivers
+             }
+-            e.colour = QColor( 255, 255, 255, 15 );
++            e.colour = QColor( 24, 45, 88, 15 );
+             m_entries.append( e );
+             continue;
+         }
+--- a/src/modules/partition/gui/PartitionSplitterWidget.cpp
++++ b/src/modules/partition/gui/PartitionSplitterWidget.cpp
+@@ -370,7 +370,7 @@
+     QPainterPath outline;
+     outline.addRoundedRect( bar, 10, 10 );
+     painter->setClipPath( outline );
+-    painter->fillRect( QRectF( 0, 0, split, FOCUSED_HEIGHT ), QColor( 255, 255, 255, 36 ) );
++    painter->fillRect( QRectF( 0, 0, split, FOCUSED_HEIGHT ), QColor( 24, 45, 88, 36 ) );
+     painter->fillRect( QRectF( split, 0, FOCUSED_GAP, FOCUSED_HEIGHT ), QColor( 0x1a, 0x1c, 0x20 ) );
+     painter->fillRect( QRectF( split + FOCUSED_GAP, 0, width() - split - FOCUSED_GAP, FOCUSED_HEIGHT ),
+                        QColor( 0x8f, 0xb4, 0xff ) );
+@@ -405,7 +405,7 @@
+     drawHalf( QRectF( 0, 0, split, FOCUSED_HEIGHT ),
+               m_focusLeft,
+               m_itemToResize.size,
+-              QColor( 0xee, 0xf1, 0xf8 ),
++              QColor( 16, 29, 64 ),
+               QFont::Normal );
+     drawHalf( QRectF( split + FOCUSED_GAP, 0, width() - split - FOCUSED_GAP, FOCUSED_HEIGHT ),
+               m_focusRight,

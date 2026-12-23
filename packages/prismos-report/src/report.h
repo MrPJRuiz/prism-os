@@ -126,7 +126,7 @@ public:
     void setWhen(const QString &when);
     int pickDay() const { return m_pickDay; }
     void setPickDay(int day);
-    QString pickTime() const { return m_pickTime; }
+    QString pickTime() const;
     void setPickTime(const QString &time);
     QString windowText() const;
     QString description() const { return m_description; }

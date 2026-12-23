@@ -63,14 +63,15 @@ QVariantList WorldClock::timeZones() const
     return list;
 }
 
-QString WorldClock::timeIn(const QString &zoneId, const QString &format) const
+QString WorldClock::timeIn(const QString &zoneId, const QString &format, const QString &localeName) const
 {
     const QTimeZone zone(zoneId.toUtf8());
     if (!zone.isValid()) {
         return {};
     }
     const QDateTime there = QDateTime::currentDateTime().toTimeZone(zone);
-    return QLocale().toString(there.time(), format.isEmpty() ? QLocale().timeFormat(QLocale::ShortFormat) : format);
+    const QLocale locale = localeName.isEmpty() ? QLocale() : QLocale(localeName);
+    return locale.toString(there, format.isEmpty() ? locale.timeFormat(QLocale::ShortFormat) : format);
 }
 
 int WorldClock::dayOffset(const QString &zoneId) const

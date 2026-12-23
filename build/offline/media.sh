@@ -114,7 +114,14 @@ prepare)
         cp -al root root-standard
         touch root-standard/usr/share/prism-beta-graphics/rc6
         mkdir root-standard/usr/share/prism-offline
-        cp -al "$base"/{apt.conf,offline.list,kernel,driver-version,nvidia,repo} root-standard/usr/share/prism-offline/
+        payload=nvidia
+        if [[ "$suite" == beta ]]; then
+            payload=supported-gpus.json
+            bash /src/build/offline/check-prebuilt.sh "$base" root/usr/share/keyrings/prism-archive.asc
+            test ! -e "$base/nvidia"
+            test -s "$base/repo/nvidia-driver_$(cat "$base/driver-version")-0prism1_amd64.deb"
+        fi
+        cp -al "$base"/{apt.conf,offline.list,kernel,driver-version,"$payload",repo} root-standard/usr/share/prism-offline/
         roots=(root-standard)
     }
     mksquashfs "${roots[@]}" "$dir/LiveOS/squashfs.img" -no-progress -noappend -processors 8 -comp zstd -Xcompression-level 5 -b 1M \

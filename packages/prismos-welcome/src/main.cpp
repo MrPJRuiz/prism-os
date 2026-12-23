@@ -70,6 +70,9 @@ int main(int argc, char *argv[])
         return 0;
     }
 
+    // Apply the installer palette only to the temporary setup process.
+    if (parser.isSet(setupOption))
+        qputenv("PRISMOS_UI_THEME", "light");
     Setup::setPlanning(parser.isSet(setupOption));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
     QQmlApplicationEngine engine;

@@ -56,19 +56,15 @@ Window {
         "trash": "M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"
     })
 
-    readonly property var months: [qsTr("January"), qsTr("February"), qsTr("March"), qsTr("April"), qsTr("May"), qsTr("June"), qsTr("July"), qsTr("August"), qsTr("September"), qsTr("October"), qsTr("November"), qsTr("December")]
-    readonly property var days: [qsTr("Sunday"), qsTr("Monday"), qsTr("Tuesday"), qsTr("Wednesday"), qsTr("Thursday"), qsTr("Friday"), qsTr("Saturday")]
-
-    function pad(n) {
-        return n < 10 ? "0" + n : "" + n;
-    }
-
     function when(seconds) {
         const d = new Date(seconds * 1000);
         const now = new Date();
         const diff = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
-        const day = diff <= 0 ? qsTr("today") : diff === 1 ? qsTr("yesterday") : diff < 7 ? days[d.getDay()] : qsTr("%1 %2", "day of the month, then the month").arg(d.getDate()).arg(months[d.getMonth()]);
-        return qsTr("%1 at %2", "a day, then a time like 14:05").arg(day).arg(pad(d.getHours()) + ":" + pad(d.getMinutes()));
+        // Recovery runs outside the desktop, using the boot session's locale.
+        const locale = Qt.locale();
+        const day = diff <= 0 ? qsTr("today") : diff === 1 ? qsTr("yesterday")
+            : d.toLocaleDateString(locale, diff < 7 ? "dddd" : locale.dateFormat(Locale.ShortFormat));
+        return qsTr("%1 at %2", "a day, then a time like 14:05").arg(day).arg(d.toLocaleTimeString(locale, Locale.ShortFormat));
     }
 
     function lowerFirst(text) {

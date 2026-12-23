@@ -211,12 +211,13 @@ QVariantMap TopBarSettings::pathInfo(const QString &path) const
     };
 }
 
-QString TopBarSettings::timeIn(const QString &zone, const QString &format) const
+QString TopBarSettings::timeIn(const QString &zone, const QString &format, const QString &localeName) const
 {
     const QTimeZone tz(zone.toUtf8());
     const QDateTime now = QDateTime::currentDateTime();
     const QDateTime there = tz.isValid() ? now.toTimeZone(tz) : now;
-    return QLocale().toString(there.time(), format);
+    const QLocale locale = localeName.isEmpty() ? QLocale() : QLocale(localeName);
+    return locale.toString(there, format.isEmpty() ? locale.timeFormat(QLocale::ShortFormat) : format);
 }
 
 QVariantList TopBarSettings::cities() const

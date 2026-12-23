@@ -1,0 +1,73 @@
+#!/bin/bash
+# Run inside the target after the kernel, firmware and DKMS are final.
+set -euo pipefail
+export LC_ALL=C
+uuid=$1
+[[ $uuid =~ ^[[:xdigit:]-]+$ ]]
+root=$(findmnt --nofsroot -nvo SOURCE --mountpoint /)
+test "$root" -ef "/dev/disk/by-uuid/$uuid"
+test -s /etc/fstab
+test -x /usr/lib/prismos/startup-manager
+test -x /usr/bin/prismos-welcome
+test -x /usr/libexec/prismos/prismos-setup-helper
+test -e /etc/systemd/system/graphical.target.wants/prismos-setup-boot.service
+test -e /etc/systemd/system/display-manager.service
+test ! -e /etc/sddm.conf.d/90-prismos-live.conf
+# Discover the complete physical path even when the root is mapped.
+# Device names may change on reboot. Only persist UUIDs and driver names.
+declare -A drivers=()
+while read -r name; do
+    node=$(readlink -f "/sys/class/block/$name")
+    while [[ $node == /sys/devices/* ]]; do
+        if [[ -L "$node/driver/module" ]]; then
+            driver=$(basename "$(readlink -f "$node/driver/module")")
+            [[ $driver =~ ^[a-zA-Z0-9_-]+$ ]]
+            drivers[$driver]=1
+        fi
+        node=${node%/*}
+    done
+done < <(lsblk -nsro KNAME "$root")
+if (("${#drivers[@]}")); then
+    printf 'add_drivers+=" %s "\n' "${!drivers[*]}" >/etc/dracut.conf.d/92-prism-controller.conf
+fi
+# Assemble and verify each image before replacing its corresponding file.
+# Do not enable the firmware entry or request enrollment until both pass.
+work=$(mktemp -d /boot/.prism-initrd.XXXXXX)
+trap 'rm -rf -- "$work"' EXIT
+versions=()
+for image in /boot/vmlinuz-*; do
+    k=${image#/boot/vmlinuz-}
+    test -s "$image"
+    test -d "/lib/modules/$k"
+    versions+=("$k")
+    echo "Preparing boot image for $k"
+    initrd=$work/initrd.img-$k
+    dracut --hostonly --no-hostonly-cmdline --fstab "$initrd" "$k"
+    lsinitrd "$initrd" >"$work/inventory"
+    grep -Fq 'usr/lib/prismos/startup-manager' "$work/inventory"
+    grep -Fq 'plymouthd' "$work/inventory"
+    if [[ -e /etc/prismos/encrypted ]]; then
+        grep -Fq 'etc/crypttab' "$work/inventory"
+        lsinitrd -f /etc/crypttab "$initrd" | grep -E '^[^#[:space:]]+[[:space:]]+(UUID=|/dev/disk/by-uuid/)' >/dev/null
+    fi
+    if grep -E 'initqueue/finished/devexists-|/prism-usb$|/prism-install.service$' "$work/inventory"; then
+        echo "Unexpected live device dependency in $k" >&2
+        exit 1
+    fi
+    for module in vmd nvme ahci sd_mod mmc_block sdhci_pci sdhci_acpi ufshcd_pci virtio_blk virtio_scsi "${!drivers[@]}"; do
+        path=$(modinfo -k "$k" -n "$module")
+        [[ $path == "(builtin)" ]] || grep -Fq "/${path##*/}" "$work/inventory" || {
+            echo "Missing $module in $k" >&2
+            exit 1
+        }
+    done
+    mv -f "$initrd" /boot/
+done
+update-grub
+cfg=/boot/grub/grub.cfg
+grub-script-check "$cfg"
+for k in "${versions[@]}"; do
+    grep -F "vmlinuz-$k UUID=$uuid " "$cfg" >/dev/null
+    grep -Fq "initrd.img-$k" "$cfg"
+done
+sync -f /boot

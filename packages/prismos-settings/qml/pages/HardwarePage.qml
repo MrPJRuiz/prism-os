@@ -255,7 +255,7 @@ PageScroll {
                 model: page.runs
                 UI.SettingRow {
                     required property var modelData
-                    title: modelData.title + " · " + modelData.stamp
+                    title: modelData.title + " · " + (modelData.recordedAt ? Format.timestamp(modelData.recordedAt) : modelData.stamp)
                     status: modelData.fps + " FPS"
                     description: qsTr("%1 ms average · %2 ms at the 99th percentile · %3 samples").arg(modelData.ms).arg(modelData.p99).arg(modelData.count)
                 }

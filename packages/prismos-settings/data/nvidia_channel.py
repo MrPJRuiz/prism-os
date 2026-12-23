@@ -108,18 +108,22 @@ def rebuild(deb, root, NEW, REV):
 
 
 
+def check_cards(manifest):
+    supported = json.loads(manifest.read_text())
+    ids = {int(c['devid'], 16) for c in supported['chips'] if 'legacybranch' not in c}
+    for dev in Path('/sys/bus/pci/devices').glob('*'):
+        if (dev / 'vendor').read_text().strip() == '0x10de' and (dev / 'class').read_text().startswith('0x03'):
+            if int((dev / 'device').read_text(), 16) not in ids:
+                raise ValueError('Selected release does not support every NVIDIA display adapter')
+
+
 def prepare(channel):
     version, base, driver_hash, source_hash = RELEASES[channel]
     os.umask(0o022)
     fetch('driver.run', f'{base}/NVIDIA-Linux-x86_64-{version}.run', driver_hash)
     fetch('open.tar.gz', f'https://codeload.github.com/NVIDIA/open-gpu-kernel-modules/tar.gz/refs/tags/{version}', source_hash)
     run('sh', 'driver.run', '--extract-only', '--target', 'release')
-    supported = json.loads(Path('release/supported-gpus/supported-gpus.json').read_text())
-    ids = {int(c['devid'], 16) for c in supported['chips'] if 'legacybranch' not in c}
-    for dev in Path('/sys/bus/pci/devices').glob('*'):
-        if (dev / 'vendor').read_text().strip() == '0x10de' and (dev / 'class').read_text().startswith('0x03'):
-            if int((dev / 'device').read_text(), 16) not in ids:
-                raise ValueError('Selected release does not support every NVIDIA display adapter')
+    check_cards(Path('release/supported-gpus/supported-gpus.json'))
     multiarch = 'i386' in subprocess.check_output(['dpkg', '--print-foreign-architectures'], text=True).split()
     Path('debs').mkdir()
     for line in (HERE / 'nvidia-templates.sha256').read_text().splitlines():
@@ -138,6 +142,8 @@ if __name__ == '__main__':
     action, channel = sys.argv[1:]
     if action == 'version':
         print(RELEASES[channel][0])
+    elif action == 'check-offline' and channel == 'latest':
+        check_cards(Path('/usr/share/prism-offline/supported-gpus.json'))
     elif action == 'prepare':
         try:
             prepare(channel)

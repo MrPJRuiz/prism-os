@@ -7,7 +7,7 @@ Canvas {
     id: icon
 
     property string path: ""
-    property color stroke: "#b9cfff"
+    property color stroke: "#0864dc"
     property real strokeWidth: 1.9
 
     implicitWidth: 20

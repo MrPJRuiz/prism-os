@@ -6,11 +6,11 @@ import "FaceMath.js" as FaceMath
 FaceBase {
     id: face
 
-    property string timeFormat: "HH:mm"
+    property string timeFormat: regionalClock.timeFormat(Locale.ShortFormat)
 
     readonly property date now: reading("now", new Date(2026, 11, 1, 14, 32, 20)) ?? new Date()
     readonly property real lead: number("cpuTemp", 54)
-    readonly property bool twelveHour: timeFormat.indexOf("h") >= 0
+    readonly property bool twelveHour: /a/i.test(timeFormat.replace(/'[^']*'/g, ""))
 
     readonly property string tempLine: paired
         ? qsTr("CPU  %1°   GPU  %2°").arg(FaceMath.digits(lead)).arg(pairValue)
@@ -20,7 +20,7 @@ FaceBase {
         midY: 238
         size: 210
         font.weight: 700
-        text: Qt.locale().toString(face.now, face.twelveHour ? "h" : "HH")
+        text: face.compactTime(face.now, face.twelveHour ? "h AP" : "HH")
     }
 
     Tinted {
@@ -33,7 +33,7 @@ FaceBase {
             midY: 418
             size: 210
             font.weight: 300
-            text: Qt.locale().toString(face.now, "mm")
+            text: face.regionalClock.toString(face.now, "mm")
         }
     }
 

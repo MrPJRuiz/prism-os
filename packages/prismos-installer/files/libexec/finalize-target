@@ -26,15 +26,12 @@ for pkg in prismos-base prismos-desktop prismos-setup kicksecure-baremetal-cli p
     fi
 done
 
-if [ -d /sys/firmware/efi ]; then
-    in_target /usr/libexec/prismos/prism-efi
-fi
 
 # The sign-in and lock screens show "Encrypted and locked" only when this
 # marker exists, so it is written only when the root really is on dm-crypt.
 # --nofsroot: on Btrfs the source is otherwise "/dev/mapper/luks-...[/@]",
 # which lsblk cannot read, and the marker was never written.
-root_dev=$(findmnt -nvo SOURCE "$root")
+root_dev=$(findmnt --nofsroot -nvo SOURCE "$root")
 if lsblk -nso TYPE "$root_dev" 2>/dev/null | grep -qx crypt; then
     install -d "$root/etc/prismos"
     : > "$root/etc/prismos/encrypted"
@@ -108,6 +105,10 @@ if [ -x "$root/usr/libexec/prismos/crypttab-speed" ]; then
     in_target /usr/libexec/prismos/crypttab-speed >/dev/null || true
 fi
 
+# The USB-only display launcher and artwork are never used on the installed PC.
+rm -f "$root/usr/lib/systemd/system/prism-install.service" "$root/usr/lib/systemd/system-generators/prism-usb" "$root/usr/share/prismos-live/loading.bgra"
+rm -rf "$root/usr/libexec/prismos-live" "$root/usr/share/plymouth/themes/prism-live"
+
 # The boot loader step's grub-install wrapper (install-bootloader-packages).
 rm -rf "$root/usr/libexec/prismos-installer"
 
@@ -115,6 +116,36 @@ rm -rf "$root/usr/libexec/prismos-installer"
 # knows nothing about this machine's disks or encryption. Regenerate it now
 # that crypttab exists and the live packages are gone.
 /usr/libexec/prismos-installer/graphics install "$root"
+# Verify the mounted target, rather than trusting cached partition metadata.
+udevadm settle --timeout=30
+root_uuid=$(blkid -p -s UUID -o value "$root_dev")
+test -n "$root_uuid"
+test "$root_dev" -ef "/dev/disk/by-uuid/$root_uuid"
+fstab_root=$(findmnt --fstab --tab-file "$root/etc/fstab" --evaluate --nofsroot -nvo SOURCE --mountpoint /)
+test "$root_dev" -ef "$fstab_root" || { echo "Root device disagrees with fstab" >&2; exit 1; }
+if [[ -x /usr/libexec/prismos-installer/target-boot ]]; then
+    in_target /bin/bash -s -- "$root_uuid" </usr/libexec/prismos-installer/target-boot
+else
 in_target dracut --force --regenerate-all
 in_target update-grub
+grep -Fq " UUID=$root_uuid " "$root/boot/grub/grub.cfg" || {
+    echo "GRUB did not select the installed root filesystem" >&2
+    exit 1
+}
+# Both the Debian fallback and the enrolled kernel must be bootable.
+for kernel in "$root"/boot/vmlinuz-*; do
+    version=${kernel##*/vmlinuz-}
+    listing=$(in_target lsinitrd "/boot/initrd.img-$version")
+    for module in vmd nvme ahci sd_mod mmc_block sdhci_pci sdhci_acpi ufshcd_pci virtio_blk virtio_scsi; do
+        path=$(in_target modinfo -k "$version" -n "$module")
+        if [[ $path != "(builtin)" && $listing != *"/${path##*/}"* ]]; then
+            echo "Missing $module in initramfs for $version" >&2
+            exit 1
+        fi
+    done
+done
+fi
+if [[ -d /sys/firmware/efi ]]; then
+    in_target /usr/libexec/prismos/prism-efi
+fi
 /usr/libexec/prismos-installer/graphics finish "$root"

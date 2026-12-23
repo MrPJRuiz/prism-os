@@ -87,11 +87,15 @@ constexpr int previewSeconds = 15;
 template<typename T>
 bool writableConfig(const T &config)
 {
+#ifdef PRISM_KSCREEN_COMPAT
+    return config.isValid();
+#else
     if constexpr (requires { config.supportedFeatures(); }) {
         return config.supportedFeatures().testFlag(T::Feature::Writable);
     } else {
         return config.isValid();
     }
+#endif
 }
 
 // Preserve duplicate monitors and distinguish a cable moving to another port.

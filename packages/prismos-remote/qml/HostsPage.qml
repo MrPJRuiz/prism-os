@@ -94,7 +94,7 @@ Item {
         const then = new Date(d.getFullYear(), d.getMonth(), d.getDate());
         const days = Math.round((day - then) / 86400000);
         if (days === 0) {
-            return qsTr("Last used Today, %1").arg(Qt.locale().toString(d, UI.TimeFormat.shortFormat));
+            return qsTr("Last used Today, %1").arg(Qt.locale(UI.RegionFormat.time).toString(d, UI.TimeFormat.shortFormat));
         }
         if (days === 1) {
             return qsTr("Last used Yesterday");

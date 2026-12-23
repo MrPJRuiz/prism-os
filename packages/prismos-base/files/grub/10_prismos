@@ -170,6 +170,8 @@ entry "Prism OS" prismos "gnulinux-simple-$device_id" "$quiet"
 # the graphics driver, for screens that stay black or garbled.
 # Start-up recovery's Safe mode starts this entry with prismos_safe set
 # (prismos-recovery's 15_prismos_recovery): no NVIDIA modules, no startup apps.
+# Keep recovery independent of the locally enrolled kernel and its drivers.
+if has_signed_fallback; then use_kernel "/boot/vmlinuz-$rescue"; fi
 entry "Prism OS (safe graphics)" prismos-safe-graphics "prismos-safe-graphics-$device_id" "nomodeset \${prismos_safe}"
 
 previous=$(echo "$kernels" | sed -n 2p)

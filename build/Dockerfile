@@ -204,3 +204,16 @@ RUN apt-get update \
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libkf6statusnotifieritem-dev \
     && rm -rf /var/lib/apt/lists/*
+
+# Match Rufus 4.16's bundled BIOS core without changing Debian's signed EFI files.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends bison flex gawk curl xz-utils cpio gcc libc6-dev libx11-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && cd /tmp \
+    && curl -fsSL --retry 3 https://deb.debian.org/debian/pool/main/g/grub2/grub2_2.16.orig.tar.xz -o grub.tar.xz \
+    && echo 'f0db0104927df0b9a48bc41b735c702936190d17eb2d73d3018fa77474a0cabe  grub.tar.xz' | sha256sum -c - \
+    && tar xf grub.tar.xz && cd grub-2.16 \
+    && ./configure --target=i386 --with-platform=pc --prefix=/usr --disable-werror \
+        --disable-grub-mkfont --disable-grub-mount --disable-efiemu --disable-nls \
+    && make -j8 && make install DESTDIR=/opt/prism-bios \
+    && cd /tmp && rm -rf grub-2.16 grub.tar.xz

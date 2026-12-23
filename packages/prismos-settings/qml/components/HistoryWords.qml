@@ -721,14 +721,14 @@ QtObject {
         return lines.map(l => {
             const day = Format.day(l.when);
             const name = dated ? Format.shortDate(l.when) : day === "today" ? qsTr("Today") : day === "yesterday" ? qsTr("Yesterday") : Format.shortDate(l.when);
-            return name + " " + Qt.formatTime(l.when, "HH:mm:ss") + "   " + (l.source + " ".repeat(width)).slice(0, width) + l.text;
+            return name + " " + Format.time(l.when, true) + "   " + (l.source + " ".repeat(width)).slice(0, width) + l.text;
         }).join("\n");
     }
 
     // The whole event as text, for Copy, Save as a file and the report.
     function fullText(e, all) {
         const w = describe(e, all);
-        return w.title + "\n" + qsTr("%1, %2").arg(Format.longDate(e.when)).arg(Qt.formatTime(e.when, "HH:mm:ss")) + "\n\n"
+        return w.title + "\n" + qsTr("%1, %2").arg(Format.longDate(e.when)).arg(Format.time(e.when, true)) + "\n\n"
             + qsTr("What happened") + "\n" + w.happened + "\n\n"
             + qsTr("What Prism OS did") + "\n" + w.did + "\n\n"
             + qsTr("What you can do") + "\n" + w.todo + "\n\n"

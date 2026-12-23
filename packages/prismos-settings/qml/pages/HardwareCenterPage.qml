@@ -25,7 +25,7 @@ PageScroll {
             width: parent.width
             UI.SettingRow {
                 title: tools.busy ? qsTr("Reading hardware…") : qsTr("Hardware overview")
-                description: tools.data.captured ? qsTr("Snapshot taken %1. PCIe speeds can drop while idle.").arg(tools.data.captured) : qsTr("Only readings reported by this computer are shown.")
+                description: tools.data.captured ? qsTr("Snapshot taken %1. PCIe speeds can drop while idle.").arg(tools.data.capturedAt ? Format.timestamp(tools.data.capturedAt, true) : tools.data.captured) : qsTr("Only readings reported by this computer are shown.")
                 iconName: "chip"
                 UI.Button {
                     anchors.verticalCenter: parent.verticalCenter
@@ -64,7 +64,9 @@ PageScroll {
                         UI.SettingRow {
                             required property var modelData
                             title: modelData.title
-                            description: modelData.description
+                            description: modelData.reportedAt
+                                ? qsTr("%1 · Report %2").arg(modelData.description).arg(Format.timestamp(modelData.reportedAt))
+                                : modelData.description
                         }
                     }
                 }

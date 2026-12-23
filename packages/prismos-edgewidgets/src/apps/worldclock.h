@@ -23,7 +23,7 @@ public:
     Q_INVOKABLE QString city(const QString &zoneId) const;
     // The time in that zone now, in a Qt time format (PrismOS.UI's
     // TimeFormat.shortFormat, so the 12 or 24-hour choice holds).
-    Q_INVOKABLE QString timeIn(const QString &zoneId, const QString &format) const;
+    Q_INVOKABLE QString timeIn(const QString &zoneId, const QString &format, const QString &localeName = {}) const;
     // -1, 0 or 1: that zone's date is yesterday, today or tomorrow here.
     Q_INVOKABLE int dayOffset(const QString &zoneId) const;
 };

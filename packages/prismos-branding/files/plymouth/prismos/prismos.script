@@ -374,6 +374,10 @@ fun set_background(alpha) {
 
 # The selector hands off a sanitized static frame. Recovery and one-shot
 # starts without a frame use the plain background, with prompts still active.
+# The selector has exited. Indicate ongoing activity without displaying
+# a fabricated percentage or obscuring password prompts.
+pulse = Sprite();
+pulse.SetOpacity(0);
 sky = Sprite();
 sky.SetOpacity(0);
 scene_width = 0;
@@ -386,10 +390,13 @@ fun draw_greeting(elapsed, alpha) {
     if (global.scene_width != global.screen_w || global.scene_height != global.screen_h) {
         global.scene_width = global.screen_w;
         global.scene_height = global.screen_h;
+        pulse.SetImage(Image("v5/flare.png").Scale(Math.Max(20, Math.Int(global.screen_w / 22)), 4));
         sky.SetPosition(0, 0, 4);
         sky.SetImage(global.selection.Scale(global.screen_w, global.screen_h));
     }
     sky.SetOpacity(alpha);
+    pulse.SetPosition(global.screen_w * (0.477 + 0.054 * Math.Sin(elapsed * 3)), global.screen_h * 0.972, 5);
+    pulse.SetOpacity(alpha);
 }
 
 fun refresh_callback() {

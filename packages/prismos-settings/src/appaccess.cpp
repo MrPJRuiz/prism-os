@@ -1,4 +1,5 @@
 #include "appaccess.h"
+#include "clockformat.h"
 
 #include <KConfigGroup>
 #include <KDesktopFile>
@@ -347,10 +348,9 @@ QVariantList AppAccess::recentLocation() const
         return a.first > b.first;
     });
     QVariantList rows;
-    const QLocale locale;
     for (const auto &[at, id] : std::as_const(recent)) {
         const QDateTime when = QDateTime::fromSecsSinceEpoch(at);
-        const QString time = locale.toString(when.time(), QLocale::ShortFormat);
+        const QString time = ClockFormat::time(when.time());
         const App *app = find(id);
         rows << QVariantMap{{QStringLiteral("id"), id},
                             {QStringLiteral("name"), app ? app->name : id},

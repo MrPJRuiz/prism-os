@@ -116,7 +116,7 @@ Window {
     Rectangle {
         anchors.fill: parent
         radius: UI.Style.radiusDialog
-        color: "#222428"
+        color: "#ffffff"
         border.width: 1
         border.color: UI.Style.borderDialog
 

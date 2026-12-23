@@ -3,16 +3,14 @@ pragma Singleton
 import QtQuick
 import PrismOS.UI as UI
 
-// Times and counts in the house style: day-first dates, plain words for
-// recent times, and times in the regional format on the clock chosen on
-// the Date and time page.
+// Read the active regional preference, including changes since sign-in.
 QtObject {
-    function pad(n) {
-        return n < 10 ? "0" + n : "" + n;
-    }
+    readonly property var dateLocale: Qt.locale(UI.RegionFormat.time)
 
-    function time(date) {
-        return Qt.locale().toString(date, UI.TimeFormat.shortFormat);
+    readonly property string datePattern: dateLocale.dateFormat(Locale.ShortFormat).replace(/y+/, "yyyy")
+
+    function time(date, seconds = false) {
+        return dateLocale.toString(date, seconds ? UI.TimeFormat.secondsFormat : UI.TimeFormat.shortFormat);
     }
 
     // Whether times carry AM or PM, from the clock chosen or the regional
@@ -21,19 +19,21 @@ QtObject {
         return /a/i.test(UI.TimeFormat.shortFormat.replace(/'[^']*'/g, ""));
     }
 
-    readonly property var days: [qsTr("Sunday"), qsTr("Monday"), qsTr("Tuesday"), qsTr("Wednesday"), qsTr("Thursday"),
-        qsTr("Friday"), qsTr("Saturday")]
-    readonly property var months: [qsTr("January"), qsTr("February"), qsTr("March"), qsTr("April"), qsTr("May"),
-        qsTr("June"), qsTr("July"), qsTr("August"), qsTr("September"), qsTr("October"), qsTr("November"),
-        qsTr("December")]
-
-    // "Tuesday 21 October"
     function longDate(date) {
-        return qsTr("%1 %2 %3").arg(days[date.getDay()]).arg(date.getDate()).arg(months[date.getMonth()]);
+        return date.toLocaleDateString(dateLocale, UI.RegionFormat.weekdayAndDay);
     }
 
     function shortDate(date) {
-        return pad(date.getDate()) + "/" + pad(date.getMonth() + 1) + "/" + date.getFullYear();
+        return date.toLocaleDateString(dateLocale, datePattern);
+    }
+
+    function timestamp(seconds, showSeconds = false) {
+        const date = new Date(seconds * 1000);
+        return qsTr("%1 at %2").arg(shortDate(date)).arg(time(date, showSeconds));
+    }
+
+    function dayMonth(date) {
+        return date.toLocaleDateString(dateLocale, UI.RegionFormat.dayAndMonth.replace("MMMM", "MMM"));
     }
 
     // one is the whole phrase for 1 ("1 minute"); many is a qsTr("%n minutes", "", n)
@@ -60,10 +60,10 @@ QtObject {
             return "yesterday";
         }
         if (diff < 7) {
-            return days[date.getDay()];
+            return date.toLocaleDateString(dateLocale, "dddd");
         }
-        return date.getFullYear() === now.getFullYear() ? qsTr("%1 %2").arg(date.getDate()).arg(months[date.getMonth()])
-            : qsTr("%1 %2 %3").arg(date.getDate()).arg(months[date.getMonth()]).arg(date.getFullYear());
+        return date.toLocaleDateString(dateLocale, date.getFullYear() === now.getFullYear()
+            ? UI.RegionFormat.dayAndMonth : UI.RegionFormat.dayMonthYear);
     }
 
     // day() for the middle of a sentence: "today", "yesterday", "Tuesday".

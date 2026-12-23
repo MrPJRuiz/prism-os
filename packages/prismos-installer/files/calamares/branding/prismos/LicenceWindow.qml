@@ -23,7 +23,7 @@ Window {
     property int current: 15
     property bool jumping: false
     property string saveProblem: ""
-    readonly property color amber: "#f5c27a"
+    readonly property color amber: "#995000"
 
     function openAtWarranty() {
         x = screen.virtualX;
@@ -102,7 +102,7 @@ Window {
         width: 860
         height: 600
         radius: UI.Style.radiusLg
-        color: "#222428"
+        color: "#ffffff"
         border.width: 1
         border.color: UI.Style.borderDialog
         Accessible.role: Accessible.Dialog
@@ -152,7 +152,7 @@ Window {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Qt.rgba(1, 1, 1, 0.08)
+                color: Qt.rgba(0.06, 0.11, 0.25, 0.08)
             }
 
             RowLayout {
@@ -164,7 +164,7 @@ Window {
                 Rectangle {
                     Layout.preferredWidth: 250
                     Layout.fillHeight: true
-                    color: "#1a1c20"
+                    color: "#f3f7ff"
 
                     ListView {
                         id: contents
@@ -196,10 +196,10 @@ Window {
 
                             background: Rectangle {
                                 radius: 6
-                                color: entry.isCurrent ? Qt.rgba(1, 1, 1, 0.09)
-                                       : entry.hovered ? Qt.rgba(1, 1, 1, 0.05) : "transparent"
+                                color: entry.isCurrent ? Qt.rgba(0.06, 0.11, 0.25, 0.09)
+                                       : entry.hovered ? Qt.rgba(0.06, 0.11, 0.25, 0.05) : "transparent"
                                 border.width: entry.visualFocus ? 2 : 0
-                                border.color: "#8fb4ff"
+                                border.color: "#0864dc"
                             }
                             contentItem: RowLayout {
                                 spacing: 8
@@ -234,7 +234,7 @@ Window {
                         anchors.bottom: parent.bottom
                         anchors.right: parent.right
                         width: 1
-                        color: Qt.rgba(1, 1, 1, 0.07)
+                        color: Qt.rgba(0.06, 0.11, 0.25, 0.07)
                     }
                 }
 
@@ -328,7 +328,7 @@ Window {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 60
-                color: Qt.rgba(1, 1, 1, 0.03)
+                color: Qt.rgba(0.06, 0.11, 0.25, 0.03)
                 bottomLeftRadius: UI.Style.radiusLg - 1
                 bottomRightRadius: UI.Style.radiusLg - 1
 
@@ -337,7 +337,7 @@ Window {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     height: 1
-                    color: Qt.rgba(1, 1, 1, 0.08)
+                    color: Qt.rgba(0.06, 0.11, 0.25, 0.08)
                 }
 
                 RowLayout {

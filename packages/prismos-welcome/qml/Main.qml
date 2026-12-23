@@ -39,7 +39,7 @@ Window {
     visible: true
     visibility: windowed ? Window.Windowed : Window.FullScreen
     flags: windowed ? Qt.Window : (Qt.Window | Qt.FramelessWindowHint)
-    color: UI.Style.lakeNavy
+    color: setupMode ? "#cfdefa" : UI.Style.lakeNavy
     title: qsTr("Welcome to Prism OS")
 
     // Nothing may close the setup session but finishing it: the session
@@ -129,14 +129,14 @@ Window {
             x: (parent.width - width) / 2
             // object-position: center 45%
             y: (parent.height - height) * 0.45
-            source: Setup.wallpaper
+            source: root.setupMode ? "file:///usr/share/wallpapers/PrismIdle/day-4K.png" : Setup.wallpaper
             asynchronous: true
             smooth: true
         }
 
         Rectangle {
             anchors.fill: parent
-            color: UI.Style.scrim
+            color: root.setupMode ? "transparent" : UI.Style.scrim
         }
     }
 
@@ -144,22 +144,22 @@ Window {
         id: sheetMask
         anchors.fill: parent
         visible: false
-        layer.enabled: true
+        layer.enabled: !root.setupMode
 
         Rectangle {
-            x: sheet.x
-            y: sheet.y
-            width: sheet.width
-            height: sheet.height
+            x: sheet.x + (sheet.width - sheet.width * sheet.scale) / 2
+            y: sheet.y + (sheet.height - sheet.height * sheet.scale) / 2
+            width: sheet.width * sheet.scale
+            height: sheet.height * sheet.scale
             radius: Metrics.radiusSheet
         }
     }
 
     UI.BoxShadow {
-        x: sheet.x
-        y: sheet.y
-        width: sheet.width
-        height: sheet.height
+        x: sheet.x + (sheet.width - sheet.width * sheet.scale) / 2
+        y: sheet.y + (sheet.height - sheet.height * sheet.scale) / 2
+        width: sheet.width * sheet.scale
+        height: sheet.height * sheet.scale
         radius: Metrics.radiusSheet
         surfaceColor: UI.Style.ground
         color: UI.Style.shadowFlyout
@@ -171,6 +171,7 @@ Window {
     MultiEffect {
         anchors.fill: backdrop
         source: backdrop
+        visible: !root.setupMode
         blurEnabled: true
         blur: 1.0
         blurMax: 64
@@ -184,14 +185,15 @@ Window {
     Item {
         id: sheet
         width: Metrics.sheetWidth
+        scale: Math.min(1, (root.width - 24) / width, (root.height - 24) / height)
         // Grows with larger text, up to the screen, then the step scrolls.
-        height: Math.min(root.height - 48, Math.max(Metrics.sheetHeight, stepLoader.item ? stepLoader.item.implicitHeight + 2 : 0, sidebar.implicitHeight + 2))
+        height: Math.min(Math.max(Metrics.sheetHeight, root.height - 48), Math.max(Metrics.sheetHeight, stepLoader.item ? stepLoader.item.implicitHeight + 2 : 0, sidebar.implicitHeight + 2))
         anchors.centerIn: parent
 
         Rectangle {
             anchors.fill: parent
             radius: Metrics.radiusSheet
-            color: UI.Style.glassWindowDeep
+            color: root.setupMode && !UI.Style.contrast ? "#fcfdff" : UI.Style.glassWindowDeep
             border.width: 1
             border.color: UI.Style.borderGlass
         }
@@ -203,6 +205,7 @@ Window {
             anchors.left: parent.left
             anchors.margins: 1
             width: Metrics.sidebarWidth
+            installerPalette: root.setupMode && !UI.Style.contrast
             steps: root.stepNames
             current: root.step
             showNote: root.stepNames[root.step - 1] === qsTr("Make it feel like home")

@@ -29,8 +29,13 @@ if [[ ${PRISMOS_PACKAGES_CHANNEL:-stable} == beta ]]; then
 fi
 "${apt[@]}" steam-launcher steam-libs-amd64 steam-libs-i386:i386 libc6:i386 libegl1:i386 libgbm1:i386 libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386 "${headers[@]}"
 # Resolve dependencies against Prism's actual driver packages. The ISO
-# carries the original pinned inputs, not a prebuilt kernel module.
+# ships the finished packages. DKMS still builds and signs on the target.
 cd "$(mktemp -d)"
 cp "$2/nvidia/"* .
 python3 -I /src/packages/prismos-settings/data/nvidia_channel.py prepare latest
 "${apt[@]}" ./debs/*.deb "${headers[@]}"
+if [[ ${PRISMOS_PACKAGES_CHANNEL:-stable} == beta ]]; then
+    test ! -e "$2/prebuilt"
+    install -m644 release/supported-gpus/supported-gpus.json "$2/supported-gpus.json"
+    mv debs "$2/prebuilt"
+fi

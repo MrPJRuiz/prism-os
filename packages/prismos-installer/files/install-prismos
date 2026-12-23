@@ -28,6 +28,7 @@ trap 'xhost -si:localuser:root >/dev/null' EXIT
 # into the target chroot, where that directory does not exist, and anything
 # there using mktemp (grub-install, maintainer scripts) would fail.
 sudo env \
+    PRISMOS_UI_THEME=light \
     TMPDIR=/tmp \
     DISPLAY="$DISPLAY" \
     XAUTHORITY="${XAUTHORITY:-}" \

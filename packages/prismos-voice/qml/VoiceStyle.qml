@@ -63,15 +63,15 @@ QtObject {
         const today = startOfDay(new Date());
         const days = Math.round((today - startOfDay(created)) / 86400000);
         if (days <= 0) {
-            return created.toLocaleTimeString(Qt.locale(), "HH:mm");
+            return created.toLocaleTimeString(Qt.locale(UI.RegionFormat.time), UI.TimeFormat.shortFormat);
         }
         if (days < 7) {
-            return created.toLocaleDateString(Qt.locale(), "ddd");
+            return created.toLocaleDateString(Qt.locale(UI.RegionFormat.time), "ddd");
         }
         if (created.getFullYear() === today.getFullYear()) {
-            return created.toLocaleDateString(Qt.locale(), "d MMM");
+            return created.toLocaleDateString(Qt.locale(UI.RegionFormat.time), UI.RegionFormat.dayAndMonth.replace("MMMM", "MMM"));
         }
-        return created.toLocaleDateString(Qt.locale(), "d MMM yyyy");
+        return created.toLocaleDateString(Qt.locale(UI.RegionFormat.time), UI.RegionFormat.dayMonthYear.replace("MMMM", "MMM"));
     }
 
     // The header of a finished recording: "Today, 10:02", "Thursday, 14:30",
@@ -79,7 +79,7 @@ QtObject {
     function fullDate(created) {
         const today = startOfDay(new Date());
         const days = Math.round((today - startOfDay(created)) / 86400000);
-        const clock = created.toLocaleTimeString(Qt.locale(), "HH:mm");
+        const clock = created.toLocaleTimeString(Qt.locale(UI.RegionFormat.time), UI.TimeFormat.shortFormat);
         if (days <= 0) {
             return qsTr("Today, %1").arg(clock);
         }
@@ -87,8 +87,8 @@ QtObject {
             return qsTr("Yesterday, %1").arg(clock);
         }
         if (days < 7) {
-            return created.toLocaleDateString(Qt.locale(), "dddd") + ", " + clock;
+            return created.toLocaleDateString(Qt.locale(UI.RegionFormat.time), "dddd") + ", " + clock;
         }
-        return created.toLocaleDateString(Qt.locale(), "d MMMM yyyy") + ", " + clock;
+        return created.toLocaleDateString(Qt.locale(UI.RegionFormat.time), UI.RegionFormat.dayMonthYear) + ", " + clock;
     }
 }

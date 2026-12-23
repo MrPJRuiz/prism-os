@@ -28,15 +28,19 @@ Item {
     property int tick: 0
     readonly property string time: {
         tick;
-        return PrismOS.TopBarSettings.timeIn(zone, UI.TimeFormat.shortFormat);
+        return PrismOS.TopBarSettings.timeIn(zone, UI.TimeFormat.shortFormat, UI.RegionFormat.time);
     }
     // Upright, the hours go over the minutes; AM or PM has no room.
-    readonly property var parts: time.replace(/[^0-9:.]/g, "").split(/[:.]/)
+    readonly property var parts: {
+        const zero = Qt.locale(UI.RegionFormat.time).zeroDigit.charCodeAt(0);
+        const digits = new RegExp("[0-9" + String.fromCharCode(zero) + "-" + String.fromCharCode(zero + 9) + "]+", "g");
+        return time.match(digits) || [];
+    }
     readonly property string hours: parts[0] || ""
     readonly property string minutes: parts[1] || ""
     readonly property string longDate: {
         tick;
-        return PrismOS.TopBarSettings.timeIn(zone, "dddd d MMMM");
+        return PrismOS.TopBarSettings.timeIn(zone, UI.RegionFormat.weekdayAndDay, UI.RegionFormat.time);
     }
 
     readonly property bool shown: true

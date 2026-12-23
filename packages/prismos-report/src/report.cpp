@@ -291,8 +291,11 @@ QVariant PreviewModel::data(const QModelIndex &index, int role) const
     const qsizetype first = line.indexOf(QLatin1Char('\t'));
     const qsizetype second = first < 0 ? -1 : line.indexOf(QLatin1Char('\t'), first + 1);
     switch (role) {
-    case TimeRole:
-        return second < 0 ? QString() : line.left(first);
+    case TimeRole: {
+        const QString text = second < 0 ? QString() : line.left(first);
+        const QTime at = QTime::fromString(text, QStringLiteral("HH:mm:ss"));
+        return at.isValid() ? ClockFormat::time(at, true) : text;
+    }
     case SourceRole:
         return second < 0 ? QString() : line.mid(first + 1, second - first - 1);
     case TextRole:
@@ -521,11 +524,17 @@ void Report::setPickDay(int day)
     }
 }
 
+QString Report::pickTime() const
+{
+    return ClockFormat::time(QTime::fromString(m_pickTime, QStringLiteral("H:mm")));
+}
+
 void Report::setPickTime(const QString &time)
 {
-    if (time != m_pickTime && QTime::fromString(time, QStringLiteral("H:mm")).isValid()) {
+    const QTime parsed = RegionLocale::time().toTime(time.trimmed(), ClockFormat::timeFormat());
+    if (parsed.isValid() && time != pickTime()) {
         m_fixedSince = {};
-        m_pickTime = time;
+        m_pickTime = parsed.toString(QStringLiteral("HH:mm"));
         Q_EMIT whenChanged();
     }
 }

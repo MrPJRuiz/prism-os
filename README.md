@@ -4,7 +4,11 @@
 
 Prism OS is a Debian gaming desktop with KDE Plasma, Steam and Proton integration.
 
-## Refraction RC6 · Build 1690
+## Refraction RC6 · Build 1691 · Flow 3
+
+[Download Stable](https://updates.sysvoid.com/prism/stable/1691-flow3-966ba1d0/prism-os-rc6-stable-1691-flow3-amd64.iso) · [Download Beta](https://updates.sysvoid.com/prism/beta/1691-flow3-9b3e9ac1/prism-os-rc6-beta-1691-flow3-amd64.iso) · [Signed checksums](https://updates.sysvoid.com/#preview)
+
+Both images include the light USB menu, installer and first-run setup. Choose Install for a dedicated installer session or Try to explore Plasma 6.8.4. The clock and manual date editor follow your regional format.
 
 The OS selector opens without an intro animation. Your default system starts after **three seconds**. Use the arrows to pause, Enter to start once or Ctrl+Enter to save a default. Choose 3, 5, 10, 15 or 30 seconds in **Settings → System → Start-up disk**. Explicit choices are preserved. Recovery keeps two previous restore points by default.
 

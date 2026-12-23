@@ -43,6 +43,6 @@ Item {
         opacity: 0.9
         font.family: UI.Style.fontFamily
         font.pixelSize: Math.max(1, clock.height * 0.032)
-        text: clock.now.toLocaleDateString(Qt.locale(UI.RegionFormat.time), "dddd d MMMM")
+        text: clock.now.toLocaleDateString(Qt.locale(UI.RegionFormat.time), UI.RegionFormat.weekdayAndDay)
     }
 }

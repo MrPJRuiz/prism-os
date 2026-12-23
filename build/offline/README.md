@@ -20,6 +20,10 @@ Python ABI for APT and the installer. Python 3.15 is available as python3.15.
 
 ## Media preparation
 
+For Beta, export `PRISMOS_PACKAGES_CHANNEL=beta` in both the dependency and staging containers. The dependency step uses the pinned NVIDIA inputs to build the amd64 and i386 packages in `/payload/prebuilt`. Only the signed package repository and supported GPU list go on the Beta image. DKMS builds and signs the modules on the destination PC.
+
+For the Beta 1691 refresh, supply the signed cache in `extra/usr/share/prism-offline` with headers matching the live kernel from `build/iso/beta/boot-stack.sha256`. The refresh validates the signed index and package hashes before replacing the earlier cache. Run `bash build/offline/check-prebuilt.sh ROOT/usr/share/prism-offline ROOT/usr/share/keyrings/prism-archive.asc` to check it independently.
+
 1. Mount the checkout at /src. In a disposable Debian 13 container with
    network access, copy the staged root's var/lib/dpkg/status to /tmp/status,
    its prismos-newer APT preferences into /etc/apt/preferences.d and its

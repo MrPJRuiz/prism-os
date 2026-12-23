@@ -2,6 +2,7 @@
 #include "hosts.h"
 #include "paths.h"
 
+#include "regionlocale.h"
 #include <QLocale>
 #include <QCryptographicHash>
 #include <QDate>
@@ -379,7 +380,7 @@ QString HostKeys::seen(const QString &fp) const
     }
     const QString iso = QJsonDocument::fromJson(f.readAll()).object().value(fp).toString();
     const QDate d = QDate::fromString(iso, Qt::ISODate);
-    return d.isValid() ? QLocale::system().toString(d, QLocale::ShortFormat) : QString();
+    return d.isValid() ? RegionLocale::time().toString(d, QLocale::ShortFormat) : QString();
 }
 
 void HostKeys::reload()

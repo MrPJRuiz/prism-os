@@ -7,6 +7,7 @@ import PrismOS.UI as UI
 Item {
     id: sidebar
 
+    property bool installerPalette: false
     property int current: 1
     property bool showNote: false
     // The first boot setup session has no later: there is no account yet.
@@ -29,7 +30,7 @@ Item {
             width: parent.width + Metrics.radiusSheet
             height: parent.height
             radius: Metrics.radiusSheet
-            color: UI.Style.surfaceSunken
+            color: sidebar.installerPalette ? "#e8f1ff" : UI.Style.surfaceSunken
         }
     }
 
@@ -85,9 +86,18 @@ Item {
                     width: parent.width
                     height: Math.max(40, Math.ceil(stepLabel.implicitHeight) + 16)
                     radius: UI.Style.radiusSm
-                    color: active ? UI.Style.surfaceSelected : "transparent"
+                    color: active ? (sidebar.installerPalette ? "#cfe2ff" : UI.Style.surfaceSelected) : "transparent"
                     Accessible.role: Accessible.ListItem
                     Accessible.name: done ? qsTr("%1, done").arg(modelData) : active ? qsTr("%1, current step").arg(modelData) : modelData
+
+                    Rectangle {
+                        visible: sidebar.installerPalette && row.number < sidebar.steps.length
+                        x: 20
+                        y: parent.height / 2 + 11
+                        width: 2
+                        height: parent.height - 18
+                        color: row.done ? "#0864dc" : "#99afd1"
+                    }
 
                     Row {
                         anchors.left: parent.left
@@ -100,7 +110,7 @@ Item {
                             height: 22
                             radius: 11
                             anchors.verticalCenter: parent.verticalCenter
-                            color: row.done ? UI.Style.accentAlpha(0.25, 0.19) : row.active ? UI.Style.accent : "transparent"
+                            color: sidebar.installerPalette ? (row.done || row.active ? "#0864dc" : "#f4f8ff") : row.done ? UI.Style.accentAlpha(0.25, 0.19) : row.active ? UI.Style.accent : "transparent"
                             border.width: row.done || row.active ? 0 : 1.5
                             border.color: UI.Style.inkAlpha(0.45, 0.40)
 
@@ -110,7 +120,7 @@ Item {
                                 name: "checkmark"
                                 size: 12
                                 strokeWidth: 3
-                                color: UI.Style.accentText
+                                color: sidebar.installerPalette ? "#ffffff" : UI.Style.accentText
                             }
 
                             UI.Label {
@@ -119,7 +129,7 @@ Item {
                                 text: row.number
                                 size: 11
                                 font.weight: row.active ? UI.Style.weightBold : UI.Style.weightRegular
-                                color: row.active ? UI.Style.textOnAccent : UI.Style.ink
+                                color: sidebar.installerPalette ? (row.active ? "#ffffff" : "#101d40") : row.active ? UI.Style.textOnAccent : UI.Style.ink
                             }
                         }
 
@@ -131,7 +141,7 @@ Item {
                             elide: Text.ElideNone
                             text: row.modelData
                             font.weight: row.active ? UI.Style.weightSemiBold : UI.Style.weightRegular
-                            color: row.done ? UI.Style.inkStatus : row.active ? UI.Style.ink : UI.Style.inkMuted
+                            color: sidebar.installerPalette ? (row.active ? "#101d40" : "#435573") : row.done ? UI.Style.inkStatus : row.active ? UI.Style.ink : UI.Style.inkMuted
                         }
                     }
                 }

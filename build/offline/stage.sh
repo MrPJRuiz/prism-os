@@ -6,10 +6,24 @@ base=/usr/share/prism-offline
 dest=$1$base
 cache=$2
 test ! -e "$dest"
-mkdir -p "$dest"/{repo,nvidia}
+mkdir -p "$dest/repo"
 install -m644 "$cache"/GE-Proton*.tar.gz "$dest/"
 install -m644 "$cache/SteamLinuxRuntime_4.tar.xz" "$dest/"
-install -m644 "$cache"/nvidia/{driver.run,open.tar.gz,*.deb} "$dest/nvidia/"
+if [[ ${PRISMOS_PACKAGES_CHANNEL:-stable} == beta ]]; then
+    version=$(python3 -I /src/packages/prismos-settings/data/nvidia_channel.py version latest)
+    while read -r hash file; do
+        case "$file" in libxnvctrl0_*) continue ;; esac
+        name=${file%%_*}
+        arch=${file##*_}
+        pkg="$cache/prebuilt/${name}_$version-0prism1_$arch"
+        test "$(dpkg-deb -f "$pkg" Version)" = "$version-0prism1"
+        install -m644 "$pkg" "$dest/repo/"
+    done < /src/packages/prismos-settings/data/nvidia-templates.sha256
+    install -m644 "$cache/supported-gpus.json" "$dest/"
+else
+    install -d "$dest/nvidia"
+    install -m644 "$cache"/nvidia/{driver.run,open.tar.gz,*.deb} "$dest/nvidia/"
+fi
 echo "$3" >"$dest/kernel"
 python3 -I /src/packages/prismos-settings/data/nvidia_channel.py version latest > "$dest/driver-version"
 # A private list directory prevents a local refresh from flushing online sources.

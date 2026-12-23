@@ -118,8 +118,7 @@ def drive_health():
             details.append(f"{smart['SmartPowerOnHours']} hours")
         elif smart.get("SmartPowerOnSeconds"):
             details.append(f"{smart['SmartPowerOnSeconds'] // 3600} hours")
-        details.append(time.strftime("Report %Y-%m-%d %H:%M", time.localtime(smart["SmartUpdated"])))
-        rows.append(row(title, " · ".join(details)))
+        rows.append(row(title, " · ".join(details), reportedAt=int(smart["SmartUpdated"])))
     return rows
 
 
@@ -255,7 +254,8 @@ def center():
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
             rows = []
         sections.append(dict(title=title, rows=rows or [row(title, "No readings available on this PC")]))
-    return dict(sections=sections, captured=time.strftime("%Y-%m-%d %H:%M:%S"))
+    captured = int(time.time())
+    return dict(sections=sections, captured=time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(captured)), capturedAt=captured)
 
 
 def gaming():

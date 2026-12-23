@@ -9,6 +9,18 @@ Item {
     id: face
 
     property real time: 0
+    property string clockLocale: Qt.locale().name
+    readonly property var regionalClock: Qt.locale(clockLocale)
+
+    // Render the marker first so Qt converts afternoon hours before we
+    // remove it to fit the small face.
+    function compactTime(when, pattern) {
+        let value = regionalClock.toString(when, pattern);
+        for (const marker of ["AP", "ap", "Ap"]) {
+            value = value.replace(regionalClock.toString(when, marker), "");
+        }
+        return value.trim();
+    }
     // null draws the board's own example. An object is the truth: whatever
     // it leaves out, or gives as null or below nought, is not known and
     // is left off the face.

@@ -55,6 +55,7 @@ Item {
 
             ColumnLayout {
                 Layout.fillWidth: true
+                visible: page.title !== "" || corner.visible
                 spacing: 6
 
                 RowLayout {
@@ -65,10 +66,10 @@ Item {
                         id: heading
                         Layout.fillWidth: true
                         text: page.title
-                        color: "#eef1f8"
+                        color: "#101d40"
                         font.family: "Albert Sans"
-                        font.pixelSize: 28
-                        font.weight: 550
+                        font.pixelSize: 31
+                        font.weight: 650
                         font.letterSpacing: -0.28
                         wrapMode: Text.WordWrap
                     }
@@ -85,7 +86,7 @@ Item {
                     Layout.fillWidth: true
                     visible: text !== ""
                     text: page.subtitle
-                    color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.8)
+                    color: Qt.rgba(0.06, 0.11, 0.25, 0.8)
                     font.family: "Albert Sans"
                     font.pixelSize: 14
                     lineHeightMode: Text.FixedHeight

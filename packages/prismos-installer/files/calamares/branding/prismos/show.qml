@@ -159,7 +159,7 @@ Item {
             Text {
                 Layout.fillWidth: true
                 text: qsTr("This takes about 10 minutes. You can leave it running and come back.")
-                color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.8)
+                color: Qt.rgba(0.06, 0.11, 0.25, 0.8)
                 font.family: UI.Style.fontFamily
                 font.letterSpacing: UI.Style.tracking(14)
                 font.pixelSize: 14
@@ -240,13 +240,13 @@ Item {
                             width: fill.height
                             height: fill.height
                             radius: fill.height / 2
-                            color: UI.Style.accent
+                            color: "#0864dc"
                         }
                         Rectangle {
                             x: fill.height / 2
                             width: fill.span
                             height: fill.height
-                            color: UI.Style.accent
+                            color: "#0864dc"
                             transform: Scale { xScale: fill.shown }
                         }
                         Rectangle {
@@ -254,7 +254,7 @@ Item {
                             width: fill.height
                             height: fill.height
                             radius: fill.height / 2
-                            color: UI.Style.accent
+                            color: "#0864dc"
                         }
 
                         // A step that reports nothing still shows it is at work.
@@ -446,7 +446,7 @@ Item {
                 radius: 14
                 color: UI.Style.surfaceRest
                 border.width: 1
-                border.color: Qt.rgba(1, 1, 1, 0.08)
+                border.color: Qt.rgba(0.06, 0.11, 0.25, 0.08)
 
                 Row {
                     id: tracker
@@ -479,7 +479,7 @@ Item {
                                 y: 10
                                 width: step.width - 22
                                 height: 2
-                                color: step.done ? UI.Style.accent : Qt.rgba(1, 1, 1, 0.14)
+                                color: step.done ? UI.Style.accent : Qt.rgba(0.06, 0.11, 0.25, 0.14)
                             }
                             Rectangle {
                                 id: dot
@@ -487,9 +487,9 @@ Item {
                                 width: 22
                                 height: 22
                                 radius: 11
-                                color: step.done ? UI.Style.accent : "#27292d"
+                                color: step.done ? UI.Style.accent : "#ffffff"
                                 border.width: step.done ? 0 : 2
-                                border.color: step.current ? UI.Style.accent : Qt.rgba(1, 1, 1, 0.22)
+                                border.color: step.current ? UI.Style.accent : Qt.rgba(0.06, 0.11, 0.25, 0.22)
                                 WIcon {
                                     visible: step.done
                                     anchors.centerIn: parent
@@ -505,7 +505,7 @@ Item {
                                     width: 8
                                     height: 8
                                     radius: 4
-                                    color: UI.Style.accent
+                                    color: "#0864dc"
                                 }
                             }
                             Text {
@@ -520,7 +520,7 @@ Item {
                                 anchors.topMargin: 8
                                 text: show.stages[step.index].label
                                 color: step.current ? UI.Style.ink
-                                       : (step.done ? UI.Style.inkMuted : Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.6))
+                                       : (step.done ? UI.Style.inkMuted : Qt.rgba(0.06, 0.11, 0.25, 0.6))
                                 font.family: UI.Style.fontFamily
                                 font.letterSpacing: UI.Style.tracking(13)
                                 font.pixelSize: 13
@@ -542,7 +542,7 @@ Item {
                                       : step.index === show.stages.length - 1 ? qsTr("Last")
                                       //: Under the step that comes after the one the install is at.
                                       : step.index === show.currentStage + 1 ? qsTr("Next") : ""
-                                color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.6)
+                                color: Qt.rgba(0.06, 0.11, 0.25, 0.6)
                                 font.family: UI.Style.fontFamily
                                 font.letterSpacing: UI.Style.tracking(12)
                                 font.pixelSize: 12

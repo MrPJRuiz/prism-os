@@ -10,6 +10,14 @@
 # The ac driver goes in so systemd's battery check, which runs here and
 # powers off on a critically low battery, can see a plugged-in charger.
 kver=$(ls -1 /lib/modules | sort -V | tail -1)
+if [ -f /usr/share/plymouth/themes/prism-live/prism-live.plymouth ]; then
+    # Only the USB initramfs gets the light theme. Retain Prism's unlock UI.
+    conf=/etc/plymouth/plymouthd.conf
+    backup=$(mktemp)
+    cp -p "$conf" "$backup"
+    trap 'cp -p "$backup" "$conf"; rm -f "$backup"' EXIT
+    printf '[Daemon]\nTheme=prism-live\nDeviceScale=1\nUseSimpledrm=1\nShowDelay=0\n' >"$conf"
+fi
 dracut --force --no-hostonly --no-hostonly-cmdline \
     --add "dmsquash-live plymouth" \
     --add-drivers "ac" \

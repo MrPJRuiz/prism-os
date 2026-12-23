@@ -77,6 +77,7 @@ class HardwareToolsTest(unittest.TestCase):
                                Interface=lambda o, name: o, Boolean=bool)
         with patch.dict(sys.modules, {"dbus": dbus}):
             drives = tools.drive_health()
+        self.assertEqual(drives[0]["reportedAt"], 10)
         self.assertIn("35% estimated life used", drives[0]["description"])
         self.assertIn("No SMART report", drives[1]["description"])
 

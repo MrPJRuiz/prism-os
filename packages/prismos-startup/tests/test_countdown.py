@@ -46,6 +46,8 @@ static void draw(void) {
 enum sm_key sm_keys_read(struct sm_keys *keys_arg, int timeout, char *ch, int size) {
     ms += timeout;
     assert(ms < 35000);
+    if (!user_input && ms == 400) return SK_OTHER;
+    if (!user_input && ms == 500) return SK_CHAR;
     if (user_input && ms == 500) return SK_RIGHT;
     if (user_input && ms > 6000) {
         assert(ui.countdown < 0);

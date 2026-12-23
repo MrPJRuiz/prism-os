@@ -114,7 +114,7 @@ WPage {
                 visible: page.mode === "alongside"
                 width: visible ? (parent.width - 2) * (page.plan.otherSize || 0) / Math.max(1, (page.plan.otherSize || 0) + (page.plan.prismosSize || 0)) : 0
                 height: parent.height
-                color: Qt.rgba(1, 1, 1, 0.18)
+                color: Qt.rgba(0.06, 0.11, 0.25, 0.18)
                 topLeftRadius: UI.Style.radiusSm
                 bottomLeftRadius: UI.Style.radiusSm
                 Text {
@@ -135,7 +135,7 @@ WPage {
             Rectangle {
                 width: page.mode === "alongside" ? parent.width - 2 - parent.children[0].width : parent.width
                 height: parent.height
-                color: UI.Style.accent
+                color: "#0864dc"
                 topRightRadius: UI.Style.radiusSm
                 bottomRightRadius: UI.Style.radiusSm
                 topLeftRadius: page.mode === "alongside" ? 0 : UI.Style.radiusSm
@@ -254,8 +254,8 @@ WPage {
                 // there is no trial behind it.
                 text: Installer.startMode === "install" || Installer.startMode === "recovery"
                       ? qsTr("Takes about 10 minutes. Keep the computer plugged in.")
-                      : qsTr("Takes about 10 minutes. Keep the computer plugged in; you can keep using this trial while it installs.")
-                color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.85)
+                      : qsTr("Takes about 10 minutes. Keep the computer plugged in.")
+                color: Qt.rgba(0.06, 0.11, 0.25, 0.85)
                 font.family: UI.Style.fontFamily
                 font.letterSpacing: UI.Style.tracking(13)
                 font.pixelSize: 13

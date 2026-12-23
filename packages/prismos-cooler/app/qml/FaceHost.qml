@@ -28,9 +28,8 @@ Item {
         ringFrom: CoolerApp.ringTheme ? host.accent : CoolerApp.ringFrom
         ringTo: CoolerApp.ringTheme ? host.accent : CoolerApp.ringTo
         hotRed: CoolerApp.turnRedWhenHot
-        timeFormat: /a/i.test(UI.TimeFormat.shortFormat.replace(/'[^']*'/g, "")) ? "h:mm" : "HH:mm"
-        // The regional long date without its year, and no comma after the
-        // weekday, as the taskbar clock writes it.
+        clockLocale: UI.RegionFormat.time
+        timeFormat: UI.TimeFormat.shortFormat
         dateFormat: UI.RegionFormat.weekdayAndDay
         pictureFolder: CoolerApp.pictureFolder
         // Each picture shows the way it is set, asked again whenever any

@@ -55,7 +55,7 @@ PageScroll {
 
                 UI.Label {
                     Layout.fillWidth: true
-                    text: qsTr("%1 %2").arg(Format.longDate(page.now)).arg(page.now.getFullYear())
+                    text: page.now.toLocaleDateString(Qt.locale(UI.RegionFormat.time), UI.RegionFormat.longDate)
                     size: 15
                     font.weight: UI.Style.weightSemiBold
                 }
@@ -274,9 +274,18 @@ PageScroll {
     UI.Dialog {
         id: changeDialog
 
-        readonly property var dateParts: /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(dateField.text.trim())
+        // Keep the region's order and separators, but require an unambiguous year.
+        readonly property var dateLocale: Format.dateLocale
+        readonly property string datePattern: Format.datePattern
+        readonly property string example: new Date(2026, 11, 23).toLocaleDateString(dateLocale, datePattern)
+        readonly property date enteredDate: Date.fromLocaleDateString(dateLocale, dateField.text.trim(),
+            datePattern.replace(/dd/g, "d").replace(/MM/g, "M"))
+        readonly property bool dateValid: !isNaN(enteredDate.getTime())
         // "13:30", "1:30 PM", "1.30pm" or "1:30 p.m.", whichever clock is chosen.
-        readonly property var timeParts: /^(\d{1,2})[:.](\d{2})(?:\s*([ap])\.?\s*m\.?)?$/i.exec(timeField.text.trim())
+        readonly property date localTime: Date.fromLocaleTimeString(dateLocale, timeField.text.trim(), UI.TimeFormat.shortFormat)
+        readonly property var fallbackTime: /^(\d{1,2})[:.](\d{2})(?:\s*([ap])\.?\s*m\.?)?$/i.exec(timeField.text.trim())
+        readonly property var timeParts: isNaN(localTime.getTime()) ? fallbackTime
+            : [null, localTime.getHours(), localTime.getMinutes()]
         readonly property int hour: {
             if (timeParts === null) {
                 return -1;
@@ -290,12 +299,10 @@ PageScroll {
             }
             return h % 12 + (timeParts[3].toLowerCase() === "p" ? 12 : 0);
         }
-        readonly property bool valid: dateParts !== null && hour >= 0 && +timeParts[2] < 60
-            && +dateParts[2] >= 1 && +dateParts[2] <= 12 && +dateParts[1] >= 1 && +dateParts[1] <= 31
+        readonly property bool valid: dateValid && hour >= 0 && +timeParts[2] < 60
 
         title: qsTr("Change the date and time")
-        text: Format.twelveHour() ? qsTr("Type the date as day, month and year, and the time with AM or PM.")
-            : qsTr("Type the date as day, month and year, and the time on the 24-hour clock.")
+        text: qsTr("Enter a date like %1 and a time like %2.").arg(example).arg(Format.time(new Date(2026, 11, 23, 16, 30)))
         onOpened: {
             const d = new Date();
             dateField.text = Format.shortDate(d);
@@ -310,14 +317,14 @@ PageScroll {
             UI.TextField {
                 id: dateField
                 Layout.fillWidth: true
-                placeholderText: qsTr("Date, for example 07/11/2026")
-                error: text.length > 0 && changeDialog.dateParts === null
+                placeholderText: qsTr("Date, for example %1").arg(changeDialog.example)
+                error: text.length > 0 && !changeDialog.dateValid
                 onAccepted: if (changeDialog.valid) changeButton.clicked()
             }
 
             UI.TextField {
                 id: timeField
-                Layout.preferredWidth: 110
+                Layout.preferredWidth: Math.max(110, timeField.contentWidth + 34)
                 placeholderText: qsTr("Time")
                 error: text.length > 0 && changeDialog.hour < 0
                 onAccepted: if (changeDialog.valid) changeButton.clicked()
@@ -331,9 +338,9 @@ PageScroll {
                 kind: "primary"
                 enabled: changeDialog.valid
                 onClicked: {
-                    const d = changeDialog.dateParts;
+                    const d = changeDialog.enteredDate;
                     const t = changeDialog.timeParts;
-                    Clock.setDateTime(+d[1], +d[2], +d[3], changeDialog.hour, +t[2]);
+                    Clock.setDateTime(d.getDate(), d.getMonth() + 1, d.getFullYear(), changeDialog.hour, +t[2]);
                     changeDialog.close();
                 }
             },

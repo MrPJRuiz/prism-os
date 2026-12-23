@@ -116,7 +116,7 @@ EdgeWidget {
                         font.features: { "tnum": 1 }
                         text: {
                             widget.now;
-                            const time = WorldClock.timeIn(city.modelData, UI.TimeFormat.shortFormat);
+                            const time = WorldClock.timeIn(city.modelData, UI.TimeFormat.shortFormat, UI.RegionFormat.time);
                             const day = WorldClock.dayOffset(city.modelData);
                             // A day ahead or behind, said the short way
                             // world clocks say it.

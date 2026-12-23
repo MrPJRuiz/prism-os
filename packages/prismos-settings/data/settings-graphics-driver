@@ -666,10 +666,18 @@ nvidia | nvidia-own)
     # Only the reviewed stable branch for the image kernel is bundled.
     # Preserve the usual card checks, DKMS build and Secure Boot workflow.
     local_driver=
+    prebuilt=
     if [ -z "$before" ] && [ "$channel" = latest ] && [ "$branch" = 620 ] &&
-        [ -r "$offline/apt.conf" ] && [ -r "$offline/nvidia/driver.run" ] &&
+        [ -r "$offline/apt.conf" ] && [ -r "$offline/repo/InRelease" ] &&
         [ "$(cat "$offline/kernel")" = "$(uname -r)" ] &&
         [ "$(cat "$offline/driver-version")" = "$(python3 -I "$channel_tool" version latest)" ]; then
+        if [ -r "$offline/supported-gpus.json" ]; then
+            python3 -I "$channel_tool" check-offline latest || exit 7
+            prebuilt=1
+        elif [ ! -r "$offline/nvidia/driver.run" ]; then
+            say "reason Missing offline NVIDIA package set."
+            exit 8
+        fi
         mkdir -p /var/lib/prism-offline/lists/partial
         export APT_CONFIG="$offline/apt.conf"
         local_driver=1
@@ -694,7 +702,17 @@ nvidia | nvidia-own)
             put_back_sources
             exit 8
         fi
-        if [ -n "$use_repo" ]; then
+        if [ -n "$prebuilt" ]; then
+            # APT_CONFIG restricts this transaction to the signed media index.
+            # Require the reviewed revision, including the matching DKMS source.
+            if [ -n "$UPDATE_FAILED" ]; then
+                say "reason Could not verify the offline NVIDIA package index."
+                put_back_sources
+                exit 8
+            fi
+            packages="$packages nvidia-driver=$target-0prism1 nvidia-kernel-open-dkms=$target-0prism1"
+            say "version $target"
+        elif [ -n "$use_repo" ]; then
             say "version $repo"
         else
             say "version $target"
@@ -734,7 +752,11 @@ nvidia | nvidia-own)
         case $candidate in [0-9]*) say "version ${candidate%%.*}" ;; esac
     fi
 
-    step "Downloading NVIDIA's driver"
+    if [ -n "$prebuilt" ]; then
+        step "Reading NVIDIA packages from the installation media"
+    else
+        step "Downloading NVIDIA's driver"
+    fi
     # Headers for every installed kernel, so dkms can build the module for
     # the one running now and the one that starts next.
     headers="linux-headers-amd64"
@@ -748,7 +770,7 @@ nvidia | nvidia-own)
     apt-get -qq --print-uris install --allow-downgrades $headers dkms mokutil $packages > "$fetch" 2>> "$LOG" || true
     # Local APT file: entries have no repository hash. Verify the private
     # staging directory separately, never against /var/cache/apt/archives.
-    if [ -n "$channel_dir" ]; then sed -i "/^'file:/d" "$fetch"; fi
+    if [ -n "$channel_dir$local_driver" ]; then sed -i "/^'file:/d" "$fetch"; fi
     BYTES_TOTAL=$(awk '$3 ~ /^[0-9]+$/ { s += $3 } END { printf "%d", s }' "$fetch")
     # Going down a series is a downgrade, and apt refuses one under -y
     # unless told, the download included (#265).
@@ -832,7 +854,7 @@ nvidia | nvidia-own)
         own_refused
         exit 5
     fi
-    if [ -n "$channel_dir" ] && [ "$(dpkg-query -W -f='${Version}' nvidia-driver)" != "$target-0prism1" ]; then
+    if [ -n "$channel_dir$prebuilt" ] && [ "$(dpkg-query -W -f='${Version}' nvidia-driver)" != "$target-0prism1" ]; then
         log "install: unexpected driver version after the channel switch"
         remove_nvidia
         exit 5

@@ -9,6 +9,7 @@ no entry; going back from Settings or start-up recovery still works.
 """
 
 import json
+import locale
 import os
 import sys
 import time
@@ -73,10 +74,19 @@ print("\tinsmod gzio")
 print(f"\tlinux\t$1 root=UUID={uuid} rootflags=subvol=@snapshots/$2/snapshot ro prismos.snapshot=$2 {args}")
 print("\tinitrd\t$3")
 print("}")
+# GRUB is shared by all accounts and generated before anyone signs in.
+# Use the installed system's time locale even when update-grub runs in C.
+try:
+    with open("/etc/default/locale") as config:
+        values = dict(line.strip().split("=", 1) for line in config if "=" in line)
+    region = values.get("LC_TIME") or values.get("LANG") or ""
+    locale.setlocale(locale.LC_TIME, region.strip("\"'"))
+except (OSError, locale.Error, ValueError):
+    pass
 rows = []
 print("submenu 'Restore points' --class prismos-restore-points --unrestricted $menuentry_id_option 'prismos-restore-points' {")
 for p, (kern, init) in entries:
-    when = time.strftime("%-d %b %H:%M", time.localtime(p["time"]))
+    when = time.strftime("%x %X", time.localtime(p["time"]))
     title = f"{p['label']} ({when})".replace("'", "")
     rows.append(f"{p['id']}\t{title}\n")
     print(f"\tmenuentry '{title}' --class prismos-previous --unrestricted $menuentry_id_option 'prismos-point-{p['id']}' {{")

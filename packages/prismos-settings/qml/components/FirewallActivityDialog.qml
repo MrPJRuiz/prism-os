@@ -121,9 +121,9 @@ RecoveryDialog {
 
                         UI.Label {
                             // The board's 40px fits a 24-hour clock; "10:42 PM" needs more.
-                            Layout.preferredWidth: Format.twelveHour() ? 62 : 40
+                            Layout.preferredWidth: Math.max(80, implicitWidth)
                             text: dialog.range === "week" && entryRow.modelData.when.toDateString() !== dialog.now.toDateString()
-                                ? Format.shortDate(entryRow.modelData.when).slice(0, 5) : Format.time(entryRow.modelData.when)
+                                ? Format.dayMonth(entryRow.modelData.when) : Format.time(entryRow.modelData.when)
                             size: 12.5
                             color: UI.Style.inkMuted
                             font.features: ({ "tnum": 1 })

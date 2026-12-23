@@ -10,6 +10,14 @@ hooks=$2
 
 for hook in "$hooks"/*.sh; do
     printf -- '--> hook %s\n' "$(basename "$hook")"
+    if [[ ${hook##*/} == 80-live-initrd.sh ]]; then
+        src=$(cd "$hooks/../.." && pwd)
+        art=$(mktemp -d)
+        PRISMOS_FONTS="$rootfs/usr/share/fonts" bash "$src/packages/prismos-branding/tools/grub-theme.sh" usb "$art" \
+            "$src/branding/logo/prism-os-icon-light.svg" Refraction "$src/packages/prismos-live/files/languages"
+        bash "$src/build/iso/installer-initrd.sh" "$rootfs" "$art/background.png"
+        rm -rf "$art"
+    fi
     chroot "$rootfs" /usr/bin/env -i \
         PATH=/usr/sbin:/usr/bin:/sbin:/bin \
         DEBIAN_FRONTEND=noninteractive \

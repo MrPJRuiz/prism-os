@@ -463,7 +463,7 @@ static void run(bool counting)
         if (ui.countdown >= 0)
             timeout = (int)fmin(100, fmax(0, ceil((ends - now()) * 1000)));
         enum sm_key key = sm_keys_read(keys, timeout, ch, sizeof ch);
-        if (key == SK_NONE) {
+        if (key == SK_NONE || key == SK_OTHER || key == SK_CHAR || key == SK_BACKSPACE) {
             if (ui.countdown >= 0)
                 continue;
             int seen = block_count();
@@ -638,7 +638,9 @@ static int boot(void)
         unlink(RUN "/selected.tmp");
     }
     sm_keys_close(keys);
-    sm_screen_close(screen, false);
+    /* Release scanout and return the VT to the kernel. Plymouth owns
+     * its own display and reads only the public, re-rendered artwork. */
+    sm_screen_close(screen, true);
     sm_env_free(env);
     umount(BOOT);
     return 0;

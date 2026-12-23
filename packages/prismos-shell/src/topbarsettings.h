@@ -87,7 +87,7 @@ public:
 
     // The time now in a time zone, in a Qt time format ("HH:mm"), with the
     // system's regional settings.
-    Q_INVOKABLE QString timeIn(const QString &zone, const QString &format) const;
+    Q_INVOKABLE QString timeIn(const QString &zone, const QString &format, const QString &localeName = {}) const;
 
     // Every city time zone for the clock's picker, sorted by UTC offset:
     // [{ zone, city, region, offset (minutes), text }].

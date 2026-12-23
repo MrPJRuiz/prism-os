@@ -20,8 +20,8 @@ Rectangle {
     id: sideBar
 
     // Calamares takes the panel's width from here (see setDimension()).
-    implicitWidth: 260
-    color: Qt.rgba(9 / 255, 11 / 255, 15 / 255, 0.28)
+    implicitWidth: Screen.width < 1000 ? 214 : 260
+    color: "#e8f1ff"
     topLeftRadius: 20
     bottomLeftRadius: 20
 
@@ -32,7 +32,7 @@ Rectangle {
     readonly property int finishedStep: 9
     readonly property var steps: [
         { label: qsTr("License"), first: 0, last: 0 },
-        { label: qsTr("Before we start"), first: 1, last: 2 },
+        { label: qsTr("Before you start"), first: 1, last: 2 },
         { label: qsTr("Keyboard"), first: 3, last: 3 },
         { label: qsTr("Where to install"), first: 4, last: 4 },
         { label: qsTr("Encryption"), first: 5, last: 5 },
@@ -45,13 +45,13 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.right: parent.right
         width: 1
-        color: Qt.rgba(1, 1, 1, 0.07)
+        color: Qt.rgba(0.06, 0.11, 0.25, 0.07)
     }
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.leftMargin: 22
-        anchors.rightMargin: 22
+        anchors.leftMargin: sideBar.width < 230 ? 14 : 22
+        anchors.rightMargin: sideBar.width < 230 ? 14 : 22
         anchors.topMargin: 32
         anchors.bottomMargin: 26
         spacing: 28
@@ -60,19 +60,19 @@ Rectangle {
             spacing: 12
 
             Image {
-                source: "mark.png"
-                Layout.preferredWidth: 30
-                Layout.preferredHeight: 30
-                sourceSize: Qt.size(60, 60)
+                source: "light-mark.png"
+                Layout.preferredWidth: 40
+                Layout.preferredHeight: 40
+                sourceSize: Qt.size(80, 80)
                 fillMode: Image.PreserveAspectFit
                 smooth: true
                 mipmap: true
             }
             Text {
                 text: qsTr("Install Prism OS")
-                color: "#eef1f8"
+                color: "#101d40"
                 font.family: "Albert Sans"
-                font.pixelSize: 17
+                font.pixelSize: sideBar.width < 230 ? 14 : 18
                 font.weight: UI.Style.weightSemiBold
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
@@ -99,11 +99,20 @@ Rectangle {
                                                        && Installer.finished !== null && !Installer.finished.failed)
 
                     Layout.fillWidth: true
-                    height: 40
+                    height: sideBar.height >= 700 ? 48 : 39
                     radius: 8
-                    color: isCurrent ? Qt.rgba(1, 1, 1, 0.09) : "transparent"
+                    color: isCurrent ? "#cfe2ff" : "transparent"
                     Accessible.role: Accessible.ListItem
                     Accessible.name: modelData.label
+
+                    Rectangle {
+                        visible: row.index < sideBar.steps.length - 1
+                        x: 20
+                        y: row.height / 2 + 11
+                        height: row.height - 18
+                        width: 1
+                        color: row.isDone ? "#0864dc" : "#99afd1"
+                    }
 
                     RowLayout {
                         anchors.fill: parent
@@ -115,17 +124,17 @@ Rectangle {
                             Layout.preferredWidth: 22
                             Layout.preferredHeight: 22
                             radius: 11
-                            color: row.isCurrent ? "#8fb4ff" : (row.isDone ? Qt.rgba(143 / 255, 180 / 255, 1, 0.25) : "transparent")
+                            color: row.isCurrent || row.isDone ? "#0864dc" : "#f4f8ff"
                             border.width: (row.isCurrent || row.isDone) ? 0 : 1.5
-                            border.color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.45)
+                            border.color: Qt.rgba(0.06, 0.11, 0.25, 0.45)
 
                             Text {
                                 anchors.centerIn: parent
                                 visible: !row.isDone
                                 text: row.index + 1
-                                color: row.isCurrent ? "#0f1530" : "#eef1f8"
+                                color: row.isCurrent ? "#ffffff" : "#101d40"
                                 font.family: "Albert Sans"
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                                 font.weight: row.isCurrent ? UI.Style.weightBold : UI.Style.weightRegular
                             }
                             WIcon {
@@ -134,7 +143,7 @@ Rectangle {
                                 height: 12
                                 visible: row.isDone
                                 strokeWidth: 3
-                                stroke: row.isCurrent ? "#0f1530" : "#b9cfff"
+                                stroke: "#ffffff"
                                 path: "M5 12l5 5 9-10"
                             }
                         }
@@ -145,9 +154,9 @@ Rectangle {
                             wrapMode: Text.WordWrap
                             maximumLineCount: 2
                             elide: Text.ElideRight
-                            color: row.isCurrent ? "#eef1f8" : Qt.rgba(232 / 255, 236 / 255, 248 / 255, row.isDone ? 0.8 : 0.75)
+                            color: row.isCurrent ? "#101d40" : Qt.rgba(0.06, 0.11, 0.25, row.isDone ? 0.8 : 0.75)
                             font.family: "Albert Sans"
-                            font.pixelSize: 13
+                            font.pixelSize: 15
                             font.weight: row.isCurrent ? UI.Style.weightSemiBold : UI.Style.weightRegular
                         }
                     }
@@ -180,9 +189,9 @@ Rectangle {
 
             SideLink {
                 visible: sideBar.current < sideBar.installStep
-                text: qsTr("Close the installer")
+                text: qsTr("Quit")
                 iconPath: "M6 6l12 12 M18 6L6 18"
-                onClicked: ViewManager.quit()
+                onClicked: sideBar.current === 0 ? Installer.quitNow() : ViewManager.quit()
             }
         }
     }
@@ -206,7 +215,7 @@ Rectangle {
                 Layout.preferredWidth: 15
                 Layout.preferredHeight: 15
                 strokeWidth: 2
-                stroke: link.hovered ? "#ffffff" : UI.Style.accentText
+                stroke: link.hovered ? "#103982" : UI.Style.accentText
                 path: link.iconPath
             }
             Text {
@@ -215,10 +224,10 @@ Rectangle {
                 maximumLineCount: 2
                 elide: Text.ElideRight
                 text: link.text
-                color: link.hovered ? "#ffffff" : UI.Style.accentText
+                color: link.hovered ? "#103982" : UI.Style.accentText
                 font.family: UI.Style.fontFamily
                 font.letterSpacing: UI.Style.tracking(13)
-                font.pixelSize: 13
+                font.pixelSize: 15
             }
         }
     }

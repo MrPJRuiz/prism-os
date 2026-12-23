@@ -1,8 +1,8 @@
 # Refraction RC6
 
-## Beta 1691
+## Stable and Beta · 1691 Flow 3
 
-The Beta image uses one native Plasma 6.8.4 session and Qt 6.11.2.
+Each image uses one native Plasma 6.8.4 session and Qt 6.11.2.
 Setup remembers account details when you go back and displays the Secure
 Boot code with numbered instructions when enrollment is pending. Store
 uses the matching Qt and AppStream libraries. Desktop menus open at the
@@ -12,24 +12,27 @@ Existing RC6 Beta users can [review the offline upgrade](../build/prism-next/nat
 before scheduling it. Chromium, Prism Capture and Task Manager remain
 available when Brave, Spectacle and Plasma System Monitor are removed.
 
-## Stable 1690
+## Software in the images
 
 One amd64 download per channel. USB startup and recovery use the signed
-Debian 7.3.4 kernel. The installer adds Linux 7.4 with matching module
+Debian 7.3.10 kernel. The installer adds Linux 7.4 with matching module
 headers. Secure Boot users can authorize both the kernel and a supported
 NVIDIA driver in one enrollment. Keep the signed fallback.
 
 | Component | Build |
 | --- | --- |
 | Debian / systemd | 13.8 / 263 |
-| Plasma and KWin / Frameworks / Qt | 6.8.4 / 6.33 / 6.12.1 |
+| Plasma and KWin / Frameworks / Qt | 6.8.4 / 6.32.0 / 6.11.2 |
 | Wayland / Mesa / Vulkan loader | 1.26.0 / 26.3.3 / 1.4.372.0 |
 | NVIDIA for supported cards | 620.85.02 |
 | PipeWire / BlueZ | 1.6.12 / 5.88 |
-| Calamares / GRUB / mokutil | 3.4.3 / 2.14 / 0.7.3 |
+| Calamares / UEFI GRUB / mokutil | 3.4.3 / 2.14 / 0.7.3 |
+| BIOS USB GRUB / shim and MokManager | 2.16 / 16.1 |
+| Plymouth / dracut | 26.134.222 / 113 |
+| LibreOffice / OpenSSH | 26.8.4.1 / 10.6p2 |
 | SQLite | 3.55.0 |
-| Python system / optional interpreter | 3.13.5 / 3.15.3 |
-| Brave / Chromium | 1.101.67 / 156.0.8078.159 |
+| Python system / optional interpreter | 3.14.11 / 3.15.3 |
+| Chromium | 156.0.8078.159 |
 
 The general kernel enables dynamic preemption, multi-generation LRU,
 Intel and AMD P-state drivers, compressed memory support and DRM modules
@@ -37,11 +40,9 @@ for AMD, i915 and Xe. Hardware determines which drivers load. The Intel
 HWP service checks AC power and active driver support. Keep the I²C and
 certificate fixes until the [firmware tests](beta-firmware.md) pass without them.
 
-Both Python interpreters share SQLite 3.55.0. Keep the system interpreter
-for python3-apt and Debian extensions. Replacing the system symlink leaves
-compiled modules unavailable to APT. Steam and Proton use network setup.
-The image omits the extra development kernel, GCC 16 toolchain and game
-archives. Driver setup retains its signed local package repository.
+Steam, GE-Proton 11-19 and Steam Linux Runtime 4 require downloads.
+The USB carries the prebuilt NVIDIA packages for supported GPUs. Cooler
+and standalone RDP are optional packages on the media.
 
 ## Upstream review through 9948a104
 
@@ -59,12 +60,39 @@ passwordless login, clipboard sharing, network policy and snapshot exclusions
 need separate review. The Flatpak startup fix needs a tested Debian rebuild.
 No blanket merge or history rewrite was performed.
 
-## Release verification
+## Verification
 
-The [Stable and Beta images](https://updates.sysvoid.com/) use source revision
-`e5baa442`. Both include the Quick Settings repair, updated power menu,
-gaming setup restart fix and notification buttons for app actions and system settings.
-Both passed the media check and booted to the installer in offline Secure Boot VMs.
+Download the ISO, checksum and checksum signature for the same channel from
+[sysVoid](https://updates.sysvoid.com/#preview). Put all three in one directory.
+With the Prism archive key already trusted, run these commands for Stable.
+Substitute beta for stable in the filename for Beta.
+
+~~~sh
+image=prism-os-rc6-stable-1691-flow3-amd64.iso
+gpg --verify "$image.sha256.sig" "$image.sha256" && sha256sum -c "$image.sha256"
+~~~
+
+Confirm the signing fingerprint matches `ECF3 6410 5A17 2B4B 9725 D125 7855 FB39 10C4 CA75`.
+The [public key](https://updates.sysvoid.com/prism/prism-archive.asc) is available
+for first-time verification. Check its fingerprint before importing it.
+Stop if either check fails.
+
+## Installation and first boot
+
+Use an 8 GB or larger USB drive. Writing the image erases that drive.
+In Rufus, keep the default FAT32 settings and choose ISO mode when prompted.
+Boot in UEFI mode. Install opens a dedicated session and Try opens Plasma.
+Back up the destination disk before selecting an erase option.
+
+If prompted, record the eight-digit code before restarting. Start from the
+installed disk, press a key at the blue prompt, then choose Enroll MOK →
+Continue → Yes. Enter the code and select Reboot. Confirm the region and
+time zone during setup. Check the running kernel with `uname -r`.
+
+In Settings → Time and language → Date and time, turn off automatic time
+to set an offline clock. Follow the example for the selected region.
+December 23 appears as 12/23/2026 in US English and 23/12/2026 in UK English.
+The time zone controls the local hour independently of the date format.
 
 In Settings → System → Start-up disk, choose 3, 5, 10, 15 or
 30 seconds. New installations use 3 seconds. Existing preferences persist.

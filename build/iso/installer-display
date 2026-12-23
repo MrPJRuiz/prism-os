@@ -1,0 +1,47 @@
+#!/bin/sh
+# Calamares is an X11 application. Give it a private display without
+# requiring accelerated Wayland, Xwayland or the greeter to start first.
+set -u
+if ! mkdir -m 700 /run/prism-display; then exec /usr/bin/sddm; fi
+(
+    set -e
+    export DISPLAY=:0 XDG_RUNTIME_DIR=/run/prism-display
+    export XAUTHORITY=$XDG_RUNTIME_DIR/Xauthority
+    export PRISMOS_UI_THEME=light
+    export QT_QPA_PLATFORM=xcb QT_QUICK_BACKEND=software LIBGL_ALWAYS_SOFTWARE=1
+    export TMPDIR=/tmp HOME=/root
+    umask 077
+    touch "$XAUTHORITY"
+    cookie=$(mcookie)
+    test -n "$cookie"
+    xauth -f "$XAUTHORITY" add "$DISPLAY" . "$cookie"
+    umask 022
+    set --
+    if grep -qw nomodeset /proc/cmdline && [ -c /dev/fb0 ]; then
+        printf '%s\n' 'Section "Device"' 'Identifier "Firmware"' 'Driver "fbdev"' 'EndSection' >"$XDG_RUNTIME_DIR/fb.conf"
+        set -- -config "$XDG_RUNTIME_DIR/fb.conf"
+    fi
+    /usr/lib/xorg/Xorg "$DISPLAY" vt7 -nolisten tcp -auth "$XAUTHORITY" -noreset -logfile "$XDG_RUNTIME_DIR/Xorg.log" "$@" &
+    server=$!
+    trap 'kill "$server" 2>/dev/null || :; wait "$server" || :; chvt 1 || :' EXIT
+    for n in $(seq 1 80); do
+        kill -0 "$server" || exit 1
+        if timeout 1 xset q >/dev/null 2>&1; then
+            echo 'Prism installer display ready'
+            xset s off -dpms || :
+            timeout 3 /usr/libexec/prismos-live/xbackground </usr/share/prismos-live/loading.bgra || :
+            dbus-run-session -- calamares
+            exit 0
+        fi
+        sleep .25
+    done
+    exit 1
+)
+if [ "$?" -eq 0 ]; then
+    # Change only the live overlay. Otherwise the live session starts
+    # Calamares a second time after the user selects Quit.
+    sed -i 's/^Session=prismos-live$/Session=prismos.desktop/' /etc/sddm.conf.d/90-prismos-live.conf
+else
+    echo 'Direct installer unavailable, starting Wayland.' >/dev/tty1
+fi
+exec /usr/bin/sddm

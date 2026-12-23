@@ -7,6 +7,13 @@ import QtQuick
 import PrismOS.UI as UI
 
 UI.Button {
+    id: action
+    Binding {
+        target: action.background
+        property: "color"
+        when: action.primary
+        value: action.down ? "#0747a8" : action.hovered ? "#085acb" : "#0864dc"
+    }
     property bool primary: false
     property bool quiet: false
 

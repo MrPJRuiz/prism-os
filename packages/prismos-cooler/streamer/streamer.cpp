@@ -341,7 +341,8 @@ void Streamer::applyFace()
         view->setProperty("ringTo", QColor::fromString(m_ringTo));
     }
     view->setProperty("hotRed", m_turnRedWhenHot);
-    view->setProperty("timeFormat", ClockFormat::isTwelveHour(ClockFormat::timeFormat()) ? QStringLiteral("h:mm") : QStringLiteral("HH:mm"));
+    view->setProperty("clockLocale", RegionLocale::time().name());
+    view->setProperty("timeFormat", ClockFormat::timeFormat());
     view->setProperty("dateFormat", LongDate::format(RegionLocale::time(), LongDate::Year));
     view->setProperty("pictureFolder", QUrl::fromLocalFile(picturesPath()));
     view->setProperty("pictureFit", m_pictureFit);

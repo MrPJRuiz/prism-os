@@ -136,7 +136,7 @@ WPage {
                             width: 40
                             height: 4
                             radius: 2
-                            color: index < page.strength ? (page.strength <= 1 ? "#f5c27a" : "#7fe0b0")
+                            color: index < page.strength ? (page.strength <= 1 ? "#995000" : "#007451")
                                                          : UI.Style.surfaceTrack
                         }
                     }
@@ -176,7 +176,7 @@ WPage {
                 WIcon {
                     Layout.preferredWidth: 14
                     Layout.preferredHeight: 14
-                    stroke: page.matching ? "#7fe0b0" : "#f5c27a"
+                    stroke: page.matching ? "#007451" : "#995000"
                     strokeWidth: 2.4
                     path: page.matching ? "M5 12l5 5 9-10" : "M12 7v6 M12 16.6v0.4"
                 }
@@ -260,7 +260,7 @@ WPage {
         radius: UI.Style.radiusMd
         color: page.dontEncrypt ? Qt.rgba(240 / 255, 180 / 255, 90 / 255, 0.08) : UI.Style.accentTint
         border.width: 1
-        border.color: page.dontEncrypt ? Qt.rgba(240 / 255, 180 / 255, 90 / 255, 0.28) : Qt.rgba(143 / 255, 180 / 255, 1, 0.24)
+        border.color: page.dontEncrypt ? Qt.rgba(240 / 255, 180 / 255, 90 / 255, 0.28) : Qt.rgba(0.03, 0.39, 0.86, 0.24)
 
         RowLayout {
             id: note
@@ -272,7 +272,7 @@ WPage {
             WIcon {
                 Layout.preferredWidth: 20
                 Layout.preferredHeight: 20
-                stroke: page.dontEncrypt ? "#f5c27a" : UI.Style.accentText
+                stroke: page.dontEncrypt ? "#995000" : UI.Style.accentText
                 path: page.dontEncrypt ? "M12 7v6 M12 16.6v0.4 M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0"
                                        : "M5 11h14v10H5z M8 11V8a4 4 0 0 1 8 0v3"
             }

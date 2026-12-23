@@ -20,6 +20,7 @@ Every answer is one line of JSON.
 """
 
 import json
+import locale
 import os
 import re
 import shutil
@@ -372,7 +373,11 @@ def write_app_lists(r, home_root):
         flatpaks = sorted(os.listdir(fp))
     if not apt_apps and not flatpaks:
         return
-    text = ["Apps on this PC before Prism OS was reset on " + time.strftime("%-d %B %Y") + ".",
+    try:
+        locale.setlocale(locale.LC_TIME, "")
+    except locale.Error:
+        pass
+    text = ["Apps on this PC before Prism OS was reset on " + time.strftime("%x") + ".",
             "Install them again from the Store.", ""]
     if flatpaks:
         text += ["From the Store:"] + ["  " + a for a in flatpaks] + [""]

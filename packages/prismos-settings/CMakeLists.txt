@@ -32,6 +32,10 @@ find_package(PolkitQt6-1 REQUIRED)
 qt_standard_project_setup(REQUIRES 6.8)
 
 qt_add_executable(prismos-settings src/main.cpp)
+option(PRISM_KSCREEN_COMPAT "Use config validity when the target lacks supportedFeatures()" OFF)
+if(PRISM_KSCREEN_COMPAT)
+    target_compile_definitions(prismos-settings PRIVATE PRISM_KSCREEN_COMPAT)
+endif()
 target_compile_definitions(prismos-settings PRIVATE PRISMOS_SETTINGS_VERSION="${PROJECT_VERSION}")
 
 file(GLOB_RECURSE QML_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml)

@@ -7,8 +7,8 @@ import "FaceMath.js" as FaceMath
 FaceBase {
     id: face
 
-    property string timeFormat: "HH:mm"
-    property string dateFormat: "dddd d MMMM"
+    property string timeFormat: regionalClock.timeFormat(Locale.ShortFormat)
+    property string dateFormat: regionalClock.dateFormat(Locale.LongFormat)
 
     readonly property date now: reading("now", new Date(2026, 11, 1, 14, 32, 20)) ?? new Date()
     readonly property real lead: number("cpuTemp", 54)
@@ -87,14 +87,14 @@ FaceBase {
         size: 30
         font.weight: 500
         color: Qt.rgba(1, 1, 1, 0.8)
-        text: Qt.locale().toString(face.now, face.dateFormat)
+        text: face.regionalClock.toString(face.now, face.dateFormat)
     }
 
     MidText {
         midY: 318
         size: 170
         font.weight: 700
-        text: Qt.locale().toString(face.now, face.timeFormat)
+        text: face.compactTime(face.now, face.timeFormat)
     }
 
     MidText {

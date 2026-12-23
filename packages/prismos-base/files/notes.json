@@ -7,7 +7,19 @@
       "items": [
         {
           "category": "improved",
-          "text": "Beta uses a single Plasma 6.8.4 desktop with Qt 6.11.2. The upgrade includes new graphics, audio, Bluetooth, firmware and Office packages."
+          "text": "Flow 3 brings the light design to USB startup, installation and first setup. Install opens directly and Try starts the desktop."
+        },
+        {
+          "category": "improved",
+          "text": "The installer checks the destination filesystem and includes storage drivers for the installed PC. The signed USB and fallback kernel is Debian Linux 7.3.10."
+        },
+        {
+          "category": "fixed",
+          "text": "The manual date editor, desktop clock and other Prism apps follow regional date and time preferences."
+        },
+        {
+          "category": "improved",
+          "text": "Stable and Beta use a single Plasma 6.8.4 desktop with Qt 6.11.2. The upgrade includes new graphics, audio, Bluetooth, firmware and Office packages."
         },
         {
           "category": "fixed",

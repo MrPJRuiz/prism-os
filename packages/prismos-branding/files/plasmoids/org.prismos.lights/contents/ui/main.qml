@@ -70,8 +70,7 @@ PlasmoidItem {
         if (days < 7) {
             return qsTr("on %1", "a weekday").arg(names().dayName(when.getDay(), Locale.LongFormat));
         }
-        // A Qt date format, so a language can put its own word in the quotes.
-        return names().toString(when, qsTr("'on' d MMMM", "a date format"));
+        return qsTr("on %1").arg(names().toString(when, UI.RegionFormat.dayAndMonth));
     }
 
     function idleText(d: var): string {

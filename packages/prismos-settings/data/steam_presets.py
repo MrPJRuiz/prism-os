@@ -450,7 +450,7 @@ def history():
                         frames.append((fps, ms))
                 if frames:
                     times = sorted(ms for _, ms in frames)
-                    runs.append(dict(app=path.parent.name, stamp=time.strftime("%Y-%m-%d %H:%M", time.localtime(stamp)),
+                    runs.append(dict(app=path.parent.name, recordedAt=int(stamp), stamp=time.strftime("%Y-%m-%d %H:%M", time.localtime(stamp)),
                                      fps=round(sum(f for f, _ in frames) / len(frames), 1),
                                      ms=round(sum(times) / len(times), 2),
                                      p99=round(times[math.ceil(len(times)*0.99)-1], 2), count=len(times)))

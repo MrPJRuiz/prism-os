@@ -102,12 +102,13 @@ item() {
     svg "$out/icons/$1.png" 420 66 \
         "<text x='0' y='30' font-family='Albert Sans' font-size='17' font-weight='$2' fill='#eef1f8'>$3</text>$(text 0 50 13 400 0.72 start "$4")"
 }
+if [ "$mode" = usb ]; then source "$(dirname "$0")/grub-light.sh"; fi
 # The artboard shows the default entry selected, with its title in semibold.
 # GRUB cannot swap an icon when the selection moves, so the weights are the
 # artboard's: semibold for the default action, medium for the rest.
 if [ "$mode" = usb ]; then
     item prismos-install 550 "Install Prism OS" "Set up Prism OS on this computer"
-    item prismos-try 480 "Try Prism OS" "Use it from the USB stick. Nothing on your computer changes."
+    item prismos-try 480 "Try Prism OS" "Explore without changing your files"
     item prismos-check 480 "Check this USB stick" "Looks for download or copying errors first"
     # The Language entry names the language in use, so there is one picture
     # per language; each language in the list is named in itself, or in
@@ -124,11 +125,12 @@ if [ "$mode" = usb ]; then
         item "prismos-language-$code" 480 "Language" "$native"
         item "prismos-lang-$code" 480 "$native" "$english"
     done < "$languages"
-    item prismos-advanced 480 "Advanced" "Safe graphics, other options"
+    item prismos-advanced 480 "Advanced" ""
     item prismos-install-safe 480 "Install with safe graphics" "Use this if the screen stays black or garbled"
     item prismos-try-safe 480 "Try with safe graphics" "The same fix, without installing anything"
     item prismos-messages 480 "Show start-up messages" "Starts Prism OS with text instead of the logo"
     item prismos-firmware 480 "Firmware settings" "Restart into this computer's UEFI settings"
+    exit 0
 else
     # The classes are the ones prismos-base's /etc/grub.d scripts give their
     # entries. "windows" is also the class of the installer's Windows entry

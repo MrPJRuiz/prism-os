@@ -49,7 +49,9 @@ Panel {
         { label: qsTr("Computer"), value: result.host || "" },
         { label: qsTr("Calls itself"), value: result.commonName || qsTr("No name given") },
         { label: qsTr("Identity issued by"), value: result.selfSigned ? qsTr("Itself (normal for most PCs)") : (result.issuer || "") },
-        { label: qsTr("Valid until"), value: result.validUntil || "", colour: result.expired ? UI.Style.danger : "" },
+        { label: qsTr("Valid until"), value: result.expiresAt !== undefined
+            ? new Date(Number(result.expiresAt)).toLocaleDateString(Qt.locale(UI.RegionFormat.time), Locale.ShortFormat)
+            : result.validUntil || "", colour: result.expired ? UI.Style.danger : "" },
         { label: qsTr("Fingerprint"), value: result.fingerprint || "", wide: true }
     ]
 

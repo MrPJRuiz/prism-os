@@ -51,7 +51,7 @@ PageScroll {
         if (seen >= new Date(today.getTime() - 86400000)) {
             return qsTr("yesterday");
         }
-        return seen.toLocaleDateString(Qt.locale(), "d MMMM");
+        return seen.toLocaleDateString(Format.dateLocale, UI.RegionFormat.dayAndMonth);
     }
 
     function statusText(device) {

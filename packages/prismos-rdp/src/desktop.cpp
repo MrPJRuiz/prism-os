@@ -51,6 +51,9 @@ QVariantMap certificateInfo(const char *host, UINT16 port, const char *commonNam
         if (!certs.isEmpty()) {
             const QSslCertificate &c = certs.first();
             info.insert(QStringLiteral("fingerprint"), colonHex(c.digest(QCryptographicHash::Sha256)));
+            if (c.expiryDate().isValid()) {
+                info.insert(QStringLiteral("expiresAt"), c.expiryDate().toMSecsSinceEpoch());
+            }
             info.insert(QStringLiteral("validUntil"), QLocale::system().toString(c.expiryDate().toLocalTime().date(), QLocale::ShortFormat));
             info.insert(QStringLiteral("expired"), c.expiryDate() < QDateTime::currentDateTimeUtc());
             info.insert(QStringLiteral("selfSigned"), c.isSelfSigned());

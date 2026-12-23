@@ -44,7 +44,7 @@ QString whenText(qint64 secs)
     if (t.date() == today.addDays(-1)) {
         return QCoreApplication::translate("FileBrowser", "Yesterday");
     }
-    return QLocale::system().toString(t.date(), QLocale::ShortFormat);
+    return RegionLocale::time().toString(t.date(), QLocale::ShortFormat);
 }
 
 QString secondsText(qint64 s)

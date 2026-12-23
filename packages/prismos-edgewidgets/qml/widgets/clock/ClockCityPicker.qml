@@ -102,7 +102,7 @@ UI.AppWindow {
                     UI.Label {
                         color: UI.Style.inkMuted
                         font.features: { "tnum": 1 }
-                        text: WorldClock.timeIn(chosenRow.modelData, UI.TimeFormat.shortFormat)
+                        text: WorldClock.timeIn(chosenRow.modelData, UI.TimeFormat.shortFormat, UI.RegionFormat.time)
                     }
                     UI.IconButton {
                         iconName: "close"

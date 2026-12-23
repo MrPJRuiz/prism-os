@@ -110,17 +110,19 @@ Item {
                         UI.TextField {
                             id: timeField
                             escapeClears: false
-                            implicitWidth: 72
+                            implicitWidth: 108
                             implicitHeight: 32
                             text: Report.pickTime
-                            inputMask: "99:99"
                             horizontalAlignment: Text.AlignHCenter
                             color: UI.Style.ink
                             font.family: UI.Style.fontFamily
                             font.pixelSize: UI.Style.px(13)
                             selectionColor: UI.Style.textSelection
                             selectedTextColor: UI.Style.ink
-                            onEditingFinished: Report.pickTime = text
+                            onEditingFinished: {
+                                Report.pickTime = text;
+                                text = Qt.binding(() => Report.pickTime);
+                            }
                             Accessible.name: qsTr("Time, in hours and minutes")
                             background: Rectangle {
                                 radius: 6

@@ -18,20 +18,22 @@ depends() {
 }
 
 install() {
-    local mp source root ids id hook dev name unit
+    local mp source root ids id hook dev name unit hooks
+    hooks=$initdir/var/lib/dracut/hooks
+    [[ -d "$hooks" ]] || hooks=$initdir/lib/dracut/hooks
     root=$(findmnt -no SOURCE /)
     for mp in /boot /boot/efi /efi; do
         mountpoint -q "$dracutsysrootdir$mp" || continue
         source=$(findmnt -no SOURCE "$mp")
         [[ -n $source && $source != "$root" ]] || continue
         ids="$(findmnt -no UUID "$mp") $(findmnt -no PARTUUID "$mp")"
-        for hook in "$initdir"/lib/dracut/hooks/initqueue/finished/devexists-*.sh; do
+        for hook in "$hooks"/initqueue/finished/devexists-*.sh; do
             [[ -e $hook ]] || continue
             dev=$(sed -n 's/^\[ -e "\(.*\)" \]$/\1/p' "$hook" | head -n 1)
             for id in $ids; do
                 [[ -n $id && $dev == *"$id"* ]] || continue
                 name=$(basename "$hook" .sh)
-                rm -f -- "$hook" "$initdir/lib/dracut/hooks/emergency/80-${name#devexists-}.sh"
+                rm -f -- "$hook" "$hooks/emergency/80-${name#devexists-}.sh"
                 unit=$(systemd-escape -p --suffix=device "$dev")
                 rm -f -- "$initdir/etc/systemd/system/initrd.target.wants/$unit"
                 rm -rf -- "$initdir/etc/systemd/system/$unit.d"

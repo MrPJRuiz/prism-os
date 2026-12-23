@@ -147,7 +147,7 @@ Item {
                 subtitle: qsTr("%1, %2").arg(modelData.region.replace(/_/g, " ")).arg(modelData.text)
                 trailing: {
                     setup.tick;
-                    return PrismOS.TopBarSettings.timeIn(modelData.zone, UI.TimeFormat.shortFormat);
+                    return PrismOS.TopBarSettings.timeIn(modelData.zone, UI.TimeFormat.shortFormat, UI.RegionFormat.time);
                 }
                 current: index === setup.current
                 onClicked: setup.pick(index)

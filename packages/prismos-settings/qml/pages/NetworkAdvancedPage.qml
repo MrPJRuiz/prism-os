@@ -108,7 +108,7 @@ PageScroll {
             return qsTr("Last used %1 weeks ago").arg(Math.floor(days / 7));
         }
         if (days < 365) {
-            return qsTr("Last used in %1").arg(Format.months[then.getMonth()]);
+            return qsTr("Last used in %1").arg(then.toLocaleDateString(Format.dateLocale, "MMMM"));
         }
         return qsTr("Last used over a year ago");
     }

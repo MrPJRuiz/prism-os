@@ -1,5 +1,6 @@
 #include <QDBusReply>
 #include "system.h"
+#include "clockformat.h"
 #include "scene.h"
 #include "osbuild.h"
 #include "themes.h"
@@ -440,7 +441,7 @@ QString System::installedOn() const
         return {};
     }
     const QDateTime born = QFileInfo(QStringLiteral("/")).birthTime();
-    return born.isValid() ? QLocale::system().toString(born.date(), QLocale::ShortFormat) : QString();
+    return born.isValid() ? RegionLocale::time().toString(born.date(), QLocale::ShortFormat) : QString();
 }
 
 QString System::secureBoot() const
@@ -2179,7 +2180,8 @@ void System::refreshUpdateTimer()
         const qint64 remaining = reply.isError() ? 0 :
             qint64(reply.value().variant().toULongLong() / 1000) - stamp.tv_sec * 1000 - stamp.tv_nsec / 1000000;
         const QString next = remaining > 0 && remaining <= 5 * 3600000
-            ? QLocale().toString(QDateTime::currentDateTime().addMSecs(remaining), QLocale::ShortFormat) : QString();
+            ? RegionLocale::time().toString(QDateTime::currentDateTime().addMSecs(remaining),
+                RegionLocale::time().dateFormat(QLocale::ShortFormat) + QLatin1Char(' ') + ClockFormat::timeFormat()) : QString();
         if (m_updatePolicy.value(QStringLiteral("nextCheck")).toString() != next) {
             m_updatePolicy.insert(QStringLiteral("nextCheck"), next);
             Q_EMIT updatePolicyChanged();

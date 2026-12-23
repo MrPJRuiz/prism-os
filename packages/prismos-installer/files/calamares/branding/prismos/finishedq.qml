@@ -65,7 +65,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: page.needsMok ? 48 : 96
             Layout.preferredHeight: page.needsMok ? 48 : 96
-            source: "mark-large.png"
+            source: "light-mark.png"
             sourceSize: Qt.size(192, 192)
             fillMode: Image.PreserveAspectFit
             smooth: true
@@ -101,7 +101,7 @@ Item {
                   : page.keptOther
                   ? qsTr("Remove the USB stick, then restart. Next you'll create your account, join Wi-Fi and bring your files across.")
                   : qsTr("Remove the USB stick, then restart. Next you'll create your account and join Wi-Fi.")
-            color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.82)
+            color: Qt.rgba(0.06, 0.11, 0.25, 0.82)
             font.family: UI.Style.fontFamily
             font.letterSpacing: UI.Style.tracking(15)
             font.pixelSize: 15
@@ -267,7 +267,7 @@ Item {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
                         text: modelData
-                        color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.85)
+                        color: Qt.rgba(0.06, 0.11, 0.25, 0.85)
                         font.family: UI.Style.fontFamily
                         font.letterSpacing: UI.Style.tracking(13)
                         font.pixelSize: 13
