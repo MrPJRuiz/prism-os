@@ -123,8 +123,6 @@ qt_add_qml_module(prismos-settings
         src/recovery.cpp src/recovery.h
         src/backuprewind.cpp src/backuprewind.h
         src/startupdisk.cpp src/startupdisk.h
-        src/phonelink.cpp src/phonelink.h
-        src/mirror.cpp src/mirror.h
         src/freespace.cpp src/freespace.h
         src/storagescan.cpp src/storagescan.h
         src/osbuild.cpp src/osbuild.h

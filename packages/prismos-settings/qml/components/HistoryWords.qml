@@ -632,7 +632,7 @@ QtObject {
             };
         }
         case "setting": {
-            const service = { files: qsTr("File sharing"), remote: qsTr("Remote Desktop"), ssh: "SSH", link: qsTr("Linked devices") };
+            const service = { files: qsTr("File sharing"), remote: qsTr("Remote Desktop"), ssh: "SSH", link: "Prism Link" };
             const levels = { standard: qsTr("Standard"), strict: qsTr("Strict"), maximum: qsTr("Maximum") };
             const port = portLabel(d.port, d.proto);
             const network = d.network || qsTr("A network");

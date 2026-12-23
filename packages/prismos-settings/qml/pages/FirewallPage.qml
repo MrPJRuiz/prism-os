@@ -356,31 +356,6 @@ PageScroll {
                     }
                 }
 
-                // Home networks always let linked devices in; at work it is a
-                // choice of its own.
-                UI.SettingRow {
-                    visible: page.isWork && (Firewall.services.link || {}).installed === true
-                    minHeight: 60
-                    leading: UI.Icon {
-                        anchors.verticalCenter: parent.verticalCenter
-                        name: "phone"
-                        size: 20
-                        strokeWidth: 1.8
-                        color: UI.Style.ink
-                    }
-                    enabled: page.on
-                    title: qsTr("Linked devices")
-                    description: qsTr("Let your linked phones and PCs reach this one on work networks.")
-
-                    UI.Toggle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        checked: page.live && page.serviceOn("link")
-                        enabled: page.on && !Firewall.busy
-                        Accessible.name: qsTr("Linked devices")
-                        onToggled: Firewall.setService("link", checked, true)
-                    }
-                }
-
                 Repeater {
                     model: Firewall.rules
 

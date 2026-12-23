@@ -16,7 +16,7 @@ import PrismOS.Settings
 QtObject {
     id: pages
 
-    readonly property var navigation: ["home", "system", "devices", "phone", "network", "personalisation", "apps",
+    readonly property var navigation: ["home", "system", "devices", "network", "personalisation", "apps",
         "windowsapps", "accounts", "time", "gaming", "accessibility", "privacy", "update"]
 
     readonly property var all: ({
@@ -107,17 +107,6 @@ QtObject {
             description: QT_TR_NOOP("Device specifications, rename this PC"),
             keywords: "device name rename pc computer name hostname specifications specs system information system info pc info processor cpu memory ram graphics gpu model version build operating system os prism os secure boot" },
 
-        // Only on a PC with prismos-link (exists). The id is still "phone",
-        // which the taskbar, edge widgets and older links open.
-        "phone": { title: QT_TR_NOOP("Linked devices"), icon: "phone", component: "PhonePage",
-            description: QT_TR_NOOP("Link your phone or another PC for notifications, the clipboard and files"),
-            keywords: "linked devices link a device universal clipboard airdrop send files nearby sharing continuity link pc link computer another pc second pc laptop desktop mirrored folders phone mobile smartphone link phone link your phone phone companion prism os mobile pair phone pairing notifications texts sms messages calls answer calls clipboard shared clipboard copy paste files photos send files hotspot instant hotspot tethering webcam phone as webcam camera ring phone find my phone battery unpair continuity" },
-        // Opened from a linked device's "Mirrored folders" row; only on a PC
-        // with prismos-link and its engine (exists).
-        "mirroredfolders": { title: QT_TR_NOOP("Mirrored folders"), parent: "phone", icon: "folder", component: "MirroredFoldersPage",
-            description: QT_TR_NOOP("Folders kept the same on your linked devices"),
-            keywords: "mirror mirrored folders mirror folder sync sync folders synchronise synchronize folder sync shared folder share folder between pcs keep in sync same files on both computers icloud drive onedrive dropbox google drive syncthing conflicts" },
-
         "devices": { title: QT_TR_NOOP("Bluetooth and devices"), icon: "bluetooth", component: "CategoryPage",
             children: ["bluetooth", "mouse", "touchpad", "touchscreen", "pen", "keyboard", "printers", "gamecontrollers", "autoplay", "thunderbolt"],
             keywords: "devices peripherals hardware usb" },
@@ -197,7 +186,7 @@ QtObject {
             keywords: "screen saver screensaver idle wallpapers photos pictures slideshow aurora mist matrix hive warp prism os blank black screen oled burn in password lock come back preview" },
         "taskbar": { title: QT_TR_NOOP("Taskbar"), parent: "personalisation", icon: "taskbar", component: "TaskbarPage",
             description: QT_TR_NOOP("Hiding the taskbar, End task, Windows mode status"),
-            keywords: "taskbar panel auto hide autohide hide taskbar clock seconds full date battery percentage show desktop peek end task kill force close force quit not responding frozen hung windows mode status virtual machine widget widgets network speed traffic monitor plasmoid unlock taskbar taskbar size small taskbar large taskbar bigger taskbar smaller taskbar resize taskbar taller shorter height dock size small icons big icons task view button hide task view divider separator line taskbar items taskbar corner icons system tray icons tray icons notification area hide icons show icons security icon shield icon updates icon update icon phone icon arranged windows icon hidden icons overflow" },
+            keywords: "taskbar panel auto hide autohide hide taskbar clock seconds full date battery percentage show desktop peek end task kill force close force quit not responding frozen hung windows mode status virtual machine widget widgets network speed traffic monitor plasmoid unlock taskbar taskbar size small taskbar large taskbar bigger taskbar smaller taskbar resize taskbar taller shorter height dock size small icons big icons task view button hide task view divider separator line taskbar items taskbar corner icons system tray icons tray icons notification area hide icons show icons security icon shield icon updates icon update icon arranged windows icon hidden icons overflow" },
         "topbar": { title: QT_TR_NOOP("Top bar"), parent: "personalisation", icon: "topbar", component: "TopBarPage",
             description: QT_TR_NOOP("Shortcuts, what is playing and live readings along the top"),
             keywords: "top bar topbar menu bar menubar status bar second bar second panel top panel panel at the top bar at the top mac gnome shortcuts launcher pinned folder clipboard capture screenshot now playing music media controls processor cpu memory ram graphics gpu usage network speed disk battery second clock world clock time zone weather cooler liquid temperature readings monitor meters stats hide auto hide autohide left right vertical compact slim glass clear transparent edit customise customize" },
@@ -375,8 +364,6 @@ QtObject {
     // Start's search used before it knew these, and KDE module names, so
     // "prismos-settings --page kcm_bluetooth" lands on Bluetooth.
     readonly property var aliases: ({
-        "linkeddevices": "phone",
-        "linked-devices": "phone",
         "personalization": "personalisation",
         "colors": "colours",
         "wallpaper": "background",
@@ -524,12 +511,6 @@ QtObject {
         }
         if (id === "edgewidgets") {
             return EdgeWidgets.installed;
-        }
-        if (id === "phone") {
-            return PhoneLink.installed;
-        }
-        if (id === "mirroredfolders") {
-            return MirroredFolders.installed;
         }
         return true;
     }

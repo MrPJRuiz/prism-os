@@ -24,11 +24,9 @@ const QString helper = QStringLiteral("/usr/libexec/prismos/settings-firewall");
 const QString offHelper = QStringLiteral("/usr/libexec/prismos/settings-firewall-off");
 const QString configFile = QStringLiteral("/etc/prismos/firewall.json");
 const QString sessionFile = QStringLiteral("/run/prismos/firewall-session.json");
-const QString stateFile = QStringLiteral("/run/prismos/firewall-state.json");
 const QString markFile = QStringLiteral("/run/prismos/firewall");
 const QString logDir = QStringLiteral("/var/lib/prismos/firewall");
 const QString logFile = QStringLiteral("/var/lib/prismos/firewall/blocked.log");
-const QString linkService = QStringLiteral("/usr/libexec/prismos/prismos-link");
 const QString krdpUnit = QStringLiteral("app-org.kde.krdpserver.service");
 
 // The servers Settings can switch on, as settings-firewall knows them.
@@ -174,29 +172,6 @@ void Firewall::refresh()
                          QProcess::execute(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("is-active"), QStringLiteral("--quiet"), krdpUnit}) == 0);
         }
         m_services.insert(name, state);
-    }
-    m_services.insert(QStringLiteral("link"), QVariantMap{{QStringLiteral("work"), work.value(QStringLiteral("link")).toBool()},
-                                                          {QStringLiteral("installed"), QFileInfo::exists(linkService)}});
-
-    // Only what was really loaded turns anything away.
-    QVariantList linkNetworks;
-    const QJsonObject state = readObject(stateFile);
-    if (m_enabled && m_loaded && state.value(QStringLiteral("loaded")).toBool()) {
-        for (const QJsonValue &v : state.value(QStringLiteral("networks")).toArray()) {
-            const QJsonObject n = v.toObject();
-            const QString link = n.value(QStringLiteral("link")).toString();
-            if (!link.isEmpty()) {
-                linkNetworks.append(QVariantMap{{QStringLiteral("uuid"), n.value(QStringLiteral("uuid")).toString()},
-                                                {QStringLiteral("name"), n.value(QStringLiteral("name")).toString()},
-                                                {QStringLiteral("wifi"), n.value(QStringLiteral("type")).toString() == QLatin1String("802-11-wireless")},
-                                                {QStringLiteral("kind"), n.value(QStringLiteral("trust")).toString()},
-                                                {QStringLiteral("open"), link == QLatin1String("open")}});
-            }
-        }
-    }
-    if (linkNetworks != m_linkNetworks) {
-        m_linkNetworks = linkNetworks;
-        Q_EMIT linkNetworksChanged();
     }
 
     m_rules.clear();
@@ -454,7 +429,7 @@ void Firewall::setDiscovery(bool on)
 
 void Firewall::setService(const QString &name, bool on, bool work)
 {
-    if (name != QLatin1String("ssh") && name != QLatin1String("files") && name != QLatin1String("remote") && !(work && name == QLatin1String("link"))) {
+    if (name != QLatin1String("ssh") && name != QLatin1String("files") && name != QLatin1String("remote")) {
         return;
     }
     run(QStringList{QStringLiteral("service"), name, on ? QStringLiteral("on") : QStringLiteral("off")} + forWork(work), name);

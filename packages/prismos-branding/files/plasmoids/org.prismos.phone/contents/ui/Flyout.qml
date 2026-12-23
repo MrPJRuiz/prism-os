@@ -150,12 +150,6 @@ FocusScope {
                     }
                 }
             }
-
-            UI.IconButton {
-                iconName: "cog"
-                Accessible.name: qsTr("Phone settings")
-                onClicked: flyout.phone.openSettings()
-            }
         }
 
         // Quick tiles, four to a row as drawn. Only what works is here.

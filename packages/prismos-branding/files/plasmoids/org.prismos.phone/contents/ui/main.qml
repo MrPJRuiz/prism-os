@@ -13,9 +13,7 @@ PlasmoidItem {
     id: phone
 
     readonly property PrismOS.LinkedPhone link: PrismOS.LinkedPhone {}
-    // Settings > Personalisation > Taskbar can hide the icon while a phone
-    // stays linked. Undefined on a taskbar older than that switch, which
-    // counts as shown.
+    // Respect a previously saved taskbar preference.
     readonly property bool shown: link.paired && PrismOS.TaskbarStyle.phoneIcon !== false
 
     readonly property string summary: !link.paired ? qsTr("No phone linked")
@@ -38,11 +36,6 @@ PlasmoidItem {
 
     function quoted(text: string): string {
         return "'" + text.replace(/'/g, "'\''") + "'";
-    }
-
-    function openSettings(): void {
-        PrismOS.AppLauncher.start(phone.fullRepresentationItem ?? phone, "org.prismos.settings", ["prismos-settings", "--page", "phone"]);
-        expanded = false;
     }
 
     function openFile(path: string): void {

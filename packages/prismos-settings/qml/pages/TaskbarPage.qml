@@ -76,7 +76,6 @@ PageScroll {
     readonly property var cornerOptions: [
         { key: "SecurityIcon", icon: "shield", title: qsTr("Security"), description: qsTr("The shield. It still shows when something needs your attention") },
         { key: "UpdatesIcon", icon: "update", title: qsTr("Updates"), description: qsTr("It still shows while an update installs or a restart is needed") },
-        { key: "PhoneIcon", icon: "phone", title: qsTr("Linked phone"), description: qsTr("Its battery and files, once a phone is linked") },
         { key: "ArrangeIcon", icon: "arrange", title: qsTr("Arranged windows"), description: qsTr("The layout of a desktop whose windows are arranged") }
     ]
 

@@ -33,13 +33,8 @@ class Firewall : public QObject
     Q_PROPERTY(QVariantMap networks READ networks NOTIFY changed)
     // ssh, files, remote: {on, work, installed}, on being for Home networks
     // and work for Work ones; remote also {running}, KRdp's server being up
-    // in this session (it stops until an account is added). link: {work,
-    // installed}, linked devices, which Home networks always have.
+    // in this session (it stops until an account is added).
     Q_PROPERTY(QVariantMap services READ services NOTIFY changed)
-    // The networks this PC is on where other PCs could be, as the firewall
-    // last loaded them: {uuid, name, wifi, kind (as in networks), open (lets
-    // linked devices in)}. Empty while the firewall lets everything in.
-    Q_PROPERTY(QVariantList linkNetworks READ linkNetworks NOTIFY linkNetworksChanged)
     // Rules the person added, oldest first: {id, name, port, proto, scope,
     // address, until (date, invalid when none), on, work, session}.
     Q_PROPERTY(QVariantList rules READ rules NOTIFY changed)
@@ -66,7 +61,6 @@ public:
     bool discovery() const { return m_discovery; }
     QVariantMap networks() const { return m_networks; }
     QVariantMap services() const { return m_services; }
-    QVariantList linkNetworks() const { return m_linkNetworks; }
     QVariantList rules() const { return m_rules; }
     QVariantList blocked() const { return m_blocked; }
     QVariantList listening() const { return m_listening; }
@@ -104,7 +98,6 @@ public:
 
 Q_SIGNALS:
     void changed();
-    void linkNetworksChanged();
     void blockedChanged();
     void listeningChanged();
     void busyChanged();
@@ -132,7 +125,6 @@ private:
     QVariantMap m_networks;
     int m_sshPort = 22;
     QVariantMap m_services;
-    QVariantList m_linkNetworks;
     QVariantList m_rules;
     QVariantList m_blocked;
     QVariantList m_listening;
