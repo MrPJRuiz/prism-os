@@ -11,6 +11,7 @@ Architecture: all
 Depends:
  ${misc:Depends},
  prismos-desktop,
+ prismos-shell (>= 0.1.121),
  prismos-installer,
  dracut-live,
  isomd5sum,

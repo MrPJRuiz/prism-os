@@ -17,6 +17,7 @@ override_dh_gencontrol:
 # this package refuses, and the whole update run failed.
 override_dh_install:
 	dh_install
+	install -Dm755 sessions/prismos-wayland debian/prismos-shell/usr/libexec/prismos/prismos-wayland
 	mkdir -p debian/prismos-shell/etc/apt/preferences.d
 	printf '%s\n' \
 		'# Written when prismos-shell was built: KWin stays at the version its' \

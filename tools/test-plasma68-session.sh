@@ -7,8 +7,10 @@ property() { systemctl --user show "$1.service" -p "$2" --value; }
 
 systemctl --user is-active --quiet plasma-workspace-wayland.target || fail "No Wayland session"
 # Trigger the same on-demand activation as a desktop client.
-busctl --user call org.freedesktop.DBus /org/freedesktop/DBus \
-    org.freedesktop.DBus StartServiceByName su org.kde.krunner 0 >/dev/null
+for service in org.kde.krunner org.kde.ksystemstats1 org.freedesktop.impl.portal.desktop.kde; do
+    busctl --user call org.freedesktop.DBus /org/freedesktop/DBus \
+        org.freedesktop.DBus StartServiceByName su "$service" 0 >/dev/null
+done
 
 check_process() {
     local pid=$1 name=$2
@@ -22,7 +24,9 @@ check_process() {
     echo "PASS $name ($pid)"
 }
 
-for unit in plasma-{kwin_wayland,plasmashell,kded6,powerdevil,ksmserver,krunner,gmenudbusmenuproxy,xembedsniproxy} prismos-session; do
+check_process "$(pgrep -u "$UID" -f "^$bin/startplasma-wayland( |$)")" startplasma-wayland
+for unit in plasma-{kwin_wayland,plasmashell,kded6,powerdevil,ksmserver,krunner,gmenudbusmenuproxy,xembedsniproxy} \
+    plasma-{kaccess,kactivitymanagerd,ksystemstats,xdg-desktop-portal-kde} prismos-session; do
     name=${unit#plasma-}
     case $unit in
         plasma-kwin_wayland) name=kwin_wayland_wrapper;;

@@ -1,3 +1,9 @@
+prismos-shell (0.1.121) trixie; urgency=medium
+
+  * Select the Prism Wayland session when available.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Wed, 23 Dec 2026 01:00:00 +0000
+
 prismos-shell (0.1.120) trixie; urgency=medium
 
   * Deliver middle clicks to application tabs.

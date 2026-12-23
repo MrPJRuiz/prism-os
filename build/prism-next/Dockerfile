@@ -5,6 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends unicode-data un
 FROM archlinux:base
 RUN pacman -Syu --noconfirm --needed base-devel patchelf git cmake ninja python extra-cmake-modules \
     kwin powerdevil plasma-desktop plasma-workspace plasma-wayland-protocols plasma5support \
+    kactivitymanagerd ksystemstats xdg-desktop-portal-kde \
     layer-shell-qt libkscreen networkmanager-qt plasma-nm plasma-pa bluedevil \
     qt6-5compat qt6-shadertools qt6-tools qt6-wayland wayland-protocols vulkan-headers \
     packagekit-qt6 libpwquality flatpak hivex qtermwidget && \

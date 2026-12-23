@@ -17,8 +17,9 @@ import "timer.js" as AutoTriggerTimer
 Item {
     id: root
 
-    width: screenGeometry.width
-    height: screenGeometry.height
+    // Plasma 6.8 sizes the view itself and no longer injects screenGeometry.
+    width: typeof screenGeometry === "undefined" ? Screen.width : screenGeometry.width
+    height: typeof screenGeometry === "undefined" ? Screen.height : screenGeometry.height
 
     signal logoutRequested()
     signal haltRequested()

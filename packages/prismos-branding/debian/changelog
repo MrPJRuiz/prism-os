@@ -1,3 +1,9 @@
+prismos-branding (0.1.279) trixie; urgency=medium
+
+  * Support the Plasma 6.8 logout view without a screenGeometry context.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Wed, 23 Dec 2026 01:00:00 +0000
+
 prismos-branding (0.1.278) trixie; urgency=medium
 
   * Show sender actions on notification popups and route system notices

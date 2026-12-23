@@ -31,5 +31,5 @@ fi
 # Output goes to the journal (prismos-setup-session): the home is in /run and
 # SDDM's session log goes with it, so a setup that fails would leave no trace.
 exec systemd-cat -t prismos-setup-session \
-    kwin_wayland --drm --locale1 --no-lockscreen --no-global-shortcuts --no-kactivities \
+    /usr/libexec/prismos/prismos-wayland compositor --drm --locale1 --no-lockscreen --no-global-shortcuts --no-kactivities \
     --exit-with-session "/usr/bin/prismos-welcome --setup"

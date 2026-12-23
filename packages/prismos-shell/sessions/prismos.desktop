@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Exec=/usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
-TryExec=/usr/bin/startplasma-wayland
+Exec=/usr/libexec/prismos/prismos-wayland desktop
+TryExec=/usr/libexec/prismos/prismos-wayland
 DesktopNames=KDE
 Name=Prism OS
 Comment=The Prism OS desktop

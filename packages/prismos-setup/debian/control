@@ -18,6 +18,7 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  prismos-welcome,
+ prismos-shell (>= 0.1.121),
  kwin-wayland,
  sddm,
  dbus-daemon | dbus,

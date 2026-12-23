@@ -4,7 +4,8 @@ set -euo pipefail
 stage=${1:-/sdk-stage}
 r=$(mktemp -d)
 trap 'rm -rf "$r"' EXIT
-for spec in plasma-workspace:6.8.4 kwin:6.8.4 qt6-base:6.12.1 kcoreaddons:6.33.0 powerdevil:6.8.4; do
+for spec in plasma-workspace:6.8.4 kwin:6.8.4 qt6-base:6.12.1 kcoreaddons:6.33.0 powerdevil:6.8.4 \
+    plasma-desktop:6.8.4 kactivitymanagerd:6.8.4 ksystemstats:6.8.4 xdg-desktop-portal-kde:6.8.4; do
     [[ $(pacman -Q "${spec%:*}") == "${spec%:*} ${spec#*:}-"* ]]
 done
 mkdir -p "$r"/{bin,lib/qt6,share}
@@ -15,6 +16,9 @@ cp -a share/{xkeyboard-config-2,libinput,qt6,licenses,plasma,plasma5support,kwin
 cp -a lib/plasma-setup-xwayland lib/org_kde_powerdevil "$r/bin/"
 cp -a bin/{kwin_wayland*,plasmashell,kbuildsycoca6,kreadconfig6,kwriteconfig6,kded6,kstart,kquitapp6} "$r/bin/"
 cp -a bin/{ksmserver,ksplashqml,krunner,gmenudbusmenuproxy,xembedsniproxy} "$r/bin/"
+cp -a bin/{startplasma-wayland,plasma-shutdown,kaccess,ksystemstats} "$r/bin/"
+cp -a lib/{kactivitymanagerd,xdg-desktop-portal-kde,ksmserver-logout-greeter,plasma-fallback-session-save,plasma-fallback-session-restore} "$r/bin/"
+cp -a lib/plasma-sourceenv.sh "$r/lib/"
 cp -L lib/qt6/bin/qtpaths "$r/bin/qtpaths6"
 cp -L lib/qt6/bin/qdbus "$r/bin/qdbus6"
 # A reused SDK may have a desktop installed outside pacman. Start with

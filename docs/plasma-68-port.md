@@ -6,22 +6,30 @@ The development profile targets Plasma and KWin 6.8.4, Qt 6.12.1 and Frameworks 
 
 Starting with prism-plasma68 6.8.4-1+prism30, the user services for KSMServer,
 session restore, KSplash, KRunner, GTK menus and XEmbed tray icons use the
-private runtime. Rebuild prismos-live 0.1.4 alongside it. Its keyboard layout
-override takes precedence over the compositor drop-in on live media.
+private runtime. Revision prism31 adds Wayland startup, accessibility,
+activities, system statistics, the KDE portal, logout and shutdown. Rebuild
+prismos-shell 0.1.121, prismos-live 0.1.5, prismos-setup 0.1.15 and
+prismos-branding 0.1.279 together. The shared launcher selects the private
+compositor for installation, recovery and first boot when prism31 is present.
+The live keyboard layout override still passes `--locale1`.
 
 After a Beta Wayland login, run `bash tools/test-plasma68-session.sh` as the
 desktop user. Repeat after reboot. It activates KRunner, checks the executable
 and mapped Qt libraries of each migrated service and checks the exit status
 of the splash and restore jobs. Test both the live and installed sessions.
 
-Keep Debian's Plasma packages installed during this transition. The session
-launcher, unit files, logout and shutdown helpers, accessibility, activities
-and KDE portal still use Debian components. The installer, recovery and setup
-compositors also need separate tests. The shell package pins the 6.3 KWin ABI,
-and Settings and the desktop still require Debian's workspace. Before removal,
-port those dependencies and verify the proposed package changes with
-`apt-get -s remove plasma-workspace plasma-desktop kwin-wayland` in a disposable
-Beta installation. Check that Prism packages survive the transaction.
+Test the seven-action Prism power menu from the desktop. Open Task Manager,
+then restart and shut down through the menu in separate runs. Avoid activating
+org.kde.Shutdown purely for introspection before the test. The greeter exits
+when that service is already running.
+
+Run `python3 tools/check-plasma63-retirement.py` as root inside a disposable
+Beta installation. It inventories the tracked sources, lists reverse
+dependencies and asks APT to simulate removal. It exits unsuccessfully while
+any tracked 6.3 packages remain. The Debian user units, activation files,
+KWin plugin ABI and system Qt clients still require migration. Test installed
+upgrades, first boot, recovery, locking, sleep, networking and physical hardware
+before retiring the Debian stack.
 
 ## Rebuild the port
 

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+    desktop) program=startplasma-wayland ;;
+    compositor) program=kwin_wayland ;;
+    *) exit 2 ;;
+esac
+shift
+prefix=/usr
+if [ -x /opt/prism68/bin/startplasma-wayland ]; then
+    prefix=/opt/prism68
+    export LIBINPUT_QUIRKS_DIR=/opt/prism68/share/libinput
+fi
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+    exec dbus-run-session -- "$prefix/bin/$program" "$@"
+fi
+exec "$prefix/bin/$program" "$@"

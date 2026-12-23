@@ -11,7 +11,7 @@
 # lands on the desktop.
 
 desktop() {
-    exec /usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
+    exec /usr/libexec/prismos/prismos-wayland desktop
 }
 
 mode=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^prismos\.mode=//p' | tail -n 1)
@@ -35,8 +35,8 @@ if [ "$mode" = recovery ] && [ -x /usr/libexec/prismos/recovery-session ]; then
     mkdir -p "$HOME/.config"
     printf '[Layout]\nUse=true\nLayoutList=%s\n' "$layouts" > "$HOME/.config/kxkbrc"
     export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE QT_QPA_PLATFORMTHEME=kde
-    exec /usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed \
-        kwin_wayland --drm --xwayland --locale1 --no-lockscreen --no-global-shortcuts --no-kactivities \
+    exec /usr/libexec/prismos/prismos-wayland compositor \
+        --drm --xwayland --locale1 --no-lockscreen --no-global-shortcuts --no-kactivities \
         --exit-with-session /usr/libexec/prismos/recovery-session
 fi
 
@@ -50,8 +50,8 @@ if [ "$mode" = install ] && [ ! -e "$once" ]; then
         i=$((i + 1))
     done
     export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE QT_QPA_PLATFORMTHEME=kde
-    /usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed \
-        kwin_wayland --drm --xwayland --locale1 --no-lockscreen --no-global-shortcuts --no-kactivities \
+    /usr/libexec/prismos/prismos-wayland compositor \
+        --drm --xwayland --locale1 --no-lockscreen --no-global-shortcuts --no-kactivities \
         --exit-with-session /usr/bin/install-prismos
 fi
 desktop
