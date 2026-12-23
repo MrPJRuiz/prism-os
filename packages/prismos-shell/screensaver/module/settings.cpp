@@ -27,7 +27,7 @@ ScreenSaverSettings::ScreenSaverSettings(QObject *parent)
 
 QString ScreenSaverSettings::defaultSaver()
 {
-    return QStringLiteral("wallpapers");
+    return QStringLiteral("prism");
 }
 
 KConfigGroup ScreenSaverSettings::group() const
@@ -46,7 +46,7 @@ void ScreenSaverSettings::write(const char *key, const QVariant &value)
 
 bool ScreenSaverSettings::enabled() const
 {
-    return group().readEntry("Enabled", false);
+    return group().readEntry("Enabled", true);
 }
 
 void ScreenSaverSettings::setEnabled(bool on)

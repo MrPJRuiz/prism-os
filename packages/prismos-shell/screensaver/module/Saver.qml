@@ -9,12 +9,10 @@ Item {
 
     property string saver: ScreenSaverSettings.saver
     property bool running: true
-    // Frames a second; the savers are drawn no more often than this.
+    // Frames per second for drawn effects. Video uses its own clock.
     property real fps: 30
     property bool small: false
-    // Starts each saver part way in, so the first frame already shows it as
-    // it looks when running (the board's beams are under way, the lights
-    // mid lap).
+    // Start drawn effects part way in so the first frame shows movement.
     property real startAt: 6
     readonly property alias time: clock.time
 
@@ -26,7 +24,7 @@ Item {
 
     Timer {
         interval: Math.round(1000 / Math.max(1, host.fps))
-        running: host.running && host.visible
+        running: host.running && host.visible && host.saver !== "prism"
         repeat: true
         onRunningChanged: clock.last = Date.now()
         onTriggered: {
@@ -44,6 +42,7 @@ Item {
         onLoaded: {
             item.time = Qt.binding(() => clock.time);
             item.small = Qt.binding(() => host.small);
+            item.playing = Qt.binding(() => host.running && host.visible);
             item.options = Qt.binding(() => (ScreenSaverSettings.revision, ScreenSaverSettings.options(host.saver)));
         }
     }

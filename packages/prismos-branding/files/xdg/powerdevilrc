@@ -14,6 +14,18 @@ PowerProfile=power-saver
 # downloads, updates, Windows mode and remote sessions stopped 15 minutes
 # after walking away. On battery it still sleeps. Settings > Power and
 # battery changes either.
+[AC][Display]
+TurnOffDisplayWhenIdle=true
+TurnOffDisplayIdleTimeoutSec=1800
+
+[Battery][Display]
+TurnOffDisplayWhenIdle=true
+TurnOffDisplayIdleTimeoutSec=900
+
+[Battery][SuspendAndShutdown]
+AutoSuspendAction=1
+AutoSuspendIdleTimeoutSec=1200
+
 [AC][SuspendAndShutdown]
 AutoSuspendAction=0
 

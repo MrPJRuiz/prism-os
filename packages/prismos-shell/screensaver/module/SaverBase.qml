@@ -9,6 +9,7 @@ Item {
     property real time: 0
     property var options: ({})
     property bool small: false
+    property bool playing: false
 
     function option(key: string, fallback: var): var {
         return options && options[key] !== undefined ? options[key] : fallback;

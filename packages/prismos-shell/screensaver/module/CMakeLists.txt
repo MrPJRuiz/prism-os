@@ -51,11 +51,12 @@ qt_add_shaders(prismosscreensavers "prismosscreensavers-shaders"
         shaders/hive.frag
         shaders/warp.frag
         shaders/matrix.frag
-        shaders/mark.frag
-        shaders/floor.frag
 )
 
 target_link_libraries(prismosscreensavers PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus KF6::ConfigCore)
+
+install(FILES MidnightRefraction.mp4 MidnightPreview.mp4 MidnightRefraction.jpg
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/prismos/screensavers)
 
 set(SAVERS_QML_DIR ${QT6_INSTALL_QML}/PrismOS/ScreenSavers)
 install(TARGETS prismosscreensavers LIBRARY DESTINATION ${SAVERS_QML_DIR})

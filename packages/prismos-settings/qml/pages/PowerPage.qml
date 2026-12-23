@@ -24,10 +24,10 @@ PageScroll {
     // ahead of time, a bare `revision;` is dropped.
     property int revision: 0
 
-    // powerdevil's own defaults, for settings nobody has changed yet.
+    // Prism OS defaults, for settings nobody has changed yet.
     readonly property var defaults: ({
-        "AC": { screen: 600, sleep: 900 },
-        "Battery": { screen: 300, sleep: 600 }
+        "AC": { screen: 1800, sleep: 900 },
+        "Battery": { screen: 900, sleep: 1200 }
     })
 
     function screenOff(profile) {
@@ -45,7 +45,7 @@ PageScroll {
             return 0;
         }
         // AutoSuspendAction 0 is "do nothing"; anything else sleeps.
-        if (System.config("powerdevilrc", profile + "/SuspendAndShutdown", "AutoSuspendAction", 1) === 0) {
+        if (System.config("powerdevilrc", profile + "/SuspendAndShutdown", "AutoSuspendAction", profile === "AC" ? 0 : 1) === 0) {
             return 0;
         }
         return System.config("powerdevilrc", profile + "/SuspendAndShutdown", "AutoSuspendIdleTimeoutSec", defaults[profile].sleep);

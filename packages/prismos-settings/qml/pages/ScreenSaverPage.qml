@@ -48,13 +48,6 @@ PageScroll {
             { key: "interval", type: "choice", fallback: 60, title: qsTr("Change every"), choices: intervals },
             { key: "clock", type: "toggle", fallback: true, title: qsTr("Clock") }
         ],
-        prism: [
-            { key: "lightsUp", type: "choice", fallback: 30, title: qsTr("Lights up"),
-              choices: [{ value: 20, text: qsTr("Every 20 seconds") }, { value: 30, text: qsTr("Every 30 seconds") },
-                        { value: 60, text: qsTr("Every minute") }, { value: 120, text: qsTr("Every 2 minutes") },
-                        { value: 300, text: qsTr("Every 5 minutes") }, { value: 0, text: qsTr("Never") }] },
-            { key: "grid", type: "toggle", fallback: true, title: qsTr("Grid") }
-        ],
         aurora: [
             { key: "colours", type: "choice", fallback: "theme", title: qsTr("Colours"), choices: colourSets },
             { key: "speed", type: "segments", fallback: "normal", title: qsTr("Speed"), choices: speeds }

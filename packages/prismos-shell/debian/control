@@ -13,6 +13,7 @@ Package: prismos-shell
 Replaces: prism-plasma68 (<< 6.8.4-1+prism20)
 Architecture: any
 Depends: qml6-module-qtcore,
+ qml6-module-qtmultimedia,
  ${shlibs:Depends},
  ${misc:Depends},
  kwin-wayland | prism-plasma68 (>= 6.8.4-1+prism31),

@@ -546,7 +546,7 @@ PageScroll {
                 iconColor: UI.Style.iconInk
                 title: qsTr("Sleep")
                 value: {
-                    if (System.config("powerdevilrc", "AC/SuspendAndShutdown", "AutoSuspendAction", 1) === 0) {
+                    if (System.config("powerdevilrc", "AC/SuspendAndShutdown", "AutoSuspendAction", 0) === 0) {
                         return qsTr("Never");
                     }
                     const minutes = Math.round(System.config("powerdevilrc", "AC/SuspendAndShutdown", "AutoSuspendIdleTimeoutSec", 900) / 60);

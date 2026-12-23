@@ -173,7 +173,7 @@ void ScreenSaverEffect::loadConfig()
     KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("prismosrc"));
     config->reparseConfiguration();
     const KConfigGroup fresh = config->group(QStringLiteral("ScreenSaver"));
-    const bool enabled = fresh.readEntry("Enabled", false);
+    const bool enabled = fresh.readEntry("Enabled", true);
     const int minutes = qBound(1, fresh.readEntry("StartAfter", 5), 120);
     m_askPassword = fresh.readEntry("AskPassword", false);
     m_onLock = fresh.readEntry("OnLock", false);

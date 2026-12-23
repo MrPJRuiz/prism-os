@@ -107,7 +107,7 @@ PageScroll {
     }
 
     readonly property var dimDefaults: ({ "AC": 300, "Battery": 120 })
-    readonly property var screenOffDefaults: ({ "AC": 600, "Battery": 300 })
+    readonly property var screenOffDefaults: ({ "AC": 1800, "Battery": 900 })
 
     function dimAfter(profile) {
         if (revision < 0) {

@@ -9,7 +9,7 @@ QtObject {
         { id: "wallpapers", name: qsTr("Wallpapers"), file: "WallpapersSaver.qml",
           description: qsTr("A slow drift across the wallpapers that come with Prism OS, each one fading into the next.") },
         { id: "prism", name: qsTr("Prism OS"), file: "PrismSaver.qml",
-          description: qsTr("The W in glass, standing on a grid that runs to the horizon. Points of light lap its outline, and every so often the whole mark lights up.") },
+          description: qsTr("Midnight Refraction. Two friends and a sleepy fox ride a floating crystal above the city.") },
         { id: "aurora", name: qsTr("Aurora"), file: "AuroraSaver.qml",
           description: qsTr("Soft colour that moves like light through fog.") },
         { id: "mist", name: qsTr("Mist"), file: "MistSaver.qml",
