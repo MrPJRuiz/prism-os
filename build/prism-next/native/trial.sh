@@ -23,7 +23,7 @@ cp -r "$bundle"/{debs,updates,clients,qt6} "$root/tmp/native/"
 target="$root/tmp/native/refresh"
 mkdir "$target"
 cp -r "$bundle/refresh"/{local,local.sha256,pool,graphics,office,clients} "$target/"
-cp "$here/refresh"/{apply.sh,archives.sha256,local.list,remove.list} "$target/"
+cp "$here/refresh"/{apply.sh,archives.sha256,local.list,remove.list,retire-drkonqi-links.sh} "$target/"
 cp "$here/refresh/graphics"/{archives.sha256,local.list,remove.list} "$target/graphics/"
 cp "$here/refresh/office/local.list" "$target/office/"
 cp "$here"/{consolidate.sh,remove.list,retire-qt5.sh,qt5.list} "$root/tmp/native/"
@@ -53,6 +53,7 @@ dpkg --configure --pending
 bash consolidate.sh
 bash retire-qt5.sh
 bash refresh/apply.sh
+bash refresh/retire-drkonqi-links.sh
 sha256sum -c pam.sha256
 test -z "$(dpkg --audit)"
 python3 check-plasma63-retirement.py --native

@@ -75,9 +75,25 @@ English-language APT simulation using only local debs. Run the migration
 outside the graphical session. Package scripts restart the display manager
 and Plasma services, so save work and sign out before the transaction.
 Once configuration and boot image generation finish, run
+`bash retire-drkonqi-links.sh` to remove superseded systemd links, then
 `python3 check-installed.py inventory plan` and
 `bash runtime-check.sh --installed` before rebooting. The inventory must
 cover all installed packages, including foreign architectures.
+
+## RC6 release compatibility
+
+The offline migration is a separate transaction from a channel update.
+The RC6 channel staging simulation with `--no-remove` fails even without
+the explicit retirement list. The installed PC also needed i386 archives
+and packages for its existing hardware tools. A replacement channel path
+needs a signed package set for both architectures, a reviewed removal plan
+for each installed inventory, and an upgrade outside the running session.
+Check that an interrupted upgrade can be recovered before rollout.
+
+The standard media checks in `build/offline/media.sh` expect the private
+loader and the RC6 system manifest. A native Beta image needs its own
+reviewed package lock and native checks for the shell, launchers, QML
+modules and installer. Keep the existing checks for older media.
 
 ## VM checks
 

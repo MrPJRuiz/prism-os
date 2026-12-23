@@ -39,3 +39,9 @@ for unit in plasma-{kwin_wayland,plasmashell,kded6,powerdevil,ksmserver,krunner,
 done
 test -z "$(session systemctl --user --failed --no-legend)"
 test -z "$(systemctl --failed --no-legend)"
+# Ordering cycles can silently drop a job without leaving a failed unit.
+session systemd-analyze --user verify --man=no default.target plasma-core.target
+if test -f /usr/lib/systemd/user/prismos-cooler-faces.service; then
+    test "$(session systemctl --user show prismos-cooler-faces.service -p StartLimitBurst --value)" = 4
+fi
+echo "PASS user service ordering and health"
