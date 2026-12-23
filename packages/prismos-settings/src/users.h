@@ -58,7 +58,7 @@ public:
     static QString currentPicture(const QString &name, const QString &home);
     Q_INVOKABLE QSize pictureSize(const QString &file) const;
     Q_INVOKABLE void changePassword(const QString &current, const QString &next, const QString &hint);
-    Q_INVOKABLE void addUser(const QString &fullName, const QString &userName, const QString &password, bool admin);
+    Q_INVOKABLE void addUser(const QString &fullName, const QString &userName, const QString &password, bool admin, const QString &picture);
     Q_INVOKABLE void removeUser(const QString &userName);
     Q_INVOKABLE void setAdmin(const QString &userName, bool admin);
     // Turning it on needs your own password, for the wallet key.

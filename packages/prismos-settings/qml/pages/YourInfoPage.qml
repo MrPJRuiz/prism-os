@@ -81,44 +81,9 @@ PageScroll {
             text: qsTr("Prism OS pictures")
         }
 
-        Flow {
+        SetupPictures {
             Layout.fillWidth: true
-            spacing: 8
-
-            Repeater {
-                model: Users.setupPictures
-
-                delegate: Rectangle {
-                    required property string modelData
-                    width: 72
-                    height: 72
-                    radius: 36
-                    color: "transparent"
-                    border.width: activeFocus || pointer.containsMouse ? 2 : 0
-                    border.color: UI.Style.accentText
-                    activeFocusOnTab: true
-                    enabled: Users.busy === ""
-                    Accessible.role: Accessible.Button
-                    Accessible.name: qsTr("Choose %1").arg(modelData.split("/").pop().replace(".png", "").replace("avatar-default", qsTr("Default")))
-                    Accessible.onPressAction: pictureDialog.choose(modelData)
-                    Keys.onReturnPressed: pictureDialog.choose(modelData)
-                    Keys.onSpacePressed: pictureDialog.choose(modelData)
-
-                    UI.Avatar {
-                        anchors.centerIn: parent
-                        size: 62
-                        source: parent.modelData
-                    }
-
-                    MouseArea {
-                        id: pointer
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: pictureDialog.choose(parent.modelData)
-                    }
-                }
-            }
+            onChosen: picture => pictureDialog.choose(picture)
         }
     }
 

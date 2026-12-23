@@ -156,8 +156,9 @@ PageScroll {
             && passwordField.text.length > 0 && confirmField.text === passwordField.text
 
         title: qsTr("Create an account")
-        text: qsTr("Who will use this computer? They sign in with the user name and password you choose here, and can change the password later in Settings.")
+        text: qsTr("They can change their picture and password later in Settings.")
         onAboutToShow: {
+            pictures.selected = Users.setupPictures[0] || "";
             error = "";
             nameEdited = false;
             fullField.text = "";
@@ -166,6 +167,16 @@ PageScroll {
             confirmField.text = "";
             typeBox.currentIndex = 0;
             fullField.forceActiveFocus();
+        }
+
+        SetupPictures {
+            id: pictures
+            Layout.fillWidth: true
+            Layout.minimumWidth: 478
+            visible: Users.setupPictures.length > 0
+            spacing: 2
+            diameter: 46
+            onChosen: picture => selected = picture
         }
 
         UI.Label {
@@ -277,7 +288,7 @@ PageScroll {
                         return;
                     }
                     addDialog.error = "";
-                    Users.addUser(fullField.text, userField.text, passwordField.text, typeBox.currentValue);
+                    Users.addUser(fullField.text, userField.text, passwordField.text, typeBox.currentValue, pictures.selected);
                 }
             },
             UI.Button {

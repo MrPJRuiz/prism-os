@@ -4,7 +4,7 @@
 # org.prismos.settings.policy). PKEXEC_UID is the person asking. Every failure
 # ends with one plain sentence on stderr, which Settings shows as it is.
 #
-#   add NAME admin|standard "FULL NAME"   password on stdin
+#   add NAME admin|standard "FULL NAME" [PRESET.png]   password on stdin
 #   remove NAME
 #   admin NAME on|off
 #   autologin NAME                        only for the person asking; their
@@ -60,6 +60,19 @@ case "${1:-}" in
         kind=${3:-}
         full=${4:-}
         caller >/dev/null
+        # Only accept a packaged filename, never an arbitrary path from Settings.
+        picture=
+        case "${5:-}" in
+            "") ;;
+            avatar-default.png) picture=/usr/share/prismos/avatar-default.png ;;
+            */*|.*) fail "Choose an available account picture." 2 ;;
+            *.png) picture=/usr/share/prismos/avatars/$5 ;;
+            *) fail "Choose an available account picture." 2 ;;
+        esac
+        if [ -n "$picture" ]; then
+            [ -s "$picture" ] && [ -f "$picture" ] && [ ! -L "$picture" ] ||
+                fail "Choose an available account picture." 2
+        fi
         echo "$name" | grep -Eqx '[a-z_][a-z0-9_-]{0,31}' || fail "Use small letters, numbers, - and _ only, starting with a letter." 2
         case "$full" in
             *:*|*,*) fail "A name can't contain a colon or comma." 2 ;;
@@ -77,9 +90,29 @@ case "${1:-}" in
         getent group console >/dev/null || fail "Prism OS is missing the console group, so a new account could not sign in." 5
         useradd --create-home --shell /bin/bash --comment "$full" --groups "${groups%,}" "$name" ||
             fail "The account could not be created."
+        if [ -n "$picture" ]; then
+            # Write inside the home as its owner, before allowing sign-in.
+            home=$(getent passwd "$name" | cut -d: -f6)
+            icon=/var/lib/AccountsService/icons/$name
+            if ! runuser -u "$name" -- install -m 0644 -T "$picture" "$home/.face.icon" ||
+                ! install -D -m 0644 -T "$picture" "$icon"; then
+                userdel --remove "$name" 2>/dev/null || true
+                fail "The picture could not be saved, so the account was not created."
+            fi
+        fi
         if ! printf '%s:%s\n' "$name" "$password" | chpasswd; then
+            if [ -n "$picture" ]; then
+                rm -f "$icon"
+            fi
             userdel --remove "$name" 2>/dev/null || true
             fail "The password was turned down, so the account was not created."
+        fi
+        if [ -n "$picture" ]; then
+            # Refresh the running service if present. Sign-in and Chromium
+            # can also read the shared copy directly while it is offline.
+            busctl --system --timeout=10s call org.freedesktop.Accounts \
+                "/org/freedesktop/Accounts/User$(id -u "$name")" \
+                org.freedesktop.Accounts.User SetIconFile s "$icon" >/dev/null 2>&1 || true
         fi
         ;;
     remove)

@@ -567,9 +567,17 @@ void Users::helper(const QString &what, const QStringList &arguments, const QByt
     process->closeWriteChannel();
 }
 
-void Users::addUser(const QString &fullName, const QString &userName, const QString &password, bool admin)
+void Users::addUser(const QString &fullName, const QString &userName, const QString &password, bool admin, const QString &picture)
 {
-    helper(QStringLiteral("add"), {QStringLiteral("add"), userName, admin ? QStringLiteral("admin") : QStringLiteral("standard"), fullName.simplified()},
+    QStringList args{QStringLiteral("add"), userName, admin ? QStringLiteral("admin") : QStringLiteral("standard"), fullName.simplified()};
+    if (!picture.isEmpty()) {
+        if (!setupPictures().contains(picture)) {
+            Q_EMIT failed(QStringLiteral("add"), tr("Choose an available account picture."));
+            return;
+        }
+        args << QUrl(picture).fileName();
+    }
+    helper(QStringLiteral("add"), args,
            password.toUtf8() + '\n', tr("%1 can now sign in to this computer.").arg(fullName.simplified()));
 }
 
