@@ -61,6 +61,24 @@ speech wheel, Calamares and Evolution libraries. BlueZ 5.88 stays paired with
 Prism Mail's address book ABI. GTK 3 and Qt 6 compatibility modules still have
 consumers. The SPIR-V translator is a build dependency only.
 
+## Installed Beta machines
+
+An installed PC can have additional dependencies from hardware monitoring
+and 32-bit applications. Export its package inventory using
+`dpkg-query -W -f='${db:Status-Status} ${Package} ${Version} ${Architecture}\n'`.
+Run `bash "$r/installed-extras.sh" inventory /build/installed-extras` in the
+multiarch builder. Include the matching packages in the offline simulation.
+Keep Calamares and prismos-live out of the installed system. Check the
+removals against the actual inventory, preserve the configured boot kernel,
+and verify the restore point before proceeding. Save the final, reviewed
+English-language APT simulation using only local debs. Run the migration
+outside the graphical session. Package scripts restart the display manager
+and Plasma services, so save work and sign out before the transaction.
+Once configuration and boot image generation finish, run
+`python3 check-installed.py inventory plan` and
+`bash runtime-check.sh --installed` before rebooting. The inventory must
+cover all installed packages, including foreign architectures.
+
 ## VM checks
 
 Run the parent session and app checks. Run audio.sh as the desktop user only
