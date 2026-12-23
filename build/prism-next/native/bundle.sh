@@ -7,9 +7,10 @@ built=$(realpath "${1:?native build directory}")
 out=$(realpath -m "${2:?new bundle directory}")
 rdp=$(realpath "${3:?patched FreeRDP build directory}")
 clients=$(realpath "${4:?native Wayland client build directory}")
+qt6=$(realpath "${5:?native keyboard and style directory}")
 mkdir "$out"
 cd "$out"
-mkdir debs updates clients
+mkdir debs updates clients qt6
 download() (
     cd "$1"
     mapfile -t packages < <(python3 - "$here/$2" <<'PY'
@@ -40,4 +41,9 @@ done
 for name in videos remote rdp; do
     cp "$clients/prismos-${name}_"*+plasma684.1_amd64.deb clients/
 done
-sha256sum debs/*.deb updates/*.deb clients/*.deb >SHA256SUMS
+for name in prismos-desktop prismos-settings plasma-keyboard qt-style-kvantum qt-style-kvantum-themes; do
+    files=("$qt6/${name}_"*.deb)
+    test "${#files[@]}" = 1
+    cp "${files[0]}" qt6/
+done
+sha256sum debs/*.deb updates/*.deb clients/*.deb qt6/*.deb >SHA256SUMS

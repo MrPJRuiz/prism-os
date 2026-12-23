@@ -1,0 +1,359 @@
+diff --git a/prismos-desktop/debian/control b/prismos-desktop/debian/control
+index 6e45a00..fe17f92 100644
+--- a/prismos-desktop/debian/control
++++ b/prismos-desktop/debian/control
+@@ -147,7 +147,7 @@ Recommends:
+ # The on-screen keyboard and the screen reader, for Settings > Accessibility.
+ # Settings recommended them before, but the image left them out (fixed in
+ # build.sh); new here, so the next update brings them to those PCs.
+- maliit-keyboard,
++ plasma-keyboard (>= 6.8.4-1+prismos1),
+  xfonts-base,
+  orca,
+  speech-dispatcher-espeak-ng,
+diff --git a/prismos-desktop/files/show-keyboard b/prismos-desktop/files/show-keyboard
+index b27d25d..c68a5f0 100644
+--- a/prismos-desktop/files/show-keyboard
++++ b/prismos-desktop/files/show-keyboard
+@@ -6,7 +6,7 @@ if [ "${XDG_SESSION_TYPE:-}" != wayland ] || [ "${XDG_CURRENT_DESKTOP:-}" != KDE
+     exec /usr/bin/dist-virtual-keyboard
+ fi
+
+-keyboard=/usr/share/applications/com.github.maliit.keyboard.desktop
++keyboard=/usr/share/applications/org.kde.plasma.keyboard.desktop
+ interface=org.kde.kwin.VirtualKeyboard
+ property() {
+     qdbus6 org.kde.KWin /VirtualKeyboard "$interface.$1"
+@@ -14,7 +14,7 @@ property() {
+ if [ "$(property available)" != true ]; then
+     # Keep existing input methods and language settings intact.
+     current=$(kreadconfig6 --file kwinrc --group Wayland --key InputMethod)
+-    if [ -z "$current" ] && [ -r "$keyboard" ] && command -v maliit-keyboard >/dev/null; then
++    if { [ -z "$current" ] || [ "${current##*/}" = com.github.maliit.keyboard.desktop ]; } && [ -r "$keyboard" ] && command -v plasma-keyboard >/dev/null; then
+         kwriteconfig6 --file kwinrc --group Wayland --key InputMethod --notify "$keyboard"
+     fi
+ fi
+diff --git a/prismos-settings/CMakeLists.txt b/prismos-settings/CMakeLists.txt
+index a9c6985..58ae7ee 100644
+--- a/prismos-settings/CMakeLists.txt
++++ b/prismos-settings/CMakeLists.txt
+@@ -268,9 +268,6 @@ install(FILES data/fcitx5/conf/wayland.conf DESTINATION ${CMAKE_INSTALL_SYSCONFD
+ # Lotus's own unit stays as upstream wrote it; Prism OS's limits go beside it.
+ install(FILES data/fcitx5-lotus-server-hardening.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/fcitx5-lotus-server@.service.d
+     RENAME 50-prismos-hardening.conf)
+-# The on-screen keyboard's language key (over Maliit's own, see debian/preinst)
+-# and the handler for the settings link its language menu opens.
+-install(FILES data/maliit/LanguageKey.qml DESTINATION ${CMAKE_INSTALL_LIBDIR}/maliit/keyboard2/qml/keys)
+ install(FILES data/org.prismos.settings-link.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+ # Hands Typing's spelling languages to Brave, from Settings and once a session.
+ qt_add_executable(prismos-brave-spelling src/bravespelling/main.cpp)
+diff --git a/prismos-settings/debian/postinst b/prismos-settings/debian/postinst
+index 0acdedc..8c9b005 100644
+--- a/prismos-settings/debian/postinst
++++ b/prismos-settings/debian/postinst
+@@ -8,6 +8,15 @@ set -e
+ MENU=/usr/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/main.qml
+
+ if [ "$1" = "configure" ]; then
++    # Retire our language key after dpkg removes the old overlay.
++    case $(dpkg --print-architecture) in
++        arm64) triplet=aarch64-linux-gnu ;;
++        *) triplet=x86_64-linux-gnu ;;
++    esac
++    key=/usr/lib/$triplet/maliit/keyboard2/qml/keys/LanguageKey.qml
++    if [ "$(dpkg-divert --listpackage "$key")" = prismos-settings ]; then
++        dpkg-divert --package prismos-settings --remove --rename --divert "$key.maliit" "$key"
++    fi
+     if dpkg-divert --listpackage "$MENU" | grep -qx prismos-settings; then
+         rm -f "$MENU"
+         dpkg-divert --package prismos-settings --remove --rename --divert "$MENU.plasma" "$MENU" >/dev/null
+diff --git a/prismos-settings/debian/preinst b/prismos-settings/debian/preinst
+index 4632f8f..98609b9 100644
+--- a/prismos-settings/debian/preinst
++++ b/prismos-settings/debian/preinst
+@@ -1,12 +1,6 @@
+ #!/bin/sh
+ set -e
+
+-maliit_triplet() {
+-    case $(dpkg --print-architecture) in
+-    arm64) echo aarch64-linux-gnu ;;
+-    *) echo x86_64-linux-gnu ;;
+-    esac
+-}
+
+ # KDE's systemsettings and kcmshell6 move aside so the redirect to Prism OS
+ # Settings can take their names (see kde-settings-redirect).
+@@ -29,9 +23,6 @@ if [ "$1" = "install" ] || [ "$1" = "upgrade" ]; then
+         dpkg-divert --package prismos-settings --add --rename \
+             --divert "/usr/share/prismos/steam-devices/valve/$rule" "/lib/udev/rules.d/$rule" >/dev/null
+     done
+-    # The on-screen keyboard's language key (data/maliit/LanguageKey.qml).
+-    key=/usr/lib/$(maliit_triplet)/maliit/keyboard2/qml/keys/LanguageKey.qml
+-    dpkg-divert --package prismos-settings --add --rename --divert "$key.maliit" "$key" >/dev/null
+ fi
+
+ #DEBHELPER#
+diff --git a/prismos-settings/src/access/osklanguages.cpp b/prismos-settings/src/access/osklanguages.cpp
+index 7567b1f..61f6f3d 100644
+--- a/prismos-settings/src/access/osklanguages.cpp
++++ b/prismos-settings/src/access/osklanguages.cpp
+@@ -18,7 +18,7 @@ OskLanguages::OskLanguages(QObject *parent)
+ {
+     m_layouts = OskLangs::fromLayouts();
+     if (!OskLangs::chosen()) {
+-        OskLangs::setEnabled(m_layouts.isEmpty() ? QStringList{QStringLiteral("en")} : m_layouts);
++        OskLangs::setEnabled(m_layouts.isEmpty() ? QStringList{QStringLiteral("en_US")} : m_layouts);
+     }
+     QDBusConnection bus = QDBusConnection::sessionBus();
+     const QString service = QStringLiteral("org.kde.keyboard");
+@@ -37,7 +37,7 @@ void OskLanguages::sync()
+ {
+     const QStringList layouts = OskLangs::fromLayouts();
+     if (!OskLangs::chosen()) {
+-        OskLangs::setEnabled(layouts.isEmpty() ? QStringList{QStringLiteral("en")} : layouts);
++        OskLangs::setEnabled(layouts.isEmpty() ? QStringList{QStringLiteral("en_US")} : layouts);
+     } else {
+         QStringList enabled = OskLangs::enabled();
+         for (const QString &language : layouts) {
+diff --git a/prismos-settings/src/accesscore.cpp b/prismos-settings/src/accesscore.cpp
+index 66285a4..e60f203 100644
+--- a/prismos-settings/src/accesscore.cpp
++++ b/prismos-settings/src/accesscore.cpp
+@@ -538,7 +538,7 @@ QString keyboardDesktopFile()
+             if (!file.desktopGroup().readEntry("X-KDE-Wayland-VirtualKeyboard", false)) {
+                 continue;
+             }
+-            if (name == QLatin1String("com.github.maliit.keyboard.desktop")) {
++            if (name == QLatin1String("org.kde.plasma.keyboard.desktop")) {
+                 return path;
+             }
+             if (found.isEmpty()) {
+diff --git a/prismos-settings/src/osklangs.cpp b/prismos-settings/src/osklangs.cpp
+index 094665f..942ffd6 100644
+--- a/prismos-settings/src/osklangs.cpp
++++ b/prismos-settings/src/osklangs.cpp
+@@ -7,15 +7,11 @@
+ #include <QFile>
+ #include <QHash>
+ #include <QLocale>
+-#include <QProcess>
+ #include <QRegularExpression>
+
+ namespace
+ {
+-const QString schema = QStringLiteral("org.maliit.keyboard.maliit");
+-
+-// XKB layout (and variant, where it changes the language) to the name of
+-// Maliit's language folder.
++// Map XKB layouts to Plasma Keyboard language tags.
+ QString languageFor(const QString &layout, const QString &variant)
+ {
+     static const QHash<QString, QString> layouts = {
+@@ -48,19 +44,19 @@ QString languageFor(const QString &layout, const QString &variant)
+         {QStringLiteral("tr"), QStringLiteral("tr")},      {QStringLiteral("ua"), QStringLiteral("uk")},
+         {QStringLiteral("cn"), QStringLiteral("zh-hans")}, {QStringLiteral("tw"), QStringLiteral("zh-hant")},
+     };
+-    if (layout == QLatin1String("ch") && variant.startsWith(QLatin1String("fr"))) {
+-        return QStringLiteral("fr-ch");
+-    }
+-    if (layout == QLatin1String("es") && variant == QLatin1String("cat")) {
+-        return QStringLiteral("ca");
+-    }
+-    if (layout == QLatin1String("gb") && variant == QLatin1String("gla")) {
+-        return QStringLiteral("gd");
++    static const QHash<QString, QString> regional = {
++        {"us", "en_US"}, {"gb", "en_GB"}, {"latam", "es_MX"}, {"ca", "fr_CA"},
++        {"pt", "pt_PT"}, {"br", "pt_BR"}, {"cn", "zh_CN"}, {"tw", "zh_TW"},
++        {"jp", "ja_JP"}, {"vn", "vi_VN"}, {"ee", "et_EE"}, {"my", "ms_MY"},
++        {"id", "id_ID"}, {"al", "sq_AL"}, {"et", "am_ET"},
++    };
++    if (layout == "ch" && variant.startsWith("fr")) {
++        return QStringLiteral("fr_FR");
+     }
+-    if (layout == QLatin1String("us") && variant == QLatin1String("dvorak")) {
+-        return QStringLiteral("en@dv");
++    if (layout == "in" && variant.startsWith("hin")) {
++        return QStringLiteral("hi_IN");
+     }
+-    return layouts.value(layout);
++    return regional.value(layout, layouts.value(layout));
+ }
+
+ // What KWin uses: the person's own layouts if set, else the computer's.
+@@ -92,22 +88,11 @@ QList<QPair<QString, QString>> layouts()
+     return list;
+ }
+
+-QString gsettingsGet(const QString &key)
+-{
+-    QProcess process;
+-    process.start(QStringLiteral("gsettings"), {QStringLiteral("get"), schema, key});
+-    process.waitForFinished(3000);
+-    return QString::fromUtf8(process.readAllStandardOutput()).trimmed();
+-}
+-
+-void gsettingsSet(const QString &key, const QString &value)
+-{
+-    QProcess::execute(QStringLiteral("gsettings"), {QStringLiteral("set"), schema, key, value});
+-}
+-
+-QString quoted(const QString &name)
++KConfigGroup keyboard()
+ {
+-    return QLatin1Char('\'') + name + QLatin1Char('\'');
++    auto config = KSharedConfig::openConfig(QStringLiteral("plasmakeyboardrc"), KConfig::NoGlobals);
++    config->reparseConfiguration();
++    return config->group(QStringLiteral("General"));
+ }
+
+ KConfigGroup prismos()
+@@ -117,22 +102,20 @@ KConfigGroup prismos()
+     return config->group(QStringLiteral("Accessibility"));
+ }
+
+-// Maliit names a few languages its own way.
+-QLocale localeFor(const QString &code)
++QString resolve(const QString &tag, const QStringList &have)
+ {
+-    if (code == QLatin1String("fr-ch")) {
+-        return QLocale(QLocale::French, QLocale::Switzerland);
+-    }
+-    if (code == QLatin1String("zh-hans")) {
+-        return QLocale(QLocale::Chinese, QLocale::SimplifiedHanScript, QLocale::China);
++    if (tag.isEmpty() || have.contains(tag)) {
++        return tag;
+     }
+-    if (code == QLatin1String("zh-hant")) {
+-        return QLocale(QLocale::Chinese, QLocale::TraditionalHanScript, QLocale::Taiwan);
++    if (tag == "en") {
++        return have.contains("en_US") ? QStringLiteral("en_US") : QString();
+     }
+-    if (code == QLatin1String("sr")) {
+-        return QLocale(QLocale::Serbian, QLocale::CyrillicScript, QLocale::Serbia);
++    for (const auto &locale : have) {
++        if (locale.startsWith(tag + QLatin1Char('_'))) {
++            return locale;
++        }
+     }
+-    return QLocale(code.section(QLatin1Char('@'), 0, 0));
++    return {};
+ }
+ }
+
+@@ -140,39 +123,22 @@ namespace OskLangs
+ {
+ QStringList installed()
+ {
+-    for (const QString &dir : {QStringLiteral("/usr/lib/x86_64-linux-gnu/maliit/keyboard2/languages"), QStringLiteral("/usr/lib/aarch64-linux-gnu/maliit/keyboard2/languages"),
+-                               QStringLiteral("/usr/lib/maliit/keyboard2/languages")}) {
+-        QStringList names = QDir(dir).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+-        // The emoji board is reached from the language menu, not as a language.
+-        names.removeAll(QStringLiteral("emoji"));
+-        if (!names.isEmpty()) {
+-            return names;
+-        }
+-    }
+-    return {};
++    auto names = QDir(QStringLiteral("/usr/share/plasma/keyboard/layouts")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
++    names.removeAll(QStringLiteral("fallback"));
++    return names;
+ }
+
+ QStringList enabled()
+ {
+-    static const QRegularExpression item(QStringLiteral("'([^']*)'"));
+-    QStringList list;
+-    auto it = item.globalMatch(gsettingsGet(QStringLiteral("enabled-languages")));
+-    while (it.hasNext()) {
+-        list.append(it.next().captured(1));
+-    }
+-    return list;
++    return keyboard().readEntry("enabledLocales", QStringList());
+ }
+
+ void setEnabled(const QStringList &languages)
+ {
+-    QStringList items;
+-    for (const QString &language : languages) {
+-        items.append(quoted(language));
+-    }
+-    const QString value = QLatin1Char('[') + items.join(QStringLiteral(", ")) + QLatin1Char(']');
+-    // Only a real change is written, so dconf is not touched every sign-in.
+-    if (gsettingsGet(QStringLiteral("enabled-languages")) != value) {
+-        gsettingsSet(QStringLiteral("enabled-languages"), value);
++    auto group = keyboard();
++    if (languages != enabled()) {
++        group.writeEntry("enabledLocales", languages, KConfig::Notify);
++        group.sync();
+     }
+     if (!languages.isEmpty() && !languages.contains(active())) {
+         setActive(languages.first());
+@@ -181,14 +147,15 @@ void setEnabled(const QStringList &languages)
+
+ QString active()
+ {
+-    const QString value = gsettingsGet(QStringLiteral("active-language"));
+-    return value.size() >= 2 ? value.mid(1, value.size() - 2) : QString();
++    return keyboard().readEntry("layoutLocale", QString());
+ }
+
+ void setActive(const QString &language)
+ {
+-    if (active() != language) {
+-        gsettingsSet(QStringLiteral("active-language"), quoted(language));
++    auto group = keyboard();
++    if (group.readEntry("layoutLocale", QString()) != language) {
++        group.writeEntry("layoutLocale", language, KConfig::Notify);
++        group.sync();
+     }
+ }
+
+@@ -198,7 +165,7 @@ QStringList byLayout()
+     QStringList result;
+     for (const auto &[layout, variant] : layouts()) {
+         const QString language = languageFor(layout, variant);
+-        result.append(have.contains(language) ? language : QString());
++        result.append(resolve(language, have));
+     }
+     return result;
+ }
+@@ -228,30 +195,19 @@ void setChosen()
+
+ QString nativeName(const QString &code)
+ {
+-    if (code == QLatin1String("en@dv")) {
+-        return QStringLiteral("English (Dvorak)");
+-    }
+-    const QLocale locale = localeFor(code);
++    const QLocale locale(code);
+     QString name = locale.nativeLanguageName();
+-    if (!name.isEmpty()) {
+-        name[0] = name[0].toUpper();
++    if (name.isEmpty()) {
++        return code;
+     }
+-    if (code == QLatin1String("fr-ch") || code.startsWith(QLatin1String("zh-"))) {
+-        name += QStringLiteral(" (") + locale.nativeTerritoryName() + QLatin1Char(')');
+-    }
+-    return name.isEmpty() ? code : name;
++    name[0] = name[0].toUpper();
++    return name + QStringLiteral(" (") + locale.nativeTerritoryName() + QLatin1Char(')');
+ }
+
+ QString englishName(const QString &code)
+ {
+-    if (code == QLatin1String("en@dv")) {
+-        return QStringLiteral("English (Dvorak)");
+-    }
+-    const QLocale locale = localeFor(code);
+-    QString name = QLocale::languageToString(locale.language());
+-    if (code == QLatin1String("fr-ch") || code.startsWith(QLatin1String("zh-"))) {
+-        name += QStringLiteral(" (") + QLocale::territoryToString(locale.territory()) + QLatin1Char(')');
+-    }
+-    return name;
++    const QLocale locale(code);
++    return QLocale::languageToString(locale.language()) + QStringLiteral(" (")
++        + QLocale::territoryToString(locale.territory()) + QLatin1Char(')');
+ }
+ }

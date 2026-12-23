@@ -8,6 +8,7 @@ root=$(realpath -m "${3:?new scratch directory}")
 test ! -e "$root"
 test ! -e "$root.plan"
 test ! -e "$root.updates.plan"
+test ! -e "$root.qt6.plan"
 here="$src/build/prism-next/native"
 (cd "$bundle"; sha256sum --quiet -c SHA256SUMS; sha256sum --quiet -c "$src/build/prism-next/native/debian.sha256")
 (cd "$bundle/updates"; sha256sum --quiet -c "$here/lean.sha256")
@@ -16,8 +17,8 @@ unsquashfs -no-progress -d "$root" "$fs" >/dev/null
 grep -Fxq 'Suites: beta' "$root/etc/apt/sources.list.d/prismos.sources"
 test ! -e "$root/usr/sbin/policy-rc.d"
 mkdir "$root/tmp/native"
-cp -r "$bundle/debs" "$bundle/updates" "$bundle/clients" "$root/tmp/native/"
-cp "$here"/{consolidate.sh,remove.list} "$root/tmp/native/"
+cp -r "$bundle"/{debs,updates,clients,qt6} "$root/tmp/native/"
+cp "$here"/{consolidate.sh,remove.list,retire-qt5.sh,qt5.list} "$root/tmp/native/"
 cp "$src/tools/check-plasma63-retirement.py" "$root/tmp/native/"
 unshare -mn bash -es -- "$root" <<'NS'
 cd "$1"
@@ -42,11 +43,14 @@ diff -u <(printf '%s\n' "${remove[@]}" | sort) <(awk '/^Remv /{print $2}' plan |
 apt-get "${opts[@]}" -y install "${args[@]}"
 dpkg --configure --pending
 bash consolidate.sh
+bash retire-qt5.sh
 sha256sum -c pam.sha256
 test -z "$(dpkg --audit)"
 python3 check-plasma63-retirement.py --native
 GUEST
 NS
+python3 "$here/check-qt6.py" "$root"
 mv "$root/tmp/native/plan" "$root.plan"
 mv "$root/tmp/native/updates.plan" "$root.updates.plan"
+mv "$root/tmp/native/qt6.plan" "$root.qt6.plan"
 rm -rf -- "$root/tmp/native"

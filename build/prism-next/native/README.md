@@ -53,6 +53,20 @@ apt-get install --no-install-recommends qt6-base-private-dev libmpv-dev \
 bash "$lab/clients.sh" /tmp/native-clients
 ```
 
+Build the Qt 6 keyboard and theme in a disposable native builder with sid
+and experimental source indexes. Install all development dependencies before
+configuring Settings so CMake sees the final 6.8.4 libraries. Include the
+virtual keyboard runtime plugin for the compositor tests.
+
+```sh
+apt-get -t experimental build-dep --no-install-recommends plasma-keyboard=6.8.4-1
+apt-get install --no-install-recommends qt6-virtualkeyboard-plugin xvfb xauth \
+    libx11-dev libxext-dev qt6-tools-dev git
+bash "$lab/keyboard.sh" /tmp/native-qt6
+bash "$lab/kvantum.sh" /tmp/native-kvantum
+cp /tmp/native-kvantum/qt-style-kvantum{,-themes}_*.deb /tmp/native-qt6/
+```
+
 For bundle assembly use a disposable apt environment with amd64 and i386
 indexes for trixie, sid and experimental. The Plasma and application stages
 pin 520 and 126 Debian archives respectively. Use an authenticated snapshot
@@ -61,7 +75,7 @@ The locker script checks both upstream archives before relocating vendor
 PAM defaults. Keep the resulting bundle local and trusted.
 
 ```sh
-bash "$lab/bundle.sh" /tmp/native-build /tmp/native-bundle /tmp/native-rdp /tmp/native-clients
+bash "$lab/bundle.sh" /tmp/native-build /tmp/native-bundle /tmp/native-rdp /tmp/native-clients /tmp/native-qt6
 ```
 
 ## Offline test
@@ -74,7 +88,8 @@ requires an unused destination, simulates removals, then installs offline.
 bash "$lab/trial.sh" /work/squashfs.img /tmp/native-bundle /work/guest
 ```
 
-Inspect /work/guest.plan and /work/guest.updates.plan. Repack the root with tmp, run and var/tmp contents
+Inspect /work/guest.plan, /work/guest.updates.plan and /work/guest.qt6.plan.
+Repack the root with tmp, run and var/tmp contents
 excluded. Boot with the matching live kernel and initrd in an offline VM.
 After login run session.sh as root inside the guest with the desktop username
 (default live). Run apps.sh as that user. Check Quick Settings, taskbar and tray, Settings, Notes, KWrite,
@@ -85,9 +100,19 @@ The next stage replaces the old FFmpeg, Poppler and Boost dependencies,
 upgrades KeePassXC to Qt 6, and retires Frameworks 5. It removes Brave,
 Spectacle and Plasma System Monitor only from this disposable image. Keep
 Kate for development, KWrite for text, Gwenview for photos and Okular for
-formats beyond PDF. Qt 5 still supports Maliit and the patched Kvantum
-theme. Keep the system Python for APT and Calamares, plus the standalone
+formats beyond PDF. Keep the system Python for APT and Calamares, plus the standalone
 Prism Python. The installer also requires the existing partition library.
+
+The final step upgrades Settings, Desktop and the two Kvantum packages,
+adds Plasma Keyboard 6.8.4 and removes exactly the 32 packages in qt5.list.
+Qt6Core5Compat and the Qt5Compat graphical effects import run on Qt 6.
+The keyboard patch reads Plasma's layout directories and writes enabledLocales
+in plasmakeyboardrc. The layoutLocale extension follows physical layout
+changes. Check Accessibility → Keyboard languages, select US English and
+French and type in KWrite using touch. Verify QWERTY and AZERTY, then tap
+the lock screen password field to check the keyboard. Existing Maliit
+language preferences and layouts without Plasma equivalents need separate
+upgrade testing before rollout.
 
 The second stage expects the unpatched Debian Office baseline. Do not replace
 a Prism-patched Office build with stock packages. The optional Windows mode

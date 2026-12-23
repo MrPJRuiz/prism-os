@@ -1,0 +1,44 @@
+--- a/src/plasmakeyboardsettings.kcfg
++++ b/src/plasmakeyboardsettings.kcfg
+@@ -19,6 +19,7 @@
+         <entry key="vibrationMs" type="Int">
+             <default>10</default>
+         </entry>
++        <entry key="layoutLocale" type="String"/>
+         <entry key="enabledLocales" type="StringList">
+             <default></default>
+         </entry>
+--- a/src/qml/main.qml
++++ b/src/qml/main.qml
+@@ -118,6 +118,13 @@
+                 languageDialog.show(inputPanel.keyboard.activeKey, localeList, currentIndex)
+             }
+
++            function followLayout() {
++                const locale = PlasmaKeyboardSettings.layoutLocale;
++                if (locale && PlasmaKeyboardSettings.enabledLocales.includes(locale)) {
++                    VirtualKeyboardSettings.locale = locale;
++                }
++            }
++
+             function updateLocales() {
+                 if (PlasmaKeyboardSettings.enabledLocales.length === 0) {
+                     // If there are no enabled locales, set it to the current locale
+@@ -129,6 +136,7 @@
+                     VirtualKeyboardSettings.activeLocales = [locale];
+                 } else {
+                     VirtualKeyboardSettings.activeLocales = PlasmaKeyboardSettings.enabledLocales;
++                    followLayout();
+                 }
+             }
+
+@@ -141,6 +149,9 @@
+
+             Connections {
+                 target: PlasmaKeyboardSettings
++                function onLayoutLocaleChanged() {
++                    inputPanel.followLayout();
++                }
+                 function onEnabledLocalesChanged() {
+                     inputPanel.updateLocales();
+                 }
