@@ -1,19 +1,33 @@
 #!/usr/bin/python3 -I
-"""Seed the local Debian Chromium profile before its first desktop launch."""
+"""Seed the local Chromium profile and refresh its Prism picture at startup."""
 from contextlib import ExitStack
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
 import pwd
 import tempfile
 
+BRANDING = Path("/usr/share/prismos")
+AVATAR = "Avatars/avatar_origami_cat.png"
+MARKER = ".prism-avatar-sha256"
+ICON = "chrome://theme/IDR_PROFILE_AVATAR_27"
+
+
+def bundled(png):
+    for path in (*BRANDING.glob("avatar-default*.png"), *(BRANDING / "avatars").glob("*.png")):
+        if path.stat().st_size == len(png) and path.read_bytes() == png:
+            return True
+    return False
+
 
 def account():
     user = pwd.getpwuid(os.getuid())
     name = user.pw_gecos.split(",", 1)[0].strip() or user.pw_name
     for path in (Path("/var/lib/AccountsService/icons") / user.pw_name,
-                 Path.home() / ".face.icon", Path.home() / ".face"):
+                 Path.home() / ".face.icon", Path.home() / ".face",
+                 BRANDING / "avatar-default-256.png"):
         try:
             if path.is_file() and path.stat().st_size <= 4 * 1024 * 1024:
                 png = path.read_bytes()
@@ -34,12 +48,46 @@ def save(path, data):
             Path(tmp.name).unlink(missing_ok=True)
 
 
+def refresh(root, png):
+    # The preset image is shared. Leave other profiles and user-chosen
+    # avatars alone, and never rewrite an existing browser's preferences.
+    avatar, marker = root / AVATAR, root / MARKER
+    if not png or not avatar.is_file() or avatar.stat().st_size > 4 * 1024 * 1024:
+        return
+    old = avatar.read_bytes()
+    if old == png or any(root.glob("Profile *")):
+        return
+    if marker.exists():
+        if marker.read_bytes() != hashlib.sha256(old).digest():
+            return
+    elif not bundled(old):
+        # Earlier versions seeded the exact setup PNG without a marker.
+        return
+    cache = json.loads((root / "Local State").read_bytes())["profile"]["info_cache"]
+    if list(cache) != ["Default"]:
+        return
+    entry = cache["Default"]
+    settings = json.loads((root / "Default/Preferences").read_bytes())
+    profile = settings["profile"]
+    if (entry.get("avatar_icon") != ICON or profile.get("avatar_index") != 27
+            or entry.get("is_using_default_avatar") is not False
+            or profile.get("using_default_avatar") is not False
+            or profile.get("using_gaia_avatar") or settings.get("account_info")
+            or any(entry.get(key) for key in ("use_gaia_picture", "gaia_id", "user_name",
+                    "managed_user_id", "is_consented_primary_account", "hosted_domain",
+                    "force_signin_profile_locked", "is_managed"))):
+        return
+    if not os.path.lexists(root / "SingletonLock"):
+        save(avatar, png)
+        save(marker, hashlib.sha256(png).digest())
+
+
 def seed(root, name, png, adopt=False):
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     state, prefs = root / "Local State", root / "Default/Preferences"
     first = root / "First Run"
     if root.is_symlink() or any((root / key).is_symlink() for key in
-                                ("Default", "Avatars", "Local State", "Default/Preferences", "First Run")):
+                                ("Default", "Avatars", AVATAR, MARKER, "Local State", "Default/Preferences", "First Run")):
         return
     with ExitStack() as stack:
         lock = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
@@ -64,6 +112,11 @@ def seed(root, name, png, adopt=False):
                          "hosted_domain", "force_signin_profile_locked", "is_managed"))):
                 return
         elif state.exists() or first.exists() or prefs.parent.exists() or any(root.glob("Profile *")):
+            try:
+                refresh(root, png)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                # A damaged or unfamiliar profile must not block launch.
+                pass
             return
         else:
             entry, profile = {}, {}
@@ -74,11 +127,12 @@ def seed(root, name, png, adopt=False):
         profile.update(name=name, using_default_name=False)
         # Chromium 156 reads high-resolution avatars from a shared preset
         # cache. Never replace an existing image or fabricate a Google ID.
-        avatar = root / "Avatars/avatar_origami_cat.png"
+        avatar = root / AVATAR
         if png and not os.path.lexists(avatar):
             avatar.parent.mkdir(mode=0o700, exist_ok=True)
             save(avatar, png)
-            entry.update(avatar_icon="chrome://theme/IDR_PROFILE_AVATAR_27",
+            save(root / MARKER, hashlib.sha256(png).digest())
+            entry.update(avatar_icon=ICON,
                          is_using_default_avatar=False, use_gaia_picture=False)
             profile.update(avatar_index=27, using_default_avatar=False)
         save(prefs, json.dumps(settings).encode())
