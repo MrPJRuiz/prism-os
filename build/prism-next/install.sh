@@ -68,8 +68,8 @@ for exe in root/opt/prism68/bin/*; do
         echo "Unexpected runtime loader for $exe" >&2
         exit 1
     fi
-    if grep -E '=> /(usr/)?lib(64)?/' <<<"$resolved"; then
-        echo "Host libraries found in $exe" >&2
+    if grep -E '=> (not found|/(usr/)?lib(64)?/)' <<<"$resolved"; then
+        echo "Missing or host libraries found in $exe" >&2
         exit 1
     fi
 done

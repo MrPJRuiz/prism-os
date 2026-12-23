@@ -1,0 +1,6 @@
+#!/bin/sh
+# The live locale override sorts after the runtime's systemd drop-in.
+if [ -x /opt/prism68/bin/kwin_wayland_wrapper ]; then
+    exec /opt/prism68/bin/kwin_wayland_wrapper "$@"
+fi
+exec /usr/bin/kwin_wayland_wrapper "$@"

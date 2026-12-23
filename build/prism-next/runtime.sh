@@ -14,6 +14,7 @@ cp -a lib/qt6/{plugins,qml,QtWebEngineProcess} "$r/lib/qt6/"
 cp -a share/{xkeyboard-config-2,libinput,qt6,licenses,plasma,plasma5support,kwin,kf6,kio*,knotifications6,kxmlgui5,krunner} "$r/share/"
 cp -a lib/plasma-setup-xwayland lib/org_kde_powerdevil "$r/bin/"
 cp -a bin/{kwin_wayland*,plasmashell,kbuildsycoca6,kreadconfig6,kwriteconfig6,kded6,kstart,kquitapp6} "$r/bin/"
+cp -a bin/{ksmserver,ksplashqml,krunner,gmenudbusmenuproxy,xembedsniproxy} "$r/bin/"
 cp -L lib/qt6/bin/qtpaths "$r/bin/qtpaths6"
 cp -L lib/qt6/bin/qdbus "$r/bin/qdbus6"
 # A reused SDK may have a desktop installed outside pacman. Start with

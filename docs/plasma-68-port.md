@@ -2,6 +2,27 @@
 
 The development profile targets Plasma and KWin 6.8.4, Qt 6.12.1 and Frameworks 6.33.0. The standard Debian 13 build still uses Plasma 6.3.6. The optional image uses a separate desktop runtime. Never extract the SDK stage onto a Debian installation.
 
+## Beta session migration
+
+Starting with prism-plasma68 6.8.4-1+prism30, the user services for KSMServer,
+session restore, KSplash, KRunner, GTK menus and XEmbed tray icons use the
+private runtime. Rebuild prismos-live 0.1.4 alongside it. Its keyboard layout
+override takes precedence over the compositor drop-in on live media.
+
+After a Beta Wayland login, run `bash tools/test-plasma68-session.sh` as the
+desktop user. Repeat after reboot. It activates KRunner, checks the executable
+and mapped Qt libraries of each migrated service and checks the exit status
+of the splash and restore jobs. Test both the live and installed sessions.
+
+Keep Debian's Plasma packages installed during this transition. The session
+launcher, unit files, logout and shutdown helpers, accessibility, activities
+and KDE portal still use Debian components. The installer, recovery and setup
+compositors also need separate tests. The shell package pins the 6.3 KWin ABI,
+and Settings and the desktop still require Debian's workspace. Before removal,
+port those dependencies and verify the proposed package changes with
+`apt-get -s remove plasma-workspace plasma-desktop kwin-wayland` in a disposable
+Beta installation. Check that Prism packages survive the transaction.
+
 ## Rebuild the port
 
 From the checkout in WSL with Docker, run

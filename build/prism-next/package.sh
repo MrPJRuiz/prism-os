@@ -44,7 +44,7 @@ NoDisplay=true
 EOF
 cat >pkg/DEBIAN/control <<EOF
 Package: prism-plasma68
-Version: 6.8.4-1+prism29
+Version: 6.8.4-1+prism30
 Architecture: amd64
 Maintainer: Prism OS <build@prism.invalid>
 Depends: prismos-ui (>= 0.1.87), plasma-workspace, kwin-wayland, libpam0g
@@ -55,21 +55,30 @@ cat >pkg/etc/xdg/plasma-workspace/env/zz-prism68.sh <<'EOF'
 export PATH="/opt/prism68/bin:$PATH"
 export XDG_DATA_DIRS="/opt/prism68/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 EOF
-for unit in plasma-kwin_wayland plasma-plasmashell plasma-kded6 plasma-powerdevil prismos-session; do
+for unit in plasma-{kwin_wayland,plasmashell,kded6,powerdevil,ksmserver,ksplash,krunner,gmenudbusmenuproxy,xembedsniproxy,restoresession} prismos-session; do
+    prefix=
     case $unit in
         plasma-kwin_wayland) cmd='kwin_wayland_wrapper --xwayland';;
         plasma-plasmashell) cmd='plasmashell --no-respawn';;
         plasma-powerdevil) cmd=org_kde_powerdevil;;
         plasma-kded6) cmd=kded6;;
+        plasma-ksplash) cmd=ksplashqml;;
+        plasma-krunner) cmd='krunner --daemon';;
+        plasma-ksmserver|plasma-gmenudbusmenuproxy|plasma-xembedsniproxy) cmd=${unit#plasma-};;
+        plasma-restoresession)
+            prefix=-
+            cmd='qdbus6 org.kde.ksmserver /KSMServer org.kde.KSMServerInterface.restoreSession';;
         prismos-session) cmd=prismos-session;;
+        *) exit 1;;
     esac
+    test -x "pkg/opt/prism68/bin/${cmd%% *}"
     dir="pkg/usr/lib/systemd/user/$unit.service.d"
     mkdir -p "$dir"
     cat >"$dir/90-prism.conf" <<EOF
 [Service]
 Environment=LIBINPUT_QUIRKS_DIR=/opt/prism68/share/libinput
 ExecStart=
-ExecStart=/opt/prism68/bin/$cmd
+ExecStart=${prefix}/opt/prism68/bin/$cmd
 EOF
 done
 dpkg-deb --root-owner-group -Zzstd -z2 --build pkg /out/prism-plasma68.deb
