@@ -1,5 +1,6 @@
 #include <QDBusReply>
 #include "system.h"
+#include "users.h"
 #include "clockformat.h"
 #include "scene.h"
 #include "osbuild.h"
@@ -502,13 +503,11 @@ QString System::userFullName() const
 QString System::userAvatar() const
 {
     const KUser user;
-    QString path = user.faceIconPath();
-    if (path.isEmpty()) {
-        const QString accounts = QStringLiteral("/var/lib/AccountsService/icons/") + user.loginName();
-        if (QFileInfo(accounts).isReadable()) {
-            path = accounts;
-        }
+    const QString picture = Users::currentPicture(user.loginName(), QDir::homePath());
+    if (!picture.isEmpty()) {
+        return picture;
     }
+    const QString path = user.faceIconPath();
     if (path.isEmpty()) {
         return {};
     }

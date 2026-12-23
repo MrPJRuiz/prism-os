@@ -131,6 +131,33 @@ private Q_SLOTS:
 
     void cleanup() { m_view.reset(); }
 
+    void accountShowsOnlyUnpinnedFolders()
+    {
+        FolderTree tree;
+        const QUrl account = QUrl::fromLocalFile(QDir::homePath());
+        const QUrl downloads = folder(QStringLiteral("Downloads"));
+        tree.expand(tree.rowFor(account));
+        QTRY_VERIFY(tree.rowFor(folder(QStringLiteral("Other"))) >= 0);
+        auto copies = [&] {
+            int count = 0;
+            for (int i = 0; i < tree.rowCount(); ++i) {
+                if (tree.index(i).data(FolderTree::UrlRole).toUrl() == downloads) {
+                    ++count;
+                }
+            }
+            return count;
+        };
+        QCOMPARE(copies(), 1);
+        QCOMPARE(tree.parentRow(tree.rowFor(downloads)), -1);
+        places()->unpin(downloads);
+        QTRY_COMPARE(copies(), 1);
+        QCOMPARE(tree.parentRow(tree.rowFor(downloads)), tree.rowFor(account));
+        places()->pin(downloads);
+        QTRY_VERIFY(tree.rowFor(folder(QStringLiteral("Other"))) >= 0);
+        QCOMPARE(copies(), 1);
+        tree.collapse(tree.rowFor(account));
+    }
+
     // Every pin to every other place, one drag after another in the same
     // window: each takes the pin under the pointer and leaves it where the
     // line was.

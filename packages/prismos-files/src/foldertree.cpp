@@ -784,6 +784,12 @@ void FolderTree::insertFolder(Node *parent, const KFileItem &item)
         return;
     }
     const QUrl url = clean(item.url());
+    // Keep quick access pins draggable at the top level. Rebuilding after
+    // unpinning restores the folder under the account automatically.
+    if (!parent->parent && parent->url == QUrl::fromLocalFile(QDir::homePath())
+        && PlacesModel::create(nullptr, nullptr)->isPinned(url)) {
+        return;
+    }
     for (size_t i = parent->fixed; i < parent->children.size(); ++i) {
         if (sameUrl(parent->children[i]->url, url)) {
             return;

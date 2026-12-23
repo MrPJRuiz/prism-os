@@ -47,6 +47,11 @@ PageScroll {
                     color: UI.Style.accentText
                 }
             }
+
+            UI.Button {
+                text: qsTr("Change picture")
+                onClicked: Navigator.open("users")
+            }
         }
     }
 

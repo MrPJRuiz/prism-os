@@ -21,6 +21,7 @@ Item {
     property bool shadow: false
 
     readonly property bool hasPicture: own.status === Image.Ready || fallback.status === Image.Ready
+    readonly property bool software: GraphicsInfo.api === GraphicsInfo.Software
 
     implicitWidth: size
     implicitHeight: size
@@ -69,7 +70,9 @@ Item {
     Item {
         id: picture
         anchors.fill: parent
-        visible: false
+        // Safe graphics cannot draw the shader mask. Show the photo directly.
+        visible: avatar.software && avatar.hasPicture
+        clip: avatar.software
 
         Image {
             id: own
@@ -108,7 +111,7 @@ Item {
 
     MultiEffect {
         anchors.fill: parent
-        visible: avatar.hasPicture
+        visible: avatar.hasPicture && !avatar.software
         source: picture
         maskEnabled: true
         maskSource: disc

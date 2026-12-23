@@ -226,18 +226,26 @@ QString defaultAvatar()
 // goes where SDDM, the lock screen and Settings look first: AccountsService's
 // icons folder. The daemon is then told, so its cache knows; without it its
 // user file is written directly, as the installer did.
-void setAvatar(const QString &userName, const QString &avatar)
+bool setAvatar(const QString &userName, const QString &avatar, const struct passwd *pw)
 {
     QFile source(avatar);
-    if (avatar.isEmpty() || !source.open(QIODevice::ReadOnly)) {
-        return;
+    if (!pw || !source.open(QIODevice::ReadOnly)) {
+        return false;
+    }
+    // useradd copied the default from /etc/skel. KDE reads this local
+    // picture even when AccountsService already has the selected one.
+    const QByteArray bytes = source.readAll();
+    const QString face = QFile::decodeName(pw->pw_dir) + QStringLiteral("/.face.icon");
+    if (bytes.isEmpty() || source.error() != QFile::NoError
+        || !writeAtomically(face, bytes, 0644, pw->pw_uid, pw->pw_gid)) {
+        return false;
     }
     const QString icons = QStringLiteral("/var/lib/AccountsService/icons");
     const QString users = QStringLiteral("/var/lib/AccountsService/users");
     const QString icon = icons + QLatin1Char('/') + userName;
     QDir().mkpath(icons);
-    if (!writeAtomically(icon, source.readAll(), 0644)) {
-        return;
+    if (!writeAtomically(icon, bytes, 0644)) {
+        return false;
     }
 
     QDBusConnection bus = QDBusConnection::systemBus();
@@ -250,12 +258,12 @@ void setAvatar(const QString &userName, const QString &avatar)
                                                           QStringLiteral("org.freedesktop.Accounts.User"), QStringLiteral("SetIconFile"));
         set << icon;
         if (bus.call(set, QDBus::Block, 10000).type() == QDBusMessage::ReplyMessage) {
-            return;
+            return true;
         }
     }
     QDir().mkpath(users);
     ::chmod(QFile::encodeName(users).constData(), 0700);
-    writeAtomically(users + QLatin1Char('/') + userName, "[User]\nIcon=" + QFile::encodeName(icon) + "\nSystemAccount=false\n", 0600);
+    return writeAtomically(users + QLatin1Char('/') + userName, "[User]\nIcon=" + QFile::encodeName(icon) + "\nSystemAccount=false\n", 0600);
 }
 
 // Accept only the built-in default and the bundled picture directory.
@@ -528,6 +536,12 @@ QString SetupService::CreateAccount(const QString &realName, const QString &pass
         return {};
     }
 
+    if (!avatar.isEmpty() && !setAvatar(userName, avatar, ::getpwnam(QFile::encodeName(userName).constData()))) {
+        removeEarlierAccount();
+        refuse(QStringLiteral("Failed"), QStringLiteral("The account picture could not be saved."));
+        return {};
+    }
+
     const Result passworded = run(QStringLiteral("chpasswd"), {}, userName.toUtf8() + ':' + password.toUtf8() + '\n');
     if (passworded.code != 0) {
         qWarning("chpasswd failed: %s", qPrintable(passworded.error));
@@ -541,7 +555,6 @@ QString SetupService::CreateAccount(const QString &realName, const QString &pass
         writeKeyboard(pw);
         prepareWallet(pw, password);
     }
-    setAvatar(userName, avatar);
     if (!hint.isEmpty()) {
         setHint(userName, hint);
     }

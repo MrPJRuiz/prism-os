@@ -18,6 +18,7 @@
 #include <QPointer>
 #include <QProcess>
 #include <QRegularExpression>
+#include <QSaveFile>
 #include <QStandardPaths>
 #include <QThread>
 #include <QTimeZone>
@@ -57,7 +58,17 @@ QString iconFor(const QString &name, const QString &home, bool own)
 {
     QStringList candidates = {QStringLiteral("/var/lib/AccountsService/icons/") + name};
     if (own) {
-        candidates.prepend(home + QStringLiteral("/.face.icon"));
+        const QString local = home + QStringLiteral("/.face.icon");
+        // Earlier setup left the skeleton portrait in the home directory.
+        // Only prefer the sign-in copy over that exact placeholder.
+        QFile face(local);
+        QFile skeleton(QStringLiteral("/usr/share/prismos/avatar-default-256.png"));
+        if (skeleton.open(QIODevice::ReadOnly) && face.open(QIODevice::ReadOnly)
+            && face.size() == skeleton.size() && face.readAll() == skeleton.readAll()) {
+            candidates.append(local);
+        } else {
+            candidates.prepend(local);
+        }
     }
     for (const QString &path : std::as_const(candidates)) {
         const QFileInfo info(path);
@@ -228,6 +239,11 @@ void refreshKeptKey(const QByteArray &next)
 }
 }
 
+QString Users::currentPicture(const QString &name, const QString &home)
+{
+    return iconFor(name, home, true);
+}
+
 Users::Users(QObject *parent)
     : QObject(parent)
 {
@@ -348,6 +364,22 @@ void Users::setRealName(const QString &name)
     callUser(QStringLiteral("SetRealName"), clean, QStringLiteral("name"));
 }
 
+QStringList Users::setupPictures() const
+{
+    // Match FirstBoot::pictures, including the default portrait first.
+    QStringList pictures;
+    const QString fallback = QStringLiteral("/usr/share/prismos/avatar-default.png");
+    if (QFile::exists(fallback)) {
+        pictures << QUrl::fromLocalFile(fallback).toString();
+    }
+    const QDir photos(QStringLiteral("/usr/share/prismos/avatars"));
+    const auto names = photos.entryList({QStringLiteral("*.png")}, QDir::Files, QDir::Name);
+    for (const QString &name : names) {
+        pictures << QUrl::fromLocalFile(photos.filePath(name)).toString();
+    }
+    return pictures;
+}
+
 QSize Users::pictureSize(const QString &file) const
 {
     QImageReader reader(QUrl(file).isLocalFile() ? QUrl(file).toLocalFile() : file);
@@ -386,9 +418,13 @@ void Users::setPicture(const QString &file, qreal x, qreal y, qreal size)
     // account's own picture; AccountsService keeps the copy other accounts
     // and the sign-in screen see.
     const QString faceIcon = QDir::homePath() + QStringLiteral("/.face.icon");
-    QFile::remove(faceIcon);
-    QFile::copy(staged, faceIcon);
-    QFile::setPermissions(faceIcon, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadGroup | QFile::ReadOther);
+    QSaveFile local(faceIcon);
+    if (!local.open(QIODevice::WriteOnly) || !face.save(&local, "PNG")
+        || !local.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ReadGroup | QFile::ReadOther)
+        || !local.commit()) {
+        Q_EMIT failed(QStringLiteral("picture"), tr("Prism OS could not save the picture."));
+        return;
+    }
     if (m_accountsService) {
         callUser(QStringLiteral("SetIconFile"), staged, QStringLiteral("picture"));
     } else {

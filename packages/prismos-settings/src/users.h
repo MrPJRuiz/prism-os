@@ -37,6 +37,7 @@ class Users : public QObject
     Q_PROPERTY(int adminCount READ adminCount NOTIFY changed)
     Q_PROPERTY(bool accountsService READ accountsService NOTIFY changed)
     Q_PROPERTY(QString busy READ busy NOTIFY busyChanged)
+    Q_PROPERTY(QStringList setupPictures READ setupPictures CONSTANT)
 
 public:
     explicit Users(QObject *parent = nullptr);
@@ -53,6 +54,8 @@ public:
     // pixels, and makes it the account picture.
     Q_INVOKABLE void setPicture(const QString &file, qreal x, qreal y, qreal size);
     Q_INVOKABLE void clearPicture();
+    QStringList setupPictures() const;
+    static QString currentPicture(const QString &name, const QString &home);
     Q_INVOKABLE QSize pictureSize(const QString &file) const;
     Q_INVOKABLE void changePassword(const QString &current, const QString &next, const QString &hint);
     Q_INVOKABLE void addUser(const QString &fullName, const QString &userName, const QString &password, bool admin);
