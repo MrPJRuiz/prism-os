@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Prism OS guide
+Name=Prism OS Guide
 Name[fr]=Guide Prism OS
 Name[nl]=Prism OS-gids
 Name[de]=Prism OS-Leitfaden
@@ -89,7 +89,7 @@ Comment[lv]=Kā lietot Prism OS un Windows režīmu, noderīgi īsinājumtausti�
 Comment[et]=Prism OS-i ja Windowsi režiimi kasutamine, kasulikud kiirklahvid ja mida proovida, kui midagi läheb valesti
 Comment[ca]=Com fer servir el Prism OS i el mode Windows, les dreceres de teclat que val la pena conèixer i què provar quan alguna cosa falla
 Exec=prismos-help
-Icon=help-browser
+Icon=prismos-guide
 Categories=System;Documentation;
 Keywords=help;guide;manual;tips;get started;shortcuts;keyboard;troubleshoot;problem;Windows mode;
 StartupNotify=false

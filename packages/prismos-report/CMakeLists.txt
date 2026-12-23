@@ -83,7 +83,7 @@ install(FILES data/org.prismos.report.metainfo.xml DESTINATION ${CMAKE_INSTALL_D
 install(FILES data/prismos-report.notifyrc DESTINATION ${CMAKE_INSTALL_DATADIR}/knotifications6)
 # Also in the PrismOS icon theme (prismos-branding); here too so the app has
 # its icon under any theme, and the splash reads it from here.
-install(FILES data/prismos-report.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+install(FILES data/prismos-report.svg data/prismos-guide.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 
 install(PROGRAMS data/report-logs data/report-crash-note data/guide-on-desktop DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
 install(PROGRAMS data/prismos-help DESTINATION ${CMAKE_INSTALL_BINDIR})

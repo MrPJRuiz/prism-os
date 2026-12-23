@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <title>Prism OS Guide</title>
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="0.75" y2="1">
+      <stop stop-color="#25caff"/>
+      <stop offset=".47" stop-color="#0875ed"/>
+      <stop offset="1" stop-color="#3940cc"/>
+    </linearGradient>
+    <linearGradient id="spine" x2="1" y2="0">
+      <stop stop-color="#1047ac"/>
+      <stop offset=".44" stop-color="#379eff"/>
+      <stop offset="1" stop-color="#1052c7"/>
+    </linearGradient>
+    <linearGradient id="pages" x2="0" y2="1">
+      <stop stop-color="#aac9ef"/>
+      <stop offset=".48" stop-color="#fff"/>
+      <stop offset="1" stop-color="#d9eaff"/>
+    </linearGradient>
+  </defs>
+  <path fill="#08154a" opacity=".2" d="M8 44H56V58Q56 61 53 61H16Q8 61 8 53Z"/>
+  <path fill="#132c8d" d="M8 42H56V56Q56 59 53 59H16A8 8 0 0 1 8 51Z"/>
+  <path fill="url(#pages)" d="M16 46H54V56H16A5 5 0 0 1 16 46Z"/>
+  <path stroke="#a5bde4" d="M16 53H54"/>
+  <path fill="#ff6849" d="M39 49H48V62L43.5 59 39 62Z"/>
+  <path fill="url(#cover)" d="M8 12Q8 4 16 4H53Q56 4 56 7V46Q56 49 53 49H16Q10 49 8 54Z"/>
+  <path fill="url(#spine)" d="M8 12Q8 4 16 4V49Q10 49 8 54Z"/>
+  <path stroke="#fff" opacity=".35" fill="none" d="M17 5H52Q55 5 55 8M17 6V48"/>
+  <!-- Prism mark from prismos-ui/data/prismos-mark.svg -->
+  <g transform="translate(13 10) scale(.25)">
+    <path d="M42 17 Q42 14 45 15 L71 28 V116 L42 132 Z M45 12 L74 -2 Q77 -4 80 -2 L138 26 Q141 28 138 30 L112 44 Z M74 65 L141 32 V62 L74 97 Z" fill="#fff"/>
+    <path d="M93 103 H135 V116 H93 Z" fill="#d9ff00"/>
+  </g>
+</svg>

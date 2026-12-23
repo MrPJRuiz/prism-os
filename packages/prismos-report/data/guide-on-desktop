@@ -14,7 +14,6 @@ state=${XDG_STATE_HOME:-$HOME/.local/state}/prismos
 marker=$state/guide-on-desktop
 entry=/usr/share/applications/org.prismos.guide.desktop
 
-[ -e "$marker" ] && exit 0
 [ -r "$entry" ] || exit 0
 
 # A first sign-in can get here before the folders have their names in the
@@ -30,8 +29,18 @@ if [ -z "$desktop" ] || [ "$desktop" = "$HOME" ]; then
     desktop=$HOME/Desktop
 fi
 
-mkdir -p "$desktop" "$state" || exit 0
 icon=$desktop/prismos-guide.desktop
+# Refresh only the old, unmodified launcher. Leave custom shortcuts and
+# deleted copies alone, and never follow a link on the desktop.
+if [ -L "$icon" ]; then
+    exit 0
+elif [ -f "$icon" ] && grep -qx 'Icon=help-browser' "$icon"; then
+    if sed -e 's/^Name=Prism OS Guide$/Name=Prism OS guide/' -e 's/^Icon=prismos-guide$/Icon=help-browser/' "$entry" | cmp -s - "$icon"; then
+        sed -i -e 's/^Name=Prism OS guide$/Name=Prism OS Guide/' -e 's/^Icon=help-browser$/Icon=prismos-guide/' "$icon" || exit 0
+    fi
+fi
+[ -e "$marker" ] && exit 0
+mkdir -p "$desktop" "$state" || exit 0
 if [ ! -e "$icon" ]; then
     cp "$entry" "$icon" && chmod 755 "$icon" || exit 0
 fi
