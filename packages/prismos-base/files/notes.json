@@ -1,6 +1,21 @@
 {
   "builds": [
     {
+      "build": 1692,
+      "date": "2026-12-23T19:42:00Z",
+      "source": "e33b8274fce545978db92a2c35185410921b7bf7",
+      "items": [
+        {
+          "category": "new",
+          "text": "Existing RC6 installations can get Flow 3 without reinstalling. Install the update in Settings, restart, then choose Review or open Prism OS Update from Start."
+        },
+        {
+          "category": "improved",
+          "text": "Review the package list before scheduling. Older desktops replace Brave, Spectacle and Plasma System Monitor. Back up files and browser bookmarks first. Leave power connected during both restarts."
+        }
+      ]
+    },
+    {
       "build": 1691,
       "date": "2026-12-23T11:44:53Z",
       "source": "0163afb089605a6f8e3990ad9d0ab69b446d4166",

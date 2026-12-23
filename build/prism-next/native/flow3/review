@@ -1,0 +1,28 @@
+#!/bin/bash
+set -eu
+[[ ! -e /run/initramfs/live && ! -e /usr/libexec/prismos-live/live-session ]] || exit 0
+[[ ! -L /system-update ]] || exit 0
+if dpkg-query -W -f='${Version}' prismos-settings | grep -q '+flow3+r1692'; then exit 0; fi
+if [[ -d /opt/prism68 ]]; then
+    message="Download the desktop upgrade (about 1.13 GB)? It replaces Brave, Spectacle and Plasma System Monitor. Back up your bookmarks and files first. You can review every removal before deciding."
+else
+    message="Download the Flow 3 desktop update (about 100 MB)? You can review the changes before deciding."
+fi
+zenity --question --title="Prism OS update" --text="$message Open Prism OS Update from Start to return later." --ok-label=Review --cancel-label=Later || exit 0
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+helper=/usr/libexec/prismos/flow3
+failure(){
+    zenity --error --title="Prism OS update" --no-markup --text="Unable to prepare the update. Check Settings → Updates, then try again. $(tail -c 500 "$work/errors")"
+    exit 1
+}
+( pkexec "$helper" review >"$work/list" 2>"$work/errors" && touch "$work/ready" ) |
+    zenity --progress --pulsate --auto-close --no-cancel --title="Prism OS update" --text="Downloading and checking the upgrade…" || exit 1
+if [[ ! -e "$work/ready" ]]; then
+    cat "$work/list" >>"$work/errors"
+    failure
+fi
+digest=$(head -1 "$work/list")
+tail -n+2 "$work/list" | zenity --text-info --title="Review changes before restart" --width=640 --height=520 --checkbox="I accept the listed changes and removals" --ok-label="Schedule update" || exit 0
+pkexec "$helper" schedule "$digest" >"$work/errors" 2>&1 || failure
+zenity --info --title="Update scheduled" --text="Save your work and restart when ready. Leave power connected while Prism creates a restore point, updates and restarts again."

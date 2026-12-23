@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param([ValidateSet('Build','Stage','Publish','Promote')][string]$Action='Build',
       [string]$Builder='prism68-build', [string]$ApprovedRelease,
-      [string]$Baseline, [string]$ReferenceStatus, [string]$NativePayload)
+      [string]$Baseline, [string]$ReferenceStatus, [string]$NativePayload, [switch]$Flow3)
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
 Set-Location (Split-Path $PSScriptRoot)
@@ -31,7 +31,10 @@ function Copy-Verified($file,$dest) {
     Assert-Digest $tmp $hash
     [IO.File]::Move($tmp,$dest,$true)
 }
-if ($NativePayload) {
+if ($Flow3) {
+    if ($NativePayload -or $build -ne 1692 -or $Action -eq 'Build') {throw 'Stage the reviewed Flow 3 package set for build 1692'}
+    $names=@('prismos-base','prismos-flow3-native','prismos-flow3-full')
+} elseif ($NativePayload) {
     $names=@('prismos-base','prismos-native-transition')
 } else {
 if (!$Baseline) {
@@ -117,10 +120,14 @@ if ($Action -in 'Stage','Promote' -and !$ApprovedRelease) {
         }
     } else {
         $source=$current | Where-Object Name -notin $names
+        if ($Flow3) {
+            # Retire the opt-in 1691 envelope from the index. Never copy it to Stable.
+            $source=$source | Where-Object Name -ne 'prismos-native-transition'
+        }
         $versions=[ordered]@{}
         if (@(Get-ChildItem "$work/build/*.deb").Count -ne $names.Count) {throw 'Unexpected build artifacts'}
         foreach ($name in $names) {
-            $version=if ($name -eq 'prismos-native-transition') {"1.0+r$build"} else {
+            $version=if ($name -eq 'prismos-native-transition' -or $name -like 'prismos-flow3-*') {"1.0+r$build"} else {
                 (Get-Content "packages/$($sources[$name])/debian/changelog" -First 1).Split([char[]]'()')[1]
             }
             $deb=@(Get-ChildItem "$work/build/$($name)_$($version)_*.deb")
@@ -147,7 +154,11 @@ if ($Action -in 'Stage','Promote' -and !$ApprovedRelease) {
         }
         if ($ReferenceStatus -notmatch '^/work/[a-zA-Z0-9/_-]+/var/lib/dpkg/status$') {throw 'Specify a staged RC package database with -ReferenceStatus'}
         Invoke-Builder test -s $ReferenceStatus
-        Invoke-Builder bash -ec "apt-get -s --no-remove -o Dir::State::status=$ReferenceStatus -o Dir::State::lists=/tmp/prism-empty-lists install $linux/build/*.deb"
+        $pattern=if ($Flow3) {'prismos-base_*.deb'} else {'*.deb'}
+        Invoke-Builder bash -ec "apt-get -s --no-remove -o Dir::State::status=$ReferenceStatus -o Dir::State::lists=/tmp/prism-empty-lists install $linux/build/$pattern"
+        if ($Flow3) {
+            Invoke-Builder bash -o pipefail -ec "cd $linux/build; dpkg-deb --fsys-tarfile prismos-base_*.deb | tar -xOf - ./usr/share/prismos/flow3/hashes | sha256sum -c -"
+        }
         @{build=$build;packages=$versions} | ConvertTo-Json | Set-Content "$work/installed.json"
     }
     foreach ($pkg in $source) {

@@ -1,5 +1,7 @@
 # Native Plasma on RC6 Beta
 
+**Archived build 1691 instructions.** For current Stable and Beta installations use [Settings and the Flow 3 review](../flow3/README.md). The old transition package is retired from the new indexes.
+
 ## Upgrade from an earlier RC6 Beta
 
 Skip these steps on a fresh Beta 1691 installation. The regular update
