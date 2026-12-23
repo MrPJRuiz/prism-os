@@ -1,6 +1,33 @@
 {
   "builds": [
     {
+      "build": 1691,
+      "date": "2026-12-23T11:44:53Z",
+      "source": "0163afb089605a6f8e3990ad9d0ab69b446d4166",
+      "items": [
+        {
+          "category": "improved",
+          "text": "Beta uses a single Plasma 6.8.4 desktop with Qt 6.11.2. The upgrade includes new graphics, audio, Bluetooth, firmware and Office packages."
+        },
+        {
+          "category": "fixed",
+          "text": "Going back during setup keeps your name and computer name."
+        },
+        {
+          "category": "fixed",
+          "text": "Store opens reliably on the updated desktop. The Steam shortcut uses the Steam icon."
+        },
+        {
+          "category": "improved",
+          "text": "Existing Beta installations can review the desktop migration before restarting. Install prismos-native-transition from Beta and run sudo prismos-native-upgrade review. Read the removal list before scheduling."
+        },
+        {
+          "category": "fixed",
+          "text": "The desktop menu opens where you right-click and stays inside the available screen area."
+        }
+      ]
+    },
+    {
       "build": 1690,
       "date": "2026-12-23T00:00:38Z",
       "source": "e29ca67afbd20da187e44d4fdf8d6516ebb3d5fa",

@@ -523,7 +523,11 @@ FocusScope {
         menu.minimumWidth = w;
         menu.maximumWidth = Math.max(380, w);
         menu.entries = entries;
-        menu.popup(view, x, y);
+        // Coordinates are logical pixels in this screen's containment.
+        // Clamp after building the rows, including at fractional scale.
+        menu.x = Math.max(menu.leftMargin, Math.min(x, view.width - menu.rightMargin - menu.implicitWidth));
+        menu.y = Math.max(menu.topMargin, Math.min(y, view.height - menu.bottomMargin - menu.implicitHeight));
+        menu.open();
         if (keyboardUsed) {
             for (let i = 0; i < entries.length; ++i) {
                 if (!entries[i].separator && entries[i].enabled !== false) {
@@ -893,13 +897,12 @@ FocusScope {
         }
     }
 
-    // A window of its own, like the taskbar's menus. Drawn inside the
-    // desktop's window it sat in the desktop layer, under every open
-    // window it overlapped. Outside that window the wallpaper can no longer
-    // be blurred through it, so it takes the taskbar menus' glass too.
+    // A Wayland popup window can be re-anchored at the containment's
+    // bottom left. Keep desktop coordinates in the desktop overlay.
     UI.Menu {
         id: menu
-        popupType: T.Popup.Window
+        parent: view
+        popupType: T.Popup.Item
         panelColor: UI.Style.glassMenu
         // Menus stay clear of the taskbar, which is a window of its own
         // above this one.

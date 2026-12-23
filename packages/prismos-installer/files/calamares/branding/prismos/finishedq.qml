@@ -25,6 +25,8 @@ Item {
     property bool choosingDrive: false
     property string saveProblem: ""
     readonly property bool keyPending: keyAdded && !Installer.keySaved
+    readonly property bool needsMok: !failed && !enrollmentDeferred && !!Installer.graphics.secure
+    readonly property bool showMok: needsMok && !keyPending && /^[0-9]{8}$/.test(Installer.graphics.code || "")
 
     // A failed install must never restart on its own when the window closes.
     function holdRestartIfFailed() {
@@ -47,16 +49,22 @@ Item {
         holdRestartIfFailed();
     }
 
-    ColumnLayout {
+    Flickable {
         visible: !page.failed
+        anchors.fill: parent
+        contentHeight: Math.max(height, success.implicitHeight + 16)
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        ColumnLayout {
+        id: success
         anchors.centerIn: parent
-        width: Math.min(parent.width, 600)
-        spacing: 22
+        width: Math.min(page.width, 600)
+        spacing: page.needsMok ? 10 : 22
 
         Image {
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 96
-            Layout.preferredHeight: 96
+            Layout.preferredWidth: page.needsMok ? 48 : 96
+            Layout.preferredHeight: page.needsMok ? 48 : 96
             source: "mark-large.png"
             sourceSize: Qt.size(192, 192)
             fillMode: Image.PreserveAspectFit
@@ -74,16 +82,20 @@ Item {
             font.weight: UI.Style.weightSemiBold
             font.letterSpacing: -0.3
         }
+        MokGuide {
+            visible: page.showMok
+            Layout.fillWidth: true
+            code: page.showMok ? Installer.graphics.code : ""
+        }
         Text {
+            visible: !page.needsMok || (!page.keyPending && !page.showMok)
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 460
+            Layout.preferredWidth: Math.min(460, page.width)
             horizontalAlignment: Text.AlignHCenter
             // Remove everything starts the installer from the PC's own disk,
             // so there is no USB stick to take out.
-            text: page.enrollmentDeferred
+            text: page.enrollmentDeferred || page.needsMok
                   ? qsTr("Enrollment needs another try. Restart with the signed Debian kernel, finish setup and run sudo prism-enroll in Terminal for a new code.")
-                  : Installer.graphics.secure
-                  ? qsTr("On restart, press a key within 30 seconds. Choose Enroll MOK → Continue → Yes, enter %1 and reboot.").arg(Installer.graphics.code)
                   : Installer.startMode === "recovery"
                   ? qsTr("Restart now. Next you'll create your account and join Wi-Fi.")
                   : page.keptOther
@@ -263,6 +275,8 @@ Item {
                 }
             }
         }
+    }
+
     }
 
     WPage {

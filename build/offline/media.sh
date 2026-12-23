@@ -13,6 +13,21 @@ grep -Fxq "Suites: $suite" root/etc/apt/sources.list.d/prismos.sources
 name="prism-os-1.0-refraction-rc6-$suite-$rev-amd64.iso"
 case ${4:?prepare or pack} in
 prepare)
+    native=false
+    if [[ $suite == beta && ! -e root/opt/prism68 ]]; then
+        native=true
+        lab=/src/build/prism-next/native
+        chroot root dpkg-query -W -f='${db:Status-Status} ${Package} ${Version} ${Architecture}\n' |
+            grep '^installed ' | LC_ALL=C sort | diff -u "$lab/release/image.lock" -
+        chroot root python3 - --native </src/tools/check-plasma63-retirement.py
+        chroot root bash -e <"$lab/refresh/runtime-check.sh"
+        python3 "$lab/check-qt6.py" root
+        test -x root/usr/bin/prismos-taskmanager
+        test -x root/usr/bin/prismos-screenshot
+        test ! -e root/usr/bin/spectacle
+        test ! -e root/usr/bin/plasma-systemmonitor
+        chroot root dpkg-query -W -f='${Version}' mokutil | grep -Fxq '0.7.3-1~prism1'
+    else
     {
         chroot root dpkg-query -W -f='${Version}' mokutil | grep -Fxq '0.7.3-1~prism1'
         expected=$(awk '/^Version: / {print $2;exit}' /src/build/prism-next/package.sh)
@@ -27,8 +42,9 @@ prepare)
             done
         fi
         chroot root python3 -c "$(cat /src/build/offline/beta-refresh.py)" check - < /src/build/offline/rc6-system.tsv
-        python3 /src/build/offline/beta-refresh.py pool /src/build/offline/beta-gaming.tsv --pool extra/usr/share/prism-offline/repo
     }
+    fi
+    python3 /src/build/offline/beta-refresh.py pool /src/build/offline/beta-gaming.tsv --pool extra/usr/share/prism-offline/repo
     test ! -e "$dir"
     # Never distribute the builder's identity or test credentials.
     test ! -s root/etc/machine-id
@@ -39,10 +55,20 @@ prepare)
     test ! -e root/usr/share/prism-offline
     grep -Fxq 'Package: prismos-base' root/var/lib/dpkg/status
     python3 /src/tools/check-prism-namespace.py --image root tree/boot
-    python3 /src/tools/check-prism-ui.py root/{opt/prism68/lib,usr/lib/x86_64-linux-gnu}/qt6/qml/PrismOS/UI
+    prefix=root/opt/prism68
+    lib=$prefix/lib
+    interpreter=/opt/prism68/lib/ld-linux-x86-64.so.2
+    if $native; then
+        prefix=root/usr
+        lib=$prefix/lib/x86_64-linux-gnu
+        interpreter=/lib64/ld-linux-x86-64.so.2
+        python3 /src/tools/check-prism-ui.py "$lib/qt6/qml/PrismOS/UI"
+    else
+        python3 /src/tools/check-prism-ui.py root/{opt/prism68/lib,usr/lib/x86_64-linux-gnu}/qt6/qml/PrismOS/UI
+    fi
     # Incremental staging must preserve the Plasma 6.8 changes in shell.patch.
-    tasks=root/opt/prism68/share/plasma/plasmoids/org.prismos.tasks/contents/ui
-    test -s root/opt/prism68/lib/qt6/qml/Prism/Tasks/libprismtasks.so
+    tasks=$prefix/share/plasma/plasmoids/org.prismos.tasks/contents/ui
+    test -s "$lib/qt6/qml/Prism/Tasks/libprismtasks.so"
     grep -qx 'import Prism.Tasks as TaskManagerApplet' "$tasks/main.qml" || {
         echo 'Missing Prism.Tasks shell patch in the staged taskbar' >&2
         exit 1
@@ -50,9 +76,9 @@ prepare)
     grep -q 'createComponent("Prism.Tasks", "SmartLauncherItem")' "$tasks/Task.qml"
     # An explicit ld.so --list bypasses the interpreter used by Start.
     for app in prismos-settings prismos-welcome; do
-        exe="root/opt/prism68/bin/$app"
+        exe="$prefix/bin/$app"
         test -x "$exe"
-        LC_ALL=C readelf -lW "$exe" | grep -F '[Requesting program interpreter: /opt/prism68/lib/ld-linux-x86-64.so.2]' || {
+        LC_ALL=C readelf -lW "$exe" | grep -F "[Requesting program interpreter: $interpreter]" || {
             echo "Incorrect Prism runtime loader for $app" >&2
             exit 1
         }
