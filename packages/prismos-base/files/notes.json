@@ -1,6 +1,37 @@
 {
   "builds": [
     {
+      "build": 1693,
+      "date": "2026-12-23T21:49:01Z",
+      "source": "be100159263a3cec3b902ff7c29f883c4725b745",
+      "items": [
+        {
+          "text": "Install Beta 1693 in Settings, restart, then open Prism OS Update and review the desktop changes before scheduling the offline restart. Back up bookmarks and files first.",
+          "category": "improved"
+        },
+        {
+          "text": "Choose a Prism picture when creating an account or in Your info. Setup pictures carry over to sign-in and the local Chromium profile.",
+          "category": "new"
+        },
+        {
+          "text": "Files avoids duplicate shortcuts for folders already shown under your name.",
+          "category": "fixed"
+        },
+        {
+          "text": "Midnight Refraction is the default screen saver after five minutes. On battery the screen turns off after 15 minutes and sleep starts after 20. Plugged in, the screen turns off after 30 minutes and automatic sleep stays off.",
+          "category": "new"
+        },
+        {
+          "text": "Setup selects Time of Day by default. Prism OS Guide has a new book icon. Linked devices has been removed from Settings.",
+          "category": "improved"
+        },
+        {
+          "text": "New accounts ignore the disk encryption reminder by default. Check the disk status in Privacy and security and choose Show again to restore the reminder.",
+          "category": "improved"
+        }
+      ]
+    },
+    {
       "build": 1692,
       "date": "2026-12-23T19:42:00Z",
       "source": "e33b8274fce545978db92a2c35185410921b7bf7",

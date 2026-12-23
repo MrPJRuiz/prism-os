@@ -32,7 +32,7 @@ function Copy-Verified($file,$dest) {
     [IO.File]::Move($tmp,$dest,$true)
 }
 if ($Flow3) {
-    if ($NativePayload -or $build -ne 1692 -or $Action -eq 'Build') {throw 'Stage the reviewed Flow 3 package set for build 1692'}
+    if ($NativePayload -or $build -ne 1693 -or $Action -eq 'Build') {throw 'Stage the reviewed Flow 3 package set for build 1693'}
     $names=@('prismos-base','prismos-flow3-native','prismos-flow3-full')
 } elseif ($NativePayload) {
     $names=@('prismos-base','prismos-native-transition')
@@ -242,7 +242,7 @@ try {
     Copy-Verified "$release/Release" "$sign/prismos-$dist.approved"
     Copy-Verified "$work/$dist-renew.ps1" "$sign/prism-renew.ps1"
     # The scheduled renewal job traverses both suites. Keep this publish Beta-only.
-    if ($NativePayload) { $null=Read-Approved beta } else { & "$sign/prism-renew.ps1" }
+    if ($dist -eq 'beta') { $null=Read-Approved beta } else { & "$sign/prism-renew.ps1" }
 } catch {
     foreach ($file in $files) {Copy-Verified "$backup/$file" "$dists/$dist/$file"}
     foreach ($file in "prismos-$dist.approved","prism-renew.ps1") {Copy-Verified "$backup/$file" "$sign/$file"}

@@ -5,7 +5,7 @@ here=$(dirname "$(realpath "$0")")
 old=old/usr/share/prismos-native
 mkdir -p pool
 for type in full native; do
-    file=prismos-flow3-${type}_1.0+r1692_amd64.deb
+    file=prismos-flow3-${type}_1.0+r1693_amd64.deb
     pkg=$type/pkg
     data=$pkg/usr/share/prismos-flow3
     mkdir -p "$pkg/DEBIAN" "$data"
@@ -23,7 +23,7 @@ for type in full native; do
     (cd "$data"; sha256sum debs/* remove *.py *.sh >SHA256SUMS)
     cat >"$pkg/DEBIAN/control" <<CONTROL
 Package: prismos-flow3-$type
-Version: 1.0+r1692
+Version: 1.0+r1693
 Architecture: amd64
 Maintainer: Prism OS Developers <updates@sysvoid.com>
 Section: admin

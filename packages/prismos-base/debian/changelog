@@ -1,3 +1,9 @@
+prismos-base (0.1.42+prism2+r1693) trixie; urgency=medium
+
+  * Publish Prism OS build 1693 and its release notes.
+
+ -- Prism OS <updates@sysvoid.com>  Wed, 23 Dec 2026 21:49:01 +0000
+
 prismos-base (0.1.42+prism2+r1692) trixie; urgency=medium
 
   * Offer the reviewed Flow 3 upgrade on both installed RC6 channels.

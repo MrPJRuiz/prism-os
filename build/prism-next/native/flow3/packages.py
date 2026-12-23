@@ -8,7 +8,7 @@ old = Path('old/usr/share/prismos-native/debs')
 out = Path('native/debs')
 out.mkdir(parents=True, exist_ok=True)
 assert Path('ok').exists()
-for name in 'branding settings shell welcome recovery remote startup setup edgewidgets voice report'.split():
+for name in 'branding settings shell welcome recovery remote startup setup edgewidgets voice report desktop ui files'.split():
     pkg = 'prismos-' + name
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(tmp)
@@ -46,8 +46,20 @@ for name in 'branding settings shell welcome recovery remote startup setup edgew
             line='/etc/dracut.conf.d/42-prismos-storage.conf'
             if line not in file.read_text():
                 with file.open('a') as stream: print(line,file=stream)
+        overlay = Path('overlay') / name
+        if overlay.exists():
+            shutil.copytree(overlay, d, dirs_exist_ok=True)
+            for f in (overlay/'etc').rglob('*'):
+                if f.is_file():
+                    line = '/' + str(f.relative_to(overlay))
+                    conf = meta/'conffiles'
+                    if line not in conf.read_text().splitlines():
+                        with conf.open('a') as stream:
+                            print(line, file=stream)
         ctl=meta/'control'
-        ctl.write_text(re.sub(r'^Version: (.+)$',r'Version: \1+flow3+r1692',ctl.read_text(),flags=re.M))
+        if name == 'shell' and 'qml6-module-qtmultimedia' not in ctl.read_text():
+            ctl.write_text(ctl.read_text().replace('Depends: ', 'Depends: qml6-module-qtmultimedia, ', 1))
+        ctl.write_text(re.sub(r'^Version: (.+)$',r'Version: \1+flow3+r1693',ctl.read_text(),flags=re.M))
         with (meta/'md5sums').open('w') as sums:
             for f in sorted(d.rglob('*')):
                 path=str(f.relative_to(d))

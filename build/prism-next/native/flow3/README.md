@@ -3,7 +3,7 @@
 ## Install
 
 1. Back up your files and browser bookmarks. Open Settings → Updates,
-   select Check now, install build 1692 and restart.
+   select Check now, install build 1693 and restart.
 2. At sign-in select Review or open Prism OS Update from Start. Keep
    internet access until the review opens. Enter your administrator
    password if prompted. Reserve 14 GiB on the Btrfs system drive and
@@ -17,14 +17,14 @@
 
 The signed base package supplies the review program. APT downloads one
 additional archive for the installed desktop. Native Plasma uses about
-94 MB and older private Plasma installations use about 1.13 GB. The
+106 MB and older private Plasma installations use about 1.14 GB. The
 archive is checked against the hashes in the signed package set. Avoid
 installing other packages between review and restart. The update stops
 if the inventory or plan changed. USB installer files and initial
 enrollment are for new installations. Existing installations retain
 their kernel, graphics drivers and enrollment.
 
-The installed Settings version should end in +flow3+r1692. The review
+The installed Settings version should end in +flow3+r1693. The review
 and result are separate. If the offline update fails, inspect
 /var/lib/prismos-flow3/upgrade.log and the journal for prismos-flow3.service.
 Use the **Before Prism Flow 3** restore point if recovery is needed.
@@ -36,12 +36,12 @@ Use the isolated Linux builder with the verified Flow 3 staging tree in
 In a clean /delivery, extract the 1691 transition package into old with
 dpkg-deb -x. Check the locked release archives with release/verify-envelope.sh
 and verify the extracted SHA256SUMS before creating the ok marker.
-Run packages.py, bundle.sh and base.sh in that order with Python 3 and
-Bash. Copy pool/prismos-flow3-*.deb to /out/beta-1692/build beside the
+Rebuild Settings with PRISM_KSCREEN_COMPAT enabled, Files, UI, setup helper, Welcome and the ScreenSavers module at the paths in desktop.sh. Run desktop.sh, packages.py, bundle.sh and base.sh in that order with Python 3 and
+Bash. Copy pool/prismos-flow3-*.deb to /out/beta-1693/build beside the
 new base. Never publish individual transition libraries as system-wide
 APT candidates. Keep the old Beta-only migration out of Stable.
 
-Use tools/prism-channel.ps1 with -Flow3 for build 1692. Stage using an
+Use tools/prism-channel.ps1 with -Flow3 for build 1693. Stage using an
 installed status file. Review the exact index and test both desktop
 families before publication. Publish Beta first, verify signed APT
 downloads, then stage and approve Stable only for an authorized Stable
