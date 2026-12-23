@@ -1,5 +1,7 @@
 """Run inside a Beta root. Fail while Debian Plasma 6.3 packages remain."""
 
+import argparse
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -20,19 +22,35 @@ systemsettings xdg-desktop-portal-kde
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--native", action="store_true",
+                        help="require a single system Plasma 6.8.4 runtime")
+    args = parser.parse_args()
     fields = r"${db:Status-Status}\t${binary:Package}\t${source:Package}\t${source:Version}\t${Pre-Depends},${Depends}\n"
     output = subprocess.check_output(["dpkg-query", "-W", "-f=" + fields], text=True)
     legacy = {}
+    versions = {}
     dependencies = {}
     for line in output.splitlines():
         status, binary, source, version, depends = line.split("\t")
         if status != "installed":
             continue
+        versions[binary.split(":")[0]] = version
         if source in PLASMA and re.match(r"^(?:\d+:)?6\.3(?:\.|$)", version):
             legacy[binary] = version
         dependencies[binary] = set(re.findall(r"(?:^|[,|])\s*([a-z0-9.+-]+)", depends))
 
-    if "prism-plasma68" not in dependencies:
+    if args.native:
+        if "prism-plasma68" in dependencies or Path("/opt/prism68").exists():
+            sys.exit("Private runtime remains in the native image")
+        for name in ("plasma-workspace", "plasma-desktop", "kwin-wayland",
+                     "plasma-nm", "plasma-pa", "powerdevil", "krdp"):
+            if not re.match(r"^(?:\d+:)?6\.8\.4-", versions.get(name, "")):
+                sys.exit(f"Missing native Plasma 6.8.4 component: {name}")
+        for name in ("prismos-shell", "prismos-settings", "prismos-desktop"):
+            if name not in dependencies:
+                sys.exit(f"Missing Prism package: {name}")
+    elif "prism-plasma68" not in dependencies:
         sys.exit("Expected a Prism Beta root with prism-plasma68 installed")
     subprocess.run(["apt-get", "check"], check=True)
     if not legacy:

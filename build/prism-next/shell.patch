@@ -297,10 +297,10 @@ index 44ac56f..db48c0a 100755
   libkscreen-dev | libkf6screen-dev, libkf6windowsystem-dev, libkf6kio-dev, libkf6globalaccel-dev, libinput-dev (>= 1.27), pkgconf,
   qt6-tools-dev, qt6-l10n-tools, qt6-shadertools-dev
  Standards-Version: 4.7.0
-@@ -15,10 +15,10 @@ Architecture: any
- Depends: qml6-module-qtcore,
+@@ -16,10 +16,10 @@ Depends: qml6-module-qtcore,
   ${shlibs:Depends},
   ${misc:Depends},
+  kwin-wayland | prism-plasma68 (>= 6.8.4-1+prism31),
 - plasma-workspace (>= 4:6.3),
 - plasma-workspace (<< 4:6.4),
 - kwin-data (>= 4:6.3),
