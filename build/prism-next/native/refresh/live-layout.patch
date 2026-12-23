@@ -1,0 +1,18 @@
+--- a/src/modules/keyboard/Config.cpp
++++ b/src/modules/keyboard/Config.cpp
+@@ -279,3 +279,15 @@
++    // Debian exposes locale1 as read-only. Update only the live desktop,
++    // leaving the normal target keyboard configuration job in place.
++    const QString helper = QStringLiteral( "/usr/libexec/prismos-live/live-layout" );
++    if ( QFile::exists( helper ) )
++    {
++        if ( QProcess::execute( QStringLiteral( "/usr/sbin/runuser" ),
++                                { "-u", "live", "--", helper, settings.selectedModel, layout, variant, option } ) != 0 )
++        {
++            cWarning() << "Could not apply keyboard layout to the live desktop";
++        }
++        return;
++    }
+     QDBusInterface locale1( "org.freedesktop.locale1",
+                             "/org/freedesktop/locale1",
+                             "org.freedesktop.locale1",

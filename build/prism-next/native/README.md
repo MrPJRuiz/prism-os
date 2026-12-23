@@ -78,6 +78,10 @@ PAM defaults. Keep the resulting bundle local and trusted.
 bash "$lab/bundle.sh" /tmp/native-build /tmp/native-bundle /tmp/native-rdp /tmp/native-clients /tmp/native-qt6
 ```
 
+Use the [refresh instructions](refresh/README.md) to add the final packages
+before running the offline test. The earlier layers are intermediate build
+inputs. Only the final filesystem is for testing.
+
 ## Offline test
 
 Run as root in a disposable Linux builder with mount and network namespace
@@ -100,10 +104,11 @@ The next stage replaces the old FFmpeg, Poppler and Boost dependencies,
 upgrades KeePassXC to Qt 6, and retires Frameworks 5. It removes Brave,
 Spectacle and Plasma System Monitor only from this disposable image. Keep
 Kate for development, KWrite for text, Gwenview for photos and Okular for
-formats beyond PDF. Keep the system Python for APT and Calamares, plus the standalone
-Prism Python. The installer also requires the existing partition library.
+formats beyond PDF. The refresh moves APT and Calamares to system Python
+3.14, keeps standalone Prism Python 3.15 and moves the partition tools to
+libkpmcore13.
 
-The final step upgrades Settings, Desktop and the two Kvantum packages,
+The Qt 6 step upgrades Settings, Desktop and the two Kvantum packages,
 adds Plasma Keyboard 6.8.4 and removes exactly the 32 packages in qt5.list.
 Qt6Core5Compat and the Qt5Compat graphical effects import run on Qt 6.
 The keyboard patch reads Plasma's layout directories and writes enabledLocales

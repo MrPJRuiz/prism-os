@@ -1,0 +1,34 @@
+#!/bin/bash
+# Runs as the live user, including when called from root Calamares.
+set -euo pipefail
+[[ $(id -un) == live ]]
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
+if [[ $# == 0 ]]; then
+    [[ ! -f "$HOME/.config/kxkbrc" ]] || exit 0
+    # The early boot service has already applied the USB language selection.
+    read_key() {
+        sed -n "s/^${1}=\"\([^\" ]*\)\"$/\1/p" /etc/default/keyboard | head -1
+    }
+    model=$(read_key XKBMODEL)
+    layout=$(read_key XKBLAYOUT)
+    variant=$(read_key XKBVARIANT)
+    options=$(read_key XKBOPTIONS)
+else
+    [[ $# == 4 ]]
+    model=$1 layout=$2 variant=$3 options=$4
+fi
+write_key() {
+    kwriteconfig6 --file kxkbrc --group Layout --key "$1" -- "$2"
+}
+write_key Model "${model:-pc105}"
+write_key LayoutList "${layout:-us}"
+write_key VariantList "$variant"
+write_key Options "$options"
+write_key ResetOldOptions true
+write_key Use true
+if [[ $# != 0 ]]; then
+    # KWin 6.8 watches KConfig changes. Notify once after all keys are written.
+    gdbus emit --session --object-path /kxkbrc --signal org.kde.kconfig.notify.ConfigChanged \
+        "{'Layout': [b'LayoutList', b'VariantList', b'Model', b'Options', b'Use', b'ResetOldOptions']}"
+fi

@@ -1,0 +1,135 @@
+--- orig/usr/share/kwin/scripts/org.prismos.underglow/contents/ui/Glow.qml
++++ shell/usr/share/kwin/scripts/org.prismos.underglow/contents/ui/Glow.qml
+@@ -1,6 +1,6 @@
+ import QtQuick
+ import QtQuick.Window
+-import Qt5Compat.GraphicalEffects
++import QtQuick.Effects
+ import org.prismos.shell as PrismOS
+ import PrismOS.UI as UI
+
+@@ -78,7 +78,8 @@
+         // A pill's strip ends inside the glass, so the glow and spectrum fade
+         // out towards its corners rather than stopping in a hard edge.
+         layer.enabled: glow.floating
+-        layer.effect: OpacityMask {
++        layer.effect: MultiEffect {
++            maskEnabled: true
+             maskSource: edgeFade
+         }
+
+@@ -178,6 +179,7 @@
+
+     Rectangle {
+         id: edgeFade
++        layer.enabled: true
+         anchors.fill: parent
+         visible: false
+         gradient: Gradient {
+--- orig/usr/share/plasma/shells/org.kde.plasma.desktop/contents/views/Panel.qml
++++ shell/usr/share/plasma/shells/org.kde.plasma.desktop/contents/views/Panel.qml
+@@ -18,7 +18,7 @@
+
+ import org.kde.plasma.plasmoid 2.0
+
+-import Qt5Compat.GraphicalEffects
++import QtQuick.Effects
+ import QtQuick.Templates as T
+ import Qt.labs.folderlistmodel
+ import org.kde.plasma.workspace.dbus as DBus
+@@ -532,18 +532,17 @@
+                     color: "black"
+                     visible: false
+                 }
+-                DropShadow {
++                RectangularShadow {
+                     anchors.fill: shadowSource
+-                    source: shadowSource
+-                    transparentBorder: true
+-                    verticalOffset: 16
+-                    radius: 40
+-                    samples: 81
++                    offset: Qt.vector2d(0, 16)
++                    radius: shadowSource.radius
++                    blur: 40
+                     color: UI.Style.taskbarShadow
+                 }
+             }
+             Item {
+                 id: shadowMask
++                layer.enabled: true
+                 anchors.fill: shadowLayer
+                 visible: false
+                 Rectangle {
+@@ -555,12 +554,13 @@
+                     color: "black"
+                 }
+             }
+-            OpacityMask {
++            MultiEffect {
++                maskEnabled: true
+                 visible: !root.docked
+                 anchors.fill: shadowLayer
+                 source: shadowLayer
+                 maskSource: shadowMask
+-                invert: true
++                maskInverted: true
+             }
+
+             Rectangle {
+--- orig/usr/share/plasma/wallpapers/org.prismos.warp/contents/ui/Outline.qml
++++ shell/usr/share/plasma/wallpapers/org.prismos.warp/contents/ui/Outline.qml
+@@ -2,7 +2,7 @@
+ import QtQuick.Shapes
+
+ // The logo's W and diamond as a white stroke, never filled, on a layer of
+-// its own for OpacityMask to cut the spectrum with. Sizes are in the logo's
++// its own for MultiEffect to cut the spectrum with. Sizes are in the logo's
+ // units; `pad` is the room left around the path's bounds.
+ Item {
+     id: outline
+--- orig/usr/share/plasma/wallpapers/org.prismos.warp/contents/ui/main.qml
++++ shell/usr/share/plasma/wallpapers/org.prismos.warp/contents/ui/main.qml
+@@ -1,7 +1,7 @@
+ import QtQuick
+ import QtQuick.Window
+ import Qt.labs.folderlistmodel
+-import Qt5Compat.GraphicalEffects
++import QtQuick.Effects
+ import org.kde.plasma.plasmoid
+ import org.kde.taskmanager as TaskManager
+ import org.prismos.shell as PrismOS
+@@ -298,7 +298,8 @@
+             lineWidth: 3
+         }
+
+-        OpacityMask {
++        MultiEffect {
++            maskEnabled: true
+             id: haloColour
+             anchors.fill: parent
+             source: spectrum
+@@ -307,16 +308,18 @@
+         }
+
+         // The glow under the line, tight rather than hazy.
+-        GaussianBlur {
++        MultiEffect {
+             anchors.fill: parent
+             source: haloColour
+-            deviation: 1.3 * mark.unit
+-            radius: Math.ceil(deviation * 3)
+-            samples: radius * 2 + 1
++            blurEnabled: true
++            blurMax: Math.max(2, Math.ceil(3.9 * mark.unit))
++            blur: 1.0
++            autoPaddingEnabled: false
+             opacity: 0.5
+         }
+
+-        OpacityMask {
++        MultiEffect {
++            maskEnabled: true
+             anchors.fill: parent
+             source: spectrum
+             maskSource: core

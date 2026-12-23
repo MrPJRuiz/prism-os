@@ -1,0 +1,14 @@
+local/libegl-mesa0_26.3.3-1+prismos1_amd64.deb
+local/libegl-mesa0_26.3.3-1+prismos1_i386.deb
+local/libgbm1_26.3.3-1+prismos1_amd64.deb
+local/libgbm1_26.3.3-1+prismos1_i386.deb
+local/libgl1-mesa-dri_26.3.3-1+prismos1_amd64.deb
+local/libgl1-mesa-dri_26.3.3-1+prismos1_i386.deb
+local/libglx-mesa0_26.3.3-1+prismos1_amd64.deb
+local/libglx-mesa0_26.3.3-1+prismos1_i386.deb
+local/mesa-libgallium_26.3.3-1+prismos1_amd64.deb
+local/mesa-libgallium_26.3.3-1+prismos1_i386.deb
+local/mesa-va-drivers_26.3.3-1+prismos1_amd64.deb
+local/mesa-vulkan-drivers_26.3.3-1+prismos1_amd64.deb
+local/mesa-vulkan-drivers_26.3.3-1+prismos1_i386.deb
+local/prismos-remote_0.1.27+plasma684.2_amd64.deb

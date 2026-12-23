@@ -9,15 +9,23 @@ test ! -e "$root"
 test ! -e "$root.plan"
 test ! -e "$root.updates.plan"
 test ! -e "$root.qt6.plan"
+for stage in refresh graphics office; do test ! -e "$root.$stage.plan"; done
 here="$src/build/prism-next/native"
 (cd "$bundle"; sha256sum --quiet -c SHA256SUMS; sha256sum --quiet -c "$src/build/prism-next/native/debian.sha256")
 (cd "$bundle/updates"; sha256sum --quiet -c "$here/lean.sha256")
+(cd "$bundle/refresh"; sha256sum --quiet -c SHA256SUMS)
 mkdir "$root"
 unsquashfs -no-progress -d "$root" "$fs" >/dev/null
 grep -Fxq 'Suites: beta' "$root/etc/apt/sources.list.d/prismos.sources"
 test ! -e "$root/usr/sbin/policy-rc.d"
 mkdir "$root/tmp/native"
 cp -r "$bundle"/{debs,updates,clients,qt6} "$root/tmp/native/"
+target="$root/tmp/native/refresh"
+mkdir "$target"
+cp -r "$bundle/refresh"/{local,local.sha256,pool,graphics,office,clients} "$target/"
+cp "$here/refresh"/{apply.sh,archives.sha256,local.list,remove.list} "$target/"
+cp "$here/refresh/graphics"/{archives.sha256,local.list,remove.list} "$target/graphics/"
+cp "$here/refresh/office/local.list" "$target/office/"
 cp "$here"/{consolidate.sh,remove.list,retire-qt5.sh,qt5.list} "$root/tmp/native/"
 cp "$src/tools/check-plasma63-retirement.py" "$root/tmp/native/"
 unshare -mn bash -es -- "$root" <<'NS'
@@ -44,6 +52,7 @@ apt-get "${opts[@]}" -y install "${args[@]}"
 dpkg --configure --pending
 bash consolidate.sh
 bash retire-qt5.sh
+bash refresh/apply.sh
 sha256sum -c pam.sha256
 test -z "$(dpkg --audit)"
 python3 check-plasma63-retirement.py --native
@@ -53,4 +62,6 @@ python3 "$here/check-qt6.py" "$root"
 mv "$root/tmp/native/plan" "$root.plan"
 mv "$root/tmp/native/updates.plan" "$root.updates.plan"
 mv "$root/tmp/native/qt6.plan" "$root.qt6.plan"
+mv "$target/refresh.plan" "$root.refresh.plan"
+for stage in graphics office; do mv "$target/$stage/refresh.plan" "$root.$stage.plan"; done
 rm -rf -- "$root/tmp/native"
