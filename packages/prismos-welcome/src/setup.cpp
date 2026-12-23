@@ -112,6 +112,7 @@ bool Setup::planning()
 
 Setup::Setup(QObject *parent)
     : QObject(parent)
+    , m_timeOfDay(s_planning)
 {
     readAccent();
     readColourScheme();
