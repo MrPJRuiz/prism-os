@@ -1,4 +1,4 @@
-# Refraction RC6 · 1689
+# Refraction RC6 · 1690
 
 One amd64 download per channel. USB startup and recovery use the signed
 Debian 7.3.4 kernel. The installer adds Linux 7.4 with matching module
@@ -48,8 +48,8 @@ No blanket merge or history rewrite was performed.
 ## Release verification
 
 The [Stable and Beta images](https://updates.sysvoid.com/) use source revision
-`3e58523d`. Both include the Quick Settings repair, updated power menu,
-gaming setup restart fix and Network Settings shortcut for offline notices.
+`e5baa442`. Both include the Quick Settings repair, updated power menu,
+gaming setup restart fix and notification buttons for app actions and system settings.
 Both passed the media check and booted to the installer in offline Secure Boot VMs.
 
 In Settings → System → Start-up disk, choose 3, 5, 10, 15 or

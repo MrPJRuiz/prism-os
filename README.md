@@ -4,7 +4,7 @@
 
 Prism OS is a Debian gaming desktop with KDE Plasma, Steam and Proton integration.
 
-## Refraction RC6 · Build 1689
+## Refraction RC6 · Build 1690
 
 The OS selector opens without an intro animation. Your default system starts after **three seconds**. Use the arrows to pause, Enter to start once or Ctrl+Enter to save a default. Choose 3, 5, 10, 15 or 30 seconds in **Settings → System → Start-up disk**. Explicit choices are preserved. Recovery keeps two previous restore points by default.
 
