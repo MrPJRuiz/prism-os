@@ -64,6 +64,7 @@ Exec=/opt/prism68/bin/org_kde_powerdevil
 Icon=preferences-system-power-management
 NoDisplay=true
 EOF
+bash /src/build/prism-next/package-ocean.sh
 cat >pkg/DEBIAN/control <<EOF
 Package: prism-plasma68
 Version: 6.8.4-1+prism31

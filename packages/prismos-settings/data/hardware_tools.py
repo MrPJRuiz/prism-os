@@ -180,7 +180,7 @@ def power():
         if end.isdigit() and read(supply / "type") == "Battery":
             limit = True
             rows.append(row(supply.name + " charge limit", end + "%"))
-    return dict(rows=rows, charge=limit, monitor=bool(shutil.which("plasma-systemmonitor")),
+    return dict(rows=rows, charge=limit, monitor=bool(shutil.which("prismos-taskmanager")),
                 nvidia=bool(shutil.which("nvidia-settings") and nvidia.is_dir()))
 
 
@@ -271,7 +271,7 @@ def gaming():
                 booster=next((p for p in ("/usr/bin/gamemoderun", "/usr/games/gamemoderun")
                               if os.access(p, os.X_OK)), ""),
                 mango=any(Path("/usr/share/vulkan/implicit_layer.d").glob("*[Mm]ango*json")),
-                monitor=bool(shutil.which("plasma-systemmonitor")))
+                monitor=bool(shutil.which("prismos-taskmanager")))
 
 
 def write_test(folder):

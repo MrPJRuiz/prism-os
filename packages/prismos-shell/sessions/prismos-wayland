@@ -3,6 +3,7 @@ set -eu
 case "${1:-}" in
     desktop) program=startplasma-wayland ;;
     compositor) program=kwin_wayland ;;
+    wrapper) program=kwin_wayland_wrapper ;;
     *) exit 2 ;;
 esac
 shift
@@ -11,7 +12,8 @@ if [ -x /opt/prism68/bin/startplasma-wayland ]; then
     prefix=/opt/prism68
     export LIBINPUT_QUIRKS_DIR=/opt/prism68/share/libinput
 fi
-if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+# The systemd compositor must stay on the user manager's bus.
+if [ "$program" != kwin_wayland_wrapper ] && [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
     exec dbus-run-session -- "$prefix/bin/$program" "$@"
 fi
 exec "$prefix/bin/$program" "$@"

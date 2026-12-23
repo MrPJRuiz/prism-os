@@ -34,8 +34,11 @@ for component in bin/prismos-{settings,welcome,auto-theme} \
         exit 1
     }
 done
-cp /out/prism-plasma68.deb root/tmp/
-chroot root dpkg -i /tmp/prism-plasma68.deb
+test "$(dpkg-deb -f /out/ocean-sound-theme.deb Package)" = ocean-sound-theme
+test "$(dpkg-deb -f /out/ocean-sound-theme.deb Version)" = 6.8.4-1+prism1
+cp /out/{prism-plasma68,ocean-sound-theme}.deb root/tmp/
+chroot root dpkg -i /tmp/prism-plasma68.deb /tmp/ocean-sound-theme.deb
+chroot root bash -es -- --image-build < /src/build/prism-next/retire-duplicate-apps.sh
 for prefix in usr/lib/x86_64-linux-gnu opt/prism68/lib; do
     test -s "root/$prefix/qt6/plugins/plasma/kcms/systemsettings/kcm_krdpserver.so"
     # Resolve absolute plugin links inside the image, not against the builder.

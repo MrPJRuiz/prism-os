@@ -11,14 +11,13 @@ Architecture: all
 Depends:
  ${misc:Depends},
  prismos-desktop,
- prismos-shell (>= 0.1.121),
+ prismos-shell (>= 0.1.122),
  prismos-installer,
  dracut-live,
  isomd5sum,
  x11-xserver-utils,
  passwd,
  sudo,
- kwin-wayland,
  qemu-guest-agent,
 Description: Prism OS live session
  Configuration that only belongs on the live ISO: a passwordless live user

@@ -342,10 +342,10 @@ PageScroll {
     }
     ActionCard {
         visible: (page.gaming || page.power) && !!tools.data.monitor
-        heading: qsTr("System Monitor")
+        heading: qsTr("Task Manager")
         detail: qsTr("Follow live resource usage and running processes")
         button: qsTr("Open")
-        onRequested: System.launch("plasma-systemmonitor")
+        onRequested: System.launch("prismos-taskmanager", ["--page", "performance"])
     }
     ActionCard {
         visible: page.power && !!tools.data.nvidia

@@ -178,9 +178,7 @@ done
 rename org.kde.gwenview "Pictures" "Picture viewer"
 rename org.keepassxc.KeePassXC "Password manager" "Password manager"
 rename org.kde.ark "Archives" "Archive manager"
-# Prism OS Capture replaces Spectacle, which stays installed but out of
-# menus. Left in, it turned up in Start for a Dutch "knip" (snip) instead of
-# Capture.
+# Keep Spectacle out of search when an older install still has both tools.
 if [ -f "$SRC/org.prismos.screenshot.desktop" ]; then
     hide org.kde.spectacle
 else

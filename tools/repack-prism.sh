@@ -17,6 +17,7 @@ if [[ ! -f out/dkms-3.5.1.tar.gz ]]; then
 fi
 if [[ ${PRISM_NEXT:-0} == 1 ]]; then
     grep -Eq '^[0-9a-f]{64}  prism-components\.tar$' out/prism-plasma68.deb.sha256
+    grep -Eq '^[0-9a-f]{64}  ocean-sound-theme\.deb$' out/prism-plasma68.deb.sha256
     (cd out && sha256sum -c prism-plasma68.deb.sha256)
 fi
 docker run -e PRISM_NEXT="${PRISM_NEXT:-0}" --rm -i --network none --cap-add SYS_ADMIN --security-opt apparmor=unconfined \

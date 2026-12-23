@@ -10,6 +10,15 @@ import hardware_tools as tools
 
 
 class HardwareToolsTest(unittest.TestCase):
+    @patch.object(tools, "query", return_value="")
+    @patch.object(tools.Path, "glob", return_value=[])
+    def test_monitor_uses_prism_task_manager(self, glob, query):
+        for probe in (tools.gaming, tools.power):
+            for app in ("prismos-taskmanager", "plasma-systemmonitor", None):
+                with self.subTest(probe=probe.__name__, app=app), patch.object(
+                        tools.shutil, "which", side_effect=lambda name: name if name == app else None):
+                    self.assertEqual(probe()["monitor"], app == "prismos-taskmanager")
+
     def setUp(self):
         self.key = "802-3-ethernet.wake-on-lan"
         self.info = {"rows": [tools.row("Wake", "", key=self.key, target="active",

@@ -5,5 +5,4 @@
 
 # The build normalises every source file to 0644.
 execute_after_dh_fixperms:
-	chmod 0755 debian/prismos-live/usr/libexec/prismos-live/live-kwin
 	chmod 0755 debian/prismos-live/usr/libexec/prismos-live/live-session debian/prismos-live/usr/libexec/prismos-live/live-language

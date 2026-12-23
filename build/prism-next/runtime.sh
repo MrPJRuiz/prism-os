@@ -5,11 +5,15 @@ stage=${1:-/sdk-stage}
 r=$(mktemp -d)
 trap 'rm -rf "$r"' EXIT
 for spec in plasma-workspace:6.8.4 kwin:6.8.4 qt6-base:6.12.1 kcoreaddons:6.33.0 powerdevil:6.8.4 \
-    plasma-desktop:6.8.4 kactivitymanagerd:6.8.4 ksystemstats:6.8.4 xdg-desktop-portal-kde:6.8.4; do
+    plasma-desktop:6.8.4 kactivitymanagerd:6.8.4 ksystemstats:6.8.4 xdg-desktop-portal-kde:6.8.4 \
+    ocean-sound-theme:6.8.4; do
     [[ $(pacman -Q "${spec%:*}") == "${spec%:*} ${spec#*:}-"* ]]
 done
 mkdir -p "$r"/{bin,lib/qt6,share}
 cd /usr
+pacman -Qkk ocean-sound-theme >&2
+mkdir -p "$r/share/sounds"
+cp -a share/sounds/ocean "$r/share/sounds/"
 cp -a lib/*.so* lib/pulseaudio/libpulsecommon*.so lib/{dri,gbm,spa-0.2,pipewire-0.3,kf6,kwin_*,kscreenlocker_greet,kscreenlocker_worker,ossl-modules,libproxy} "$r/lib/"
 cp -a lib/qt6/{plugins,qml,QtWebEngineProcess} "$r/lib/qt6/"
 cp -a share/{xkeyboard-config-2,libinput,qt6,licenses,plasma,plasma5support,kwin,kf6,kio*,knotifications6,kxmlgui5,krunner} "$r/share/"

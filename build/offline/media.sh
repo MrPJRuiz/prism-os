@@ -17,6 +17,15 @@ prepare)
         chroot root dpkg-query -W -f='${Version}' mokutil | grep -Fxq '0.7.3-1~prism1'
         expected=$(awk '/^Version: / {print $2;exit}' /src/build/prism-next/package.sh)
         [[ $(chroot root dpkg-query -W -f='${Version}' prism-plasma68) == "$expected" ]]
+        if [[ $suite == beta ]]; then
+            [[ $(chroot root dpkg-query -W -f='${Version}' ocean-sound-theme) == 6.8.4-1+prism1 ]]
+            for app in spectacle plasma-systemmonitor; do
+                test ! -e "root/usr/bin/$app"
+            done
+            for app in usr/bin/prismos-screenshot opt/prism68/bin/prismos-taskmanager; do
+                chroot root test -x "/$app"
+            done
+        fi
         chroot root python3 -c "$(cat /src/build/offline/beta-refresh.py)" check - < /src/build/offline/rc6-system.tsv
         python3 /src/build/offline/beta-refresh.py pool /src/build/offline/beta-gaming.tsv --pool extra/usr/share/prism-offline/repo
     }

@@ -8,10 +8,19 @@ Starting with prism-plasma68 6.8.4-1+prism30, the user services for KSMServer,
 session restore, KSplash, KRunner, GTK menus and XEmbed tray icons use the
 private runtime. Revision prism31 adds Wayland startup, accessibility,
 activities, system statistics, the KDE portal, logout and shutdown. Rebuild
-prismos-shell 0.1.121, prismos-live 0.1.5, prismos-setup 0.1.15 and
-prismos-branding 0.1.279 together. The shared launcher selects the private
+prismos-shell 0.1.122, prismos-live 0.1.6, prismos-setup 0.1.16,
+prismos-desktop 0.1.86, prismos-settings 0.1.306 and prismos-branding 0.1.279
+together. The shared launcher selects the private
 compositor for installation, recovery and first boot when prism31 is present.
-The live keyboard layout override still passes `--locale1`.
+The same launcher selects the live wrapper and preserves `--locale1`.
+
+The SDK packaging step also produces `ocean-sound-theme.deb`. Install it
+alongside the runtime so the Debian and private applications share the 6.8.4
+sounds. On a fresh Beta image, Prism Capture and Task Manager replace the
+duplicate Spectacle and Plasma System Monitor apps. The image builder removes
+those two packages from reused roots only. Package upgrades leave existing
+installs alone. Verify that Performance and cooling opens Task Manager on
+Performance and that Meta+Print saves a screenshot.
 
 After a Beta Wayland login, run `bash tools/test-plasma68-session.sh` as the
 desktop user. Repeat after reboot. It activates KRunner, checks the executable

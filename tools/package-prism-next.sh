@@ -16,4 +16,4 @@ docker exec -i "${1:?SDK container required}" bash -s -- "${2:-/work/stage}" <bu
         tar -xf - -C /work/pkg/opt/prism68
         bash /src/build/prism-next/package.sh'
 mv "$components" out/prism-components.tar
-(cd out && sha256sum prism-plasma68.deb prism-components.tar >prism-plasma68.deb.sha256)
+(cd out && sha256sum prism-plasma68.deb ocean-sound-theme.deb prism-components.tar >prism-plasma68.deb.sha256)

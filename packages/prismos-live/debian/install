@@ -3,7 +3,6 @@ files/90-prismos-live etc/sudoers.d/
 files/dracut/90prismos-check usr/lib/dracut/modules.d/
 files/session/prismos-live.desktop usr/share/wayland-sessions/
 files/session/live-session usr/libexec/prismos-live/
-files/session/live-kwin usr/libexec/prismos-live/
 files/dev/prismos-dev-only.conf usr/lib/systemd/system/qemu-guest-agent.service.d/
 files/systemd/prismos-live.conf etc/systemd/system/sddm.service.d/
 files/session/live-language usr/libexec/prismos-live/

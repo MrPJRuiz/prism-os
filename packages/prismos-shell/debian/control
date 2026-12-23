@@ -15,6 +15,7 @@ Architecture: any
 Depends: qml6-module-qtcore,
  ${shlibs:Depends},
  ${misc:Depends},
+ kwin-wayland | prism-plasma68 (>= 6.8.4-1+prism31),
  plasma-workspace (>= 4:6.3),
  plasma-workspace (<< 4:6.4),
  kwin-data (>= 4:6.3),
