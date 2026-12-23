@@ -84,7 +84,7 @@ MouseArea {
         const has = id => start.appRow(id) >= 0;
         const entries = [];
         if (has("org.sysvoid.PrismSteam.desktop")) {
-            entries.push({ text: qsTr("Steam"), icon: "applications-games", run: () => start.launchApp("org.sysvoid.PrismSteam.desktop", "") });
+            entries.push({ text: qsTr("Steam"), icon: "steam", run: () => start.launchApp("org.sysvoid.PrismSteam.desktop", "") });
         }
         if (start.hasPrismSettings) {
             entries.push({ text: qsTr("Gaming"), icon: "games", run: () => start.openSettingsPage("gaming") });

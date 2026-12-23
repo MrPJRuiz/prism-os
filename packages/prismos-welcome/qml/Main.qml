@@ -210,8 +210,10 @@ Window {
             onLater: Setup.quit()
         }
 
-        Loader {
+        FocusScope {
             id: stepLoader
+            readonly property bool showingAccount: root.setupMode && root.step === 3
+            readonly property Item item: showingAccount ? accountLoader.item : currentLoader.item
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.right: parent.right
@@ -227,8 +229,25 @@ Window {
                 directional: true
                 dx: UI.Style.travelMedium
             }
-            sourceComponent: (root.setupMode ? [regionStep, wifiStep, accountStep] : [])
-                .concat([homeStep, filesStep, privacyStep, root.windowsPage === 1 ? windowsAskStep : windowsOptionsStep])[root.step - 1]
+            // Keep the form and its account-created guard together for this
+            // wizard only. Never serialize credentials into setup preferences.
+            Loader {
+                id: accountLoader
+                anchors.fill: parent
+                active: root.setupMode
+                visible: stepLoader.showingAccount
+                enabled: visible
+                focus: visible
+                sourceComponent: accountStep
+            }
+            Loader {
+                id: currentLoader
+                anchors.fill: parent
+                visible: !stepLoader.showingAccount
+                focus: visible
+                sourceComponent: (root.setupMode ? [regionStep, wifiStep, null] : [])
+                    .concat([homeStep, filesStep, privacyStep, root.windowsPage === 1 ? windowsAskStep : windowsOptionsStep])[root.step - 1]
+            }
         }
     }
 

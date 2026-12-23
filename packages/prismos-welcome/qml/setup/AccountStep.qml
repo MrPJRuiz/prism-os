@@ -36,7 +36,8 @@ StepPage {
         : hintBad ? qsTr("The hint can't contain the password itself.")
         : qsTr("This is also the password for installing software and changing settings.")
     noteColor: state === "failed" || hintBad ? UI.Style.danger : UI.Style.inkMuted
-    Component.onCompleted: nameField.forceActiveFocus()
+    onVisibleChanged: if (visible) nameField.forceActiveFocus()
+    Component.onCompleted: if (visible) nameField.forceActiveFocus()
 
     Connections {
         target: FirstBoot

@@ -1,3 +1,9 @@
+prismos-welcome (0.1.15) trixie; urgency=medium
+
+  * Preserve the account form and computer name when going back in setup.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Wed, 23 Dec 2026 06:35:00 -0500
+
 prismos-welcome (0.1.14) trixie; urgency=medium
 
   * Joining Wi-Fi during first setup asks whether it is your home, work or
