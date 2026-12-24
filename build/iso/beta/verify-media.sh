@@ -2,6 +2,7 @@
 # Inspect the finished ISO, independently of the staging tree. Use the
 # trusted Prism signing key from the builder, never one extracted from media.
 set -euo pipefail
+drivers=$(realpath "$(dirname "$0")/../../../packages/prismos-settings/data")
 iso=$(realpath "${1:?ISO path}")
 key=$(realpath "${2:?trusted Prism archive key}")
 suite=${3:-beta}
@@ -32,4 +33,12 @@ if grep -E '(620\.70\.10.*\.deb|/var/lib/dkms/mok.key|/NVIDIA-Linux-.*\.run)$' p
 fi
 unsquashfs -cat "$fs" etc/apt/sources.list.d/prismos.sources | grep -Fx "Suites: $suite"
 unsquashfs -cat "$fs" usr/share/prism-offline/driver-version | grep -Fx 620.85.02
+if [[ $suite == beta ]]; then
+    # Settings can be unpacked again after stage.sh. Check the final consumers
+    # of the cache as well as the package version in the cache itself.
+    for helper in settings-graphics-driver nvidia_channel.py; do
+        unsquashfs -cat "$fs" "usr/libexec/prismos/$helper" | cmp "$drivers/$helper" -
+    done
+    grep -Fxq squashfs-root/usr/share/prism-offline/supported-gpus.json paths
+fi
 sha256sum "$iso"

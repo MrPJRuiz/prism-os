@@ -661,7 +661,6 @@ nvidia | nvidia-own)
         packages=$PACKAGES
     fi
 
-    step "Checking for updates"
     offline=/usr/share/prism-offline
     # Only the reviewed stable branch for the image kernel is bundled.
     # Preserve the usual card checks, DKMS build and Secure Boot workflow.
@@ -681,6 +680,18 @@ nvidia | nvidia-own)
         mkdir -p /var/lib/prism-offline/lists/partial
         export APT_CONFIG="$offline/apt.conf"
         local_driver=1
+    fi
+    # Calamares cannot rely on DNS or a network in the target chroot.
+    # Only desktop Settings may fall back to an online driver transaction.
+    if [ "${PRISM_INSTALL_GRAPHICS:-}" = 1 ] && [ -z "$local_driver" ]; then
+        say "reason NVIDIA packages do not match this installation media. Check the USB image and kernel version."
+        put_back_sources
+        exit 8
+    fi
+    if [ -n "$local_driver" ]; then
+        step "Checking NVIDIA packages on the installation media"
+    else
+        step "Checking for updates"
     fi
     UPDATE_FAILED=
     run apt-get -q update || UPDATE_FAILED=1

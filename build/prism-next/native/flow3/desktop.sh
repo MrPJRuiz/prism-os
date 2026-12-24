@@ -12,7 +12,8 @@ install -Ds /renew/welcome/prismos-welcome welcome/usr/bin/prismos-welcome
 install -Ds /tmp/qtu/qml/PrismOS/UI/libprismosui.so ui/$qml/UI/libprismosui.so
 install -Ds /tmp/saver/build/module/PrismOS/ScreenSavers/libprismosscreensavers.so shell/$qml/ScreenSavers/libprismosscreensavers.so
 install -Dm644 "$src"/prismos-shell/screensaver/module/Midnight* -t shell/usr/share/prismos/screensavers
-install -Dm755 "$src"/prismos-settings/data/settings-users -t settings/usr/libexec/prismos
+# The archived Settings package predates the signed NVIDIA package cache.
+install -Dm755 "$src"/prismos-settings/data/{settings-users,settings-graphics-driver,nvidia_channel.py} -t settings/usr/libexec/prismos
 install -Dm755 "$src"/prismos-report/data/guide-on-desktop -t report/usr/libexec/prismos
 install -Dm644 "$src"/prismos-report/data/org.prismos.guide.desktop -t report/usr/share/applications
 install -Dm644 "$src"/prismos-report/data/prismos-guide.svg -t report/usr/share/icons/hicolor/scalable/apps

@@ -1,5 +1,8 @@
 #!/bin/bash
 set -euo pipefail
+for helper in settings-graphics-driver nvidia_channel.py; do
+    cmp "/src/packages/prismos-settings/data/$helper" "root/usr/libexec/prismos/$helper"
+done
 chroot root dpkg --audit
 test ! -s root/etc/machine-id
 test ! -f root/var/lib/dkms/mok.key
