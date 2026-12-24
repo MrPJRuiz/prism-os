@@ -59,7 +59,7 @@ for name in 'branding settings shell welcome recovery remote startup setup edgew
         ctl=meta/'control'
         if name == 'shell' and 'qml6-module-qtmultimedia' not in ctl.read_text():
             ctl.write_text(ctl.read_text().replace('Depends: ', 'Depends: qml6-module-qtmultimedia, ', 1))
-        ctl.write_text(re.sub(r'^Version: (.+)$',r'Version: \1+flow3+r1693',ctl.read_text(),flags=re.M))
+        ctl.write_text(re.sub(r'^Version: (.+)$',r'Version: \1+flow3+r1694',ctl.read_text(),flags=re.M))
         with (meta/'md5sums').open('w') as sums:
             for f in sorted(d.rglob('*')):
                 path=str(f.relative_to(d))

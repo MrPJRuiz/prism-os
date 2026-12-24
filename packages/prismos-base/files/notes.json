@@ -1,6 +1,17 @@
 {
   "builds": [
     {
+      "build": 1694,
+      "date": "2026-12-24T01:33:00Z",
+      "source": "45e16d30c9af289319a4e2bffa211d97666845b1",
+      "items": [
+        {
+          "text": "The installer now uses the signed NVIDIA 620.85.02 packages on the USB without an internet connection. Existing Beta users can update through Settings and review the desktop update after restarting.",
+          "category": "fixed"
+        }
+      ]
+    },
+    {
       "build": 1693,
       "date": "2026-12-23T21:49:01Z",
       "source": "be100159263a3cec3b902ff7c29f883c4725b745",

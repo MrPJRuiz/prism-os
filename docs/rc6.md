@@ -1,6 +1,6 @@
 # Refraction RC6
 
-## Stable 1691 and Beta 1693 · Flow 3
+## Stable 1691 and Beta 1694 · Flow 3
 
 Each image uses one native Plasma 6.8.4 session and Qt 6.11.2.
 Setup remembers account details when you go back and displays the Secure
@@ -8,7 +8,7 @@ Boot code with numbered instructions when enrollment is pending. Store
 uses the matching Qt and AppStream libraries. Desktop menus open at the
 pointer and move inward at screen edges.
 
-Existing RC6 users can install build 1693 on Beta or 1692 on Stable in Settings → Updates, then restart
+Existing RC6 users can install build 1694 on Beta or 1692 on Stable in Settings → Updates, then restart
 and choose Review. Open **Prism OS Update** from Start to return later.
 Check the [offline upgrade instructions](https://updates.sysvoid.com/#flow3-update)
 before scheduling it. Back up your files and bookmarks. On older desktops,
@@ -68,7 +68,7 @@ No blanket merge or history rewrite was performed.
 Download the ISO, checksum and checksum signature for the same channel from
 [sysVoid](https://updates.sysvoid.com/#preview). Put all three in one directory.
 With the Prism archive key already trusted, run these commands for Stable.
-For Beta, set `image=prism-os-rc6-beta-1693-amd64.iso` instead.
+For Beta, set `image=prism-os-rc6-beta-1694-amd64.iso` instead.
 
 ~~~sh
 image=prism-os-rc6-stable-1691-flow3-amd64.iso

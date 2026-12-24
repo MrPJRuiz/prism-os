@@ -37,13 +37,13 @@ review)
     chmod 711 "$work"
     install -d -o _apt -m 700 "$work/download"
     cd "$work/download"
-    runuser -u _apt -- apt-get -qq download "$pkg=1.0+r1693" >&2
+    runuser -u _apt -- apt-get -qq download "$pkg=1.0+r1694" >&2
     cd "$work"
-    file="${pkg}_1.0+r1693_amd64.deb"
+    file="${pkg}_1.0+r1694_amd64.deb"
     test -f "download/$file" && test ! -L "download/$file" || exit 1
     cp --reflink=auto "download/$file" "$file"
-    grep -F "  ${pkg}_1.0+r1693_amd64.deb" "$data/hashes" | sha256sum -c - >&2
-    dpkg-deb -x "${pkg}_1.0+r1693_amd64.deb" .
+    grep -F "  ${pkg}_1.0+r1694_amd64.deb" "$data/hashes" | sha256sum -c - >&2
+    dpkg-deb -x "${pkg}_1.0+r1694_amd64.deb" .
     cd usr/share/prismos-flow3
     chmod 700 .
     bash transaction.sh review >summary

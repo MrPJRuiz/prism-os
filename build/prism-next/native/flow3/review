@@ -2,7 +2,7 @@
 set -eu
 [[ ! -e /run/initramfs/live && ! -e /usr/libexec/prismos-live/live-session ]] || exit 0
 [[ ! -L /system-update ]] || exit 0
-if dpkg-query -W -f='${Version}' prismos-settings | grep -q '+flow3+r1693'; then exit 0; fi
+if dpkg-query -W -f='${Version}' prismos-settings | grep -q '+flow3+r1694'; then exit 0; fi
 if [[ -d /opt/prism68 ]]; then
     message="Download the desktop upgrade (about 1.13 GB)? It replaces Brave, Spectacle and Plasma System Monitor. Back up your bookmarks and files first. You can review every removal before deciding."
 else
