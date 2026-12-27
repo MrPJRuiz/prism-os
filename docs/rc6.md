@@ -8,7 +8,7 @@ Boot code with numbered instructions when enrollment is pending. Store
 uses the matching Qt and AppStream libraries. Desktop menus open at the
 pointer and move inward at screen edges.
 
-Existing RC6 users can install build 1695 on Beta or 1692 on Stable in Settings → Updates, then restart
+Existing RC6 users can install build 1695 on either Stable or Beta in Settings → Updates, then restart
 and choose Review. Open **Prism OS Update** from Start to return later.
 Check the [offline upgrade instructions](https://updates.sysvoid.com/#flow3-update)
 before scheduling it. Back up your files and bookmarks. On older desktops,
