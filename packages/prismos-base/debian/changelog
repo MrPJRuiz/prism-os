@@ -1,3 +1,9 @@
+prismos-base (0.1.42+prism2+r1695) trixie; urgency=medium
+
+  * Supply matching Steam libraries for Beta desktops.
+
+ -- Prism OS <updates@sysvoid.com>  Thu, 24 Dec 2026 03:11:00 +0000
+
 prismos-base (0.1.42+prism2+r1694) trixie; urgency=medium
 
   * Restore offline NVIDIA package selection in Beta 1694.

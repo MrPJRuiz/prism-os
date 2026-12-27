@@ -7,6 +7,7 @@ uuid=$1
 root=$(findmnt --nofsroot -nvo SOURCE --mountpoint /)
 test "$root" -ef "/dev/disk/by-uuid/$uuid"
 test -s /etc/fstab
+test -f /var/lib/prismos/first-boot-setup
 test -x /usr/lib/prismos/startup-manager
 test -x /usr/bin/prismos-welcome
 test -x /usr/libexec/prismos/prismos-setup-helper
@@ -16,20 +17,57 @@ test ! -e /etc/sddm.conf.d/90-prismos-live.conf
 # Discover the complete physical path even when the root is mapped.
 # Device names may change on reboot. Only persist UUIDs and driver names.
 declare -A drivers=()
+devices=$(lsblk -nsro KNAME "$root")
+test -n "$devices"
 while read -r name; do
-    node=$(readlink -f "/sys/class/block/$name")
+    node=$(readlink -e "/sys/class/block/$name")
     while [[ $node == /sys/devices/* ]]; do
         if [[ -L "$node/driver/module" ]]; then
             driver=$(basename "$(readlink -f "$node/driver/module")")
             [[ $driver =~ ^[a-zA-Z0-9_-]+$ ]]
-            drivers[$driver]=1
+            # Built-in PCI services can have a module link but no .ko or
+            # modules.builtin entry. Only loaded modules have initstate.
+            drivers[$driver]=builtin
+            if [[ -e "$node/driver/module/initstate" ]]; then
+                drivers[$driver]=loaded
+            fi
         fi
         node=${node%/*}
     done
-done < <(lsblk -nsro KNAME "$root")
-if (("${#drivers[@]}")); then
-    printf 'add_drivers+=" %s "\n' "${!drivers[*]}" >/etc/dracut.conf.d/92-prism-controller.conf
-fi
+done <<<"$devices"
+
+# Resolve against each destination ABI separately. Never persist live
+# kernel aliases in dracut configuration for later kernel upgrades.
+rm -f /etc/dracut.conf.d/92-prism-controller.conf
+storage=(vmd nvme ahci sd_mod mmc_block sdhci_pci sdhci_acpi ufshcd_pci virtio_blk virtio_scsi virtio_pci usb_storage uas xhci_pci ext4 btrfs)
+resolve_drivers() {
+    local k=$1 module path
+    local -A required=()
+    extra=()
+    files=()
+    for module in "${storage[@]}"; do required[$module]=1; done
+    for module in "${!drivers[@]}"; do
+        if [[ ! -v required[$module] ]]; then required[$module]=0; fi
+    done
+    for module in "${!required[@]}"; do
+        if ! path=$(modinfo -k "$k" -n "$module" 2>/dev/null); then
+            if [[ ${required[$module]} == 0 && ${drivers[$module]} == builtin ]]; then
+                echo "Skipping built-in live driver $module without a module in $k"
+                continue
+            fi
+            echo "Missing required storage driver $module for $k" >&2
+            return 1
+        fi
+        [[ $path == "(builtin)" ]] && continue
+        if [[ ! -s $path ]]; then
+            echo "Missing driver file $path for $k" >&2
+            return 1
+        fi
+        files+=("${path##*/}")
+        # 42-prismos-storage.conf already adds the common drivers.
+        if [[ ${required[$module]} == 0 ]]; then extra+=("$module"); fi
+    done
+}
 # Assemble and verify each image before replacing its corresponding file.
 # Do not enable the firmware entry or request enrollment until both pass.
 work=$(mktemp -d /boot/.prism-initrd.XXXXXX)
@@ -42,7 +80,10 @@ for image in /boot/vmlinuz-*; do
     versions+=("$k")
     echo "Preparing boot image for $k"
     initrd=$work/initrd.img-$k
-    dracut --hostonly --no-hostonly-cmdline --fstab "$initrd" "$k"
+    resolve_drivers "$k"
+    args=()
+    if ((${#extra[@]})); then args+=(--add-drivers "${extra[*]}"); fi
+    dracut "${args[@]}" --hostonly --no-hostonly-cmdline --fstab "$initrd" "$k"
     lsinitrd "$initrd" >"$work/inventory"
     grep -Fq 'usr/lib/prismos/startup-manager' "$work/inventory"
     grep -Fq 'plymouthd' "$work/inventory"
@@ -54,10 +95,9 @@ for image in /boot/vmlinuz-*; do
         echo "Unexpected live device dependency in $k" >&2
         exit 1
     fi
-    for module in vmd nvme ahci sd_mod mmc_block sdhci_pci sdhci_acpi ufshcd_pci virtio_blk virtio_scsi "${!drivers[@]}"; do
-        path=$(modinfo -k "$k" -n "$module")
-        [[ $path == "(builtin)" ]] || grep -Fq "/${path##*/}" "$work/inventory" || {
-            echo "Missing $module in $k" >&2
+    for file in "${files[@]}"; do
+        grep -Fq "/$file" "$work/inventory" || {
+            echo "Missing $file in $k" >&2
             exit 1
         }
     done

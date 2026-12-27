@@ -259,6 +259,10 @@ def install(root):
         shutil.copyfile(original, image)
     image.chmod(0o600)
     if plan['nvidia']:
+        try:
+            Path('/run/prism-finalize-2-nvidia').touch()
+        except OSError:
+            pass  # The progress display is optional.
         # This runs with the USB's uname. Build for the target ABI explicitly too.
         # DKMS normally skips signing inside a chroot. This is the install
         # target, never the shared image. Restrict its persistent key to modules.

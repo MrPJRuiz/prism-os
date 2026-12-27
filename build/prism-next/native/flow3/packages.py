@@ -1,7 +1,7 @@
 """Build installed-system updates from the verified Flow 3 staging root and locked RC6 payload."""
 from pathlib import Path
 import re, shutil, subprocess as sp, tempfile
-from hashlib import md5
+from hashlib import md5, sha256
 
 root = Path('/renew/root')
 old = Path('old/usr/share/prismos-native/debs')
@@ -56,10 +56,19 @@ for name in 'branding settings shell welcome recovery remote startup setup edgew
                     if line not in conf.read_text().splitlines():
                         with conf.open('a') as stream:
                             print(line, file=stream)
+        if name == 'settings':
+            # The installed amd64 library and Steam's i386 copy must match.
+            lib = Path('/out/beta-1695/libgpg-error0_1.62-2_i386.deb')
+            if sha256(lib.read_bytes()).hexdigest() != 'f4245ea96a490f63e32719378280e5eb9457f9b2381528a4f59b2c729e2aeb0a':
+                raise ValueError('Unexpected Steam compatibility library')
+            dest = d/'usr/share/prismos/steam'
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(lib, dest/lib.name)
+            (dest/lib.name).chmod(0o644)
         ctl=meta/'control'
         if name == 'shell' and 'qml6-module-qtmultimedia' not in ctl.read_text():
             ctl.write_text(ctl.read_text().replace('Depends: ', 'Depends: qml6-module-qtmultimedia, ', 1))
-        ctl.write_text(re.sub(r'^Version: (.+)$',r'Version: \1+flow3+r1694',ctl.read_text(),flags=re.M))
+        ctl.write_text(re.sub(r'^Version: (.+)$',r'Version: \1+flow3+r1695',ctl.read_text(),flags=re.M))
         with (meta/'md5sums').open('w') as sums:
             for f in sorted(d.rglob('*')):
                 path=str(f.relative_to(d))

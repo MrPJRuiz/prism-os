@@ -1,0 +1,43 @@
+#!/bin/bash
+# Exercise the installer resolver without touching the host's boot files.
+set -euo pipefail
+source <(sed -n '/^storage=/,/^}/p' "$(dirname "$0")/target-boot")
+dir=$(mktemp -d)
+trap 'rm -rf -- "$dir"' EXIT
+printf module >"$dir/nvme.ko.xz"
+printf module >"$dir/controller.ko.zst"
+modinfo() {
+    case "$2:$4" in
+        *:pcieportdrv|*:missing|broken:nvme) return 1 ;;
+        *:nvme) echo "$dir/nvme.ko.xz" ;;
+        prism:controller) echo "$dir/controller.ko.zst" ;;
+        *) echo '(builtin)' ;;
+    esac
+}
+# Reproduce the sysfs ancestry of a partition behind a PCIe root port.
+root=/dev/nvme0n1p1
+lsblk() { printf '%s\n' nvme0n1p1 nvme0n1; }
+bridge=$dir/sys/devices/pci/bridge
+disk=$bridge/controller/nvme
+mkdir -p "$dir/sys/class/block" "$disk/nvme0n1/nvme0n1p1"
+ln -s "$disk/nvme0n1" "$dir/sys/class/block/nvme0n1"
+ln -s "$disk/nvme0n1/nvme0n1p1" "$dir/sys/class/block/nvme0n1p1"
+for module in pcieportdrv controller nvme; do
+    mkdir -p "$dir/sys/module/$module"
+    if [[ $module != pcieportdrv ]]; then touch "$dir/sys/module/$module/initstate"; fi
+done
+for node in "$bridge" "$bridge/controller" "$disk"; do mkdir "$node/driver"; done
+ln -s "$dir/sys/module/pcieportdrv" "$bridge/driver/module"
+ln -s "$dir/sys/module/controller" "$bridge/controller/driver/module"
+ln -s "$dir/sys/module/nvme" "$disk/driver/module"
+source <(sed -n '/^declare -A drivers=/,/^done <<</p' "$(dirname "$0")/target-boot" | sed "s|/sys/|$dir/sys/|g")
+[[ ${drivers[pcieportdrv]} == builtin && ${drivers[nvme]} == loaded ]]
+resolve_drivers prism
+[[ ${extra[*]} == controller && ${#files[@]} == 2 ]]
+resolve_drivers debian
+[[ ${#extra[@]} == 0 && ${files[*]} == nvme.ko.xz ]]
+drivers[missing]=loaded
+if resolve_drivers debian; then exit 1; fi
+drivers=([nvme]=builtin)
+if resolve_drivers broken; then exit 1; fi
+echo 'Boot driver regression checks passed'

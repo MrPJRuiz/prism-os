@@ -3,7 +3,7 @@
 ## Install
 
 1. Back up your files and browser bookmarks. Open Settings → Updates,
-   select Check now, install build 1694 and restart.
+   select Check now, install build 1695 and restart.
 2. At sign-in select Review or open Prism OS Update from Start. Keep
    internet access until the review opens. Enter your administrator
    password if prompted. Reserve 14 GiB on the Btrfs system drive and
@@ -24,7 +24,7 @@ if the inventory or plan changed. USB installer files and initial
 enrollment are for new installations. Existing installations retain
 their kernel, graphics drivers and enrollment.
 
-The installed Settings version should end in +flow3+r1694. The review
+The installed Settings version should end in +flow3+r1695. The review
 and result are separate. If the offline update fails, inspect
 /var/lib/prismos-flow3/upgrade.log and the journal for prismos-flow3.service.
 Use the **Before Prism Flow 3** restore point if recovery is needed.
@@ -37,12 +37,24 @@ In a clean /delivery, extract the 1691 transition package into old with
 dpkg-deb -x. Check the locked release archives with release/verify-envelope.sh
 and verify the extracted SHA256SUMS before creating the ok marker.
 Rebuild Settings with PRISM_KSCREEN_COMPAT enabled, Files, UI, setup helper, Welcome and the ScreenSavers module at the paths in desktop.sh. Run desktop.sh, packages.py, bundle.sh and base.sh in that order with Python 3 and
-Bash. Copy pool/prismos-flow3-*.deb to /out/beta-1694/build beside the
+Bash. Copy pool/prismos-flow3-*.deb to /out/beta-1695/build beside the
 new base. Never publish individual transition libraries as system-wide
 APT candidates. Keep the old Beta-only migration out of Stable.
 
-Use tools/prism-channel.ps1 with -Flow3 for build 1694. Stage using an
+Use tools/prism-channel.ps1 with -Flow3 for build 1695. Stage using an
 installed status file. Review the exact index and test both desktop
 families before publication. Publish Beta first, verify signed APT
 downloads, then stage and approve Stable only for an authorized Stable
 release. Preserve the previous approved indexes for rollback.
+
+## Steam library for Beta 1695
+
+Use an isolated Debian sid main APT list with the Debian archive keyring to
+download `libgpg-error0:i386=1.62-2` into `/out/beta-1695/`. Do not add sid
+main to the installed system. The Settings package builder checks the file
+digest and ships a read-only copy for systems with the older offline cache.
+For fresh media, replace the older i386 archive in the offline repository
+with that same verified file, regenerate Packages and Release with
+apt-ftparchive and sign InRelease with the Prism archive key. Run an offline
+Steam install test before publishing. The Steam client still needs internet
+access to sign in and fetch games.

@@ -16,12 +16,47 @@ import PrismOS.UI as UI
 
 import QtQuick
 import QtQuick.Layouts
+import Qt.labs.folderlistmodel
 
 Item {
     id: show
 
     property bool activatedInCalamares: false
     property real progress: 0
+    property real finalizeStart: 0
+    property real finalizeShare: 0
+    property int phase: 0
+    property int phaseSeconds: 0
+    readonly property var phaseLabels: [
+        "", qsTr("Installing the Linux kernel"),
+        qsTr("Building and signing NVIDIA drivers"),
+        qsTr("Creating the fallback boot image"),
+        qsTr("Creating the Prism OS boot image"),
+        qsTr("Finishing the start-up menu")
+    ]
+    // Only advance on actual installer events. Keep Calamares in charge
+    // of the job boundaries and never use elapsed time to infer completion.
+    FolderListModel {
+        id: phases
+        folder: "file:///run"
+        nameFilters: ["prism-finalize-*"]
+        showDirs: false
+        sortField: FolderListModel.Name
+    }
+    function updatePhase() {
+        var last = phases.count ? phases.get(phases.count - 1, "fileName") : ""
+        var next = Number(String(last).split("-")[2]) || 0
+        if (next >= phaseLabels.length || currentStage !== 4)
+            next = 0
+        if (phase !== next) {
+            phase = next
+            phaseSeconds = 0
+        } else if (phase) {
+            phaseSeconds++
+        }
+        if (phase && finalizeShare > 0)
+            progress = Math.max(progress, finalizeStart + finalizeShare * [0, 0, 0.2, 0.6, 0.8, 0.95][phase])
+    }
     property double startedAt: 0
     property int minutesLeft: -1
     property bool encrypted: true
@@ -74,6 +109,10 @@ Item {
         for (var j = 0; j < weights.length; ++j) {
             var share = total > 0 ? weights[j].weight / total : 0;
             // A module not in the table counts with the stage before it.
+            if (String(weights[j].module).split("@").pop() === "finalize") {
+                finalizeStart = at;
+                finalizeShare = share;
+            }
             var stage = stageOf(weights[j].module);
             if (stage < 0)
                 stage = out.length ? out[out.length - 1].stage : 0;
@@ -127,7 +166,10 @@ Item {
         interval: 1000
         repeat: true
         running: show.activatedInCalamares && show.startedAt > 0 && show.progress < 1
-        onTriggered: show.stillFor = Math.round((Date.now() - show.movedAt) / 1000)
+        onTriggered: {
+            show.updatePhase()
+            show.stillFor = Math.round((Date.now() - show.movedAt) / 1000)
+        }
     }
 
     function stillText() {
@@ -191,7 +233,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         Layout.minimumWidth: 160
-                        text: show.currentStage < show.stages.length ? show.stages[show.currentStage].doing
+                        text: show.phase ? show.phaseLabels[show.phase] : show.currentStage < show.stages.length ? show.stages[show.currentStage].doing
                                                                      : qsTr("Finishing")
                         elide: Text.ElideRight
                         // Keeps Arabic apart from the time left beside it.
@@ -205,7 +247,8 @@ Item {
                     Text {
                         elide: Text.ElideRight
                         Layout.maximumWidth: 280
-                        text: show.minutesLeft < 0 ? qsTr("Working out the time left")
+                        text: show.phase ? qsTr("%1:%2 elapsed").arg(Math.floor(show.phaseSeconds / 60)).arg(("0" + show.phaseSeconds % 60).slice(-2))
+                              : show.minutesLeft < 0 ? qsTr("Working out the time left")
                               : (show.minutesLeft <= 1 ? qsTr("About a minute left")
                                                        : qsTr("About %n minute(s) left", "", show.minutesLeft))
                         color: UI.Style.inkMuted
@@ -276,8 +319,9 @@ Item {
                 }
                 Text {
                     Layout.fillWidth: true
-                    visible: show.waiting
-                    text: show.stillText()
+                    visible: show.phase === 2 || (!show.phase && show.waiting)
+                    text: show.phase === 2 ? qsTr("Preparing drivers for both kernels can take several minutes.")
+                          : show.stillText()
                     wrapMode: Text.WordWrap
                     color: UI.Style.inkMuted
                     font.family: UI.Style.fontFamily

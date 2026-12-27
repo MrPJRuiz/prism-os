@@ -96,6 +96,13 @@ trap 'rm -rf "$work"' EXIT
 # apt reads the file as its own unprivileged user.
 chmod 0755 "$work"
 LOG=$work/apt.log
+# Older Beta media only carry 1.51-4 for i386. Supply the matching
+# signed-update payload only for the affected amd64 version, never downgrade.
+steam_lib=/usr/share/prismos/steam/libgpg-error0_1.62-2_i386.deb
+if [ ! -f "$steam_lib" ] || [ "$(dpkg-query -W -f='${Version}' libgpg-error0:amd64 2>/dev/null)" != 1.62-2 ] ||
+        [ "$(dpkg-query -W -f='${Status}' libgpg-error0:i386 2>/dev/null)" = 'install ok installed' ]; then
+    steam_lib=
+fi
 offline=/usr/share/prism-offline
 if [ -f "$offline/apt.conf" ] && [ -e /etc/prismos/prism-steam-pending ]; then
     # Never change the system's normal APT sources. The offline repository
@@ -105,7 +112,7 @@ if [ -f "$offline/apt.conf" ] && [ -e /etc/prismos/prism-steam-pending ]; then
     dpkg --add-architecture i386 || fail install 6
     apt_run 0 10 update || fail install 6
     echo "step install"
-    if apt_run 10 99 install steam-launcher steam-libs-amd64:amd64 steam-libs-i386:i386 \
+    if apt_run 10 99 install ${steam_lib:+"$steam_lib"} steam-launcher steam-libs-amd64:amd64 steam-libs-i386:i386 \
             libc6:i386 libegl1:i386 libgbm1:i386 libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386; then
         echo "progress 100"
         exit 0
@@ -153,7 +160,7 @@ for package in $packages; do
     dpkg-query -W -f '${db:Status-Abbrev}' "$package" 2>/dev/null | grep -q '^ii' || new="$new $package"
 done
 # shellcheck disable=SC2086
-apt_run 40 90 install $packages || fail libraries 7
+apt_run 40 90 install ${steam_lib:+"$steam_lib"} $packages || fail libraries 7
 # shellcheck disable=SC2086
 [ -z "$new" ] || apt-mark auto $new >/dev/null 2>&1 || true
 

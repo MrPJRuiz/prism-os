@@ -1,6 +1,17 @@
 {
   "builds": [
     {
+      "build": 1695,
+      "date": "2026-12-24T03:11:00Z",
+      "source": "ad4d1a7133a304e66cc0d7649c0fdd952ad8274d",
+      "items": [
+        {
+          "text": "Steam setup now includes the matching 32-bit library. New installations handle PCIe storage controllers and show progress while preparing graphics drivers and boot images.",
+          "category": "fixed"
+        }
+      ]
+    },
+    {
       "build": 1694,
       "date": "2026-12-24T01:33:00Z",
       "source": "45e16d30c9af289319a4e2bffa211d97666845b1",

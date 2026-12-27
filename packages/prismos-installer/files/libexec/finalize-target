@@ -115,6 +115,17 @@ rm -rf "$root/usr/libexec/prismos-installer"
 # The initramfs copied from the image was generated in the build container and
 # knows nothing about this machine's disks or encryption. Regenerate it now
 # that crypttab exists and the live packages are gone.
+# Publish only fixed phase names to the slideshow. The target has a
+# separate /run, so translate its progress lines here in the live session.
+phase() {
+    touch "/run/prism-finalize-$1" || true
+}
+clear_phases() {
+    rm -f /run/prism-finalize-{1-kernel,2-nvidia,3-fallback,4-primary,5-boot} || true
+}
+clear_phases
+trap clear_phases EXIT
+phase 1-kernel
 /usr/libexec/prismos-installer/graphics install "$root"
 # Verify the mounted target, rather than trusting cached partition metadata.
 udevadm settle --timeout=30
@@ -124,7 +135,14 @@ test "$root_dev" -ef "/dev/disk/by-uuid/$root_uuid"
 fstab_root=$(findmnt --fstab --tab-file "$root/etc/fstab" --evaluate --nofsroot -nvo SOURCE --mountpoint /)
 test "$root_dev" -ef "$fstab_root" || { echo "Root device disagrees with fstab" >&2; exit 1; }
 if [[ -x /usr/libexec/prismos-installer/target-boot ]]; then
-    in_target /bin/bash -s -- "$root_uuid" </usr/libexec/prismos-installer/target-boot
+    in_target /bin/bash -s -- "$root_uuid" </usr/libexec/prismos-installer/target-boot |
+        while IFS= read -r line || [[ -n $line ]]; do
+            case "$line" in
+                "Preparing boot image for "*-prism-*) phase 4-primary ;;
+                "Preparing boot image for "*) phase 3-fallback ;;
+            esac
+            printf '%s\n' "$line"
+        done
 else
 in_target dracut --force --regenerate-all
 in_target update-grub
@@ -145,6 +163,7 @@ for kernel in "$root"/boot/vmlinuz-*; do
     done
 done
 fi
+phase 5-boot
 if [[ -d /sys/firmware/efi ]]; then
     in_target /usr/libexec/prismos/prism-efi
 fi

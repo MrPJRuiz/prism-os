@@ -9,6 +9,8 @@ for suite in "${@:2}"; do
     dst=$dist/main/binary-amd64
     mkdir -p "$dst"
     apt-ftparchive packages pool/main > "$dst/Packages"
+    # apt-ftparchive can report a read error yet return success.
+    test "$(grep -c '^Package: ' "$dst/Packages")" -eq "$(find pool/main -type f -name '*.deb' | wc -l)"
     grep -q '^Package: prismos-base$' "$dst/Packages"
     gzip -9n < "$dst/Packages" > "$dst/Packages.gz"
     (
