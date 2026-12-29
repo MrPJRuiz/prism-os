@@ -1,3 +1,9 @@
+prismos-base (0.1.42+prism2+r1698) trixie; urgency=medium
+
+  * Publish Beta 1698 and the reviewed Flow 3 upgrade.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 29 Dec 2026 11:53:47 +0000
+
 prismos-base (0.1.42+prism2+r1695) trixie; urgency=medium
 
   * Supply matching Steam libraries for Beta desktops.
