@@ -59,7 +59,8 @@ Item {
         case licenceStep:
             return "";
         case checksStep:
-            return Installer.alongsideBlocked !== "" ? qsTr("You can still replace Windows completely without changing anything.") : "";
+            return Installer.alongsideBlocked !== "" && Installer.alongsideBlocked !== "faststartup"
+                ? qsTr("You can still replace Windows completely without changing anything.") : "";
         case keyboardStep:
             return qsTr("You can add more layouts later in Settings.");
         case diskStep:

@@ -68,6 +68,7 @@ def partitions():
         disks.append(d)
         for p in d.get("children", []) or []:
             if p.get("type") in ("part", "loop"):
+                p["disk"] = d["name"]
                 parts.append(p)
     return disks, parts
 
@@ -201,9 +202,9 @@ def main():
 
     states = {p["name"]: ntfs_state(p["name"]) for p in ntfs}
     if any(s == 14 for s in states.values()):
-        blocked = blocked or "faststartup"
         checks.append({
             "id": "faststartup", "status": "warn",
+            "disks": sorted({p["disk"] for p in ntfs if states[p["name"]] == 14}),
             "title": "Windows Fast Startup is on",
             "detail": "This Windows setting keeps Windows half-asleep, which can damage files you open "
                       "from both systems. Turning it off makes Windows start a few seconds slower.",
@@ -211,7 +212,7 @@ def main():
                       "Choose \"Choose what the power buttons do\"",
                       "Untick \"Turn on fast startup\" and save"],
             "help": "faststartup"})
-    elif any(s == 15 for s in states.values()):
+    if any(s == 15 for s in states.values()):
         blocked = blocked or "dirty"
         checks.append({
             "id": "dirty", "status": "warn",
@@ -277,6 +278,8 @@ def main():
         checks.append({"id": "power", "status": "ok", "title": "Plugged in",
                        "detail": "Keep it plugged in until setup finishes."})
 
+    if not blocked and 14 in states.values():
+        blocked = "faststartup"
     print(json.dumps({"checks": checks, "alongsideBlocked": blocked,
                       "windowsFound": windows is not None}))
 

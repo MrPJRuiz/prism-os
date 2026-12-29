@@ -28,10 +28,11 @@ WPage {
     readonly property var requirements: config.requirementsModel
     readonly property bool blocked: !requirements.satisfiedMandatory
     readonly property var tz: Installer.locale
-    readonly property var warnings: Installer.checks.filter(function(c) { return c.status === "warn"; })
+    // Fast Startup is only relevant to resizing the affected Windows disk.
+    readonly property var warnings: Installer.checks.filter(function(c) { return c.status === "warn" && c.id !== "faststartup"; })
     readonly property var passed: Installer.checks.filter(function(c) { return c.status !== "warn"; })
     readonly property int windowsWarnings: warnings.filter(function(c) {
-        return c.id === "bitlocker" || c.id === "faststartup" || c.id === "dirty" || c.id === "space";
+        return c.id === "bitlocker" || c.id === "dirty" || c.id === "space";
     }).length
 
     title: qsTr("Before you start")
@@ -59,8 +60,11 @@ WPage {
     Connections {
         target: Installer
         function onChecksChanged() {
-            if (!Installer.checking)
+            if (!Installer.checking) {
+                const fast = Installer.checks.find(c => c.id === "faststartup");
+                Global.insert("fastStartupDisks", fast && fast.disks ? fast.disks.join(" ") : "");
                 Global.insert("alongsideBlocked", Installer.alongsideBlocked);
+            }
         }
     }
 

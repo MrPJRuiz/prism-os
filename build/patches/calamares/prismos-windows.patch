@@ -1,0 +1,43 @@
+--- a/src/modules/partition/gui/ChoicePage.cpp
++++ b/src/modules/partition/gui/ChoicePage.cpp
+@@ -1866,7 +1866,14 @@
+     }
+     if ( reason == QStringLiteral( "faststartup" ) )
+     {
+-        return tr( "Not available while Windows Fast Startup is on. See Before we start." );
++        const auto disks = Calamares::JobQueue::instance()->globalStorage()->value( "fastStartupDisks" ).toString();
++        auto* device = m_core ? const_cast< ChoicePage* >( this )->selectedDevice() : nullptr;
++        // Without a reliable mapping keep the conservative resize block.
++        if ( device && !disks.isEmpty() && !disks.split( ' ' ).contains( device->deviceNode() ) )
++        {
++            return QString();
++        }
++        return tr( "To install alongside Windows, turn off Fast Startup in Windows Power Options, shut down fully and try again." );
+     }
+     if ( reason == QStringLiteral( "dirty" ) )
+     {
+@@ -2164,7 +2171,12 @@
+                       alongsideBlockedReason().isEmpty()
+                           ? tr( "Keeps %1 and all your files. Drag the divider to share the space." ).arg( other )
+                           : alongsideBlockedReason() ) );
+-        if ( keepPossible && !m_alongsideButton->isEnabled() )
++        if ( !alongsideBlockedReason().isEmpty()
++             && Calamares::JobQueue::instance()->globalStorage()->value( "alongsideBlocked" ).toString() == QStringLiteral( "faststartup" ) )
++        {
++            m_messageLabel->setText( keepPossible ? tr( "We found %1 on this disk." ).arg( other ) : alongsideBlockedReason() );
++        }
++        else if ( keepPossible && !m_alongsideButton->isEnabled() )
+         {
+             m_messageLabel->setText( tr( "We found %1 on this computer. To keep it, first change the Windows "
+                                          "settings listed in Before we start." )
+@@ -2183,7 +2195,9 @@
+                                               "included. Copy anything you want to keep somewhere safe first." ) ) );
+         m_alongsideButton->setText(
+             cardText( tr( "Install alongside the other systems" ),
+-                      tr( "Keeps them and all your files. Drag the divider to share the space." ) ) );
++                      alongsideBlockedReason().isEmpty()
++                          ? tr( "Keeps them and all your files. Drag the divider to share the space." )
++                          : alongsideBlockedReason() ) );
+     }
+     m_replaceButton->setText( cardText( tr( "Replace a partition" ), tr( "Replaces a partition with %1." ).arg( product ) ) );
+ }
