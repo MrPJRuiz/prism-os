@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 bash /src/build/iso/beta/check-offline-install.sh root
-for helper in settings-graphics-driver nvidia_channel.py anticheat-check settings-anticheat; do
+for helper in settings-graphics-driver nvidia_channel.py anticheat-check settings-anticheat updates-background; do
     cmp "/src/packages/prismos-settings/data/$helper" "root/usr/libexec/prismos/$helper"
 done
 for pkg in prismos-base prismos-settings prismos-installs prismos-proton; do

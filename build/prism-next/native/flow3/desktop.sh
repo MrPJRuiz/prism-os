@@ -12,6 +12,7 @@ install -Ds /tmp/ui-settings/prismos-settings settings/usr/bin/prismos-settings
 install -Ds /tmp/ui-installs/prismos-installs installs/usr/libexec/prismos/prismos-installs
 install -Dm755 "$src/prismos-settings/data/anticheat-check" settings/usr/libexec/prismos/anticheat-check
 install -Dm755 "$src/prismos-settings/data/settings-anticheat" settings/usr/libexec/prismos/settings-anticheat
+install -Dm755 "$src/prismos-settings/data/updates-background" settings/usr/libexec/prismos/updates-background
 unit=settings/usr/lib/systemd/system
 install -Dm644 "$src/prismos-settings/data/prismos-boot-report.service" "$unit/prismos-boot-report.service"
 mkdir -p "$unit/multi-user.target.wants"
