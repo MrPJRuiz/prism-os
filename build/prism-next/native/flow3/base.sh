@@ -8,6 +8,10 @@ trap 'rm -rf -- "$b"' EXIT
 dpkg-deb -R /out/beta-1691/build/prismos-base_*1691_all.deb "$b"
 sed -i 's/+r1691$/+r1699/' "$b/DEBIAN/control"
 cp /src/packages/prismos-base/files/notes.json "$b/usr/share/prismos/"
+helpers=/src/packages/prismos-base/files/libexec
+install -Dm755 "$helpers"/prism-mok-{retire,review} -t "$b/usr/libexec/prismos"
+install -Dm644 "$helpers/prism-mok-review.desktop" "$b/etc/xdg/autostart/prism-mok-review.desktop"
+echo /etc/xdg/autostart/prism-mok-review.desktop >>"$b/DEBIAN/conffiles"
 install -m755 /src/packages/prismos-base/files/grub/10_prismos "$b/usr/lib/prismos/grub.d/"
 install -Dm644 hashes "$b/usr/share/prismos/flow3/hashes"
 install -Dm755 "$here/flow3" "$b/usr/libexec/prismos/flow3"

@@ -1,0 +1,20 @@
+--- a/src/mokutil.c
++++ b/src/mokutil.c
+@@ -2220,2 +2220,15 @@
+-		rc = efi_get_variable (efi_guid_global, "SecureBoot",
+-				       &data, &data_size, &attributes);
++		rc = efi_get_variable (efi_guid_global, "SecureBoot",
++				       &data, &data_size, &attributes);
++		/* Some firmware loses the volatile runtime variable. Use the
++		 * actual shim snapshot only for MOK maintenance. Keep the
++		 * kernel's --sb-state result and firmware approval unchanged. */
++		if (rc < 0 && errno == ENOENT &&
++		    (command == DELETE || command == LIST_DELETE ||
++		     command == REVOKE_DELETE || command == EXPORT ||
++		     command == LIST_ENROLLED)) {
++			rc = mok_get_variable("SecureBoot", &data, &data_size);
++			if (rc == 0 && (data_size != 1 || data[0] != 1)) {
++				free(data);
++				rc = -1;
++			}
++		}

@@ -7,6 +7,15 @@ Keep release signing keys outside the builder.
 
 ## Inputs
 
+* Stage the separate mokutil-shim from build/offline/graphics-tools.sh
+  under extra/ or set PRISM_MOK_CLIENT. The tool uses shim's boot snapshot
+  when the firmware loses the SecureBoot runtime variable. It still
+  requires MokManager confirmation and never sets the Secure Boot state.
+  New certificates identify the disk by a digest of its WWN and the boot
+  partition by PARTUUID. On a subsequent reinstall, the first user can
+  review stale keys after the new kernel boots. Keep keys for offline
+  copies or old backups you intend to boot. Untagged keys need manual review.
+
 * Build the Beta 1699 base and native Flow 3 bundle first. Put both
   in /out/beta-1699/build or set PRISM_BETA_PACKAGES to their directory.
   The refresh verifies their hashes and installs only existing Prism

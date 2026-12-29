@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Prism OS driver key cleanup
+Exec=/usr/libexec/prismos/prism-mok-review
+NoDisplay=true

@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+test -f /run/prism-mok-review || exit 0
+test "$(id -u)" = 1000 || exit 0
+zenity --question --title="Prism OS driver keys" --ok-label="Prepare cleanup" --cancel-label="Keep keys" \
+    --text="Prism found keys from replaced boot partitions on this disk. Keep them if you still use a clone or backup of that installation. Prepare removal at the next restart?" || exit 0
+code=$(pkexec /usr/libexec/prismos/prism-mok-retire --request) || {
+    zenity --warning --text="Could not verify the cleanup request. Do not approve any deletion at restart."
+    exit 1
+}
+printf 'Write down this one-time code: %s\n\nAt restart press any key on the blue screen. Choose Delete MOK, Continue, Yes. Enter the code and reboot. Never choose Reset MOK.\n' "$code" |
+    zenity --text-info --title="Remove obsolete Prism keys" --width=500 --height=260

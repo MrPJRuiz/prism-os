@@ -8,6 +8,13 @@ for pkg in prismos-base prismos-settings prismos-installs prismos-proton; do
     chroot root dpkg-query -W -f='${Status} ${Version}\n' "$pkg" | grep -E '^install ok installed .+\+r1699$'
 done
 test -L root/usr/lib/systemd/system/multi-user.target.wants/prismos-boot-report.service
+cmp /src/packages/prismos-settings/data/prismos-boot-report.service root/usr/lib/systemd/system/prismos-boot-report.service
+test -x root/usr/libexec/prismos/mokutil-shim
+for helper in prism-mok-retire prism-mok-review; do
+    test -x "root/usr/libexec/prismos/$helper"
+    cmp "/src/packages/prismos-base/files/libexec/$helper" "root/usr/libexec/prismos/$helper"
+done
+cmp /src/packages/prismos-base/files/libexec/prism-mok-review.desktop root/etc/xdg/autostart/prism-mok-review.desktop
 test ! -e root/var/lib/prismos/driver-signing
 chroot root dpkg --audit
 test ! -s root/etc/machine-id

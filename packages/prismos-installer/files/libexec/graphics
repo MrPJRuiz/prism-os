@@ -245,12 +245,22 @@ def install(root):
     target('depmod', '-a', KERNEL)
     image = boot / ('vmlinuz-' + KERNEL)
     original = root / 'usr/lib/prismos' / ('vmlinuz-' + KERNEL)
+    suffix = ''
     if code:
+        # A disk without a stable WWN, or an older image, still installs.
+        marker = Path('/usr/libexec/prismos/prism-mok-retire')
+        if marker.is_file():
+            result = subprocess.run([marker, '--tag', boot], capture_output=True, text=True)
+            tag = result.stdout.strip()
+            if result.returncode == 0 and tag.startswith('Prism1-') and len(tag) == 60 and all(
+                    c in '0123456789abcdef-' for c in tag[7:]):
+                suffix = 'OU=' + tag + '/'
+                (keys / 'retire-once').touch()
         # One machine, one installation. Only the public boot certificate survives.
         with tempfile.TemporaryDirectory(dir=STATE) as temp:
             key, pem = Path(temp) / 'boot.key', Path(temp) / 'boot.pem'
             run('openssl', 'req', '-new', '-x509', '-newkey', 'rsa:3072', '-nodes',
-                '-sha256', '-days', '3650', '-subj', '/CN=Prism OS local kernel/',
+                '-sha256', '-days', '3650', '-subj', '/CN=Prism OS local kernel/' + suffix,
                 '-keyout', key, '-out', pem, stderr=subprocess.DEVNULL)
             run('openssl', 'x509', '-in', pem, '-outform', 'DER', '-out', keys / 'kernel.der')
             run('sbsign', '--key', key, '--cert', pem, '--output', image, original)
@@ -271,7 +281,7 @@ def install(root):
         signing = root / 'var/lib/prismos/driver-signing'
         signing.mkdir(parents=True, mode=0o700)
         run('openssl', 'req', '-new', '-x509', '-newkey', 'rsa:3072', '-nodes',
-            '-sha256', '-days', '3650', '-subj', '/CN=Prism OS local modules/',
+            '-sha256', '-days', '3650', '-subj', '/CN=Prism OS local modules/' + suffix,
             '-addext', 'extendedKeyUsage=codeSigning,1.3.6.1.4.1.2312.16.1.2',
             '-keyout', signing / 'key.priv', '-outform', 'DER', '-out', signing / 'cert.der',
             stderr=subprocess.DEVNULL)

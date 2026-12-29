@@ -30,6 +30,13 @@ CHANGE
 } >mokutil/debian/changelog
 (cd mokutil && dpkg-buildpackage -b -us -uc)
 cp mokutil_0.7.3-1~prism1_amd64.deb "$out/"
+# Preserve the locked distro tool. Build a separate maintenance client for
+# firmware where only the signed shim boot snapshot exposes SecureBoot.
+mkdir maintenance
+tar -xf mokutil.tar.gz --strip-components=1 -C maintenance
+patch -d maintenance -p1 --fuzz=0 < "$(dirname "$(realpath "$0")")/mokutil-shim-status.patch"
+(cd maintenance && autoreconf -fi && ./configure --disable-bash-completion && make -j4)
+install -s -m755 maintenance/src/mokutil "$out/mokutil-shim"
 for package in sbsigntool efibootmgr; do
     dpkg-source -x "${package}_"*.dsc "$package"
     (cd "$package" && dpkg-buildpackage -b -us -uc)

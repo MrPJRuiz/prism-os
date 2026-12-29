@@ -1,0 +1,137 @@
+#!/usr/bin/python3 -I
+"""Retire only tagged Prism identities from replaced boot partitions."""
+import hashlib
+import os
+from pathlib import Path
+import re
+import secrets
+import struct
+import subprocess
+import sys
+import tempfile
+import uuid
+
+KEYS = Path('/var/lib/prismos/boot-keys')
+EFI = Path('/sys/firmware/efi/efivars')
+TABLE = Path('/sys/firmware/efi/mok-variables')
+FLAG = Path('/run/prism-mok-review')
+TOOL = Path('/usr/libexec/prismos/mokutil-shim')
+X509 = uuid.UUID('a5c059a1-94e4-4aa7-87b5-ab155c2bf072')
+
+
+def output(*cmd, **opts):
+    return subprocess.check_output(cmd, text=True, timeout=20, **opts).strip()
+
+
+def identity(boot):
+    dev = output('findmnt', '-nro', 'SOURCE', '-M', boot)
+    parent, part = output('lsblk', '-ndro', 'PKNAME,PARTUUID', dev).split()
+    disk = '/dev/' + parent
+    wwn = output('lsblk', '-ndro', 'WWN', disk)
+    if not wwn or not wwn.strip('0x.-') or output('lsblk', '-ndro', 'TYPE', disk) != 'disk':
+        raise ValueError('Missing physical disk identity')
+    disk_id = hashlib.sha256(wwn.encode()).hexdigest()[:20]
+    return 'Prism1-' + disk_id + '-', uuid.UUID(part).hex
+
+
+def certificates(data):
+    result = []
+    while data:
+        kind, size, header, entry = struct.unpack_from('<16sIII', data)
+        start = 28 + header
+        if not start < size <= len(data) or entry <= 16 or (size-start) % entry:
+            raise ValueError('Invalid EFI signature list')
+        if uuid.UUID(bytes_le=kind) == X509:
+            result.extend(data[i+16:i+entry] for i in range(start, size, entry))
+        data = data[size:]
+    return result
+
+
+def obsolete(subjects, current, prefix, part, present):
+    # No inference from dates, generic DKMS names or an absent USB drive.
+    if part not in present or not current or not current <= subjects.keys():
+        return []
+    pattern = re.compile(r'subject=OU=' + re.escape(prefix) + r'([0-9a-f]{32}),CN=Prism OS local (kernel|modules)')
+    matches = {cert: pattern.fullmatch(s) for cert, s in subjects.items()}
+    if any(not matches[c] or matches[c][1] != part for c in current):
+        return []
+    return [cert for cert, m in matches.items() if m and cert not in current and m[1] not in present]
+
+
+def drivers_current(modules):
+    if not modules:
+        return True
+    cert = KEYS / 'driver.der'
+    if not cert.is_file():
+        return False
+    serial = output('openssl', 'x509', '-inform', 'DER', '-in', cert,
+                    '-noout', '-serial').removeprefix('serial=').upper().lstrip('0')
+    return bool(serial) and all(
+        output('modinfo', '-F', 'sig_key', module).replace(':', '').upper().lstrip('0') == serial
+        for module in modules)
+
+
+def candidates():
+    if not (KEYS / 'retire-once').is_file() or not (KEYS / 'kernel.der').is_file():
+        return []
+    if any(any(EFI.glob(name + '-*')) for name in
+           ('MokNew', 'MokDel', 'MokAuth', 'MokDelAuth', 'MokXNew', 'MokXDel', 'BootNext')):
+        return []
+    prefix, part = identity('/boot')
+    present = {p.replace('-', '').lower() for p in output('lsblk', '-nro', 'PARTUUID').split()}
+    current = {p.read_bytes() for p in KEYS.glob('*.der')}
+    enrolled = certificates((TABLE / 'MokListRT').read_bytes())
+    subjects = {}
+    for cert in enrolled:
+        subjects[cert] = subprocess.check_output(
+            ['openssl', 'x509', '-inform', 'DER', '-noout', '-nameopt', 'RFC2253', '-subject'],
+            input=cert, timeout=5).decode().strip()
+    old = obsolete(subjects, current, prefix, part, present)
+    if old:
+        # A restored driver tree can still rely on a previous enrollment.
+        if not drivers_current(list(Path('/lib/modules').glob('*/updates/dkms/nvidia*.ko*'))):
+            return []
+        pem = subprocess.check_output(['openssl', 'x509', '-inform', 'DER', '-in', KEYS/'kernel.der'])
+        subprocess.run(['sbverify', '--cert', '/dev/stdin', '/boot/vmlinuz-' + os.uname().release],
+                       input=pem, stdout=subprocess.DEVNULL, check=True, timeout=20)
+    return old
+
+
+def request(old):
+    if not old:
+        raise ValueError('No obsolete keys verified')
+    tool = str(TOOL) if TOOL.is_file() else '/usr/bin/mokutil'
+    with tempfile.TemporaryDirectory() as tmp:
+        paths = []
+        for i, cert in enumerate(old):
+            path = Path(tmp) / f'{i}.der'
+            path.write_bytes(cert)
+            if 'already enrolled' not in output(tool, '--test-key', path):
+                raise ValueError('Enrollment has changed')
+            paths.append(path)
+        code = str(10000000 + secrets.randbelow(90000000))
+        if candidates() != old:
+            raise ValueError('Firmware state changed')
+        output(tool, '--delete', *paths, input=(code+'\n')*2, stderr=subprocess.PIPE)
+        queued = EFI / 'MokDel-605dab50-e046-4300-abb6-3dd810dd8b23'
+        if sorted(certificates(queued.read_bytes()[4:])) != sorted(old):
+            raise ValueError('Unexpected pending keys. Do not approve deletion.')
+        (KEYS/'retire-once').unlink()
+        FLAG.unlink(missing_ok=True)
+        print(code)
+
+
+if __name__ == '__main__':
+    os.environ.update(PATH='/usr/sbin:/usr/bin:/sbin:/bin', LC_ALL='C')
+    if os.geteuid():
+        sys.exit(1)
+    if sys.argv[1:2] == ['--tag']:
+        print(''.join(identity(sys.argv[2])))
+    elif sys.argv[1:] == ['--check']:
+        FLAG.unlink(missing_ok=True)
+        if candidates():
+            FLAG.touch()
+    elif sys.argv[1:] == ['--request']:
+        request(candidates())
+    else:
+        sys.exit(2)

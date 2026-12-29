@@ -36,6 +36,8 @@ cat >root/etc/default/grub.d/99zz-prism-progress.cfg <<'CFG'
 GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT systemd.show_status=auto rd.systemd.show_status=auto"
 CFG
 install -m755 "$p/install-prismos" root/usr/bin/
+install -Dm755 "${PRISM_MOK_CLIENT:-extra/mokutil-shim}" root/usr/libexec/prismos/mokutil-shim
+chroot root /usr/libexec/prismos/mokutil-shim --version
 install -m755 "$p/libexec/finalize-target" root/usr/libexec/prismos-installer/
 cp /src/packages/prismos-base/files/grub/10_prismos root/usr/lib/prismos/grub.d/
 cp /src/packages/prismos-branding/files/dracut/42* root/etc/dracut.conf.d/
