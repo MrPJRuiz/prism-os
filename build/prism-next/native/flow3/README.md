@@ -17,7 +17,7 @@
 
 The signed base package supplies the review program. APT downloads one
 additional archive for the installed desktop. Native Plasma uses about
-106 MB and older private Plasma installations use about 1.14 GB. The
+117 MB and older private Plasma installations use about 1.15 GB. The
 archive is checked against the hashes in the signed package set. Avoid
 installing other packages between review and restart. The update stops
 if the inventory or plan changed. USB installer files and initial

@@ -1,6 +1,8 @@
 # Refraction RC6
 
-## Stable and Beta 1700 · Flow 3
+## Stable and Beta 1701 · Flow 3
+
+Build 1701 unlocks KDE Wallet at first sign-in, waits for the desktop before gaming setup, and protects the previous boot image during updates.
 
 Each image uses one native Plasma 6.8.4 session and Qt 6.11.2.
 Setup remembers account details when you go back and displays the Secure
@@ -8,7 +10,7 @@ Boot code with numbered instructions when enrollment is pending. Store
 uses the matching Qt and AppStream libraries. Desktop menus open at the
 pointer and move inward at screen edges.
 
-Existing RC6 users can install build 1700 on either channel in Settings → Updates, then restart
+Existing RC6 users can install build 1701 on either channel in Settings → Updates, then restart
 and choose Review. Open **Prism OS Update** from Start to return later.
 Check the [offline upgrade instructions](https://updates.sysvoid.com/#flow3-update)
 before scheduling it. Back up your files and bookmarks. On older desktops,
@@ -68,10 +70,10 @@ No blanket merge or history rewrite was performed.
 Download the ISO, checksum and checksum signature for the same channel from
 [sysVoid](https://updates.sysvoid.com/#preview). Put all three in one directory.
 With the Prism archive key already trusted, run these commands for Stable.
-For Beta, set `image=prism-os-rc6-beta-1700-amd64.iso` instead.
+For Beta, set `image=prism-os-rc6-beta-1701-amd64.iso` instead.
 
 ~~~sh
-image=prism-os-rc6-stable-1700-amd64.iso
+image=prism-os-rc6-stable-1701-amd64.iso
 gpg --verify "$image.sha256.sig" "$image.sha256" && sha256sum -c "$image.sha256"
 ~~~
 
@@ -119,6 +121,28 @@ runtimes loaded 102 native pages each. Eleven applications passed short
 launch checks. Both Vulkan loaders created queues on the RTX 3090.
 These checks cover startup and page loading. They do not validate every
 configuration change, optional KDE module or physical GPU combination.
+
+## Build 1701 verification
+
+Both USB images completed offline NVMe installs in Secure Boot VMs.
+The installer network captures contained no packets. After enrollment,
+both machines ran Prism 7.4.0-prism-beta4 with Secure Boot enabled.
+The default Secrets collection unlocked on first login, GE-Proton 11-20
+was present and system and user service checks showed zero failed units.
+Both installed desktops powered off normally.
+
+The live installer no longer starts the display manager during shutdown.
+One Beta live session still took about 95 seconds to power off after a
+completed installation. Allow shutdown to finish before removing power.
+These tests used virtual graphics and did not exercise physical Broadcom,
+NVIDIA or laptop lid hardware.
+
+On separate copies of build 1700, Settings installed the signed 1701
+update from each staged channel and prompted for restart. The native
+review on both listed 11 upgrades and no removals. Applying those plans
+in isolated test roots verified all 2,130 packages and preserved KDE PAM
+files. This test did not exercise the Btrfs snapshot or offline reboot.
+Older desktop migrations still require explicit review.
 
 ## Build 1700 verification
 
