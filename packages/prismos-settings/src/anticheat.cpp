@@ -150,7 +150,8 @@ int AntiCheat::otherFixes() const
     count += m_found.value(QStringLiteral("secure_boot")).toString() != QLatin1String("on");
     count += m_found.value(QStringLiteral("tpm")).toString() != QLatin1String("on");
     count += m_found.value(QStringLiteral("iommu")).toString() != QLatin1String("on");
-    count += needsSigning() || !m_found.value(QStringLiteral("unsigned")).toList().isEmpty();
+    count += needsSigning() || !m_found.value(QStringLiteral("unsigned")).toList().isEmpty()
+        || !m_found.value(QStringLiteral("untrusted")).toList().isEmpty();
     count += m_found.contains(QStringLiteral("ptrace"))
         && m_found.value(QStringLiteral("ptrace")).toString() != QLatin1String("on");
     // Checks from before the service was one leave it out.

@@ -44,12 +44,15 @@ import json
 import os
 import re
 import subprocess
+import sys
 
 EFI_GLOBAL = "8be4df61-93ca-11d2-aa0d-00e098032b8c"
 # Written by settings-anticheat: dkms signs with this key once it exists.
 PRISMOS_CERT = "/var/lib/prismos/driver-signing/cert.der"
 PRISMOS_DKMS_CONF = "/etc/dkms/framework.conf.d/50-prismos-driver-signing.conf"
 DKMS_CERT = "/var/lib/dkms/mok.pub"
+INSTALL_CERT = "/var/lib/prismos/boot-keys/driver.der"
+BOOT_REPORT = "/run/prismos-boot-report.json"
 NVIDIA_MODULES = ("nvidia", "nvidia_drm", "nvidia_modeset", "nvidia_uvm", "nvidia_peermem")
 
 
@@ -88,12 +91,50 @@ def acpi_table(name):
     return os.path.exists(f"/sys/firmware/acpi/tables/{name}")
 
 
+def boot_report():
+    try:
+        report = json.loads(read(BOOT_REPORT))
+        if isinstance(report, dict) and report.get("boot") == read("/proc/sys/kernel/random/boot_id").strip():
+            return report
+    except ValueError:
+        pass
+    return {}
+
+
+def write_report():
+    # Only root can read shim's table. Publish just the flags and the
+    # enrolled certificate's serial, never the key directory or MOK list.
+    report = {"boot": read("/proc/sys/kernel/random/boot_id").strip()}
+    for name in ("SecureBoot", "SetupMode", "MokSBStateRT"):
+        flag = read("/sys/firmware/efi/mok-variables/" + name, "rb")
+        if flag in (bytes([0]), bytes([1])):
+            report[name] = flag[0]
+    for cert in (PRISMOS_CERT, DKMS_CERT, INSTALL_CERT):
+        serial = normal_key(der_serial(read(cert, "rb")))
+        if serial and "already enrolled" in run("mokutil", "--test-key", cert):
+            report["serial"] = serial
+            report["cert"] = cert
+            break
+    with open(BOOT_REPORT + ".new", "w") as out:
+        json.dump(report, out)
+    os.chmod(BOOT_REPORT + ".new", 0o644)
+    os.replace(BOOT_REPORT + ".new", BOOT_REPORT)
+
+
 def secure_boot():
     if not os.path.isdir("/sys/firmware/efi"):
         return "legacy"
-    if efi_flag("SecureBoot"):
-        return "on"
-    return "setup" if efi_flag("SetupMode") else "off"
+    report = boot_report()
+    if efi_flag("SetupMode") or report.get("SetupMode") == 1:
+        return "setup"
+    if report.get("MokSBStateRT") == 1:
+        return "validation_disabled"
+    data = read(f"/sys/firmware/efi/efivars/SecureBoot-{EFI_GLOBAL}", "rb")
+    if len(data) >= 5:
+        return "on" if data[4] == 1 else "off"
+    if report.get("SecureBoot") == 1:
+        return "firmware_only"
+    return "off" if report.get("SecureBoot") == 0 else "unknown"
 
 
 STARTUP_FILE = "/etc/default/grub.d/90_prismos_anticheat.cfg"
@@ -215,7 +256,11 @@ def normal_key(text):
 
 
 def signing():
+    report = boot_report()
     cert = PRISMOS_CERT if os.path.exists(PRISMOS_DKMS_CONF) and os.path.exists(PRISMOS_CERT) else DKMS_CERT
+    if report.get("serial") and (not os.path.exists(cert) or report.get("cert") == cert):
+        return {"cert": report["cert"], "serial": report["serial"], "state": "enrolled",
+                "prismos": report["cert"] == PRISMOS_CERT}
     if not os.path.exists(cert):
         return {"cert": "", "serial": "", "state": "none", "prismos": False}
     out = run("mokutil", "--test-key", cert)
@@ -317,6 +362,7 @@ def main():
         "kernel": kernel,
         "signing": sign,
         "nvidia": bool(nvidia_files),
+        "untrusted": [b["name"] for b in built if b["covered"] and "E" in loaded.get(b["name"], "")],
         "built": built,
         "unsigned": unsigned,
         "bitlocker": any(line.strip().lower() == "bitlocker" for line in lsblk.splitlines()),
@@ -325,4 +371,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if os.geteuid() == 0 and sys.argv[1:] == ["--boot-report"]:
+        write_report()
+    else:
+        main()

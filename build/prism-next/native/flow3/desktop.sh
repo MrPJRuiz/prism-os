@@ -7,7 +7,15 @@ qml=usr/lib/x86_64-linux-gnu/qt6/qml/PrismOS
 mkdir overlay
 cd overlay
 install -Dm644 "$src/prismos-proton/data/pinned.json" proton/usr/share/prismos-proton/pinned.json
+install -Dm755 "$src/prismos-proton/data/prism-gaming-progress" proton/usr/libexec/prismos/prism-gaming-progress
 install -Ds /tmp/ui-settings/prismos-settings settings/usr/bin/prismos-settings
+install -Ds /tmp/ui-installs/prismos-installs installs/usr/libexec/prismos/prismos-installs
+install -Dm755 "$src/prismos-settings/data/anticheat-check" settings/usr/libexec/prismos/anticheat-check
+install -Dm755 "$src/prismos-settings/data/settings-anticheat" settings/usr/libexec/prismos/settings-anticheat
+unit=settings/usr/lib/systemd/system
+install -Dm644 "$src/prismos-settings/data/prismos-boot-report.service" "$unit/prismos-boot-report.service"
+mkdir -p "$unit/multi-user.target.wants"
+ln -s ../prismos-boot-report.service "$unit/multi-user.target.wants/"
 install -Ds /tmp/ui-files/prismos-files files/usr/bin/prismos-files
 install -Ds /tmp/ui-setup/prismos-setup-helper setup/usr/libexec/prismos/prismos-setup-helper
 install -Ds /renew/welcome/prismos-welcome welcome/usr/bin/prismos-welcome

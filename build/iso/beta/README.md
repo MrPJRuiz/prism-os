@@ -7,6 +7,12 @@ Keep release signing keys outside the builder.
 
 ## Inputs
 
+* Build the Beta 1699 base and native Flow 3 bundle first. Put both
+  in /out/beta-1699/build or set PRISM_BETA_PACKAGES to their directory.
+  The refresh verifies their hashes and installs only existing Prism
+  packages offline. Build /tmp/ui-installs from packages/prismos-installs
+  alongside /tmp/ui-settings before collecting the desktop overlay.
+
 * Stage the Debian archives listed in `boot-stack.sha256` under `dl/`,
   `pool/` and `ply/`. Use original Plymouth packages. The builder creates
   the Prism revision for compatibility with the desktop's console package.

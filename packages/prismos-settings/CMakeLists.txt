@@ -313,7 +313,7 @@ install(FILES data/save-memory-auto DESTINATION /etc/skel/.config/prismos)
 install(FILES data/prismos-graphics-driver-trial.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 # NVIDIA's driver installed but unable to load (Secure Boot key not approved):
 # the open driver for this start-up, and the key asked for again.
-install(FILES data/prismos-driver-key.service data/prismos-graphics-driver-fallback.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/prismos-driver-key.service data/prismos-graphics-driver-fallback.service data/prismos-boot-report.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 # What root did while nobody was signed in (the trial putting the open
 # driver back, the 32-bit repair below), told at the next sign-in.
 install(FILES data/org.prismos.sign-in-notices.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)

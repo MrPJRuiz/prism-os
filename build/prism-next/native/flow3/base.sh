@@ -1,12 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 here=$(dirname "$(realpath "$0")")
-out=/out/beta-1698/build
+out=/out/beta-1699/build
 mkdir -p "$out"
 b=$(mktemp -d)
 trap 'rm -rf -- "$b"' EXIT
 dpkg-deb -R /out/beta-1691/build/prismos-base_*1691_all.deb "$b"
-sed -i 's/+r1691$/+r1698/' "$b/DEBIAN/control"
+sed -i 's/+r1691$/+r1699/' "$b/DEBIAN/control"
 cp /src/packages/prismos-base/files/notes.json "$b/usr/share/prismos/"
 install -m755 /src/packages/prismos-base/files/grub/10_prismos "$b/usr/lib/prismos/grub.d/"
 install -Dm644 hashes "$b/usr/share/prismos/flow3/hashes"
@@ -29,7 +29,7 @@ ENTRY
 cp "$b/usr/share/applications/$app" "$b/etc/xdg/autostart/"
 echo "/etc/xdg/autostart/$app" >>"$b/DEBIAN/conffiles"
 (cd "$b"; find usr -type f -print0 | sort -z | xargs -0 md5sum >DEBIAN/md5sums)
-dpkg-deb --root-owner-group -b "$b" "$out/prismos-base_0.1.42+prism2+r1698_all.deb"
+dpkg-deb --root-owner-group -b "$b" "$out/prismos-base_0.1.42+prism2+r1699_all.deb"
 
 # Publish the exact installer input without replacing a running machine's
 # locally signed kernel, module tree or enrollment via an APT upgrade.

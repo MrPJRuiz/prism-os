@@ -4,6 +4,7 @@ from pathlib import Path
 
 import dbus
 import gi
+import time
 
 gi.require_version("Gtk", "3.0")
 from gi.repository import GdkPixbuf, GLib, Gtk
@@ -32,6 +33,15 @@ button:hover {background:#393f50;}
 """
 
 
+def desktop_ready():
+    # Plasma registers this name after drawing the desktop. It disappears
+    # automatically if the shell exits, unlike a marker left on disk.
+    try:
+        return dbus.SessionBus().name_has_owner("org.prismos.shell.DesktopReady")
+    except dbus.DBusException:
+        return False
+
+
 def retrying(index):
     # Read systemd only once per refresh, never run privileged commands here.
     try:
@@ -58,7 +68,7 @@ def icon(name, size):
 
 
 class Panel(Gtk.Window):
-    def __init__(self):
+    def __init__(self, ready):
         super().__init__(title="Prism OS gaming setup", resizable=False)
         # Claim client-side decorations before mapping the Wayland window.
         # Otherwise KWin can still supply its own frame around the panel.
@@ -115,6 +125,7 @@ class Panel(Gtk.Window):
         # requests a close during logout, even while setup is retrying.
         self.connect("destroy", Gtk.main_quit)
         self.done = False
+        self.desktop_visible = ready
         self.refresh()
         self.show_all()
         GLib.timeout_add(1000, self.refresh)
@@ -169,8 +180,21 @@ class Panel(Gtk.Window):
             GLib.timeout_add_seconds(12, self.destroy)
         else:
             self.step.set_text(f"Step {active + 1} of 3")
+        if not self.desktop_visible:
+            self.desktop_visible = desktop_ready()
+            if not self.desktop_visible:
+                message = "Waiting for the desktop. If the screen stays blank, press Ctrl+Alt+T to open a terminal."
         self.note.set_text(message)
         return not self.done
+
+
+def show_when_ready():
+    # Wait in the UI process only. Proton can install while Plasma starts.
+    # Keep a visible status on systems where the shell never reports ready.
+    deadline = time.monotonic() + 20
+    while not (ready := desktop_ready()) and time.monotonic() < deadline:
+        time.sleep(0.5)
+    return Panel(ready)
 
 
 if __name__ == "__main__":
@@ -178,5 +202,5 @@ if __name__ == "__main__":
     GLib.set_prgname("prism-gaming-progress")
     level = SYSTEM / "protection-level"
     if not level.exists() or level.read_text().strip() not in ("strict", "maximum"):
-        window = Panel()
+        window = show_when_ready()
         Gtk.main()

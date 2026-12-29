@@ -8,7 +8,7 @@ old = Path('old/usr/share/prismos-native/debs')
 out = Path('native/debs')
 out.mkdir(parents=True, exist_ok=True)
 assert Path('ok').exists()
-for name in 'branding settings proton shell welcome recovery remote startup setup edgewidgets voice report desktop ui files'.split():
+for name in 'branding settings installs proton shell welcome recovery remote startup setup edgewidgets voice report desktop ui files'.split():
     pkg = 'prismos-' + name
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(tmp)
@@ -48,7 +48,7 @@ for name in 'branding settings proton shell welcome recovery remote startup setu
                 with file.open('a') as stream: print(line,file=stream)
         overlay = Path('overlay') / name
         if overlay.exists():
-            shutil.copytree(overlay, d, dirs_exist_ok=True)
+            shutil.copytree(overlay, d, dirs_exist_ok=True, symlinks=True)
             for f in (overlay/'etc').rglob('*'):
                 if f.is_file():
                     line = '/' + str(f.relative_to(overlay))
@@ -68,7 +68,7 @@ for name in 'branding settings proton shell welcome recovery remote startup setu
         ctl=meta/'control'
         if name == 'shell' and 'qml6-module-qtmultimedia' not in ctl.read_text():
             ctl.write_text(ctl.read_text().replace('Depends: ', 'Depends: qml6-module-qtmultimedia, ', 1))
-        ctl.write_text(re.sub(r'^Version: (.+)$',r'Version: \1+flow3+r1698',ctl.read_text(),flags=re.M))
+        ctl.write_text(re.sub(r'^Version: (.+)$',r'Version: \1+flow3+r1699',ctl.read_text(),flags=re.M))
         with (meta/'md5sums').open('w') as sums:
             for f in sorted(d.rglob('*')):
                 path=str(f.relative_to(d))

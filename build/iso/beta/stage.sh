@@ -57,6 +57,7 @@ bash /src/build/offline/check-prebuilt.sh "$offline" root/usr/share/keyrings/pri
 # Keep these already compressed archives outside squashfs for FAT32 USBs.
 pin=root/usr/share/prismos-proton/pinned.json
 install -Dm644 /src/packages/prismos-proton/data/pinned.json "$pin"
+install -Dm755 /src/packages/prismos-proton/data/prism-gaming-progress root/usr/libexec/prismos/prism-gaming-progress
 install -m755 "$here/stage-proton" root/usr/libexec/prismos-installer/
 python3 -I "$here/stage-proton" "$pin" "${PRISM_GAMING_CACHE:-extra/usr/share/prism-offline}" media/pool/gaming
 install -m755 /src/packages/prismos-settings/data/{settings-graphics-driver,nvidia_channel.py} root/usr/libexec/prismos/

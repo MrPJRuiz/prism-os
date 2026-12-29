@@ -65,8 +65,16 @@ void AppInfoLookup::loadCatalogue()
         }
         AppInfo info;
         info.name = c.name();
-        const QStringList desktop = c.launchable(AppStream::Launchable::KindDesktopId).entries();
-        info.desktopId = desktop.value(0);
+        // Drivers and codecs often have no desktop launchable. Avoid the
+        // AppStreamQt entries() conversion on absent or malformed launchers.
+        if (c.kind() == AppStream::Component::KindDesktopApp) {
+            const QString id = c.id();
+            if (!id.isEmpty() && !id.contains(QLatin1Char('/'))) {
+                const QString file = id.endsWith(QLatin1String(".desktop")) ? id : id + QStringLiteral(".desktop");
+                if (QFileInfo::exists(QStringLiteral("/usr/share/applications/") + file))
+                    info.desktopId = file;
+            }
+        }
         // A themed icon name follows the person's icon theme; otherwise the
         // catalogue's cached picture.
         QString cached;
@@ -186,8 +194,10 @@ AppInfo AppInfoLookup::forPackage(const QString &package)
         return {};
     }
     loadCatalogue();
-    const AppInfo info = m_catalogue.value(bare);
+    AppInfo info = m_catalogue.value(bare);
     if (info.isApp()) {
+        if (info.desktopId.isEmpty())
+            info.desktopId = fromInstalled(bare).desktopId;
         return info;
     }
     return fromInstalled(bare);

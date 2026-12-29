@@ -28,12 +28,17 @@ for p in usr/bin/{prismos-welcome,calamares} usr/lib/prismos/startup-manager \
     etc/dracut.conf.d/91-prism-target.conf; do
     grep -Fxq "squashfs-root/$p" paths || { echo "Missing $p" >&2; exit 1; }
 done
-if grep -E '(620\.70\.10.*\.deb|/var/lib/dkms/mok.key|/NVIDIA-Linux-.*\.run)$' paths; then
+if grep -E '(620\.70\.10.*\.deb|/var/lib/dkms/mok.key|/var/lib/prismos/driver-signing/key.priv|/NVIDIA-Linux-.*\.run)$' paths; then
     exit 1
 fi
 unsquashfs -cat "$fs" etc/apt/sources.list.d/prismos.sources | grep -Fx "Suites: $suite"
 unsquashfs -cat "$fs" usr/share/prism-offline/driver-version | grep -Fx 620.85.02
 if [[ $suite == beta ]]; then
+    mkdir -p db
+    unsquashfs -cat "$fs" var/lib/dpkg/status >db/status
+    for pkg in prismos-base prismos-settings prismos-installs prismos-proton; do
+        dpkg-query --admindir="$PWD/db" -W -f='${Status} ${Version}\n' "$pkg" | grep -E '^install ok installed .+\+r1699$'
+    done
     k=$(unsquashfs -cat "$fs" usr/share/prism-offline/kernel)
     test "$k" = 7.4-amd64
     # Source linux-signed-amd64 7.4+1~exp1. Check the exact signed kernel,

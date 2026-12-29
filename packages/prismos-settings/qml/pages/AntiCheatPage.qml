@@ -65,6 +65,8 @@ PageScroll {
     readonly property string tpm: found.tpm || ""
     readonly property string iommu: found.iommu || ""
     readonly property bool lockdownOn: found.lockdown === "on"
+    readonly property bool trustFailed: (found.untrusted || []).length > 0
+    readonly property bool firmwareOnly: secureBoot === "firmware_only"
     // Older checks (before the start-up line was one) leave it out.
     readonly property string startup: found.startup || ""
     readonly property string service: found.service || ""
@@ -164,11 +166,14 @@ PageScroll {
             return {
                 id: id,
                 title: qsTr("Secure Boot"),
-                description: secureBoot === "legacy"
+                description: firmwareOnly ? qsTr("Firmware reported Secure Boot on. Linux could not confirm it at runtime.")
+                    : secureBoot === "validation_disabled" ? qsTr("The boot loader has validation disabled.")
+                    : secureBoot === "unknown" ? qsTr("The firmware did not expose Secure Boot status.")
+                    : secureBoot === "legacy"
                     ? qsTr("Prism OS was installed in legacy BIOS mode, which has no Secure Boot. The PC itself supports it.")
                     : qsTr("Only lets trusted software start the PC."),
                 kind: checking ? "checking" : secureBoot === "on" ? "ok" : secureBoot === "legacy" ? "missing" : "fix",
-                status: checking ? qsTr("Checking") : secureBoot === "on" ? qsTr("On") : secureBoot === "legacy" ? qsTr("Not with this install") : qsTr("Off"),
+                status: checking ? qsTr("Checking") : firmwareOnly || secureBoot === "unknown" ? qsTr("Unconfirmed") : secureBoot === "on" ? qsTr("On") : secureBoot === "legacy" ? qsTr("Not with this install") : qsTr("Off"),
                 fixable: secureBootOff && page.acState !== "cant" && page.acState !== "waiting",
                 pass: secureBoot === "on"
             };
@@ -203,13 +208,13 @@ PageScroll {
             };
         }
         if (id === "lockdown") {
-            const follows = secureBoot !== "on";
+            const follows = secureBootOff && !lockdownOn;
             return {
                 id: id,
                 title: qsTr("Kernel lockdown"),
                 description: checking || (!follows && lockdownOn)
                     ? qsTr("Stops the running system being changed. It turns on by itself with Secure Boot.")
-                    : !follows ? qsTr("Secure Boot is on, but the start-up settings turn lockdown off.")
+                    : !follows ? qsTr("The running kernel is not enforcing lockdown.")
                     : page.acState === "needs" ? qsTr("Turns on by itself once Secure Boot is on. Nothing to do here.")
                     : qsTr("Turns on by itself once Secure Boot is on."),
                 kind: checking ? "checking" : follows ? "follows" : lockdownOn ? "ok" : "fix",
@@ -264,12 +269,13 @@ PageScroll {
         }
         // Signed drivers.
         const waiting = page.acState === "waiting";
-        const ok = !AntiCheat.needsSigning && others.length === 0;
+        const ok = !trustFailed && !AntiCheat.needsSigning && others.length === 0;
         return {
             id: "drivers",
             title: qsTr("Signed drivers"),
             description: checking ? qsTr("Every driver has to be signed by someone the PC trusts.")
                 : waiting ? ""
+                : trustFailed ? qsTr("The kernel could not verify these signed modules: %1").arg(found.untrusted.join(", "))
                 : ok ? (nvidia ? qsTr("Every driver on this PC is signed, including the NVIDIA driver.") : qsTr("Every driver on this PC is signed."))
                 : AntiCheat.needsSigning ? (nvidia ? qsTr("The NVIDIA driver on this PC is not signed yet. Do this one first.") : qsTr("Drivers built on this PC are not signed yet. Do this one first."))
                 : qsTr("Some drivers added to this PC are not signed."),
@@ -278,9 +284,9 @@ PageScroll {
                 : qsTr("After the restart, approve the key on the blue screen with the code you chose.")) : "",
             kind: checking ? "checking" : waiting ? "waiting" : ok ? "ok" : "fix",
             status: checking ? qsTr("Checking") : waiting ? qsTr("After restart") : ok ? qsTr("All signed")
-                : Format.count(page.unsignedCount, qsTr("1 not signed"), qsTr("%n not signed", "", page.unsignedCount)),
+                : trustFailed ? qsTr("Not trusted") : Format.count(page.unsignedCount, qsTr("1 not signed"), qsTr("%n not signed", "", page.unsignedCount)),
             accent: waiting,
-            fixable: !checking && !waiting && !ok && page.acState !== "cant",
+            fixable: !checking && !waiting && !ok && !trustFailed && page.acState !== "cant",
             pass: ok
         };
     }
@@ -339,6 +345,8 @@ PageScroll {
     }
 
     function bannerDescription() {
+        if (trustFailed) return qsTr("A driver is signed but the running kernel does not trust its key. Check the boot chain before signing again.")
+        if (firmwareOnly) return qsTr("The firmware and operating system disagree about Secure Boot.")
         // The graphics driver by name only when NVIDIA's is the one to sign.
         const graphics = nvidia && AntiCheat.needsSigning;
         const driver = AntiCheat.needsSigning || others.length > 0;

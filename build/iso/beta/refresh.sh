@@ -40,6 +40,7 @@ apt-get -o Dpkg::Options::=--force-confold -o Dpkg::Use-Pty=0 -y --no-install-re
 UP
 sed -i '/add_dracutmodules.*overlay-root/d' root/etc/dracut.conf.d/30-grub-live.conf
 unshare --net -- chroot root bash /run/upgrade
+bash "$here/sync-desktop.sh"
 for component in welcome setup; do
     cmake -S "/src/packages/prismos-$component" -B "$component" -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
     cmake --build "$component" -j8 --target "prismos-${component/setup/setup-helper}"

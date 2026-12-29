@@ -152,12 +152,15 @@ class Graphics(unittest.TestCase):
         (target / 'usr/lib/prismos' / ('vmlinuz-' + kernel)).touch()
 
         def command(*args, **kwargs):
+            if args[:2] == ('openssl', 'req'):
+                args[args.index('-keyout') + 1].touch()
+                args[args.index('-out') + 1].touch()
             if args[0] == 'sbsign':
                 args[args.index('--output') + 1].touch()
             if 'modinfo' in args and 'vermagic' in args:
                 return Mock(stdout=args[args.index('-k') + 1] + ' SMP')
             if 'cert' in args:
-                return Mock(stdout='/var/lib/dkms/mok.pub')
+                return Mock(stdout='/var/lib/prismos/driver-signing/cert.der')
             return Mock(stdout='signed')
 
         self.gpu('a', '1002', '15bf', 'amdgpu')
@@ -172,6 +175,11 @@ class Graphics(unittest.TestCase):
                 self.assertEqual(any(g['driver'] == 'NVIDIA 620' for g in plan['gpus']), expected)
                 self.assertEqual('code' in plan, secure)
                 env['install'](target)
+                if expected:
+                    key = target / 'var/lib/prismos/driver-signing/key.priv'
+                    self.assertEqual(key.stat().st_mode & 0o777, 0o600)
+                    conf = target / 'etc/dkms/framework.conf.d/50-prismos-driver-signing.conf'
+                    self.assertIn('mok_signing_key=/var/lib/prismos/driver-signing/key.priv', conf.read_text())
                 calls = [call.args for call in env['run'].call_args_list]
                 self.assertEqual(sum(env['DRIVER'] in args for args in calls), int(expected))
                 self.assertEqual(sum('dkms' in args for args in calls), int(expected))

@@ -1,0 +1,15 @@
+[Unit]
+Description=Read firmware and driver enrollment status for Prism Settings
+After=local-fs.target
+Before=display-manager.service
+ConditionPathExists=/sys/firmware/efi
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/anticheat-check --boot-report
+TimeoutStartSec=10
+NoNewPrivileges=yes
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
