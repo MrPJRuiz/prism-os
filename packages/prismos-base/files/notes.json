@@ -1,6 +1,25 @@
 {
   "builds": [
     {
+      "build": 1701,
+      "date": "2026-12-29T21:19:48Z",
+      "source": "b239736db9a67c6cbb48a2005f1aa2c2de8eb193",
+      "items": [
+        {
+          "category": "fixed",
+          "text": "Saved passwords unlock on first sign-in. Gaming setup waits for the desktop and NVIDIA checks start in the correct session."
+        },
+        {
+          "category": "improved",
+          "text": "Updates protect the previous startup image and wait for active installs before restarting. System History loads in the background."
+        },
+        {
+          "category": "improved",
+          "text": "Includes touchpad recovery and offline Broadcom support on compatible PCs. Restart, then open Prism OS Update to review and schedule the desktop changes."
+        }
+      ]
+    },
+    {
       "build": 1700,
       "date": "2026-12-29T15:48:00Z",
       "source": "b73e7465eef503980551c4b9ead5e305c8479620",

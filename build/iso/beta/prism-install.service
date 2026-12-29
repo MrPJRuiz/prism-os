@@ -4,8 +4,6 @@ ConditionKernelCommandLine=rd.live.image
 ConditionKernelCommandLine=prismos.mode=install
 After=systemd-user-sessions.service systemd-logind.service plymouth-quit.service
 Before=graphical.target
-OnSuccess=sddm.service
-OnFailure=sddm.service
 
 [Service]
 Type=exec
@@ -13,5 +11,7 @@ RuntimeDirectory=prism-display
 RuntimeDirectoryMode=0700
 EnvironmentFile=-/etc/default/locale
 ExecStart=/usr/libexec/prismos-live/install-session
+# Only return to the desktop when the live system is not stopping.
+ExecStopPost=/bin/sh -c 'case "$$(systemctl is-system-running)" in starting|running|degraded) systemctl --no-block --job-mode=fail start sddm.service ;; esac'
 StandardOutput=journal
 StandardError=journal

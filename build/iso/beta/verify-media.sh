@@ -56,7 +56,7 @@ done
     mkdir -p db
     unsquashfs -cat "$fs" var/lib/dpkg/status >db/status
     for pkg in prismos-base prismos-settings prismos-installs prismos-proton; do
-        dpkg-query --admindir="$PWD/db" -W -f='${Status} ${Version}\n' "$pkg" | grep -E '^install ok installed .+\+r1700$'
+        dpkg-query --admindir="$PWD/db" -W -f='${Status} ${Version}\n' "$pkg" | grep -E '^install ok installed .+\+r1701$'
     done
     k=$(unsquashfs -cat "$fs" usr/share/prism-offline/kernel)
     test "$k" = 7.4-amd64

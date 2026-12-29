@@ -68,7 +68,7 @@ for name in 'branding settings installs proton shell welcome recovery remote sta
         ctl=meta/'control'
         if name == 'shell' and 'qml6-module-qtmultimedia' not in ctl.read_text():
             ctl.write_text(ctl.read_text().replace('Depends: ', 'Depends: qml6-module-qtmultimedia, ', 1))
-        ctl.write_text(re.sub(r'^Version: (.+)$',r'Version: \1+flow3+r1700',ctl.read_text(),flags=re.M))
+        ctl.write_text(re.sub(r'^Version: (.+)$',r'Version: \1+flow3+r1701',ctl.read_text(),flags=re.M))
         with (meta/'md5sums').open('w') as sums:
             for f in sorted(d.rglob('*')):
                 path=str(f.relative_to(d))

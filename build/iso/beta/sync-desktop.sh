@@ -2,9 +2,9 @@
 # Use the same reviewed native desktop packages as the Beta channel. Never
 # import the legacy migration's removal plan into an installer image.
 set -euo pipefail
-release=${PRISM_BETA_PACKAGES:-/out/beta-1700/build}
-base=("$release"/prismos-base_*+r1700_all.deb)
-bundle=prismos-flow3-native_1.0+r1700_amd64.deb
+release=${PRISM_BETA_PACKAGES:-/out/beta-1701/build}
+base=("$release"/prismos-base_*+r1701_all.deb)
+bundle=prismos-flow3-native_1.0+r1701_amd64.deb
 test "${#base[@]}" = 1
 test "$(dpkg-deb -f "${base[0]}" Package)" = prismos-base
 dpkg-deb --fsys-tarfile "${base[0]}" | tar -xOf - ./usr/share/prismos/flow3/hashes |
@@ -16,7 +16,7 @@ data=$work/usr/share/prismos-flow3
 (cd "$data"; sha256sum -c SHA256SUMS)
 cp "${base[0]}" "$data/debs/"
 args=()
-for file in "$data"/debs/prismos-*.deb; do
+for file in "$data"/debs/{prismos-*,plasma-workspace_amd64}.deb; do
     pkg=$(dpkg-deb -f "$file" Package)
     # Skip optional software absent from the live image.
     if [[ $(dpkg-query --admindir="$PWD/root/var/lib/dpkg" -W -f='${db:Status-Status}' "$pkg" 2>/dev/null) == installed ]]; then
