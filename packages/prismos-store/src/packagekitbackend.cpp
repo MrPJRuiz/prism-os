@@ -211,8 +211,8 @@ void PackageKitBackend::watch(int job, Transaction *transaction, bool removing, 
         Q_EMIT progress(job, pct > 100 ? -1 : int(pct), status, {}, done, *total > 0 ? *total : -1);
     });
     connect(transaction, &Transaction::statusChanged, transaction, &Transaction::percentageChanged);
-    connect(transaction, &Transaction::errorCode, this, [error, code, removing](Transaction::Error e, const QString &) {
-        *error = errorText(e, removing);
+    connect(transaction, &Transaction::errorCode, this, [error, code, removing](Transaction::Error e, const QString &details) {
+        *error = errorText(e, removing, details);
         *code = e;
     });
     connect(transaction, &Transaction::finished, this, [this, job, error, code, retry](Transaction::Exit status, uint) {
@@ -474,7 +474,7 @@ QStringList PackageKitBackend::withTransitional(const QStringList &packages, con
     return out;
 }
 
-QString PackageKitBackend::errorText(Transaction::Error error, bool removing)
+QString PackageKitBackend::errorText(Transaction::Error error, bool removing, const QString &details)
 {
     switch (error) {
     case Transaction::ErrorNoNetwork:
@@ -489,6 +489,11 @@ QString PackageKitBackend::errorText(Transaction::Error error, bool removing)
         return tr("There is not enough free space for this app.");
     case Transaction::ErrorLockRequired:
     case Transaction::ErrorCannotGetLock:
+        // PackageKit gives this code for an install that was cut off too, and
+        // waiting never clears that. apt names the command in every language.
+        if (details.contains(QLatin1String("dpkg --configure -a"))) {
+            return tr("An earlier install was cut off. To fix it, open Settings > System > Fix a problem.");
+        }
         return tr("Another app is installing software. Try again when it has finished.");
     case Transaction::ErrorTransactionCancelled:
         return tr("Cancelled.");

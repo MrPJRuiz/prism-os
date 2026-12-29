@@ -52,6 +52,7 @@ WifiDriver::WifiDriver(QObject *parent)
         if (m_name.isEmpty()) {
             m_name = QStringLiteral("Broadcom Wi-Fi");
         }
+        m_local = QProcess::execute(helper, {QStringLiteral("has-copy")}) == 0;
         break;
     }
 }

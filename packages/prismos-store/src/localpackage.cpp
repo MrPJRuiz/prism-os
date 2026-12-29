@@ -229,7 +229,7 @@ QString debError(Transaction::Error error, const QString &details)
     case Transaction::ErrorPackageFailedToInstall:
         return QCoreApplication::translate("LocalPackage", "The package's own setup failed, so it may be only partly installed. Its maker may have a newer version.");
     default:
-        return PackageKitBackend::errorText(error, false);
+        return PackageKitBackend::errorText(error, false, details);
     }
 }
 

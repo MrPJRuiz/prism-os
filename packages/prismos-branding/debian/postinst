@@ -29,7 +29,7 @@ if [ "$1" = "configure" ]; then
     # only shows once the initramfs is rebuilt. First installs are left to
     # the image build and the installer, which rebuild it themselves.
     if [ -n "$2" ] && command -v dracut >/dev/null && [ ! -d /run/initramfs/live ]; then
-        dracut --regenerate-all --force >/dev/null 2>&1 ||             echo "prismos-branding: could not rebuild the initramfs; the new boot screen shows after the next kernel update" >&2
+        /usr/libexec/prismos/rebuild-startup all ||             echo "prismos-branding: could not rebuild the initramfs; the new boot screen shows after the next kernel update" >&2
     fi
 
     # Before 0.1.42 keyboard lights always started off, and systemd-backlight

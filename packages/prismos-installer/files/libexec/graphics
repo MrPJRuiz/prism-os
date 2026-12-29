@@ -268,11 +268,15 @@ def install(root):
     else:
         shutil.copyfile(original, image)
     image.chmod(0o600)
+    wifi = '/usr/libexec/prismos/settings-wifi-driver'
+    broadcom = (root / wifi[1:]).is_file() and not subprocess.run(
+        ['chroot', root, wifi, 'eligible']).returncode
     if plan['nvidia']:
         try:
             Path('/run/prism-finalize-2-nvidia').touch()
         except OSError:
             pass  # The progress display is optional.
+    if plan['nvidia'] or broadcom:
         # This runs with the USB's uname. Build for the target ABI explicitly too.
         # DKMS normally skips signing inside a chroot. This is the install
         # target, never the shared image. Restrict its persistent key to modules.
@@ -295,25 +299,32 @@ def install(root):
         with policy.open('x') as config:
             config.write('try_sign_modules="true"\n')
         try:
-            target('PRISM_INSTALL_GRAPHICS=1', DRIVER, 'nvidia-own', 'latest')
-            target('dkms', 'autoinstall', '-k', KERNEL)
+            if plan['nvidia']:
+                target('PRISM_INSTALL_GRAPHICS=1', DRIVER, 'nvidia-own', 'latest')
+                target('dkms', 'autoinstall', '-k', KERNEL)
+            if broadcom:
+                target(wifi, 'setup')
+                broadcom = (root / 'var/lib/prismos/wifi-driver-unproven').exists()
         finally:
             policy.unlink()
         target('depmod', '-a', KERNEL)
+        modules = ['nvidia', 'nvidia_drm', 'nvidia_modeset', 'nvidia_uvm'] if plan['nvidia'] else []
+        if broadcom:
+            modules.append('wl')
         for version in (fallback, KERNEL):
-            for module in ('nvidia', 'nvidia_drm', 'nvidia_modeset', 'nvidia_uvm'):
+            for module in modules:
                 def field(name):
                     return target('modinfo', '-k', version, '-F', name, module,
                                   capture_output=True).stdout.strip()
                 if not field('vermagic').startswith(version + ' ') or not field('signer'):
-                    raise RuntimeError('NVIDIA module check failed for ' + version)
+                    raise RuntimeError(module + ' module check failed for ' + version)
                 if code:
                     path = target('modinfo', '-k', version, '-n', module, capture_output=True).stdout.strip()
                     cert = target('/usr/libexec/prismos/driver-key', 'cert', path,
                                   capture_output=True).stdout.strip()
                     if cert != '/var/lib/prismos/driver-signing/cert.der':
-                        raise RuntimeError('Unexpected NVIDIA signing certificate')
-        if code:
+                        raise RuntimeError('Unexpected driver signing certificate')
+        if code and modules:
             shutil.copyfile(signing / 'cert.der', keys / 'driver.der')
     (root / PAYLOAD.relative_to('/') / 'linux.deb').unlink()
     target('grub-editenv', '/boot/grub/grubenv', 'set', 'prismos_kernel_ok=' + fallback)
@@ -324,7 +335,7 @@ def finish(root):
     if plan.get('secure'):
         keys = root / KEYS.relative_to('/')
         certs = [keys / 'kernel.der']
-        if plan['nvidia']:
+        if plan['nvidia'] or (keys / 'driver.der').is_file():
             certs.append(keys / 'driver.der')
         result = subprocess.run(['/usr/sbin/prism-enroll', '--installer', root / 'boot/efi', *certs],
                                 input=plan['code'] + '\n', text=True, capture_output=True)

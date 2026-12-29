@@ -1,0 +1,66 @@
+#!/bin/sh
+# rebuild-startup [all]
+#
+# Rebuilds the start-up image (initramfs) of the running kernel, or of every
+# installed one. dracut writes straight over the image in use and deletes it
+# when that fails, so a PC switched off at the wrong moment, or one with a
+# full /boot, was left with nothing to start from. Here each image is made
+# elsewhere, copied to /boot under another name and only then swapped in.
+# What goes wrong is in the journal (journalctl -t prismos-startup-image).
+set -u
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export LC_ALL=C
+
+BOOT=${PRISMOS_BOOT:-/boot}
+MODULES=${PRISMOS_MODULES:-/lib/modules}
+WORK=${PRISMOS_WORK:-/var/tmp}
+
+say() {
+    logger -t prismos-startup-image -- "$*" 2>/dev/null || true
+}
+
+if [ "${1-}" = all ]; then
+    kernels=
+    for dir in "$MODULES"/*/; do
+        k=$(basename "$dir")
+        [ -e "$BOOT/vmlinuz-$k" ] && kernels="$kernels $k"
+    done
+else
+    kernels=$(uname -r)
+fi
+
+# Two packages of one update never build at the same time.
+exec 9>"${PRISMOS_LOCK:-/run/prismos-startup-image.lock}"
+flock 9 || exit 1
+umask 077
+[ -n "$kernels" ] || exit 1
+
+# Left by a rebuild that was cut off.
+rm -f "$BOOT/.prismos-new-initrd"
+
+work=$(mktemp -d "$WORK/prismos-startup-image.XXXXXX") || exit 1
+trap 'rm -rf "$work"; rm -f "$BOOT/.prismos-new-initrd"' EXIT
+trap 'exit 1' HUP INT TERM
+
+failed=0
+for k in $kernels; do
+    image=$BOOT/initrd.img-$k
+    if ! dracut --force "$work/image" "$k" >"$work/log" 2>&1 || [ ! -s "$work/image" ]; then
+        say "$k: could not be built, the image in place is kept: $(grep -iE 'error|failed|fatal' "$work/log" | tail -n 3 | tr '\n' ' ')"
+        failed=1
+        continue
+    fi
+    if ! cp "$work/image" "$BOOT/.prismos-new-initrd" 2>"$work/log" ||
+        ! chmod 600 "$BOOT/.prismos-new-initrd" ||
+        ! sync "$BOOT/.prismos-new-initrd" ||
+        ! cmp -s "$work/image" "$BOOT/.prismos-new-initrd" ||
+        ! mv -f "$BOOT/.prismos-new-initrd" "$image"; then
+        rm -f "$BOOT/.prismos-new-initrd"
+        say "$k: could not be written to $BOOT, the image in place is kept: $(tr '\n' ' ' <"$work/log")$(df -h --output=avail "$BOOT" | tail -n 1) free"
+        failed=1
+        continue
+    fi
+    sync "$BOOT" 2>/dev/null || true
+    rm -f "$work/image"
+done
+exit "$failed"

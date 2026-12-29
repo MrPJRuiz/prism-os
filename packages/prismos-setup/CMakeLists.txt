@@ -25,7 +25,7 @@ target_link_libraries(prismos-setup-wallet PRIVATE Qt6::Core Qt6::DBus Qt6::Netw
 
 set(LIBEXEC ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
 install(TARGETS prismos-setup-helper prismos-setup-wallet prismos-wallet-keys RUNTIME DESTINATION ${LIBEXEC})
-install(PROGRAMS data/prismos-setup-boot data/prismos-setup-session DESTINATION ${LIBEXEC})
+install(PROGRAMS data/prismos-wallet-login data/prismos-setup-boot data/prismos-setup-session DESTINATION ${LIBEXEC})
 install(FILES data/prismos-setup-boot.service data/prismos-setup-helper.service data/prismos-wallet-keys.service
         DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 install(FILES data/prismos-setup-wallet.service data/prismos-wallet-notice.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)

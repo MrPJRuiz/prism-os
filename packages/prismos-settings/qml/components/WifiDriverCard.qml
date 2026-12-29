@@ -5,7 +5,8 @@ import PrismOS.UI as UI
 
 // Broadcom's own Wi-Fi driver, offered at the top of Network and internet
 // when the PC has a Broadcom chip the open drivers don't cover. Without it
-// there is no Wi-Fi at all, so getting online another way comes first.
+// there is no Wi-Fi at all, so getting online another way comes first, unless
+// the driver came with Prism OS (WifiDriver.local).
 ColumnLayout {
     id: card
 
@@ -21,6 +22,7 @@ ColumnLayout {
         title: WifiDriver.busy ? WifiDriver.step : qsTr("Your Wi-Fi needs a driver")
         description: WifiDriver.busy ? qsTr("This takes a minute or two.")
             : WifiDriver.error.length > 0 ? WifiDriver.error
+            : WifiDriver.local ? WifiDriver.chipName
             : qsTr("%1 needs Broadcom's own driver, which Prism OS can download for you. Get online first with a network cable or your phone's USB internet.").arg(WifiDriver.chipName)
 
         UI.Button {

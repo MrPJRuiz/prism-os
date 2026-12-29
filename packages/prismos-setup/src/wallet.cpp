@@ -11,6 +11,8 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QProcess>
+#include <QThread>
+#include <QDBusVariant>
 #include <QLocale>
 #include <QTimer>
 #include <QTranslator>
@@ -95,14 +97,39 @@ QByteArray systemKey(const QString &service, const QString &path, const QString 
     return key.value();
 }
 
+bool useSecrets()
+{
+    return QFileInfo::exists(QStringLiteral("/usr/bin/ksecretd"));
+}
+
+QString walletService()
+{
+    return useSecrets() ? QStringLiteral("org.kde.ksecretd") : QStringLiteral("org.kde.kwalletd6");
+}
+
 QString walletName(QDBusConnection &session)
 {
+    if (useSecrets()) {
+        return QStringLiteral("kdewallet");
+    }
     const QDBusReply<QString> local = session.call(kwallet(QStringLiteral("localWallet")), QDBus::Block, 30000);
     return local.isValid() && !local.value().isEmpty() ? local.value() : QStringLiteral("kdewallet");
 }
 
 bool walletOpen(QDBusConnection &session, const QString &wallet)
 {
+    if (useSecrets()) {
+        // Avoid activating a competing daemon before giving KDE the login key.
+        const auto owner = session.interface()->serviceOwner(walletService());
+        if (!owner.isValid() || owner.value().isEmpty()) {
+            return false;
+        }
+        auto query = QDBusMessage::createMethodCall(owner.value(), QStringLiteral("/org/freedesktop/secrets/aliases/default"),
+                                                   QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
+        query << QStringLiteral("org.freedesktop.Secret.Collection") << QStringLiteral("Locked");
+        const QDBusReply<QDBusVariant> locked = session.call(query, QDBus::Block, 1000);
+        return locked.isValid() && locked.value().variant().typeId() == QMetaType::Bool && !locked.value().variant().toBool();
+    }
     QDBusMessage isOpen = kwallet(QStringLiteral("isOpen"));
     isOpen << wallet;
     const QDBusReply<bool> open = session.call(isOpen, QDBus::Block, 30000);
@@ -111,7 +138,7 @@ bool walletOpen(QDBusConnection &session, const QString &wallet)
 
 bool startedByPam(QDBusConnection &session)
 {
-    const QDBusReply<uint> pid = session.interface()->servicePid(QStringLiteral("org.kde.kwalletd6"));
+    const QDBusReply<uint> pid = session.interface()->servicePid(walletService());
     if (!pid.isValid()) {
         return false;
     }
@@ -127,6 +154,9 @@ bool startedByPam(QDBusConnection &session)
 // with the key made from no password at all.
 bool openWithoutPassword(QDBusConnection &session, const QString &wallet)
 {
+    if (useSecrets()) {
+        return false; // The compatibility proxy has no pamOpen method.
+    }
     QFile saltFile(QDir::homePath() + QStringLiteral("/.local/share/kwalletd/kdewallet.salt"));
     const QByteArray salt = saltFile.open(QIODevice::ReadOnly) ? saltFile.read(WalletKey::saltSize + 1) : QByteArray();
     if (salt.size() != WalletKey::saltSize) {
@@ -204,6 +234,24 @@ int openAtSignIn()
         }
     }
     if (key.isEmpty()) {
+        return 1;
+    }
+
+    if (useSecrets()) {
+        QProcess login;
+        login.start(QStringLiteral("/usr/libexec/prismos/prismos-wallet-login"), QStringList{});
+        const bool sent = key.size() == WalletKey::keySize && login.waitForStarted(2000) && login.write(key) == key.size();
+        key.fill(0);
+        login.closeWriteChannel();
+        if (sent && login.waitForFinished(3000) && login.exitStatus() == QProcess::NormalExit && login.exitCode() == 0) {
+            for (int i = 0; i < 50; ++i) {
+                if (walletOpen(session, wallet)) {
+                    return 0;
+                }
+                QThread::msleep(100);
+            }
+        }
+        qWarning("KDE did not unlock the default wallet at sign-in");
         return 1;
     }
 
@@ -289,7 +337,7 @@ int notice()
         // open. kwalletd is only asked once it is running: started here by
         // the bus first, it would never get pam_kwallet's key. Without
         // pam_kwallet starting it there is nothing to say.
-        const QString kwalletd = QStringLiteral("org.kde.kwalletd6");
+        const QString kwalletd = walletService();
         bool running = false;
         for (int i = 0; i < 20; ++i) {
             running = session.interface()->isServiceRegistered(kwalletd);

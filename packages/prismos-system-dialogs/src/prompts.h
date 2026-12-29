@@ -134,6 +134,7 @@ public:
     // A game, or an app keeping the screen on (a film, a presentation).
     bool watching() const;
     void stickyKeysShortcut();
+    void installWait(const QString &action);
     Q_INVOKABLE void turnOnStickyKeys();
     Q_INVOKABLE void openKeyboardSettings();
     // Windows is starting so an app can open; yields to any other prompt.
@@ -219,6 +220,7 @@ private:
     // input.
     bool m_idle = false;
     uint m_noticeId = 0;
+    uint m_installNoticeId = 0;
     // From the countdown running out until the PC restarts.
     bool m_unattended = false;
     QList<qint64> m_closingBrowsers;

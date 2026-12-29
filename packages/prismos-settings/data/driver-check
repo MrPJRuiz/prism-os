@@ -440,6 +440,9 @@ offers() {
     if debian_switch; then
         offer nvidia-switch nvidia-switch
     fi
+    # A driver put in by the installer that turned out not to run this chip
+    # goes first, so the offer below is made.
+    /usr/libexec/prismos/settings-wifi-driver settle 2>/dev/null || true
     if /usr/libexec/prismos/settings-wifi-driver check 2>/dev/null; then
         offer broadcom-wifi broadcom
     fi
@@ -481,6 +484,11 @@ offer)
         page=network icon=network-wireless
         title=$(say "Wi-Fi needs a driver")
         body=$(say "This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.")
+        # The driver is on this PC already, so there is nothing to connect
+        # for. The button opens the page that installs it.
+        if /usr/libexec/prismos/settings-wifi-driver has-copy; then
+            body=
+        fi
         ;;
     xbox)
         page=gamecontrollers icon=input-gaming

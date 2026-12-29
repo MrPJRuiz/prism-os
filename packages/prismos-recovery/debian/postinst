@@ -18,7 +18,7 @@ if [ "$1" = "configure" ]; then
         # for 0.1.10, whose hook is the first that can start a restore point
         # on its layer in memory.
         if [ "$(findmnt -no FSTYPE /)" != btrfs ] || { [ -n "$2" ] && dpkg --compare-versions "$2" lt 0.1.10; }; then
-            dracut --force >/dev/null 2>&1 || echo "prismos-recovery: the start-up files are updated at the next kernel update" >&2
+            /usr/libexec/prismos/rebuild-startup || echo "prismos-recovery: the start-up files are updated at the next kernel update" >&2
         fi
         # The kernel running now works, so a newer one installed later gets
         # one start to prove itself before the PC goes back to this one.

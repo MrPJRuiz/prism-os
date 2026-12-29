@@ -102,6 +102,11 @@ void DialogsService::StickyKeysShortcut()
     Q_EMIT stickyKeysShortcutRequested();
 }
 
+void DialogsService::InstallWait(const QString &action)
+{
+    Q_EMIT installWaitChanged(action);
+}
+
 void DialogsService::PrinterNotice(const QString &tag, const QString &stage, const QString &name)
 {
     Q_EMIT printerNoticeRequested(tag, stage, name);

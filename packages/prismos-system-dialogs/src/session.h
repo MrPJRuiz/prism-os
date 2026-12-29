@@ -67,6 +67,9 @@ public Q_SLOTS:
     // tag: a short hex name for the printer, so each stage replaces the
     // last toast; stage: setting-up, ready, has-driver or failed.
     Q_SCRIPTABLE void PrinterNotice(const QString &tag, const QString &stage, const QString &name);
+    // A restart or shut down waits for an install to finish (Plasma's
+    // plasma-shutdown): action is restart, shutdown, or done once it is over.
+    Q_SCRIPTABLE void InstallWait(const QString &action);
     // A game launcher was installed (prismos-game-launchers): launcher is
     // steam, heroic or lutris, desktopId the desktop file it was found by.
     // Answers shown, ready, busy or unavailable (Prompts::askGameReady).
@@ -81,5 +84,6 @@ Q_SIGNALS:
     void windowsStartingDone();
     void stickyKeysShortcutRequested();
     void printerNoticeRequested(const QString &tag, const QString &stage, const QString &name);
+    void installWaitChanged(const QString &action);
     void gameReadyRequested(const QString &launcher, const QString &desktopId, const QDBusMessage &reply);
 };

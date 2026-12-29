@@ -6,14 +6,31 @@
 # 4318, 4321, 4331 and others, mostly laptops from before 2013) only lack
 # Broadcom's firmware, which nobody may ship: Debian's installer packages
 # download it and cut it out, and the open driver then starts with no
-# restart. Those are tried first. For Settings > Network and internet. Runs
-# as root through pkexec (org.prismos.settings.wifi-driver).
+# restart. For Settings > Network and internet. Runs as root through pkexec
+# (org.prismos.settings.wifi-driver).
+#
+# The Prism OS USB stick carries Broadcom's driver with the compiler and
+# kernel headers it is built with (/usr/share/prism-offline),
+# and every installed PC keeps them in its reset copy. That copy is used
+# first, so a PC whose only way online is this chip gets Wi-Fi without
+# being online. When it is missing, damaged, for another kernel or does not
+# build, everything is downloaded instead. The module is always built here:
+# Broadcom's closed part linked to the kernel is not ours to hand out.
 #
 #   check    exit 0 when this PC has a Broadcom Wi-Fi chip with no driver,
 #            1 when not
+#   has-copy exit 0 when the local copy has the driver for the running
+#            kernel, so getting it needs no internet
+#   setup    from the installer and Reset Prism OS, inside the new system:
+#            install the driver from the local copy when this PC has a chip
+#            it is known to support. Nothing is loaded or downloaded. What
+#            can only be seen once the new system runs is left to settle.
+#   settle   at each start-up until it is known whether a driver from setup
+#            took the chip: one that did not is taken away again, so the
+#            other ways to get Wi-Fi are offered
 #   install  install the driver. Exit 4 when it installed but this chip
 #            isn't one it supports (it is taken away again), 5 when it did
-#            not build, 6 when the download failed. With Secure Boot on, the
+#            not build or can't run on this processor, 6 when the download failed. With Secure Boot on, the
 #            module is signed with this PC's own key (the one dkms signs with) and the
 #            key queued for enrolment, as for NVIDIA's driver: the firmware
 #            asks for the code printed here at the next restart, and Wi-Fi
@@ -27,12 +44,26 @@
 set -eu
 export DEBIAN_FRONTEND=noninteractive
 DRIVER_KEY=/usr/libexec/prismos/driver-key
-TRUSTED_FILE=/run/prismos-nvidia-key-trusted
 APT="apt-get -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
 LOG=/var/log/prismos/wifi-driver.log
 # The open drivers Broadcom's package blocks; whichever half-claimed the
 # chip at start-up has to let go before wl can have it.
 OPEN="b43 b43legacy bcma ssb brcmsmac brcmutil"
+LIVE=/run/initramfs/live
+CACHE=/usr/share/prism-offline
+WIFI_DEB=$CACHE/broadcom-sta-dkms.deb
+WIFI_HASH=54566e3902dcaab235fb096cf61c3736d46572994a6027762e14d37a9d0ebc99
+WORK=/var/cache/prismos-wifi-driver
+BEFORE=$WORK/packages-before
+STATE=/var/lib/prismos/graphics-driver
+# Setup's driver has not been seen running yet.
+UNPROVEN=/var/lib/prismos/wifi-driver-unproven
+# The chips Broadcom's README.txt and Debian's broadcom-sta.ids name.
+# Installed unseen by setup, so only on these.
+LISTED="4311 4312 4313 4315 4727 4328 4329 432a 432b 432c 432d 4331 4353 4357 4358 4359 4365 43a0 43b1"
+# Older than anything wl was made for. Only b43 and b43legacy drive them, so
+# minutes of building would end in nothing.
+TOO_OLD="4301 4303 4306 4307 4309 4318 4319 4320 4324 4325"
 
 # Closing Settings must not stop an install halfway: dpkg and dkms killed
 # mid-build left a driver half installed and never built for a new kernel.
@@ -46,6 +77,14 @@ log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
 
 run() { "$@" >> "$LOG" 2>&1; }
 
+is_broadcom_wifi() {
+    [ "$(cat "$1/vendor" 2>/dev/null)" = 0x14e4 ] || return 1
+    case $(cat "$1/class" 2>/dev/null) in 0x0280*) return 0 ;; esac
+    return 1
+}
+
+driver_of() { basename "$(readlink "$1/driver" 2>/dev/null)" 2>/dev/null || true; }
+
 # A Broadcom network controller (vendor 14e4, class 0280) that no driver
 # has taken, on a PC with no working Wi-Fi. wl claims every chip of that
 # class; those the open drivers handle already have one bound or, behind
@@ -56,17 +95,190 @@ chip() {
         return 1
     fi
     for dev in /sys/bus/pci/devices/*; do
-        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x14e4 ] || continue
-        case $(cat "$dev/class" 2>/dev/null) in
-        0x0280*) ;;
-        *) continue ;;
-        esac
-        driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null || true)
-        case $driver in
+        is_broadcom_wifi "$dev" || continue
+        case $(driver_of "$dev") in
         "" | bcma-pci-bridge | b43-pci-bridge | ssb) echo "$dev"; return 0 ;;
         esac
     done
     return 1
+}
+
+# The chip wl is running, as after "Get driver" on the USB stick's desktop.
+# The system being installed from it needs the driver all the same.
+wl_chip() {
+    for dev in /sys/bus/pci/devices/*; do
+        if is_broadcom_wifi "$dev" && [ "$(driver_of "$dev")" = wl ]; then
+            echo "$dev"
+            return 0
+        fi
+    done
+    return 1
+}
+
+chip_in() {
+    id=$(cat "$1/device" 2>/dev/null)
+    case " $2 " in *" ${id#0x} "*) return 0 ;; esac
+    return 1
+}
+
+is_installed() { [ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null || true)" = installed ]; }
+
+secure_boot() { mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"; }
+
+is_live() { [ -d "$LIVE/LiveOS" ]; }
+
+# Why wl can't be used on this PC at all, wherever it comes from.
+wl_refused() {
+    # Broadcom's closed part has none of the marks Intel's IBT (11th
+    # generation processors and newer) looks for, so wl crashes the moment it
+    # loads there, and a crashed kernel driver restarts the PC. The flag is
+    # gone from cpuinfo when IBT is off (#617).
+    if grep -qw ibt /proc/cpuinfo; then
+        log "$1: this processor has IBT on, which Broadcom's driver can't run with, so it was not installed"
+        return 0
+    fi
+    is_live || return 1
+    # The key is approved at a restart, and the USB stick's desktop forgets
+    # the key and the driver then.
+    if secure_boot; then
+        log "$1: Secure Boot is on, and the USB stick's desktop can't keep a driver key"
+        return 0
+    fi
+    # Everything written on that desktop is held in memory.
+    if [ "$(df -Pk / | awk 'NR == 2 {print $4}')" -lt 512000 ]; then
+        log "$1: not enough memory on the USB stick's desktop"
+        return 0
+    fi
+    return 1
+}
+
+# Pin the unmodified Debian package separately from the signed ISO repo.
+local_copy() {
+    [ -x "/lib/modules/$1/build/scripts/sign-file" ] &&
+        [ -s "$CACHE/apt.conf" ] &&
+        printf '%s  %s\n' "$WIFI_HASH" "$WIFI_DEB" | sha256sum --status -c -
+}
+
+packages_now() { dpkg-query -W -f='${db:Status-Status} ${Package}\n' | awk '$1 != "not-installed" && $1 != "config-files" {print $2}' | sort; }
+
+# Everything an install that led nowhere added, so nothing is left behind.
+# What $BEFORE lists was there first and stays.
+take_back() {
+    [ -s "$BEFORE" ] || return 0
+    # Never remove unrelated packages installed concurrently.
+    grep -qx broadcom-sta-dkms "$BEFORE" || run $APT --no-download purge broadcom-sta-dkms || true
+}
+
+built() { ls "/lib/modules/$1/updates/dkms/"wl.ko* >/dev/null 2>&1; }
+
+# wl for kernel $1, with apt as $2 and its options. Returns 6 when the
+# packages could not be had and 5 when they did not build; either way the PC
+# is then as it was.
+install_wl() {
+    kernel=$1
+    shift
+    mkdir -p "$WORK"
+    packages_now > "$BEFORE"
+    set -- "$@" -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold --no-remove
+    driver=${LOCAL_WL:-broadcom-sta-dkms}
+    headers=linux-headers-amd64
+    if is_installed "linux-headers-$kernel" || "$@" --simulate install "linux-headers-$kernel" >/dev/null 2>&1; then
+        headers="$headers linux-headers-$kernel"
+    fi
+    # shellcheck disable=SC2086
+    if ! run "$@" install --download-only $headers dkms mokutil "$driver"; then
+        log "the driver's packages could not be had"
+        take_back
+        return 6
+    fi
+    step "Installing Broadcom's driver"
+    # shellcheck disable=SC2086
+    run "$@" install $headers dkms mokutil "$driver" || log "the driver's packages did not all install"
+    # In the installer, dkms may leave out the kernel that isn't running yet.
+    if ! built "$kernel" && is_installed broadcom-sta-dkms; then
+        run dkms autoinstall -k "$kernel" || true
+    fi
+    if ! built "$kernel" || ! is_installed broadcom-sta-dkms; then
+        log "no wl module was built for $kernel, taking everything away again"
+        for made in /var/lib/dkms/broadcom-sta/*/build/make.log; do
+            [ -e "$made" ] && tail -n 40 "$made" >> "$LOG"
+        done
+        take_back
+        return 5
+    fi
+    # linux-headers-amd64 brings the headers for each new kernel; the ones
+    # for this kernel go with it.
+    if is_installed "linux-headers-$kernel" && ! grep -qx "linux-headers-$kernel" "$BEFORE"; then
+        run apt-mark auto "linux-headers-$kernel" || true
+    fi
+    return 0
+}
+
+# The same from the local copy, with no other source in sight: apt reads
+# only that folder, and nothing it learns there outlives this.
+install_local() {
+    kernel=$1
+    local_copy "$kernel" || return 6
+    log "using verified offline Broadcom package"
+    mkdir -p "$WORK/lists/partial"
+    set -- apt-get -c "$CACHE/apt.conf" -o Dir::State::lists="$WORK/lists" \
+        -o Dir::Cache::pkgcache= -o Dir::Cache::srcpkgcache= --no-install-recommends
+    run "$@" --error-on=any update || return 6
+    (LOCAL_WL=$WIFI_DEB; install_wl "$kernel" "$@")
+}
+
+module_cert() {
+    for ko in "/lib/modules/$1/updates/dkms/"wl.ko*; do
+        [ -e "$ko" ] && { "$DRIVER_KEY" cert "$ko" || "$DRIVER_KEY" cert || true; }
+    done
+}
+
+load_open() {
+    for module in $OPEN; do
+        modprobe "$module" >/dev/null 2>&1 || true
+    done
+}
+
+# The driver is built: get it running on $1, or ready for the restart that
+# approves its key. Returns 4 when it doesn't drive this chip and 7 when the
+# firmware won't take the key; the driver is gone again then.
+start_wl() {
+    dev=$1
+    cert=$(module_cert "$(uname -r)")
+    if "$DRIVER_KEY" needed "$cert"; then
+        step "Preparing Secure Boot"
+        if ! code=$("$DRIVER_KEY" ask "$cert") || [ -z "$code" ]; then
+            log "install: the firmware did not take the key, so the driver could never load; taking it away again"
+            take_back
+            "$DRIVER_KEY" release || true
+            return 7
+        fi
+        log "install: done, key queued, Wi-Fi starts after the restart"
+        echo "code $code" 2>/dev/null || true
+        return 0
+    fi
+
+    step "Starting Wi-Fi"
+    for module in $OPEN; do
+        modprobe -r "$module" >/dev/null 2>&1 || true
+    done
+    run modprobe wl || log "install: wl did not load"
+    sleep 2
+    if [ -n "$dev" ] && [ "$(driver_of "$dev")" != wl ]; then
+        log "install: wl did not take $dev; not a chip it supports, taking it away again"
+        modprobe -r wl >/dev/null 2>&1 || true
+        take_back
+        load_open
+        return 4
+    fi
+    log "install: done, wl is running"
+    echo "ready" 2>/dev/null || true
+    return 0
+}
+
+finish() {
+    step "Done"
+    exit 0
 }
 
 # The open driver that took the chip's Wi-Fi core and is waiting for its
@@ -109,16 +321,62 @@ open_firmware() {
     wifi_up
 }
 
-mkdir -p "$(dirname "$LOG")"
+# The other two only look, and not as root.
+case "${1:-}" in
+install | setup | settle | remove)
+    exec 9>/run/prismos-wifi-driver.lock
+    flock -n 9 || exit 1
+    mkdir -p "$(dirname "$LOG")"
+    trap 'rm -rf "$WORK"' EXIT
+    ;;
+esac
 
 case "${1:-}" in
+eligible)
+    dev=$(wl_chip || chip) || exit 1
+    chip_in "$dev" "$LISTED" || exit 1
+    ! grep -qw ibt /proc/cpuinfo
+    ;;
 check)
+    # Installed and waiting for its key or a restart is not missing.
+    if is_installed broadcom-sta-dkms; then
+        exit 1
+    fi
     chip >/dev/null
+    ;;
+has-copy)
+    local_copy "$(uname -r)"
     ;;
 install)
     export PRISMOS_RESTORE_LABEL="Before installing the Wi-Fi driver"
     dev=$(chip) || dev=
-    log "install: start, kernel $(uname -r), chip ${dev:-none}"
+    kernel=$(uname -r)
+    log "install: start, kernel $kernel, chip ${dev:-none}"
+    # Broadcom's driver has been ruled out, and what to exit with then.
+    refused=
+    if wl_refused install; then
+        refused=5
+    fi
+
+    if [ -z "$refused" ] && ! { [ -n "$dev" ] && chip_in "$dev" "$TOO_OLD"; }; then
+        step "Preparing Broadcom's driver"
+        failed=0
+        install_local "$kernel" || failed=$?
+        if [ "$failed" = 0 ]; then
+            start_wl "$dev" || failed=$?
+            [ "$failed" != 0 ] || finish
+        fi
+        # Neither a chip it doesn't drive nor firmware that won't take its
+        # key is any different with the same driver downloaded.
+        case $failed in
+        4) refused=4 ;;
+        7) refused=5 ;;
+        *) log "install: the local copy did not help ($failed), trying the internet" ;;
+        esac
+    fi
+    if [ -n "$refused" ] && ! open_driver >/dev/null; then
+        exit "$refused"
+    fi
 
     step "Checking for updates"
     run apt-get -q update || true
@@ -128,65 +386,59 @@ install)
         if open_firmware "$driver"; then
             log "install: done, $driver is running with Broadcom's firmware"
             echo "ready" 2>/dev/null || true
-            step "Done"
-            exit 0
+            finish
         fi
-        log "install: $driver still has no Wi-Fi, trying Broadcom's driver"
+        log "install: $driver still has no Wi-Fi"
+    fi
+    if [ -n "$refused" ]; then
+        exit "$refused"
     fi
 
     step "Downloading Broadcom's driver"
-    headers="linux-headers-amd64"
-    if apt-cache show "linux-headers-$(uname -r)" >/dev/null 2>&1; then
-        headers="$headers linux-headers-$(uname -r)"
-    fi
-    # shellcheck disable=SC2086
-    run $APT install $headers dkms mokutil || { log "install: headers or dkms did not install"; exit 6; }
-    run $APT install --download-only broadcom-sta-dkms || { log "install: download failed"; exit 6; }
-
-    step "Installing Broadcom's driver"
-    run $APT install broadcom-sta-dkms || true
-    if ! ls "/lib/modules/$(uname -r)/updates/dkms/"wl.ko* >/dev/null 2>&1; then
-        log "install: no wl module was built for $(uname -r), taking it away again"
-        run $APT purge broadcom-sta-dkms || true
-        exit 5
-    fi
-
-    cert=
-    for ko in "/lib/modules/$(uname -r)/updates/dkms/"wl.ko*; do
-        [ -e "$ko" ] && cert=$("$DRIVER_KEY" cert "$ko" || "$DRIVER_KEY" cert || true)
-    done
-    if "$DRIVER_KEY" needed "$cert"; then
-        step "Preparing Secure Boot"
-        if ! code=$("$DRIVER_KEY" ask "$cert") || [ -z "$code" ]; then
-            log "install: the firmware did not take the key, so the driver could never load; taking it away again"
-            run $APT purge broadcom-sta-dkms || true
-            "$DRIVER_KEY" release || true
-            exit 5
-        fi
-        log "install: done, key queued, Wi-Fi starts after the restart"
-        echo "code $code" 2>/dev/null || true
-        step "Done"
+    status=0
+    install_wl "$kernel" apt-get || status=$?
+    [ "$status" = 0 ] || exit "$status"
+    start_wl "$dev" || status=$?
+    [ "$status" != 7 ] || status=5
+    [ "$status" = 0 ] || exit "$status"
+    finish
+    ;;
+setup)
+    dev=$(wl_chip || chip) || exit 0
+    # The kernel the new system starts, which needn't be the one running.
+    kernel=$(find /lib/modules -mindepth 1 -maxdepth 1 -printf '%f\n' | sort -V | tail -n 1)
+    log "setup: kernel $kernel, chip $dev ($(cat "$dev/device"))"
+    if ! chip_in "$dev" "$LISTED"; then
+        log "setup: not a chip Broadcom's driver is known to support"
         exit 0
     fi
-
-    step "Starting Wi-Fi"
-    for module in $OPEN; do
-        modprobe -r "$module" >/dev/null 2>&1 || true
-    done
-    run modprobe wl || log "install: wl did not load"
-    sleep 2
-    if [ -n "$dev" ] && [ "$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)" != wl ]; then
-        log "install: wl did not take $dev; not a chip it supports, taking it away again"
-        modprobe -r wl >/dev/null 2>&1 || true
-        run $APT purge broadcom-sta-dkms || true
-        for module in $OPEN; do
-            modprobe "$module" >/dev/null 2>&1 || true
-        done
-        exit 4
+    if wl_refused setup; then
+        exit 0
     fi
-    log "install: done, wl is running"
-    echo "ready" 2>/dev/null || true
-    step "Done"
+    install_local "$kernel" || { log "setup: no driver ($?), Settings offers it once the PC is online"; exit 0; }
+    # The installer includes this certificate in its one enrollment request.
+    mkdir -p /var/lib/prismos
+    : > "$UNPROVEN"
+    log "setup: done, Wi-Fi starts with the new system"
+    ;;
+settle)
+    [ -e "$UNPROVEN" ] || exit 0
+    if ! is_installed broadcom-sta-dkms || wl_chip >/dev/null; then
+        rm -f "$UNPROVEN"
+        exit 0
+    fi
+    dev=$(chip) || exit 0
+    built "$(uname -r)" || exit 0
+    if "$DRIVER_KEY" needed "$(module_cert "$(uname -r)")"; then
+        exit 0
+    fi
+    log "settle: wl did not take $dev, taking it away again"
+    modprobe -r wl >/dev/null 2>&1 || true
+    if run $APT purge broadcom-sta-dkms; then
+        rm -f "$UNPROVEN"
+        "$DRIVER_KEY" release || true
+        load_open
+    fi
     ;;
 remove)
     log "remove: start"
@@ -202,7 +454,7 @@ remove)
     step "Done"
     ;;
 *)
-    echo "usage: $0 check|install|remove" >&2
+    echo "usage: $0 check|has-copy|install|setup|settle|remove" >&2
     exit 2
     ;;
 esac

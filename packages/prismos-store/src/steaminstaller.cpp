@@ -1,5 +1,6 @@
 #include "steaminstaller.h"
 
+#include "packagekitbackend.h"
 #include "timing.h"
 
 #include <QDBusConnection>
@@ -8,6 +9,8 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QTimer>
+
+#include <memory>
 
 namespace
 {
@@ -107,13 +110,15 @@ void SteamInstaller::install(int job)
     m_process = process;
     process->setProcessChannelMode(QProcess::SeparateChannels);
     connect(process, &QProcess::readyReadStandardOutput, this, &SteamInstaller::readLines);
-    connect(process, &QProcess::readyReadStandardError, this, [process] {
+    const auto said = std::make_shared<QByteArray>();
+    connect(process, &QProcess::readyReadStandardError, this, [process, said] {
         const QByteArray text = process->readAllStandardError().trimmed();
         if (!text.isEmpty()) {
+            *said += text;
             qCWarning(lcStore) << "settings-steam:" << text;
         }
     });
-    connect(process, &QProcess::finished, this, [this, process, job](int code, QProcess::ExitStatus status) {
+    connect(process, &QProcess::finished, this, [this, process, job, said](int code, QProcess::ExitStatus status) {
         readLines();
         process->deleteLater();
         if (status == QProcess::NormalExit && code == 0) {
@@ -122,6 +127,9 @@ void SteamInstaller::install(int job)
             // pkexec: the password prompt was closed, or the password was
             // wrong too many times.
             Q_EMIT finished(job, false, {});
+        } else if (said->contains("dpkg --configure -a")) {
+            // An earlier install was cut off, and trying again won't help.
+            Q_EMIT finished(job, false, PackageKitBackend::errorText(PackageKit::Transaction::ErrorCannotGetLock, false, QString::fromUtf8(*said)));
         } else {
             Q_EMIT finished(job, false, failureText(m_failure ? m_failure : code));
         }

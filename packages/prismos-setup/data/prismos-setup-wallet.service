@@ -9,6 +9,8 @@ After=plasma-kwin_wayland.service plasma-kcminit.service plasma-kwallet-pam.serv
 
 [Service]
 Type=oneshot
+# Keep the PAM-mode daemon in this session until logout.
+RemainAfterExit=yes
 ExecStart=/usr/libexec/prismos/prismos-setup-wallet
 Slice=background.slice
 # The desktop waits for this; it must never hold the sign-in up.

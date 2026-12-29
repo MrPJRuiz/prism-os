@@ -1195,6 +1195,36 @@ void Prompts::notifyRestart(const QString &title, const QString &body)
     });
 }
 
+// Stays up until the install is over, so a PC that seems to ignore Restart
+// says why.
+void Prompts::installWait(const QString &action)
+{
+    if (action == QLatin1String("done")) {
+        if (m_installNoticeId != 0) {
+            auto message = QDBusMessage::createMethodCall(notifications, notificationsPath, notifications, QStringLiteral("CloseNotification"));
+            message << m_installNoticeId;
+            QDBusConnection::sessionBus().asyncCall(message);
+            m_installNoticeId = 0;
+        }
+        return;
+    }
+    const QString body = action == QLatin1String("restart") ? tr("Your PC will restart by itself as soon as they're in. Save anything you're working on.")
+                                                            : tr("Your PC will shut down by itself as soon as they're in. Save anything you're working on.");
+    auto message = QDBusMessage::createMethodCall(notifications, notificationsPath, notifications, QStringLiteral("Notify"));
+    const QVariantMap hints{{QStringLiteral("urgency"), QVariant::fromValue(uchar(2))},
+                            {QStringLiteral("desktop-entry"), QStringLiteral("org.prismos.settings")}};
+    message << QStringLiteral("Prism OS") << m_installNoticeId << QStringLiteral("prismos-updates") << tr("Updates are still installing") << body
+            << QStringList() << hints << 0;
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        const QDBusPendingReply<uint> reply = *watcher;
+        if (reply.isValid()) {
+            m_installNoticeId = reply.value();
+        }
+    });
+}
+
 void Prompts::closeRestartNotice()
 {
     if (m_noticeId == 0) {

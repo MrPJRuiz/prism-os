@@ -60,3 +60,5 @@ files/performance/60-prismos-background.conf usr/lib/systemd/system/apt-daily-up
 files/ntfs/mount.ntfs3 usr/sbin/
 files/udisks/mount_options.conf etc/udisks2/
 files/performance/prismos-hwp.service usr/lib/systemd/system/
+
+files/libexec/rebuild-startup usr/libexec/prismos/

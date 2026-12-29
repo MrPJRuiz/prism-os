@@ -42,7 +42,7 @@ public:
     QString installedVersion(const QString &package) const { return m_versions.value(package); }
 
     // What a failed transaction tells people, in plain words.
-    static QString errorText(PackageKit::Transaction::Error error, bool removing);
+    static QString errorText(PackageKit::Transaction::Error error, bool removing, const QString &details = {});
     // The packages new to the system in apt-get -s output, skip left out.
     static QStringList newPackageIds(const QByteArray &simulation, const QStringList &skip);
     // The packages to remove for an app: its own, and any installed

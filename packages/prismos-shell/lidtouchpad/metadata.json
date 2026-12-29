@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Description": "Turns the touchpad back on when the lid opens, on laptops that press their touchpad off key as it closes",
+        "EnabledByDefault": true,
+        "License": "GPL",
+        "Name": "Prism OS lid and touchpad"
+    }
+}

@@ -21,6 +21,9 @@ class WifiDriver : public QObject
     Q_PROPERTY(bool needed READ needed NOTIFY changed)
     // The chip's name, as lspci knows it.
     Q_PROPERTY(QString chipName READ chipName CONSTANT)
+    // The driver is on this PC or the USB stick it runs from, so getting it
+    // needs no internet.
+    Q_PROPERTY(bool local READ local CONSTANT)
     Q_PROPERTY(bool installed READ installed NOTIFY changed)
     // Installed but not running yet: Secure Boot's key waits for a restart.
     Q_PROPERTY(bool restartNeeded READ restartNeeded NOTIFY changed)
@@ -34,6 +37,7 @@ public:
 
     bool needed() const;
     QString chipName() const { return m_name; }
+    bool local() const { return m_local; }
     bool installed() const;
     bool restartNeeded() const;
     bool busy() const { return m_process != nullptr; }
@@ -51,6 +55,7 @@ private:
 
     QString m_device; // /sys/bus/pci/devices/<address>
     QString m_name;
+    bool m_local = false;
     QProcess *m_process = nullptr;
     QString m_step;
     QString m_error;

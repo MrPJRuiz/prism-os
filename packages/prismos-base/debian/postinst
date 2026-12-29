@@ -73,7 +73,7 @@ if [ "$1" = "configure" ]; then
     if [ -e /boot/grub/grub.cfg ]; then
         speed=$(/usr/libexec/prismos/crypttab-speed || true)
         if [ "$speed" = changed ] || [ ! -e /var/lib/prismos/initramfs-zstd ]; then
-            if command -v dracut >/dev/null && dracut --force --regenerate-all >/dev/null 2>&1; then
+            if command -v dracut >/dev/null && /usr/libexec/prismos/rebuild-startup all; then
                 mkdir -p /var/lib/prismos
                 : > /var/lib/prismos/initramfs-zstd
             else

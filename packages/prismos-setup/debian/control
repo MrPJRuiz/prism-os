@@ -26,6 +26,7 @@ Depends:
  accountsservice,
  passwd,
  libpam-runtime,
+ python3,
  procps,
  systemd,
 Description: Prism OS first boot setup

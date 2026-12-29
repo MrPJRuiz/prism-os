@@ -11,7 +11,7 @@ RecoveryDialog {
     id: dialog
 
     property var event: null
-    readonly property var words: event ? HistoryWords.describe(event, History.events) : ({})
+    readonly property var words: event ? HistoryWords.describe(event) : ({})
     property bool copied: false
 
     signal failed(string message)
@@ -75,7 +75,7 @@ RecoveryDialog {
             text: dialog.copied ? qsTr("Copied") : qsTr("Copy")
             Accessible.name: qsTr("Copy the technical detail")
             onClicked: {
-                clipboard.text = dialog.event ? HistoryWords.fullText(dialog.event, History.events) : "";
+                clipboard.text = dialog.event ? HistoryWords.fullText(dialog.event) : "";
                 clipboard.selectAll();
                 clipboard.copy();
                 dialog.copied = true;
@@ -147,7 +147,7 @@ RecoveryDialog {
             onClicked: {
                 const e = dialog.event;
                 const sent = History.report({ id: e.id, kind: e.kind, when: e.when, data: e.data, title: dialog.words.title },
-                                            HistoryWords.fullText(e, History.events));
+                                            HistoryWords.fullText(e));
                 dialog.close();
                 if (!sent) {
                     dialog.failed(qsTr("Report a problem isn't installed, or this event couldn't be handed to it."));

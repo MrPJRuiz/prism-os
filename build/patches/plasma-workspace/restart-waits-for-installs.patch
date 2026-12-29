@@ -1,0 +1,224 @@
+Description: A restart waits for updates that are still installing
+ PackageKit blocks shutting down while it installs. plasma-shutdown closed the
+ whole session first and only then asked logind, which refused, so the PC was
+ left on a black screen with the install still running behind it. A restart or
+ shut down now looks for a block held by root before anything closes, says so
+ through Wild OS's dialogs (InstallWait), keeps the desktop up and goes on by
+ itself once the block has gone. It looks again when the apps have closed, and
+ asks logind again if an install begins after that. Signing out never waits.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+Bug: https://github.com/wildorigins/wildos/issues/738
+
+--- a/startkde/plasma-shutdown/shutdown.cpp
++++ b/startkde/plasma-shutdown/shutdown.cpp
+@@ -14,10 +14,68 @@
+ 
+ #include "config.h"
+ 
++namespace
++{
++constexpr int installCheckInterval = 2000;
++
++QDBusMessage login1Call(const QString &method)
++{
++    return QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.login1"),
++                                          QStringLiteral("/org/freedesktop/login1"),
++                                          QStringLiteral("org.freedesktop.login1.Manager"),
++                                          method);
++}
++
++// Whether root blocks shutting down. An app's own block goes with the
++// session, and "delay" only makes logind wait a moment.
++bool installing()
++{
++    const QDBusMessage reply = QDBusConnection::systemBus().call(login1Call(QStringLiteral("ListInhibitors")), QDBus::Block, 3000);
++    if (reply.type() != QDBusMessage::ReplyMessage || reply.signature() != QLatin1String("a(ssssuu)")) {
++        return false;
++    }
++    const QDBusArgument list = reply.arguments().constFirst().value<QDBusArgument>();
++    bool found = false;
++    list.beginArray();
++    while (!list.atEnd()) {
++        QString what;
++        QString who;
++        QString why;
++        QString mode;
++        uint uid = 0;
++        uint pid = 0;
++        list.beginStructure();
++        list >> what >> who >> why >> mode >> uid >> pid;
++        list.endStructure();
++        if (uid == 0 && mode == QLatin1String("block") && what.split(QLatin1Char(':')).contains(QLatin1String("shutdown"))) {
++            qCInfo(PLASMA_SESSION) << "waiting for" << who << why;
++            found = true;
++        }
++    }
++    list.endArray();
++    return found;
++}
++
++// Wild OS's dialogs say it, in the person's language: "restart" or
++// "shutdown" when waiting begins, "done" when it is over.
++void tellWaiting(const QString &action)
++{
++    auto message = QDBusMessage::createMethodCall(QStringLiteral("org.prismos.SystemDialogs"),
++                                                  QStringLiteral("/Dialogs"),
++                                                  QStringLiteral("org.prismos.SystemDialogs"),
++                                                  QStringLiteral("InstallWait"));
++    message << action;
++    QDBusConnection::sessionBus().asyncCall(message);
++}
++}
++
+ Shutdown::Shutdown(QObject *parent)
+     : QObject(parent)
+ {
+     new ShutdownAdaptor(this);
++    m_installWait.setInterval(installCheckInterval);
++    m_installWait.setSingleShot(true);
++    connect(&m_installWait, &QTimer::timeout, this, &Shutdown::waitForInstalls);
+     QDBusConnection::sessionBus().registerObject(QStringLiteral("/Shutdown"), QStringLiteral("org.kde.Shutdown"), this);
+     QDBusConnection::sessionBus().registerService(QStringLiteral("org.kde.Shutdown"));
+ }
+@@ -45,10 +103,46 @@
+     // count as a cancelled logout: it cleared the type while the first
+     // request went on, so the session ended without the restart.
+     if (m_inProgress) {
++        // Waiting for an install, a sign-out goes ahead at once and a
++        // change between restart and shut down is said.
++        if (m_installWait.isActive()) {
++            waitForInstalls();
++        }
+         return;
+     }
+     m_inProgress = true;
++    waitForInstalls();
++}
+ 
++bool Shutdown::leavingPc() const
++{
++    return m_shutdownType == KWorkSpace::ShutdownTypeHalt || m_shutdownType == KWorkSpace::ShutdownTypeReboot;
++}
++
++// logind refuses to restart or shut down while root blocks it, which
++// PackageKit does as it installs. Asked only once everything was closed, that
++// left a black screen with the install still running behind it, so the
++// desktop stays up until the block has gone.
++void Shutdown::waitForInstalls()
++{
++    if (leavingPc() && installing()) {
++        if (m_told != m_shutdownType) {
++            m_told = m_shutdownType;
++            tellWaiting(m_shutdownType == KWorkSpace::ShutdownTypeReboot ? QStringLiteral("restart") : QStringLiteral("shutdown"));
++        }
++        m_installWait.start();
++        return;
++    }
++    m_installWait.stop();
++    if (m_told != KWorkSpace::ShutdownTypeNone) {
++        m_told = KWorkSpace::ShutdownTypeNone;
++        tellWaiting(QStringLiteral("done"));
++    }
++    closeSession();
++}
++
++void Shutdown::closeSession()
++{
+     OrgKdeKSMServerInterfaceInterface ksmserverIface(QStringLiteral("org.kde.ksmserver"), QStringLiteral("/KSMServer"), QDBusConnection::sessionBus());
+     ksmserverIface.setTimeout(
+         INT32_MAX); // KSMServer closeSession can take a long time to reply, as apps may have prompts.  Value corresponds to DBUS_TIMEOUT_INFINITE
+@@ -92,7 +186,10 @@
+ {
+     const KConfigGroup c(KSharedConfig::openConfig(QStringLiteral("ksmserverrc")), QStringLiteral("General"));
+ 
+-    if (c.readEntry("loginMode", "restorePreviousLogout") == QLatin1String("restorePreviousLogout")) {
++    // Closed a second time after an install got in between, the windows to
++    // open again next time are the ones recorded the first time.
++    if (!m_windowsSaved && c.readEntry("loginMode", "restorePreviousLogout") == QLatin1String("restorePreviousLogout")) {
++        m_windowsSaved = true;
+         // Now record windows that are not session managed
+         int ret = QProcess::execute(QStringLiteral(PLASMA_FALLBACK_SESSION_SAVE_BIN));
+         if (ret) {
+@@ -155,6 +252,15 @@
+ 
+ void Shutdown::logoutComplete()
+ {
++    // An install that began while the apps were closing. The desktop is
++    // still there, so go back to waiting on it.
++    if (leavingPc() && installing()) {
++        OrgKdeKSMServerInterfaceInterface ksmserverIface(QStringLiteral("org.kde.ksmserver"), QStringLiteral("/KSMServer"), QDBusConnection::sessionBus());
++        ksmserverIface.resetLogout();
++        waitForInstalls();
++        return;
++    }
++
+     runShutdownScripts();
+ 
+     if (usingSystemdManagedSession()) {
+@@ -176,13 +282,32 @@
+         reply.waitForFinished();
+     }
+ 
+-    if (m_shutdownType == KWorkSpace::ShutdownTypeHalt) {
+-        SessionBackend::self()->shutdown();
+-    } else if (m_shutdownType == KWorkSpace::ShutdownTypeReboot) {
+-        SessionBackend::self()->reboot();
+-    } else { // logout
++    askLogind();
++}
++
++// Asked again when logind refuses, as an install can begin in the moment
++// after the last look. It is never told to ignore what holds it back.
++void Shutdown::askLogind()
++{
++    if (!leavingPc()) { // logout
+         qApp->quit();
++        return;
+     }
++    auto message = login1Call(m_shutdownType == KWorkSpace::ShutdownTypeReboot ? QStringLiteral("Reboot") : QStringLiteral("PowerOff"));
++    message << true;
++    auto watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message), this);
++    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher]() {
++        watcher->deleteLater();
++        if (!watcher->isError()) {
++            return;
++        }
++        qCWarning(PLASMA_SESSION) << "logind refused:" << watcher->error().name() << watcher->error().message();
++        if (!installing() && ++m_refusals >= 5) {
++            qApp->quit();
++            return;
++        }
++        QTimer::singleShot(installCheckInterval, this, &Shutdown::askLogind);
++    });
+ }
+ 
+ void Shutdown::runShutdownScripts()
+--- a/startkde/plasma-shutdown/shutdown.h
++++ b/startkde/plasma-shutdown/shutdown.h
+@@ -9,6 +9,7 @@
+ #pragma once
+ 
+ #include <QObject>
++#include <QTimer>
+ #include <kworkspace.h>
+ 
+ class Shutdown : public QObject
+@@ -27,8 +28,17 @@
+ 
+ private:
+     void startLogout(KWorkSpace::ShutdownType shutdownType);
++    void waitForInstalls();
++    void closeSession();
++    void askLogind();
++    bool leavingPc() const;
+     void runShutdownScripts();
+     bool usingSystemdManagedSession();
+     KWorkSpace::ShutdownType m_shutdownType = KWorkSpace::ShutdownTypeNone;
+     bool m_inProgress = false;
++    // Waiting for an install, and what the person was told happens after it.
++    QTimer m_installWait;
++    KWorkSpace::ShutdownType m_told = KWorkSpace::ShutdownTypeNone;
++    bool m_windowsSaved = false;
++    int m_refusals = 0;
+ };

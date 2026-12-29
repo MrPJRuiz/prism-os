@@ -36,7 +36,7 @@ public:
     explicit History(QObject *parent = nullptr);
 
     QVariantList events() const { return m_events; }
-    bool loading() const { return m_loading; }
+    bool loading() const { return m_loading || !m_read; }
     QString problem() const { return m_problem; }
     QString problemDetail() const { return m_problemDetail; }
 
@@ -56,9 +56,10 @@ Q_SIGNALS:
     void loadingChanged();
 
 private:
+    struct Records;
     void load();
-    void readFile(const QString &path, QVariantList &into, bool *readable);
-    void readBackups(QVariantList &into);
+    static Records read();
+    void show(const Records &records);
     void watch();
 
     QFileSystemWatcher m_watcher;
@@ -67,6 +68,9 @@ private:
     QTimer m_timeout;
     QVariantList m_events;
     bool m_loading = false;
+    bool m_reading = false;
+    bool m_readAgain = false;
+    bool m_read = false;
     QString m_problem;
     QString m_problemDetail;
     QString m_reply;

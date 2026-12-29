@@ -1,0 +1,32 @@
+#!/usr/bin/python3 -I
+"""Pass the setup key to KDE through its PAM file descriptors."""
+import os
+import socket
+import subprocess
+import sys
+import tempfile
+
+# ksecretd reads the fixed-size key on a pipe, then accepts a connection
+# for the desktop environment. We already inherit the user manager environment.
+key = sys.stdin.buffer.read(57)
+if len(key) != 56:
+    sys.exit(1)
+with tempfile.TemporaryDirectory(dir=os.environ["XDG_RUNTIME_DIR"]) as directory:
+    path = directory + "/login"
+    with socket.socket(socket.AF_UNIX) as listener:
+        listener.bind(path)
+        listener.listen(1)
+        with socket.socket(socket.AF_UNIX) as peer:
+            peer.connect(path)
+            os.unlink(path)
+        read_fd, write_fd = os.pipe()
+        with os.fdopen(write_fd, "wb") as pipe:
+            pipe.write(key)
+        subprocess.Popen(
+            ["/usr/bin/ksecretd", "--pam-login", str(read_fd), str(listener.fileno())],
+            pass_fds=(read_fd, listener.fileno()),
+            env=dict(os.environ, PAM_KWALLET5_LOGIN=path),
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+        os.close(read_fd)

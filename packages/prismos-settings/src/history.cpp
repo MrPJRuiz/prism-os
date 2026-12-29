@@ -1,5 +1,6 @@
 #include "history.h"
 
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
@@ -7,11 +8,15 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QHash>
 #include <QLocalSocket>
+#include <QPointer>
 #include <QProcess>
 #include <QSaveFile>
 #include <QStandardPaths>
+#include <QThreadPool>
 
+#include <memory>
 #include <unistd.h>
 
 namespace
@@ -29,6 +34,89 @@ QVariantMap techLine(const QDateTime &when, const QString &source, const QString
 {
     return {{QStringLiteral("when"), when}, {QStringLiteral("source"), source}, {QStringLiteral("text"), text}};
 }
+
+void readFile(const QString &path, QVariantList &into, bool *readable)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        *readable = false;
+        return;
+    }
+    const qint64 oldest = QDateTime::currentSecsSinceEpoch() - keepSeconds;
+    while (!file.atEnd()) {
+        const QJsonObject o = QJsonDocument::fromJson(file.readLine()).object();
+        const double t = o.value(QStringLiteral("t")).toDouble();
+        if (o.isEmpty() || t < oldest) {
+            continue;
+        }
+        QVariantList tech;
+        for (const QJsonValue &v : o.value(QStringLiteral("tech")).toArray()) {
+            const QJsonArray line = v.toArray();
+            tech.append(techLine(QDateTime::fromMSecsSinceEpoch(qint64(line.at(0).toDouble() * 1000)), line.at(1).toString(), line.at(2).toString()));
+        }
+        into.append(QVariantMap{{QStringLiteral("id"), o.value(QStringLiteral("id")).toString()},
+                                {QStringLiteral("when"), QDateTime::fromMSecsSinceEpoch(qint64(t * 1000))},
+                                {QStringLiteral("kind"), o.value(QStringLiteral("kind")).toString()},
+                                {QStringLiteral("data"), o.value(QStringLiteral("data")).toObject().toVariantMap()},
+                                {QStringLiteral("tech"), tech}});
+    }
+}
+
+// Backup keeps its own runs in the home folder, where the root collector
+// has no business reading.
+void readBackups(QVariantList &into)
+{
+    QFile file(backupHistory());
+    if (!file.open(QIODevice::ReadOnly)) {
+        return;
+    }
+    const QDateTime oldest = QDateTime::currentDateTime().addSecs(-keepSeconds);
+    for (const QJsonValue &v : QJsonDocument::fromJson(file.readAll()).array()) {
+        const QJsonObject o = v.toObject();
+        const QDateTime at = QDateTime::fromString(o.value(QStringLiteral("at")).toString(), Qt::ISODate);
+        QDateTime finished = QDateTime::fromString(o.value(QStringLiteral("finished")).toString(), Qt::ISODate);
+        if (!at.isValid() || at < oldest) {
+            continue;
+        }
+        if (!finished.isValid()) {
+            finished = at;
+        }
+        const QString result = o.value(QStringLiteral("result")).toString();
+        const QString drive = o.value(QStringLiteral("driveName")).toString();
+        const int files = o.value(QStringLiteral("filesNew")).toInt() + o.value(QStringLiteral("filesChanged")).toInt();
+        QVariantList tech;
+        tech.append(techLine(at, QStringLiteral("prismos-backup"),
+                             QStringLiteral("%1 backup started, to %2").arg(o.value(QStringLiteral("kind")).toString(QStringLiteral("scheduled")),
+                                                                            drive.isEmpty() ? QStringLiteral("the backup drive") : drive)));
+        if (result == QLatin1String("done")) {
+            tech.append(techLine(finished, QStringLiteral("prismos-backup"),
+                                 QStringLiteral("%1 new, %2 changed, %3 bytes added, snapshot %4")
+                                     .arg(o.value(QStringLiteral("filesNew")).toInt())
+                                     .arg(o.value(QStringLiteral("filesChanged")).toInt())
+                                     .arg(qint64(o.value(QStringLiteral("dataAdded")).toDouble()))
+                                     .arg(o.value(QStringLiteral("snapshot")).toString().left(8))));
+        }
+        if (!o.value(QStringLiteral("reason")).toString().isEmpty()) {
+            tech.append(techLine(finished, QStringLiteral("prismos-backup"), o.value(QStringLiteral("reason")).toString()));
+        }
+        if (!o.value(QStringLiteral("warning")).toString().isEmpty()) {
+            tech.append(techLine(finished, QStringLiteral("prismos-backup"), o.value(QStringLiteral("warning")).toString()));
+        }
+        tech.append(techLine(finished, QStringLiteral("prismos-backup"), QStringLiteral("finished: ") + result));
+        QVariantMap data{{QStringLiteral("result"), result},
+                         {QStringLiteral("drive"), drive},
+                         {QStringLiteral("files"), files},
+                         {QStringLiteral("reason"), o.value(QStringLiteral("reason")).toString()},
+                         {QStringLiteral("warning"), o.value(QStringLiteral("warning")).toString()},
+                         {QStringLiteral("how"), o.value(QStringLiteral("kind")).toString()}};
+        into.append(QVariantMap{{QStringLiteral("id"), QStringLiteral("backup-") + o.value(QStringLiteral("at")).toString()},
+                                {QStringLiteral("when"), finished},
+                                {QStringLiteral("kind"), QStringLiteral("backup")},
+                                {QStringLiteral("data"), data},
+                                {QStringLiteral("tech"), tech}});
+    }
+}
+
 }
 
 History::History(QObject *parent)
@@ -85,104 +173,73 @@ void History::refresh()
     m_socket->connectToServer(socketPath);
 }
 
-void History::readFile(const QString &path, QVariantList &into, bool *readable)
-{
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly)) {
-        *readable = false;
-        return;
-    }
-    const qint64 oldest = QDateTime::currentSecsSinceEpoch() - keepSeconds;
-    while (!file.atEnd()) {
-        const QJsonObject o = QJsonDocument::fromJson(file.readLine()).object();
-        const double t = o.value(QStringLiteral("t")).toDouble();
-        if (o.isEmpty() || t < oldest) {
-            continue;
-        }
-        QVariantList tech;
-        for (const QJsonValue &v : o.value(QStringLiteral("tech")).toArray()) {
-            const QJsonArray line = v.toArray();
-            tech.append(techLine(QDateTime::fromMSecsSinceEpoch(qint64(line.at(0).toDouble() * 1000)), line.at(1).toString(), line.at(2).toString()));
-        }
-        into.append(QVariantMap{{QStringLiteral("id"), o.value(QStringLiteral("id")).toString()},
-                                {QStringLiteral("when"), QDateTime::fromMSecsSinceEpoch(qint64(t * 1000))},
-                                {QStringLiteral("kind"), o.value(QStringLiteral("kind")).toString()},
-                                {QStringLiteral("data"), o.value(QStringLiteral("data")).toObject().toVariantMap()},
-                                {QStringLiteral("tech"), tech}});
-    }
-}
-
-// Backup keeps its own runs in the home folder, where the root collector
-// has no business reading.
-void History::readBackups(QVariantList &into)
-{
-    QFile file(backupHistory());
-    if (!file.open(QIODevice::ReadOnly)) {
-        return;
-    }
-    const QDateTime oldest = QDateTime::currentDateTime().addSecs(-keepSeconds);
-    for (const QJsonValue &v : QJsonDocument::fromJson(file.readAll()).array()) {
-        const QJsonObject o = v.toObject();
-        const QDateTime at = QDateTime::fromString(o.value(QStringLiteral("at")).toString(), Qt::ISODate);
-        QDateTime finished = QDateTime::fromString(o.value(QStringLiteral("finished")).toString(), Qt::ISODate);
-        if (!at.isValid() || at < oldest) {
-            continue;
-        }
-        if (!finished.isValid()) {
-            finished = at;
-        }
-        const QString result = o.value(QStringLiteral("result")).toString();
-        const QString drive = o.value(QStringLiteral("driveName")).toString();
-        const int files = o.value(QStringLiteral("filesNew")).toInt() + o.value(QStringLiteral("filesChanged")).toInt();
-        QVariantList tech;
-        tech.append(techLine(at, QStringLiteral("prismos-backup"),
-                             QStringLiteral("%1 backup started, to %2").arg(o.value(QStringLiteral("kind")).toString(QStringLiteral("scheduled")),
-                                                                            drive.isEmpty() ? QStringLiteral("the backup drive") : drive)));
-        if (result == QLatin1String("done")) {
-            tech.append(techLine(finished, QStringLiteral("prismos-backup"),
-                                 QStringLiteral("%1 new, %2 changed, %3 bytes added, snapshot %4")
-                                     .arg(o.value(QStringLiteral("filesNew")).toInt())
-                                     .arg(o.value(QStringLiteral("filesChanged")).toInt())
-                                     .arg(qint64(o.value(QStringLiteral("dataAdded")).toDouble()))
-                                     .arg(o.value(QStringLiteral("snapshot")).toString().left(8))));
-        }
-        if (!o.value(QStringLiteral("reason")).toString().isEmpty()) {
-            tech.append(techLine(finished, QStringLiteral("prismos-backup"), o.value(QStringLiteral("reason")).toString()));
-        }
-        if (!o.value(QStringLiteral("warning")).toString().isEmpty()) {
-            tech.append(techLine(finished, QStringLiteral("prismos-backup"), o.value(QStringLiteral("warning")).toString()));
-        }
-        tech.append(techLine(finished, QStringLiteral("prismos-backup"), QStringLiteral("finished: ") + result));
-        QVariantMap data{{QStringLiteral("result"), result},
-                         {QStringLiteral("drive"), drive},
-                         {QStringLiteral("files"), files},
-                         {QStringLiteral("reason"), o.value(QStringLiteral("reason")).toString()},
-                         {QStringLiteral("warning"), o.value(QStringLiteral("warning")).toString()},
-                         {QStringLiteral("how"), o.value(QStringLiteral("kind")).toString()}};
-        into.append(QVariantMap{{QStringLiteral("id"), QStringLiteral("backup-") + o.value(QStringLiteral("at")).toString()},
-                                {QStringLiteral("when"), finished},
-                                {QStringLiteral("kind"), QStringLiteral("backup")},
-                                {QStringLiteral("data"), data},
-                                {QStringLiteral("tech"), tech}});
-    }
-}
-
-void History::load()
-{
-    QVariantList list;
+struct History::Records {
+    QVariantList events;
     bool systemReadable = true;
     bool ownReadable = true;
-    readFile(dir + QStringLiteral("/system.jsonl"), list, &systemReadable);
+};
+
+// A month can hold thousands of events, too many to read while the window
+// waits.
+void History::load()
+{
+    if (m_reading) {
+        m_readAgain = true;
+        return;
+    }
+    m_reading = true;
+    QThreadPool::globalInstance()->start([self = QPointer<History>(this)]() {
+        auto records = std::make_shared<Records>(read());
+        QMetaObject::invokeMethod(qApp, [self, records]() {
+            if (self) {
+                self->show(*records);
+            }
+        });
+    });
+}
+
+History::Records History::read()
+{
+    Records records;
+    QVariantList &list = records.events;
+    readFile(dir + QStringLiteral("/system.jsonl"), list, &records.systemReadable);
     const QString own = dir + QStringLiteral("/user-%1.jsonl").arg(getuid());
     // An account with nothing of its own yet has no file.
     if (QFileInfo::exists(own)) {
-        readFile(own, list, &ownReadable);
+        readFile(own, list, &records.ownReadable);
     }
     readBackups(list);
     std::stable_sort(list.begin(), list.end(), [](const QVariant &a, const QVariant &b) {
         return a.toMap().value(QStringLiteral("when")).toDateTime() > b.toMap().value(QStringLiteral("when")).toDateTime();
     });
 
+    // How many times the same program stopped, for the words of each crash.
+    const auto crashed = [](const QVariantMap &event) {
+        const QString kind = event.value(QStringLiteral("kind")).toString();
+        return kind == QLatin1String("crash") || kind == QLatin1String("service-crash");
+    };
+    const auto program = [](const QVariantMap &event) {
+        return event.value(QStringLiteral("data")).toMap().value(QStringLiteral("program")).toString();
+    };
+    QHash<QString, int> times;
+    for (const QVariant &v : std::as_const(list)) {
+        const QVariantMap event = v.toMap();
+        if (crashed(event)) {
+            ++times[program(event)];
+        }
+    }
+    for (QVariant &v : list) {
+        QVariantMap event = v.toMap();
+        if (crashed(event)) {
+            event.insert(QStringLiteral("repeats"), times.value(program(event)));
+            v = event;
+        }
+    }
+    return records;
+}
+
+void History::show(const Records &records)
+{
     QFile statusFile(dir + QStringLiteral("/status.json"));
     QJsonObject status;
     if (statusFile.open(QIODevice::ReadOnly)) {
@@ -191,10 +248,10 @@ void History::load()
     QString problem;
     QString detail;
     const bool collectorMissing = !QFileInfo::exists(dir) && !QFileInfo::exists(socketPath);
-    if (collectorMissing || (!systemReadable && QFileInfo::exists(dir + QStringLiteral("/system.jsonl")))) {
+    if (collectorMissing || (!records.systemReadable && QFileInfo::exists(dir + QStringLiteral("/system.jsonl")))) {
         problem = QStringLiteral("unreadable");
         detail = collectorMissing ? tr("The part of Prism OS that keeps the history isn't installed.") : tr("The history files can't be opened.");
-    } else if (!ownReadable) {
+    } else if (!records.ownReadable) {
         // What everyone on this PC sees is still there; this account's own
         // sign-ins and app crashes are not.
         problem = QStringLiteral("stale");
@@ -216,11 +273,18 @@ void History::load()
         detail = tr("The part of Prism OS that keeps this list didn't answer.");
     }
 
-    m_events = list;
+    m_events = records.events;
     m_problem = problem;
     m_problemDetail = detail;
+    m_reading = false;
+    m_read = true;
     Q_EMIT eventsChanged();
+    Q_EMIT loadingChanged();
     watch();
+    if (m_readAgain) {
+        m_readAgain = false;
+        load();
+    }
 }
 
 void History::watch()
