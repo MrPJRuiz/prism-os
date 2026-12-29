@@ -5,5 +5,12 @@ set -eu
 cmd=" $(cat /proc/cmdline) "
 case "$cmd" in *" rd.live.image "*) ;; *) exit 0 ;; esac
 case "$cmd" in *" prismos.mode=install "*) ;; *) exit 0 ;; esac
+# Runtime masks apply only to this direct-install boot. Never write them
+# into the target or prevent a subsequent Try session from networking.
+for unit in NetworkManager.service NetworkManager-wait-online.service \
+    systemd-networkd.service systemd-networkd.socket systemd-timesyncd.service \
+    apt-daily.timer apt-daily-upgrade.timer fwupd-refresh.timer prismos-auto-update.timer; do
+    ln -s /dev/null "$2/$unit"
+done
 # generator.early takes precedence over the packaged display manager alias.
 ln -s /usr/lib/systemd/system/prism-install.service "$2/display-manager.service"

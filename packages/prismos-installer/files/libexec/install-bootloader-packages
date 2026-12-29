@@ -11,6 +11,13 @@ set -euo pipefail
 root=$1
 pool=/run/initramfs/live/pool
 
+# New media carry large Steam archives beside the compressed desktop.
+# The helper and pin live inside the image, never on a writable USB path.
+helper=/usr/libexec/prismos-installer/stage-proton
+if [[ -x $helper ]]; then
+    "$helper" /usr/share/prismos-proton/pinned.json "$pool/gaming" "$root/usr/share/prism-offline"
+fi
+
 if [ -d /sys/firmware/efi ]; then
     pool_dir="$pool/efi"
 else

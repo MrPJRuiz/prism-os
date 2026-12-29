@@ -37,7 +37,9 @@ with tempfile.TemporaryDirectory(dir=runtime) as work:
         sp.run(["xset", "s", "off", "-dpms"], check=False)
         with open("/usr/share/prismos-live/loading.bgra", "rb") as background:
             sp.run(["/usr/libexec/prismos-live/xbackground"], stdin=background, timeout=5)
-        sp.run(["dbus-run-session", "--", "calamares"], check=True)
+        # Isolate the installer and its children even with Ethernet attached.
+        # Keep the live desktop's network intact when the installer exits.
+        sp.run(["unshare", "--net", "--", "dbus-run-session", "--", "calamares"], check=True)
     finally:
         server.terminate()
         try:

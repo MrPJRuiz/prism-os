@@ -32,8 +32,8 @@ function Copy-Verified($file,$dest) {
     [IO.File]::Move($tmp,$dest,$true)
 }
 if ($Flow3) {
-    if ($NativePayload -or $build -ne 1695 -or $Action -eq 'Build') {throw 'Stage the reviewed Flow 3 package set for build 1695'}
-    $names=@('prismos-base','prismos-flow3-native','prismos-flow3-full')
+    if ($NativePayload -or $build -ne 1698 -or $Action -eq 'Build') {throw 'Stage the reviewed Flow 3 package set for build 1698'}
+    $names=@('prismos-base','prismos-flow3-native','prismos-flow3-full','prismos-kernel-payload')
 } elseif ($NativePayload) {
     $names=@('prismos-base','prismos-native-transition')
 } else {
@@ -127,7 +127,7 @@ if ($Action -in 'Stage','Promote' -and !$ApprovedRelease) {
         $versions=[ordered]@{}
         if (@(Get-ChildItem "$work/build/*.deb").Count -ne $names.Count) {throw 'Unexpected build artifacts'}
         foreach ($name in $names) {
-            $version=if ($name -eq 'prismos-native-transition' -or $name -like 'prismos-flow3-*') {"1.0+r$build"} else {
+            $version=if ($name -eq 'prismos-kernel-payload') {"7.4.0-4"} elseif ($name -eq 'prismos-native-transition' -or $name -like 'prismos-flow3-*') {"1.0+r$build"} else {
                 (Get-Content "packages/$($sources[$name])/debian/changelog" -First 1).Split([char[]]'()')[1]
             }
             $deb=@(Get-ChildItem "$work/build/$($name)_$($version)_*.deb")

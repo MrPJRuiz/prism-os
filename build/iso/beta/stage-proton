@@ -1,0 +1,26 @@
+#!/usr/bin/python3 -I
+"""Copy pinned Steam tools between the build cache, ISO pool and target."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+pin, source, destination = map(Path, sys.argv[1:])
+release = json.loads(pin.read_text())
+destination.mkdir(parents=True, exist_ok=True)
+for item, algo in ((release, "sha512"), (release["runtime"], "sha256")):
+    name = item["file"]
+    if Path(name).name != name:
+        raise ValueError("Invalid archive name")
+    digest = hashlib.new(algo)
+    with tempfile.TemporaryDirectory(dir=destination) as tmp:
+        staged = Path(tmp) / name
+        with (source / name).open("rb") as src, staged.open("wb") as dst:
+            while block := src.read(1024 * 1024):
+                dst.write(block)
+                digest.update(block)
+        if staged.stat().st_size != item["size"] or digest.hexdigest() != item[algo]:
+            raise SystemExit(f"Damaged installation media: {name}")
+        staged.chmod(0o644)
+        staged.replace(destination / name)

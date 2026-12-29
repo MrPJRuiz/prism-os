@@ -6,14 +6,15 @@ python3 beta-refresh.py check beta-live.tsv
 test -z "$(dpkg --audit)"
 apt-get check
 case "$(uname -r)" in
-    7.4.0-prism-beta1|7.4.0-prism-beta3|7.4.0-prism-beta3-pc) ;;
+    7.4.0-prism-beta1|7.4.0-prism-beta3|7.4.0-prism-beta3-pc|7.4.0-prism-beta4) ;;
     *) exit 1 ;;
 esac
 mokutil --sb-state | grep -F 'SecureBoot enabled'
 for cfg in /boot/grub/{grub,custom}.cfg; do
     grub-script-check "$cfg"
 done
-for kernel in "$(uname -r)" 7.3.10+deb14-amd64; do
+fallback=$(cat /var/lib/prismos/boot-keys/fallback)
+for kernel in "$(uname -r)" "$fallback"; do
     test -s "/boot/initrd.img-$kernel"
     grep -Fq "/vmlinuz-$kernel " /boot/grub/{grub,custom}.cfg
     sbverify --list "/boot/vmlinuz-$kernel" | grep -F 'signature 1'

@@ -34,4 +34,4 @@ sudo env \
     XAUTHORITY="${XAUTHORITY:-}" \
     QT_QPA_PLATFORM=xcb \
     LANG="${LANG:-en_GB.UTF-8}" \
-    calamares "$@"
+    unshare --net -- calamares "$@"

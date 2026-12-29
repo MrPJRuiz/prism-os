@@ -30,7 +30,7 @@ if ! mkdir -m 700 /run/prism-display; then exec /usr/bin/sddm; fi
             echo 'Prism installer display ready'
             xset s off -dpms || :
             timeout 3 /usr/libexec/prismos-live/xbackground </usr/share/prismos-live/loading.bgra || :
-            dbus-run-session -- calamares
+            unshare --net -- dbus-run-session -- calamares
             exit 0
         fi
         sleep .25

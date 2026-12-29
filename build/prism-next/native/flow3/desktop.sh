@@ -2,9 +2,11 @@
 # Collect the rebuilt RC6 binaries and data into per-package overlays.
 set -euo pipefail
 src=/src/packages
+test -s "$src/prismos-proton/data/pinned.json"
 qml=usr/lib/x86_64-linux-gnu/qt6/qml/PrismOS
 mkdir overlay
 cd overlay
+install -Dm644 "$src/prismos-proton/data/pinned.json" proton/usr/share/prismos-proton/pinned.json
 install -Ds /tmp/ui-settings/prismos-settings settings/usr/bin/prismos-settings
 install -Ds /tmp/ui-files/prismos-files files/usr/bin/prismos-files
 install -Ds /tmp/ui-setup/prismos-setup-helper setup/usr/libexec/prismos/prismos-setup-helper

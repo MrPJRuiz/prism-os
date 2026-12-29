@@ -82,7 +82,13 @@ cp "${GRUB_ROOT:-}"/usr/share/grub/unicode.pf2 "$tree/boot/grub/fonts/"
     find LiveOS/squashfs.img live/vmlinuz live/initrd.img .disk/info pool -type f -print0 2>/dev/null         | sort -z | xargs -0 sha256sum > LiveOS/reset.sha256
 )
 rm -f "$tree/LiveOS/reset.sha256.sig"
-if [ -n "${PRISMOS_UPDATES_KEY:-}" ]; then
+if [ -n "${PRISM_RESET_SIGNATURE:-}" ]; then
+    # Keep private signing material outside the image builder. Refuse a
+    # signature made before any payload or volume description changed.
+    sqv --keyring "${PRISM_ARCHIVE_KEY:?trusted archive key required}" \
+        "$PRISM_RESET_SIGNATURE" "$tree/LiveOS/reset.sha256"
+    cp "$PRISM_RESET_SIGNATURE" "$tree/LiveOS/reset.sha256.sig"
+elif [ -n "${PRISMOS_UPDATES_KEY:-}" ]; then
     command -v gpg >/dev/null || apt-get install -y -q gnupg >/dev/null
     gnupghome=$(mktemp -d)
     printf '%s
@@ -102,7 +108,7 @@ xorriso -as mkisofs -o "$out" -V "$volid" -iso-level 3 -r -J \
     --grub2-boot-info --grub2-mbr "$modules/boot_hybrid.img" \
     -eltorito-alt-boot -e boot/grub/efi.img -no-emul-boot \
     -append_partition 2 0xef "$efi_img" -appended_part_as_gpt \
-    "$tree" 2>&1 | grep -vE "^xorriso : (UPDATE|NOTE)" || true
+    "$tree" 2>&1 | sed -E '/^xorriso : (UPDATE|NOTE)/d'
 
 test -s "$out"
 

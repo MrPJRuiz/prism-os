@@ -34,6 +34,31 @@ fi
 unsquashfs -cat "$fs" etc/apt/sources.list.d/prismos.sources | grep -Fx "Suites: $suite"
 unsquashfs -cat "$fs" usr/share/prism-offline/driver-version | grep -Fx 620.85.02
 if [[ $suite == beta ]]; then
+    k=$(unsquashfs -cat "$fs" usr/share/prism-offline/kernel)
+    test "$k" = 7.4-amd64
+    # Source linux-signed-amd64 7.4+1~exp1. Check the exact signed kernel,
+    # independent of the local signing step for the installed OS payload.
+    echo 'bf26df1e83d422e248d80aec70478358226562f8404caceb6cbbf89291881b4f  live/vmlinuz' | sha256sum -c -
+    unsquashfs -cat "$fs" usr/share/prism-beta-graphics/linux.deb >primary.deb
+    test "$(dpkg-deb -f primary.deb Package)" = prismos-linux74
+    test "$(dpkg-deb -f primary.deb Version)" = 7.4.0-4
+    dpkg-deb --fsys-tarfile primary.deb | tar -xOf - ./boot/config-7.4.0-prism-beta4 >primary.config
+    grep -Fx 'CONFIG_GCC_VERSION=160200' primary.config
+    grep -Fx 'CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT=y' primary.config
+    grep -Fx 'CONFIG_MODULE_SIG_ALL=y' primary.config
+    grep -Fxq squashfs-root/usr/bin/x86_64-linux-gnu-gcc-16 paths
+    unsquashfs -cat "$fs" "boot/vmlinuz-$k" | cmp live/vmlinuz -
+    grep -Fxq "squashfs-root/boot/initrd.img-$k" paths
+    grep -Fxq squashfs-root/usr/bin/unshare paths
+    grep -Fxq squashfs-root/usr/share/prism-beta-graphics/linux.deb paths
+    grep -Fxq squashfs-root/usr/libexec/prismos-installer/stage-proton paths
+    unsquashfs -cat "$fs" usr/share/prismos-proton/pinned.json >pinned.json
+    cmp pinned.json "$drivers/../../prismos-proton/data/pinned.json"
+    python3 -I "$drivers/../../../build/iso/beta/stage-proton" pinned.json pool/gaming checked-gaming
+    unsquashfs -cat "$fs" usr/libexec/prismos-live/install-session | grep -F '"unshare", "--net"'
+    unsquashfs -cat "$fs" usr/bin/install-prismos | grep -F 'unshare --net -- calamares'
+    unsquashfs -d cache -no-progress "$fs" usr/share/prism-offline
+    bash "$drivers/../../../build/offline/check-prebuilt.sh" cache/usr/share/prism-offline "$key"
     # Settings can be unpacked again after stage.sh. Check the final consumers
     # of the cache as well as the package version in the cache itself.
     for helper in settings-graphics-driver nvidia_channel.py; do

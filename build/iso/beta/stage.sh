@@ -1,6 +1,10 @@
 #!/bin/bash
 set -euo pipefail
-k=7.3.10+deb14-amd64
+k=7.4-amd64
+test -x root/usr/bin/unshare
+binary=dl/linux-binary-7.4-amd64_7.4-1~exp1_amd64.deb
+test "$(dpkg-deb -f "$binary" Source)" = 'linux-signed-amd64 (7.4+1~exp1)'
+dpkg-deb --fsys-tarfile "$binary" | tar -xOf - "./usr/lib/modules/$k/vmlinuz" | cmp - "root/boot/vmlinuz-$k"
 mkdir -p media/{boot/grub,live,LiveOS,pool/{bios,efi}}
 cp pool/grub-pc*.deb media/pool/bios/
 cp pool/{grub-efi*,shim*}.deb media/pool/efi/
@@ -50,6 +54,11 @@ if [[ -d extra/usr/share/prism-offline ]]; then
 fi
 test "$(cat "$offline/kernel")" = "$k"
 bash /src/build/offline/check-prebuilt.sh "$offline" root/usr/share/keyrings/prism-archive.asc
+# Keep these already compressed archives outside squashfs for FAT32 USBs.
+pin=root/usr/share/prismos-proton/pinned.json
+install -Dm644 /src/packages/prismos-proton/data/pinned.json "$pin"
+install -m755 "$here/stage-proton" root/usr/libexec/prismos-installer/
+python3 -I "$here/stage-proton" "$pin" "${PRISM_GAMING_CACHE:-extra/usr/share/prism-offline}" media/pool/gaming
 install -m755 /src/packages/prismos-settings/data/{settings-graphics-driver,nvidia_channel.py} root/usr/libexec/prismos/
 chroot root apt-mark manual linux-headers-amd64 linux-image-amd64 linux-modules-amd64 dracut dracut-core plymouth plymouth-label
 chroot root apt-get check

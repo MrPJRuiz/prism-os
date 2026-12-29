@@ -26,10 +26,20 @@ echo 'hostonly="no"' >root/etc/dracut.conf.d/zz-build.conf
 cat >root/run/upgrade <<'UP'
 set -e
 export DEBIAN_FRONTEND=noninteractive LC_ALL=C
-apt-get -o Dpkg::Options::=--force-confold -o Dpkg::Use-Pty=0 -y --no-install-recommends -o Acquire::Retries=0 install /run/debs/*.deb dracut-live- linux-image-7.3.4+deb13-amd64- linux-modules-7.3.4+deb13-amd64- linux-base-7.3.4+deb13-amd64-
+# Support both the original RC6 desktop and the last Beta staging root.
+# Only retire versioned USB packages that were actually installed.
+retire=()
+for pkg in dracut-live linux-{base,binary,image,modules,headers}-{7.3.4+deb13,7.3.10+deb14,7.3.11+deb14}-amd64 \
+           linux-headers-{7.3.10,7.3.11}+deb14-common linux-kbuild-{7.3.10,7.3.11}+deb14; do
+    if [[ $(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null) == installed ]]; then
+        retire+=("$pkg-")
+    fi
+done
+apt-get -o Dpkg::Options::=--force-confold -o Dpkg::Use-Pty=0 -y --no-install-recommends \
+    --purge install /run/debs/*.deb "${retire[@]}"
 UP
 sed -i '/add_dracutmodules.*overlay-root/d' root/etc/dracut.conf.d/30-grub-live.conf
-chroot root bash /run/upgrade
+unshare --net -- chroot root bash /run/upgrade
 for component in welcome setup; do
     cmake -S "/src/packages/prismos-$component" -B "$component" -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
     cmake --build "$component" -j8 --target "prismos-${component/setup/setup-helper}"

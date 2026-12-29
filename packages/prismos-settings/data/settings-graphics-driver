@@ -651,7 +651,9 @@ nvidia | nvidia-own)
         rm -f "$OWN_SOURCES" "$OWN_PREF"
         [ -e "$keep_sources/${OWN_SOURCES##*/}" ] && cp -p "$keep_sources/${OWN_SOURCES##*/}" "$OWN_SOURCES"
         [ -e "$keep_sources/${OWN_PREF##*/}" ] && cp -p "$keep_sources/${OWN_PREF##*/}" "$OWN_PREF"
-        run apt-get -q update || true
+        if [ "${PRISM_INSTALL_GRAPHICS:-}" != 1 ]; then
+            run apt-get -q update || true
+        fi
     }
     if [ -n "$branch" ]; then
         own_repo "$branch"
@@ -683,7 +685,7 @@ nvidia | nvidia-own)
     fi
     # Calamares cannot rely on DNS or a network in the target chroot.
     # Only desktop Settings may fall back to an online driver transaction.
-    if [ "${PRISM_INSTALL_GRAPHICS:-}" = 1 ] && [ -z "$local_driver" ]; then
+    if [ "${PRISM_INSTALL_GRAPHICS:-}" = 1 ] && [ -z "$prebuilt" ]; then
         say "reason NVIDIA packages do not match this installation media. Check the USB image and kernel version."
         put_back_sources
         exit 8

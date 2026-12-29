@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+bash /src/build/iso/beta/check-offline-install.sh root
 for helper in settings-graphics-driver nvidia_channel.py; do
     cmp "/src/packages/prismos-settings/data/$helper" "root/usr/libexec/prismos/$helper"
 done

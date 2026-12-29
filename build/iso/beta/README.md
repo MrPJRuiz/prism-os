@@ -21,6 +21,38 @@ Keep release signing keys outside the builder.
 
 ## Build and test
 
+Beta 1698 retains Debian Experimental's linux-signed-amd64
+7.4+1~exp1 (binary package linux-binary-7.4-amd64 7.4-1~exp1) for
+startup and recovery. The destination gets Prism Linux 7.4.0-4
+(7.4.0-prism-beta4), signed locally during Secure Boot installation.
+Build with x86_64-linux-gnu-gcc-16 (16.2.0) and the previous Prism config
+using build/offline/linux74.sh. Keep the matching compiler available for
+offline DKMS builds. Use a fresh module directory for each kernel revision.
+Update the four kernel metapackages, versioned packages, build tools,
+headers and linux-libc-dev together when changing the USB kernel.
+Re-index the offline repo with the matching headers, kbuild and libc
+development package, sign InRelease, and set its kernel marker to the new ABI.
+Keep the system Python ABI used by APT and Calamares. Python 3.15 is
+available separately as python3.15.
+
+Set PRISM_GAMING_CACHE to the output of build/offline/fetch.py. The
+installer copies GE-Proton 11-20 and Steam Linux Runtime 4 from pool/gaming
+using the hashes in the compressed root. This keeps each file below the
+FAT32 limit. GE includes DXVK v3.2.1-11-g104cf5c7 and VKD3D-Proton
+v3.2-4-gf5210c14b for both x86 and x86-64. Valve's official Proton is a
+separate Steam depot. Steam sign-in and game downloads still need a network.
+
+Boot the USB under Secure Boot without a NIC, select Install, and finish
+an install to a disposable disk. Repeat from Try with a NIC attached.
+Check /proc/PID/net/dev for the Calamares process. Only loopback should
+be present. The direct Install session also masks network activation and
+background refresh timers for that boot only. An offline installation
+must never attempt a driver download if the signed cache is missing.
+
+For external signing, set PRISM_RESET_SIGNATURE to the detached signature
+outside the media tree and PRISM_ARCHIVE_KEY to the trusted public key.
+Use the same PRISM_MEDIA_NAME used when generating the signed manifest.
+
 Run `bash /src/build/iso/beta/refresh.sh` in the work directory. This
 checks the inputs, upgrades the base and builds the setup UI, helper and
 selector. It also stages the USB loader, builds separate live and installed
