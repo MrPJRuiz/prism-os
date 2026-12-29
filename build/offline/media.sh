@@ -140,6 +140,8 @@ pack)
     sqv --keyring root/usr/share/keyrings/prism-archive.asc "$dir/LiveOS/reset.sha256.sig" "$dir/LiveOS/reset.sha256"
     (cd "$dir";sha256sum -c LiveOS/reset.sha256)
     test ! -e "/out/$name"
+    # Match make-iso.sh for Rufus direct writes.
+    printf '%s\n' 'Prism OS' > "$dir/.miso"
     xorriso -as mkisofs -o "$name" -V PRISMOS -iso-level 3 -r -J -partition_offset 16 \
         -b boot/grub/i386-pc/eltorito.img -no-emul-boot -boot-load-size 4 -boot-info-table \
         --grub2-boot-info --grub2-mbr /work/boottools/usr/lib/grub/i386-pc/boot_hybrid.img \

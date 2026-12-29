@@ -52,9 +52,7 @@ printf '%s\n' 'search --no-floppy --file --set=root /.disk/info' \
     'set prefix=($root)/boot/grub' 'configfile $prefix/grub.cfg' \
     | mcopy -i "$efi_img" - ::/boot/grub/grub.cfg
 
-# The same files as plain ISO files: Windows tools such as Rufus, in their
-# default mode, copy the ISO's files to a FAT stick, which then boots from
-# /EFI/boot on that copy rather than from efi.img.
+# Keep the EFI files accessible to tools that extract the ISO to FAT.
 mkdir -p "$tree/EFI/boot"
 cp "$shim" "$tree/EFI/boot/bootx64.efi"
 cp "$grub" "$tree/EFI/boot/grubx64.efi"
@@ -96,6 +94,10 @@ elif [ -n "${PRISMOS_UPDATES_KEY:-}" ]; then
     gpg --homedir "$gnupghome" --batch --yes --armor --detach-sign         --output "$tree/LiveOS/reset.sha256.sig" "$tree/LiveOS/reset.sha256"
     rm -rf "$gnupghome"
 fi
+
+# Rufus checks for /.miso to select DD mode (src/iso.c, manjaro_marker).
+# Preserve our partition map, appended ESP and whole-media checksum.
+printf '%s\n' 'Prism OS' > "$tree/.miso"
 
 # -partition_offset 16 gives the stick's GPT a first partition holding a
 # mountable copy of the file system, as Ubuntu's images do. Without it a

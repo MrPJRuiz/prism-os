@@ -11,7 +11,12 @@ scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 checkisomd5 "$iso" </dev/null
 cd "$scratch"
+xorriso -indev "$iso" -pvd_info -report_system_area plain >layout.log 2>&1
+grep -Eq '^Volume Id +: PRISMOS$' layout.log
+grep -Eq '^System area summary: .*grub2-mbr .*GPT' layout.log
+grep -Eq '^GPT type GUID +: +2 +28732ac11ff8d211ba4b00a0c93ec93b$' layout.log
 xorriso -osirrox on -indev "$iso" -extract / . >extract.log 2>&1 || { tail extract.log; exit 1; }
+test -f .miso
 sqv --keyring "$key" LiveOS/reset.sha256.sig LiveOS/reset.sha256
 sha256sum --check LiveOS/reset.sha256
 grub-script-check boot/grub/grub.cfg

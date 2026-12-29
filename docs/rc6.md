@@ -83,7 +83,11 @@ Stop if either check fails.
 ## Installation and first boot
 
 Use an 8 GB or larger USB drive. Writing the image erases that drive.
-In Rufus, keep the default FAT32 settings and choose ISO mode when prompted.
+Select the image and confirm the USB drive in Rufus or balenaEtcher.
+Start the write without changing formatting settings. If Rufus says it
+will use DD Image mode, click **OK**. If offered a choice, select **DD
+Image mode**. A direct write preserves Prism's GPT,
+EFI boot partition and media check. No manual formatting is needed.
 Boot in UEFI mode. Install opens a dedicated session and Try opens Plasma.
 Back up the destination disk before selecting an erase option.
 
