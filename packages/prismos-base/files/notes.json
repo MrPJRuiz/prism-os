@@ -1,6 +1,21 @@
 {
   "builds": [
     {
+      "build": 1700,
+      "date": "2026-12-29T15:48:00Z",
+      "source": "b73e7465eef503980551c4b9ead5e305c8479620",
+      "items": [
+        {
+          "text": "The installer explains Windows Fast Startup when choosing the affected drive. New installs can identify obsolete Prism keys for review after reinstalling.",
+          "category": "improved"
+        },
+        {
+          "text": "Includes desktop startup, Steam setup and driver trust fixes. Restart after updating and open Prism OS Update to review the desktop changes before scheduling them.",
+          "category": "improved"
+        }
+      ]
+    },
+    {
       "build": 1699,
       "date": "2026-12-29T14:58:45Z",
       "source": "0c310b8e9a8d5a2c7eb0b2edae7c5ddb48be24d0",

@@ -1,12 +1,12 @@
 #!/bin/bash
 set -euo pipefail
 here=$(dirname "$(realpath "$0")")
-out=/out/beta-1699/build
+out=/out/beta-1700/build
 mkdir -p "$out"
 b=$(mktemp -d)
 trap 'rm -rf -- "$b"' EXIT
 dpkg-deb -R /out/beta-1691/build/prismos-base_*1691_all.deb "$b"
-sed -i 's/+r1691$/+r1699/' "$b/DEBIAN/control"
+sed -i 's/+r1691$/+r1700/' "$b/DEBIAN/control"
 cp /src/packages/prismos-base/files/notes.json "$b/usr/share/prismos/"
 helpers=/src/packages/prismos-base/files/libexec
 install -Dm755 "$helpers"/prism-mok-{retire,review} -t "$b/usr/libexec/prismos"
@@ -33,24 +33,14 @@ ENTRY
 cp "$b/usr/share/applications/$app" "$b/etc/xdg/autostart/"
 echo "/etc/xdg/autostart/$app" >>"$b/DEBIAN/conffiles"
 (cd "$b"; find usr -type f -print0 | sort -z | xargs -0 md5sum >DEBIAN/md5sums)
-dpkg-deb --root-owner-group -b "$b" "$out/prismos-base_0.1.42+prism2+r1699_all.deb"
+dpkg-deb --root-owner-group -b "$b" "$out/prismos-base_0.1.42+prism2+r1700_all.deb"
 
 # Publish the exact installer input without replacing a running machine's
 # locally signed kernel, module tree or enrollment via an APT upgrade.
 kernel=/out/beta-1698/linux.deb
 echo "758a5156707ab8004b4a4138fa94d3531dfcc515ac2ac55af6fbcd220f55d8cd  $kernel" | sha256sum -c -
-payload="$b/payload"
-mkdir -p "$payload/DEBIAN"
-install -Dm644 "$kernel" "$payload/usr/share/prismos/kernel-payload/7.4.0-4/linux.deb"
-cat >"$payload/DEBIAN/control" <<'CONTROL'
-Package: prismos-kernel-payload
-Version: 7.4.0-4
-Architecture: amd64
-Maintainer: Prism OS Developers <updates@sysvoid.com>
-Section: admin
-Priority: optional
-Description: Prism 7.4 installer input built with GCC 16.2
- Stages the kernel archive for installation media. Does not activate a
- kernel, enroll keys or change boot settings on the current machine.
-CONTROL
-dpkg-deb --root-owner-group -Znone -b "$payload" "$out/prismos-kernel-payload_7.4.0-4_amd64.deb"
+# Reuse the signed archive's exact payload for the unchanged kernel.
+deb=/out/beta-1698/build/prismos-kernel-payload_7.4.0-4_amd64.deb
+echo "0016f647a22915ca8a51a1cdf9b0045660d325d014776775ecc5050f8a0ec264  $deb" | sha256sum -c -
+dpkg-deb --fsys-tarfile "$deb" | tar -xOf - ./usr/share/prismos/kernel-payload/7.4.0-4/linux.deb | cmp "$kernel" -
+cp "$deb" "$out/"

@@ -16,8 +16,8 @@ Keep release signing keys outside the builder.
   review stale keys after the new kernel boots. Keep keys for offline
   copies or old backups you intend to boot. Untagged keys need manual review.
 
-* Build the Beta 1699 base and native Flow 3 bundle first. Put both
-  in /out/beta-1699/build or set PRISM_BETA_PACKAGES to their directory.
+* Build the Beta 1700 base and native Flow 3 bundle first. Put both
+  in /out/beta-1700/build or set PRISM_BETA_PACKAGES to their directory.
   The refresh verifies their hashes and installs only existing Prism
   packages offline. Build /tmp/ui-installs from packages/prismos-installs
   alongside /tmp/ui-settings before collecting the desktop overlay.

@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param([ValidateSet('Build','Stage','Publish','Promote')][string]$Action='Build',
       [string]$Builder='prism68-build', [string]$ApprovedRelease,
-      [string]$Baseline, [string]$ReferenceStatus, [string]$NativePayload, [switch]$Flow3)
+      [string]$Baseline, [string]$ReferenceStatus, [string]$NativePayload, [switch]$Flow3,
+      [switch]$DeferFeed)
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
 Set-Location (Split-Path $PSScriptRoot)
@@ -32,7 +33,7 @@ function Copy-Verified($file,$dest) {
     [IO.File]::Move($tmp,$dest,$true)
 }
 if ($Flow3) {
-    if ($NativePayload -or $build -ne 1699 -or $Action -eq 'Build') {throw 'Stage the reviewed Flow 3 package set for build 1699'}
+    if ($NativePayload -or $build -ne 1700 -or $Action -eq 'Build') {throw 'Stage the reviewed Flow 3 package set for build 1700'}
     $names=@('prismos-base','prismos-flow3-native','prismos-flow3-full','prismos-kernel-payload')
 } elseif ($NativePayload) {
     $names=@('prismos-base','prismos-native-transition')
@@ -148,7 +149,11 @@ if ($Action -in 'Stage','Promote' -and !$ApprovedRelease) {
             }
             $versions[$name]=$version
             foreach ($old in $current | Where-Object Name -eq $name) {
-                Invoke-Builder dpkg --compare-versions $version gt $old.Version
+                if ($Flow3 -and $name -eq 'prismos-kernel-payload' -and $version -eq $old.Version) {
+                    Assert-Digest $deb[0].FullName $old.Hash
+                } else {
+                    Invoke-Builder dpkg --compare-versions $version gt $old.Version
+                }
             }
             Copy-Item $deb[0].FullName $pool
         }
@@ -236,7 +241,7 @@ Copy-Item "$sign/prismos-$dist.approved","$sign/prism-renew.ps1" $backup
 $oldHash=(Get-FileHash "$backup/prismos-$dist.approved").Hash
 $renew=Get-Content "$backup/prism-renew.ps1" -Raw
 $renew.Replace("$dist = '$oldHash'","$dist = '$($ApprovedRelease.ToUpper())'") | Set-Content "$work/$dist-renew.ps1" -NoNewline
-if ($dist -eq 'beta') { & "$root/tools/prism-release.ps1" -Publish -WebRoot $web }
+if ($dist -eq 'beta' -and !$DeferFeed) { & "$root/tools/prism-release.ps1" -Publish -WebRoot $web }
 try {
     foreach ($file in $files) {Copy-Verified "$release/$file" "$dists/$dist/$file"}
     Copy-Verified "$release/Release" "$sign/prismos-$dist.approved"

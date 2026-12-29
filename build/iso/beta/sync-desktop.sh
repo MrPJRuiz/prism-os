@@ -2,9 +2,9 @@
 # Use the same reviewed native desktop packages as the Beta channel. Never
 # import the legacy migration's removal plan into an installer image.
 set -euo pipefail
-release=${PRISM_BETA_PACKAGES:-/out/beta-1699/build}
-base=("$release"/prismos-base_*+r1699_all.deb)
-bundle=prismos-flow3-native_1.0+r1699_amd64.deb
+release=${PRISM_BETA_PACKAGES:-/out/beta-1700/build}
+base=("$release"/prismos-base_*+r1700_all.deb)
+bundle=prismos-flow3-native_1.0+r1700_amd64.deb
 test "${#base[@]}" = 1
 test "$(dpkg-deb -f "${base[0]}" Package)" = prismos-base
 dpkg-deb --fsys-tarfile "${base[0]}" | tar -xOf - ./usr/share/prismos/flow3/hashes |

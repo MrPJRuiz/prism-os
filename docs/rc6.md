@@ -1,6 +1,6 @@
 # Refraction RC6
 
-## Stable 1691 and Beta 1695 · Flow 3
+## Stable and Beta 1700 · Flow 3
 
 Each image uses one native Plasma 6.8.4 session and Qt 6.11.2.
 Setup remembers account details when you go back and displays the Secure
@@ -8,7 +8,7 @@ Boot code with numbered instructions when enrollment is pending. Store
 uses the matching Qt and AppStream libraries. Desktop menus open at the
 pointer and move inward at screen edges.
 
-Existing RC6 users can install build 1698 on Beta or 1695 on Stable in Settings → Updates, then restart
+Existing RC6 users can install build 1700 on either channel in Settings → Updates, then restart
 and choose Review. Open **Prism OS Update** from Start to return later.
 Check the [offline upgrade instructions](https://updates.sysvoid.com/#flow3-update)
 before scheduling it. Back up your files and bookmarks. On older desktops,
@@ -18,7 +18,7 @@ Plasma System Monitor.
 ## Software in the images
 
 One amd64 download per channel. USB startup and recovery use the signed
-Debian 7.3.10 kernel. The installer adds Linux 7.4 with matching module
+Debian 7.4 kernel. The installer adds Prism Linux 7.4.0-4 built with GCC 16.2 and matching module
 headers. Secure Boot users can authorize both the kernel and a supported
 NVIDIA driver in one enrollment. Keep the signed fallback.
 
@@ -43,7 +43,7 @@ for AMD, i915 and Xe. Hardware determines which drivers load. The Intel
 HWP service checks AC power and active driver support. Keep the I²C and
 certificate fixes until the [firmware tests](beta-firmware.md) pass without them.
 
-Steam, GE-Proton 11-19 and Steam Linux Runtime 4 require downloads.
+The USB includes GE-Proton 11-20 and Steam Linux Runtime 4. Sign in to Steam online to download games and Valve Proton.
 The USB carries the prebuilt NVIDIA packages for supported GPUs. Cooler
 and standalone RDP are optional packages on the media.
 
@@ -68,10 +68,10 @@ No blanket merge or history rewrite was performed.
 Download the ISO, checksum and checksum signature for the same channel from
 [sysVoid](https://updates.sysvoid.com/#preview). Put all three in one directory.
 With the Prism archive key already trusted, run these commands for Stable.
-For Beta, set `image=prism-os-rc6-beta-1695-amd64.iso` instead.
+For Beta, set `image=prism-os-rc6-beta-1700-amd64.iso` instead.
 
 ~~~sh
-image=prism-os-rc6-stable-1691-flow3-amd64.iso
+image=prism-os-rc6-stable-1700-amd64.iso
 gpg --verify "$image.sha256.sig" "$image.sha256" && sha256sum -c "$image.sha256"
 ~~~
 
@@ -115,3 +115,18 @@ runtimes loaded 102 native pages each. Eleven applications passed short
 launch checks. Both Vulkan loaders created queues on the RTX 3090.
 These checks cover startup and page loading. They do not validate every
 configuration change, optional KDE module or physical GPU combination.
+
+## Build 1700 verification
+
+Both USB images installed offline in isolated UEFI virtual machines with
+Secure Boot enabled. After enrollment, each booted Prism 7.4.0-prism-beta4
+and completed desktop setup. The optional speech voice download recovered
+when networking returned.
+
+Settings installed 1700 from signed staging repositories on test copies of
+Stable 1691 and Beta 1695. Each requested a restart. The separate desktop
+transaction planned no removals on those two systems. Older desktop
+migrations may remove applications and require explicit review.
+
+Fast Startup checks used simulated disk states. Physical Windows dual boot
+and NVIDIA hardware were outside the VM tests.

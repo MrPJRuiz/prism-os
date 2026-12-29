@@ -33,11 +33,18 @@ if grep -E '(620\.70\.10.*\.deb|/var/lib/dkms/mok.key|/var/lib/prismos/driver-si
 fi
 unsquashfs -cat "$fs" etc/apt/sources.list.d/prismos.sources | grep -Fx "Suites: $suite"
 unsquashfs -cat "$fs" usr/share/prism-offline/driver-version | grep -Fx 620.85.02
-if [[ $suite == beta ]]; then
+for helper in prism-mok-retire prism-mok-review; do
+    unsquashfs -cat "$fs" "usr/libexec/prismos/$helper" | cmp "$drivers/../../prismos-base/files/libexec/$helper" -
+done
+for page in welcomeq calamares-navigation; do
+    unsquashfs -cat "$fs" "etc/calamares/branding/prismos/$page.qml" | cmp "$drivers/../../prismos-installer/files/calamares/branding/prismos/$page.qml" -
+done
+# Both channels use the same signed live kernel and offline installer.
+(
     mkdir -p db
     unsquashfs -cat "$fs" var/lib/dpkg/status >db/status
     for pkg in prismos-base prismos-settings prismos-installs prismos-proton; do
-        dpkg-query --admindir="$PWD/db" -W -f='${Status} ${Version}\n' "$pkg" | grep -E '^install ok installed .+\+r1699$'
+        dpkg-query --admindir="$PWD/db" -W -f='${Status} ${Version}\n' "$pkg" | grep -E '^install ok installed .+\+r1700$'
     done
     k=$(unsquashfs -cat "$fs" usr/share/prism-offline/kernel)
     test "$k" = 7.4-amd64
@@ -70,5 +77,5 @@ if [[ $suite == beta ]]; then
         unsquashfs -cat "$fs" "usr/libexec/prismos/$helper" | cmp "$drivers/$helper" -
     done
     grep -Fxq squashfs-root/usr/share/prism-offline/supported-gpus.json paths
-fi
+)
 sha256sum "$iso"
