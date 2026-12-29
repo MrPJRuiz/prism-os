@@ -39,3 +39,31 @@ import the disk/account password change (0ca744a8), the PCI DMA boot
 exception (9de1828c) or NetworkManager readiness change (5adeb0ae)
 as part of a graphics startup fix. These need separate hardware or
 migration testing. No upstream branch was merged over Prism.
+
+## Verification of the local first-login images
+
+Both RC6 1700 candidates use source revision `f9ad5a58`. The Stable and
+Beta names identify the configured repositories. These builds have not
+been promoted to either update channel.
+
+| Image | SHA-256 |
+| --- | --- |
+| Beta | `16deba1a85eb07e4e23b767b1c771d4ba32fc75a2bf8015d6e44335a356be78f` |
+| Stable | `932bbe2f68d59847cd0f6e470a3ef6581bbfdae52e97054e13642679f62b4aaf` |
+
+* Each QEMU guest installed from a USB image onto a blank virtual NVMe
+  disk with the network link down. Both captures contained only the pcap
+  header. After enrollment, both booted with Secure Boot enabled and
+  reported Linux 7.4.0-prism-beta4.
+* With networking restored, both stayed in the wizard past 90 seconds,
+  drew Plasma before gaming progress appeared, and completed Easy
+  Anti-Cheat, Steam and GE-Proton 11-20 in order. The second boot retained
+  the selected Proton version. No games or third-party accounts were used.
+* An existing RTX 3090 installation was repaired separately. Plasma and
+  Vulkan used NVIDIA 620.85.02 after reboot. The driver trial passed.
+  Firmware Secure Boot was disabled for this hardware test.
+* Outstanding issue on both images: the first session failed to open
+  KWallet. The shipped D-Bus interface did not expose the helper's
+  `pamOpen` method. After a password sign-in there were no failed units,
+  but the wallet still reported closed. Verify the current KWallet PAM
+  integration before a release that promises automatic wallet unlock.
