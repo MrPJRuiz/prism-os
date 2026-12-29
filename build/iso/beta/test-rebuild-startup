@@ -1,0 +1,38 @@
+#!/bin/bash
+# Fault injection in a temporary staging tree, never the machine's /boot.
+set -euo pipefail
+d=$(mktemp -d)
+trap 'rm -rf "$d"' EXIT
+export PRISMOS_BOOT=$d/boot PRISMOS_MODULES=$d/modules PRISMOS_WORK=$d PRISMOS_LOCK=$d/lock
+mkdir -p "$d"/{bin,boot,modules/test}
+touch "$d/boot/vmlinuz-test"
+image=$d/boot/initrd.img-test
+echo previous > "$image"
+sed "s@^PATH=@PATH=$d/bin:@" "$(dirname "$0")/../../../packages/prismos-base/files/libexec/rebuild-startup" > "$d/rebuild"
+cat >"$d/bin/dracut" <<'EOF'
+#!/bin/bash
+echo candidate > "$2"
+case "$FAULT" in
+    interrupt) kill -TERM "$PPID" ;;
+    failed) exit 1 ;;
+    empty) : > "$2" ;;
+esac
+EOF
+cat >"$d/bin/cp" <<'EOF'
+#!/bin/bash
+case "$FAULT" in
+    full) head -c 2 "$1" >"$2"; echo "No space left on device" >&2; exit 1 ;;
+    partial) head -c 2 "$1" >"$2" ;;
+    *) exec /bin/cp "$@" ;;
+esac
+EOF
+chmod +x "$d/bin/"*
+for fault in interrupt failed empty full partial; do
+    if FAULT=$fault sh "$d/rebuild" all; then exit 1; fi
+    grep -qx previous "$image"
+    test ! -e "$d/boot/.prismos-new-initrd"
+done
+FAULT=none sh "$d/rebuild" all
+grep -qx candidate "$image"
+test "$(stat -c %a "$image")" = 600
+echo 'Startup image fault and replacement checks passed'

@@ -1,0 +1,42 @@
+#!/bin/sh
+# Keep both simulated buses private. Use only in a disposable test root.
+set -eu
+exec dbus-run-session -- python3 - <<'PY'
+import dbus, dbus.service, os, subprocess
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
+DBusGMainLoop(set_as_default=True)
+bus=dbus.SessionBus()
+os.environ['DBUS_SYSTEM_BUS_ADDRESS']=os.environ['DBUS_SESSION_BUS_ADDRESS']
+events=[]
+class Fake(dbus.service.Object):
+    @dbus.service.method('org.freedesktop.login1.Manager', out_signature='a(ssssuu)')
+    def ListInhibitors(self):
+        if not events:
+            return [('shutdown:sleep','apt','install','block',0,123)]
+        return []
+    @dbus.service.method('org.prismos.SystemDialogs',in_signature='s')
+    def InstallWait(self, action):
+        events.append(str(action))
+    @dbus.service.method('org.kde.KSMServerInterface',out_signature='b')
+    def closeSession(self):
+        events.append('close')
+        GLib.timeout_add(100,loop.quit)
+        return False
+names=[dbus.service.BusName(n,bus) for n in ('org.freedesktop.login1','org.prismos.SystemDialogs','org.kde.ksmserver')]
+objs=[Fake(bus,p) for p in ('/org/freedesktop/login1','/Dialogs','/KSMServer')]
+proc=subprocess.Popen(['/usr/bin/plasma-shutdown'])
+def request():
+    if not bus.name_has_owner('org.kde.Shutdown'): return True
+    obj=bus.get_object('org.kde.Shutdown','/Shutdown',introspect=False)
+    obj.logoutAndReboot(dbus_interface='org.kde.Shutdown',reply_handler=lambda:None,error_handler=print)
+    return False
+loop=GLib.MainLoop()
+GLib.timeout_add(100,request)
+GLib.timeout_add(6000,loop.quit)
+loop.run()
+proc.terminate()
+proc.wait()
+print(events)
+assert events==['restart','done','close']
+PY
