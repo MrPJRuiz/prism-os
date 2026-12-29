@@ -9,7 +9,7 @@ After=network.target prismos-setup-boot.service prism-first-eac.service
 
 [Service]
 Type=simple
-ExecStart=/usr/libexec/prismos/prism-first-steam
+ExecStart=/usr/libexec/prismos/prism-after-desktop /usr/libexec/prismos/prism-first-steam
 Restart=on-failure
 RestartSec=5min
 Nice=10

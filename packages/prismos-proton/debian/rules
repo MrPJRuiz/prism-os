@@ -33,6 +33,7 @@ override_dh_auto_clean:
 
 # Windows checkouts lose the executable bit; these must run.
 execute_after_dh_fixperms:
+	chmod 0755 debian/prismos-proton/usr/libexec/prismos/prism-after-desktop
 	chmod 0755 debian/prismos-proton/usr/libexec/prismos/prism-gaming-progress
 	chmod 0755 debian/prismos-proton/usr/libexec/prismos/prism-first-steam
 	chmod 0755 debian/prismos-proton/usr/libexec/prismos/prism-first-eac

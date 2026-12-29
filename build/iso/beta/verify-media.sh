@@ -27,6 +27,12 @@ test -s EFI/boot/mmx64.efi
 fs=LiveOS/squashfs.img
 test "$(stat -c %s "$fs")" -lt 4294967296
 unsquashfs -l "$fs" >paths
+for helper in prismos-settings/data/graphics-driver-trial prismos-setup/data/prismos-setup-session prismos-proton/data/prism-after-desktop; do
+    unsquashfs -cat "$fs" "usr/libexec/prismos/${helper##*/}" | cmp "$drivers/../../$helper" -
+done
+for unit in system/prism-first-{eac,steam} user/{prism-first-proton,prism-gaming-progress}; do
+    unsquashfs -cat "$fs" "usr/lib/systemd/$unit.service" | grep -F 'prism-after-desktop'
+done
 for p in usr/bin/{prismos-welcome,calamares} usr/lib/prismos/startup-manager \
     usr/libexec/prismos-installer/target-boot usr/libexec/prismos-live/install-session \
     usr/lib/systemd/system/prism-install.service usr/share/wallpapers/PrismIdle/day-4K.png \

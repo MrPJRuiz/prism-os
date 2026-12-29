@@ -32,6 +32,8 @@ uptime_s() { cut -d. -f1 /proc/uptime; }
 user_session() {
     loginctl list-sessions --no-legend 2>/dev/null | while read -r id _; do
         [ -n "$id" ] || continue
+        name=$(loginctl show-session "$id" -p Name --value 2>/dev/null || true)
+        case "$name" in ''|prismos-setup) continue ;; esac
         class=$(loginctl show-session "$id" -p Class --value 2>/dev/null || true)
         type=$(loginctl show-session "$id" -p Type --value 2>/dev/null || true)
         if [ "$class" = user ] && { [ "$type" = wayland ] || [ "$type" = x11 ]; }; then
@@ -42,10 +44,9 @@ user_session() {
 }
 
 desktop_drawn() {
-    for mark in /run/user/*/prismos-desktop-ready; do
-        [ -e "$mark" ] && return 0
-    done
-    return 1
+    uid=$(loginctl show-session "$1" -p User --value 2>/dev/null) || return 1
+    case "$uid" in ''|*[!0-9]*) return 1 ;; esac
+    [ -e "/run/user/$uid/prismos-desktop-ready" ]
 }
 
 # The mark above comes from plasmashell. Should it ever be missing on a
@@ -177,6 +178,8 @@ go_back() {
 
 case "${1:-}" in
 early)
+    # Restarting the account wizard is not a failed desktop boot.
+    [ ! -e /var/lib/prismos/first-boot-setup ] || exit 0
     starts=$(cat "$TRIAL" 2>/dev/null || echo 0)
     case "$starts" in '' | *[!0-9]*) starts=0 ;; esac
     if [ "$starts" -ge 1 ]; then
@@ -187,20 +190,33 @@ early)
     sync
     ;;
 watch)
-    signed_in=
+    watched=
     while [ -e "$TRIAL" ]; do
-        if desktop_drawn; then
+        session=$(user_session)
+        if [ -z "$session" ]; then
+            watched=
+            sleep 2
+            continue
+        fi
+        if desktop_drawn "$session" && session_alive "$session"; then
             trial_passed
             exit 0
         fi
-        session=$(user_session)
-        if [ -z "$signed_in" ] && [ -n "$session" ]; then
+        if [ "$watched" != "$session" ]; then
+            watched=$session
+            # Count the first real sign-in if early skipped the wizard.
+            if [ "$(cat "$TRIAL")" = 0 ]; then echo 1 > "$TRIAL"; fi
             signed_in=$(uptime_s)
         fi
-        if [ -n "$signed_in" ] && [ $(($(uptime_s) - signed_in)) -ge "$WAIT" ]; then
-            if [ -n "$session" ] && session_alive "$session"; then
+        if [ $(($(uptime_s) - signed_in)) -ge "$WAIT" ]; then
+            if session_alive "$session"; then
                 mkdir -p "$LOGS"
                 echo "$(date '+%F %T') no desktop mark after $WAIT seconds, but KWin and plasmashell answer in session $session: the driver stays" >> "$LOGS/trial.log"
+                trial_passed
+                exit 0
+            fi
+            [ "$(user_session)" = "$watched" ] || continue
+            if desktop_drawn "$watched" && session_alive "$watched"; then
                 trial_passed
                 exit 0
             fi

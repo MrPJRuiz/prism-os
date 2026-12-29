@@ -9,7 +9,7 @@ After=network.target prismos-setup-boot.service
 
 [Service]
 Type=simple
-ExecStart=/bin/sh -c 'while test -e /var/lib/prismos/first-boot-setup; do sleep 2; done; exec /usr/libexec/prismos/prism-first-eac'
+ExecStart=/usr/libexec/prismos/prism-after-desktop /usr/libexec/prismos/prism-first-eac
 Restart=on-failure
 RestartSec=30s
 

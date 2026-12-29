@@ -1,0 +1,39 @@
+#!/bin/sh
+# Run inside a Type=simple service. Waiting in ExecStartPre would hold
+# multi-user.target and prevent the very login we are waiting for.
+set -eu
+caller=$(id -u)
+
+ready_session() {
+    loginctl list-sessions --no-legend --no-pager | while read -r sid uid name rest; do
+        case "$uid" in ''|*[!0-9]*) continue ;; esac
+        [ "$name" != prismos-setup ] && [ "$uid" -ge 1000 ] || continue
+        [ "$caller" = 0 ] || [ "$caller" = "$uid" ] || continue
+        [ -f "/run/user/$uid/prismos-desktop-ready" ] || continue
+        case "$(loginctl show-session "$sid" -p Type --value)" in wayland|x11) ;; *) continue ;; esac
+        [ "$(loginctl show-session "$sid" -p Active --value)" = yes ] || continue
+        # Never talk to a user's session bus with root privileges.
+        probe() {
+            if [ "$caller" = 0 ]; then
+                timeout 6 runuser -u "$name" -- env XDG_RUNTIME_DIR="/run/user/$uid" \
+                    DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+                    busctl --user --timeout=3 get-property "$@"
+            else
+                busctl --user --timeout=3 get-property "$@"
+            fi
+        }
+        probe org.kde.KWin /VirtualDesktopManager org.kde.KWin.VirtualDesktopManager count >/dev/null || continue
+        probe org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell editMode >/dev/null || continue
+        echo "$sid"
+        break
+    done
+}
+
+previous=
+while :; do
+    current=$(ready_session 2>/dev/null || true)
+    if [ -n "$current" ] && [ "$previous" = "$current" ]; then break; fi
+    previous=$current
+    sleep 3
+done
+exec "$@"

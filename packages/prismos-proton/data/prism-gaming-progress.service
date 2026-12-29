@@ -11,4 +11,4 @@ ConditionKernelCommandLine=!boot=live
 ConditionKernelCommandLine=!rd.live.image
 
 [Service]
-ExecStart=/usr/libexec/prismos/prism-gaming-progress
+ExecStart=/usr/libexec/prismos/prism-after-desktop /usr/libexec/prismos/prism-gaming-progress

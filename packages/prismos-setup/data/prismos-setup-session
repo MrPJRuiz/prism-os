@@ -30,6 +30,21 @@ fi
 
 # Output goes to the journal (prismos-setup-session): the home is in /run and
 # SDDM's session log goes with it, so a setup that fails would leave no trace.
-exec systemd-cat -t prismos-setup-session \
-    /usr/libexec/prismos/prismos-wayland compositor --drm --locale1 --no-lockscreen --no-global-shortcuts --no-kactivities \
-    --exit-with-session "/usr/bin/prismos-welcome --setup"
+run_setup() {
+    systemd-cat -t prismos-setup-session \
+        /usr/libexec/prismos/prismos-wayland compositor --drm --locale1 --no-lockscreen --no-global-shortcuts --no-kactivities \
+        --exit-with-session "/usr/bin/prismos-welcome --setup"
+}
+
+# Adapted from Wild OS 456ee672. Retry only an early exit while the
+# account wizard is still pending, preserving Prism's compositor wrapper.
+start=$(cut -d. -f1 /proc/uptime)
+run_setup
+status=$?
+if [ -e /var/lib/prismos/first-boot-setup ] && [ $(($(cut -d. -f1 /proc/uptime) - start)) -lt 30 ]; then
+    echo "Setup exited early ($status), retrying with software rendering" | systemd-cat -t prismos-setup-session
+    export KWIN_COMPOSE=Q LIBGL_ALWAYS_SOFTWARE=1 QT_QUICK_BACKEND=software
+    run_setup
+    status=$?
+fi
+exit "$status"

@@ -664,13 +664,22 @@ nvidia | nvidia-own)
     fi
 
     offline=/usr/share/prism-offline
-    # Only the reviewed stable branch for the image kernel is bundled.
+    # The signed cache names the USB kernel. The installed Prism kernel
+    # ships its own headers and uses the same reviewed DKMS source.
+    cache_kernel_matches() {
+        cached=$(cat "$offline/kernel") || return 1
+        running=$(uname -r)
+        [ "$cached" = "$running" ] && return 0
+        [ "$cached" = 7.4-amd64 ] && [ "$running" = 7.4.0-prism-beta4 ] &&
+            [ -f "/lib/modules/$running/build/Makefile" ] &&
+            [ -f "/lib/modules/$cached/build/Makefile" ]
+    }
     # Preserve the usual card checks, DKMS build and Secure Boot workflow.
     local_driver=
     prebuilt=
     if [ -z "$before" ] && [ "$channel" = latest ] && [ "$branch" = 620 ] &&
         [ -r "$offline/apt.conf" ] && [ -r "$offline/repo/InRelease" ] &&
-        [ "$(cat "$offline/kernel")" = "$(uname -r)" ] &&
+        cache_kernel_matches &&
         [ "$(cat "$offline/driver-version")" = "$(python3 -I "$channel_tool" version latest)" ]; then
         if [ -r "$offline/supported-gpus.json" ]; then
             python3 -I "$channel_tool" check-offline latest || exit 7
