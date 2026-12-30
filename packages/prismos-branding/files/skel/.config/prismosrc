@@ -19,3 +19,15 @@ OfferAfterInstall=true
 # The location agent still asks for each app's permission.
 [Location]
 Enabled=true
+
+[Theme]
+Mode=time-of-day
+
+[Taskbar]
+Style=floating
+
+[Clock]
+Hours=12
+
+[LockScreen]
+Unit=2

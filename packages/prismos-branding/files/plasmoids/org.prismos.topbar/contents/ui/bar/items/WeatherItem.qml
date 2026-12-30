@@ -86,7 +86,7 @@ ReadingItem {
         source: "../readings/WeatherSource.qml"
         onLoaded: {
             item.weatherSource = Qt.binding(() => String(weather.config.source || ""));
-            item.unit = Qt.binding(() => String(weather.config.unit || ""));
+            item.unit = Qt.binding(() => String(weather.config.unit || "f"));
             item.live = Qt.binding(() => weather.live);
         }
     }

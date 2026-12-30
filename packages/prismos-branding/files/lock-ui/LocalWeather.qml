@@ -6,8 +6,9 @@ import PrismOS.UI as UI
 // and provider failures out of both authentication processes.
 Row {
     id: weather
+    property color ink: "white"
     property bool showCity: true
-    property int unit: 0
+    property int unit: 2
     property int limit: 270
     property string city
     property real celsius
@@ -67,14 +68,14 @@ Row {
             anchors.bottom: parent.bottom
             name: "cloud"
             size: 44
-            color: "white"
+            color: weather.ink
         }
         UI.Label {
             visible: weather.code > 3
             anchors.horizontalCenter: parent.horizontalCenter
             y: 35
             text: weather.code >= 95 ? "ϟ" : weather.code >= 85 || (weather.code >= 71 && weather.code <= 77) ? "✳" : weather.code <= 48 ? "≋" : "╱ ╱"
-            color: "#a7f5ff"
+            color: weather.ink
         }
     }
     UI.Label {
@@ -83,7 +84,7 @@ Row {
         text: weather.fahrenheit ? Math.round(weather.celsius * 1.8 + 32) + "°F" : Math.round(weather.celsius) + "°C"
         size: 34
         font.weight: UI.Style.weightMedium
-        color: "white"
+        color: weather.ink
     }
     Rectangle {
         visible: details.visible
@@ -103,13 +104,13 @@ Row {
             textFormat: Text.PlainText
             width: parent.width
             size: 19
-            color: "white"
+            color: weather.ink
         }
         UI.Label {
             text: weather.condition
             width: parent.width
             size: 17
-            color: "#a7f5ff"
+            color: weather.ink
         }
     }
 }

@@ -30,7 +30,7 @@ install -Dm644 "$src"/prismos-report/data/org.prismos.guide.desktop -t report/us
 install -Dm644 "$src"/prismos-report/data/prismos-guide.svg -t report/usr/share/icons/hicolor/scalable/apps
 install -Dm755 "$src"/prismos-desktop/files/prism-chromium-profile -t desktop/usr/libexec/prismos
 install -Dm644 "$src"/prismos-desktop/files/chromium.d/prism-desktop -t desktop/etc/chromium.d
-install -Dm644 "$src"/prismos-branding/files/xdg/{prismosrc,powerdevilrc} -t branding/etc/xdg
+install -Dm644 "$src"/prismos-branding/files/xdg/{prismosrc,prismosedgewidgetsrc,powerdevilrc} -t branding/etc/xdg
 install -Dm644 "$src"/prismos-branding/files/skel/.config/prismos/security-ignored -t branding/etc/skel/.config/prismos
 phone=plasmoids/org.prismos.phone/contents/ui
 install -Dm644 "$src"/prismos-branding/files/$phone/{main,Flyout}.qml -t branding/usr/share/plasma/$phone

@@ -1,21 +1,5 @@
-// The Prism OS desktop: the taskbar docked along the bottom, Windows mode's
-// status at the left end (it takes no room until Windows mode is set up),
-// Start and the apps centred on the screen, and the camera and microphone
-// lights, the security chip, the Updates icon, a divider, the input
-// indicator, quick settings and the clock at the right end. Sizes follow the Taskbar artboard
-// in the design. Settings > Personalisation can switch it to floating glass
-// pills instead.
-//
-// Both pills come from one full-width panel. On Wayland, Plasma 6 panels are
-// layer-shell surfaces, and two panels on the same edge stack on top of each
-// other in whichever order they map at login, so the pills cannot be two
-// panels. Instead prismos-shell replaces Plasma's panel view with one that
-// draws no bar of its own and puts a glass pill (with blur behind it) around
-// each run of widgets between expanding spacers.
-//
-// The panel must stay "Always visible": it is what keeps maximised windows
-// clear of the taskbar.
-
+// Still Light keeps the native shell widgets in one centered run.
+// Expanding spacers bound the entire dock, including status controls.
 // Each desktop is already the Prism OS desktop (org.prismos.desktop, its icons
 // and right-click menu): Plasma made it from the look-and-feel defaults
 // before this script ran, and a script cannot change a desktop's kind. Only
@@ -23,6 +7,8 @@
 var desktops = desktopsForActivity(currentActivity());
 for (var i = 0; i < desktops.length; i++) {
     var desk = desktops[i];
+    desk.currentConfigGroup = ["General"];
+    desk.writeConfig("showIcons", false);
     desk.wallpaperPlugin = "org.kde.image";
     desk.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
     desk.writeConfig("Image", "file:///usr/share/wallpapers/PrismOS/");
@@ -35,7 +21,7 @@ bar.floating = false;
 bar.hiding = "none";
 // The docked bar is 52 px; floating pills (62 px, 14 px above the screen
 // edge) make it 76.
-bar.height = 52;
+bar.height = 76;
 
 // Where Windows 11 puts its weather. It keeps 8 px from the screen edge
 // itself, so no spacer goes before it: Settings takes the leftmost spacer to
@@ -49,31 +35,22 @@ leftSpacer.currentConfigGroup = ["General"];
 leftSpacer.writeConfig("expanding", "true");
 
 var start = bar.addWidget("org.prismos.start");
-
-// Task view straight after Start, as on Windows: Overview with the virtual
-// desktops. Win+Tab opens the same view.
-bar.addWidget("org.prismos.taskview");
-
-var appsDivider = bar.addWidget("org.prismos.divider");
-appsDivider.currentConfigGroup = ["General"];
-appsDivider.writeConfig("lineHeight", "28");
-appsDivider.writeConfig("sideMargin", "6");
+start.currentConfigGroup = ["General"];
+start.writeConfig("icon", "prismos-start");
 
 var tasks = bar.addWidget("org.prismos.tasks");
 tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", [
     "applications:org.prismos.files.desktop",
     "applications:chromium.desktop",
-    "applications:steam.desktop",
-    "applications:org.prismos.store.desktop",
-    "applications:org.prismos.settings.desktop"
+    "applications:org.prismos.music.desktop",
+    "applications:org.prismos.terminal.desktop",
+    "applications:org.prismos.settings.desktop",
+    "applications:org.kde.gwenview.desktop",
+    "applications:org.prismos.notes.desktop"
 ]);
 // A small speaker on apps playing sound, which mutes them when clicked.
 tasks.writeConfig("indicateAudioStreams", "true");
-
-var rightSpacer = bar.addWidget("org.kde.plasma.panelspacer");
-rightSpacer.currentConfigGroup = ["General"];
-rightSpacer.writeConfig("expanding", "true");
 
 // The camera and microphone lights, left of the shield. They take no room
 // until an app uses one or one is switched off.
@@ -107,11 +84,9 @@ bar.addWidget("org.prismos.arrange");
 bar.addWidget("org.prismos.quicksettings");
 bar.addWidget("org.prismos.clock");
 
-// Holds the status pill 16 px in from the right edge of the screen.
-var endSpacer = bar.addWidget("org.kde.plasma.panelspacer");
-endSpacer.currentConfigGroup = ["General"];
-endSpacer.writeConfig("expanding", "false");
-endSpacer.writeConfig("length", "8");
+var rightSpacer = bar.addWidget("org.kde.plasma.panelspacer");
+rightSpacer.currentConfigGroup = ["General"];
+rightSpacer.writeConfig("expanding", "true");
 
 // Plasma 6 dropped the switch that locks the whole bar, but each widget can
 // still be locked on its own. Locked widgets lose "Configure…", "Add widgets"

@@ -49,3 +49,5 @@ icons/apps/fluent-ui-system-icons.txt usr/share/prismos-branding/licences/
 files/cursor/white.theme usr/share/prismos/cursor/
 files/xdg-share/taskmanagerrulesrc usr/share/prismos/xdg/
 files/fastfetch/prismos.txt usr/share/prismos/fastfetch/
+
+files/still-light/*.svg usr/share/prismos/still-light/

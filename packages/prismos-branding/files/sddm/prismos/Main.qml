@@ -14,6 +14,10 @@ import "components/messages.js" as Messages
 // and the dark scheme.
 Item {
     id: root
+    readonly property bool light: wallpaper.period === "day" || wallpaper.period === "dawn"
+    readonly property color ink: light ? "#151629" : "#ffffff"
+    readonly property real unit: Math.min(width / 1672, height / 941)
+    readonly property real zoom: Math.max(0.8, unit)
     Core.Settings { id: solar; location: "file:///run/prism-idle/sun.ini" }
 
     width: 1440
@@ -222,7 +226,7 @@ Item {
             // keeps the same framing on every aspect ratio.
             width: implicitWidth * coverScale
             height: implicitHeight * coverScale
-            x: (scenery.width - width) / 2
+            x: scenery.width - width
             y: (scenery.height - height) * 0.45
             // Use the same local clock as the desktop without reading any user cache.
             property string period: Prism.period(solar)
@@ -251,7 +255,11 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            color: UI.Style.wallpaperDim
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0; color: root.light ? "#26ffffff" : wallpaper.period === "sunset" ? "#ab100e23" : "#30070b19" }
+                GradientStop { position: 0.69; color: "transparent" }
+            }
         }
     }
 
@@ -279,11 +287,57 @@ Item {
         anchors.fill: parent
         opacity: handoff.stageOpacity
 
-        LockUI.LockClock {
+        Text {
+            x: parent.width * 0.028
+            y: parent.height * 0.03
+            text: "△  Prism OS"
+            font.family: "Albert Sans"
+            font.pixelSize: 25 * root.zoom
+            color: root.ink
+        }
+        LockUI.LocalWeather {
+            anchors.right: parent.right
+            anchors.rightMargin: parent.width * 0.03
+            y: parent.height * 0.03
+            limit: Math.min(360, root.width * 0.55 / root.zoom)
+            transformOrigin: Item.TopRight
+            scale: 0.72 * root.zoom
+            ink: root.ink
+        }
+        Column {
             id: clock
-            width: parent.width
-            shift: handoff.clockShift
-            clockOpacity: signInBlock.y + signInBlock.keyboardShift < height + 24 ? 0 : 1
+            property date now: new Date()
+            Timer { interval: 1000; repeat: true; running: true; onTriggered: clock.now = new Date() }
+            x: signInBlock.x
+            y: signInBlock.y - height - 45 * root.unit
+            visible: y > root.height * 0.11 && signInBlock.keyboardShift === 0
+            opacity: handoff.uiOpacity
+            Row {
+                spacing: 16 * root.unit
+                Text {
+                    id: digits
+                    text: Qt.formatTime(clock.now, "h:mm AP").split(" ")[0]
+                    color: root.ink
+                    font.family: "Albert Sans"
+                    font.weight: Font.ExtraLight
+                    font.pixelSize: Math.round(147 * root.unit)
+                }
+                Text {
+                    anchors.baseline: digits.baseline
+                    text: Qt.formatTime(clock.now, "AP")
+                    color: root.ink
+                    font.family: "Albert Sans"
+                    font.pixelSize: Math.round(35 * root.unit)
+                    font.weight: Font.Light
+                }
+            }
+            Text {
+                text: Qt.formatDate(clock.now, "dddd, MMMM d")
+                color: root.ink
+                font.family: "Albert Sans"
+                font.pixelSize: Math.round(32 * root.unit)
+                font.weight: Font.Light
+            }
         }
 
         Column {
@@ -298,13 +352,14 @@ Item {
                 if (!panel || !panel.wanted || !Qt.inputMethod.visible || keys.height <= 0) {
                     return 0;
                 }
-                return Math.min(0, root.height - keys.height - 24 - (y + dock.y + dock.height));
+                return Math.min(0, root.height - keys.height - 24 - (y + (dock.y + dock.height) * scale));
             }
 
-            width: Math.min(506, root.width - 32)
-            x: Math.max(16, Math.round(root.width * (clock.position === 1 ? 0.5 : 0.32) - width / 2))
-            y: Math.max(12, Math.min(root.height - implicitHeight - (root.width < 900 ? 90 : 24),
-                clock.position === 2 ? root.height * 0.53 : root.height - dock.height - 64 - dock.y))
+            width: Math.min(390, (root.width - 40) / root.zoom)
+            transformOrigin: Item.TopLeft
+            scale: Math.min(root.zoom, (root.height - 95) / Math.max(1, implicitHeight))
+            x: Math.min(root.width * 0.076, (root.width - width * scale) / 2)
+            y: Math.max(8, Math.min(root.height * (root.width < root.height ? 0.31 : 0.52), root.height - implicitHeight * scale - 80))
             spacing: 14
             opacity: handoff.uiOpacity
             transform: Translate {
@@ -314,6 +369,7 @@ Item {
 
             PasswordPill {
                 id: usernamePill
+                light: root.light
                 visible: !root.hasUserList
                 anchors.horizontalCenter: parent.horizontalCenter
                 backdrop: scenery
@@ -328,7 +384,9 @@ Item {
                 id: dock
                 width: parent.width
                 userName: root.hasUserList ? root.currentUserName : qsTr("Sign in")
-                showAvatar: clock.shows("Avatar")
+                still: true
+                ink: root.ink
+                showAvatar: root.hasUserList
                 picture: {
                     const icon = root.hasUserList ? root.currentIcon : "";
                     if (!icon || icon.endsWith("/sddm/faces/.face.icon"))
@@ -353,6 +411,7 @@ Item {
 
                 PasswordPill {
                     id: passwordPill
+                    light: root.light
                     // An account without a password signs in with one button.
                     visible: !root.hasUserList || root.currentNeedsPassword
                     anchors.fill: parent
@@ -435,7 +494,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: root.pinNow || sessionModel.count > 1 || (keyboard.layouts && keyboard.layouts.length > 1)
                 kind: "text"
-                textColor: UI.Style.inkOnWallpaper
+                textColor: root.ink
                 text: root.optionsOpen ? qsTr("Hide sign-in options") : qsTr("Sign-in options")
                 onClicked: root.optionsOpen = !root.optionsOpen
             }
@@ -515,6 +574,8 @@ Item {
 
         Row {
             anchors.right: parent.right
+            transformOrigin: Item.BottomRight
+            scale: Math.max(1, root.unit)
             anchors.rightMargin: 28
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 26

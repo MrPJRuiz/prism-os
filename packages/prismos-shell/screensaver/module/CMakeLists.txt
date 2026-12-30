@@ -29,6 +29,7 @@ qt_add_qml_module(prismosscreensavers
         HiveSaver.qml
         WarpSaver.qml
         MatrixSaver.qml
+        StillLightSaver.qml
         PrismSaver.qml
         PhotoSaver.qml
         WallpapersSaver.qml

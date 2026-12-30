@@ -70,10 +70,10 @@ FocusScope {
     Column {
         id: column
 
-        width: Math.min(506, parent.width - 32)
-        x: Math.max(16, Math.round(parent.width * (block.position === 1 ? 0.5 : 0.32) - width / 2))
+        width: Math.min(390, parent.width - 32)
+        x: block.position === 1 ? (parent.width - width) / 2 : Math.max(16, Math.min(parent.width * 0.076, (parent.width - width) / 2))
         y: Math.max(12, Math.min(block.screenHeight - implicitHeight - (parent.width < 1140 ? 92 : 24),
-            block.position === 2 ? block.screenHeight * 0.53 : block.screenHeight - dock.height - 64))
+            block.position === 2 ? block.screenHeight * 0.53 : block.screenHeight * 0.60))
         spacing: 14
 
         LockUI.AccountDock {
@@ -81,6 +81,7 @@ FocusScope {
             width: parent.width
             userName: block.userName
             picture: block.userImage
+            still: true
             showAvatar: block.showAvatar
             selectable: block.canSwitchUser
             choices: [{ text: qsTr("Switch user"), run: () => block.switchUserRequested() }]

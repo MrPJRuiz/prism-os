@@ -314,7 +314,13 @@ Item {
     TaskIcon {
         id: icon
         button: task
-        source: task.model.decoration
+        source: {
+            const launcher = String(task.model.LauncherUrlWithoutIcon || "").split("/").pop().replace(/^applications:/, "").replace(/\.desktop$/, "")
+            const names = ["org.prismos.files", "chromium", "org.prismos.music", "org.prismos.terminal",
+                           "org.prismos.settings", "org.kde.gwenview", "org.prismos.notes"]
+            const name = names.includes(launcher) ? launcher : task.desktopKey
+            return names.includes(name) ? "file:///usr/share/prismos/still-light/" + name + ".svg" : task.model.decoration
+        }
         onSourceChanged: if (source) task.lastIcon = source
     }
 

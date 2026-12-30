@@ -37,6 +37,7 @@ Item {
         id: sky
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
+        horizontalAlignment: fixedPicture ? Image.AlignHCenter : Image.AlignRight
         property string period: Prism.period(solar)
         readonly property string chosen: String(lockSettings.value("Image", ""))
         readonly property bool fixedPicture: chosen.startsWith("file:///")

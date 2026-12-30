@@ -52,7 +52,7 @@ Item {
     readonly property real barHeight: PrismOS.TaskbarStyle.height
     readonly property int pillHeight: docked ? Math.round(barHeight) : Math.round(barHeight * 62 / 52)
     readonly property int wantedThickness: docked ? pillHeight : pillHeight + 14
-    readonly property int pillRadius: docked ? 0 : 20
+    readonly property int pillRadius: docked ? 0 : Math.floor(pillHeight / 2)
     // The pills' band keeps to the screen edge the taskbar sits on, with
     // the floating 14 px gap between, so for the moment the panel is still
     // catching up with a new size the bar stays put on that edge.
@@ -567,9 +567,9 @@ Item {
                 visible: !root.docked
                 anchors.fill: parent
                 radius: root.pillRadius
-                color: UI.Style.taskbarFloating
+                color: UI.Style.dark ? "#b30c1026" : "#cceff3ff"
                 border.width: 1
-                border.color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(46 / 255, 48 / 255, 52 / 255, 0.09)
+                border.color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.42) : Qt.rgba(0.2, 0.23, 0.32, 0.24)
             }
             // The inset 0 1px 0 highlight along the top, inside the border.
             // Light pills only: on dark Mica it reads as a glass tell.
@@ -1325,7 +1325,7 @@ Item {
             anchors.fill: parent
             visible: !root.docked
             radius: height / 2
-            color: UI.Style.taskbarFloating
+            color: UI.Style.dark ? "#b30c1026" : "#cceff3ff"
             border.width: 1
             border.color: UI.Style.borderGlass
         }

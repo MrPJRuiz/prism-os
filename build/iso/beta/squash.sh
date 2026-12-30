@@ -27,6 +27,9 @@ test ! -f root/root/.ssh/authorized_keys
 rm -f root/usr/sbin/policy-rc.d root/etc/dracut.conf.d/zz-build.conf
 for dir in run/debs run dev proc sys;do mountpoint -q root/$dir && umount "root/$dir"; done
 if findmnt -rn -o TARGET | grep -F "$PWD/root/"; then exit 1; fi
+# Refreshed Beta roots can have newer packages than the base image.
+# Record the actual versions for the permission prompt before sealing the ISO.
+chroot root /bin/bash -eo pipefail < /src/build/hooks/88-image-manifest.sh
 mksquashfs root media/LiveOS/squashfs.img -noappend -no-progress -comp zstd -Xcompression-level 15 -b 1M -processors 16 -mem 5G
 stat -c %s media/LiveOS/squashfs.img
 test "$(stat -c %s media/LiveOS/squashfs.img)" -lt 4294967296

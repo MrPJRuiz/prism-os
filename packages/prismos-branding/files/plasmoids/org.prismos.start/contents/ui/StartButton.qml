@@ -213,17 +213,25 @@ MouseArea {
 
     Component.onCompleted: launcher.popupAnchor = screenCentre
 
-    // The app grid glyph at 30 px, or the W logo when Settings > Taskbar
-    // asks for it. Both follow light and dark mode; any other icon set in
-    // the widget's settings is shown as it is.
-    readonly property var lightVariants: ["prismos-start", "prismos-start-logo"]
+    // Load the bundled vector directly, without the theme icon resolver.
+    readonly property bool stillLogo: !Plasmoid.configuration.icon || Plasmoid.configuration.icon === "prismos-start"
 
+    Image {
+        visible: button.stillLogo
+        anchors.centerIn: parent
+        width: Math.round(32 * button.s)
+        height: width
+        sourceSize.width: Math.round(width * Screen.devicePixelRatio)
+        source: "file:///usr/share/prismos/still-light/start.svg"
+        scale: button.logoScale
+    }
     Kirigami.Icon {
+        visible: !button.stillLogo
         anchors.centerIn: parent
         width: Math.round(30 * button.s)
-        height: Math.round(30 * button.s)
+        height: width
         roundToIconSize: false
-        source: button.lightVariants.includes(Plasmoid.icon) && !UI.Style.dark ? Plasmoid.icon + "-light" : Plasmoid.icon
+        source: Plasmoid.icon
         scale: button.logoScale
     }
 }

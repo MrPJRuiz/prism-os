@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+<defs>
+ <linearGradient id="sky" x2=".24" y2="1"><stop stop-color="#125658"/><stop offset=".65" stop-color="#36b8ad"/><stop offset="1" stop-color="#bdfcb8"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fff" stop-opacity=".58"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x2=".75" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#b6fcff"/><stop offset="1" stop-color="#7a84f9"/></linearGradient>
+ <linearGradient id="ray" x2=".96" y2=".25"><stop stop-color="#ff929a"/><stop offset=".32" stop-color="#ffde8b"/><stop offset=".58" stop-color="#77ffe2"/><stop offset=".8" stop-color="#87bcff"/><stop offset="1" stop-color="#eb99ff"/></linearGradient>
+ <linearGradient id="shade" x2=".3" y2="1"><stop stop-color="#516abc"/><stop offset="1" stop-color="#10183f"/></linearGradient>
+ <linearGradient id="warm" x2=".25" y2="1"><stop stop-color="#fff9d7"/><stop offset=".44" stop-color="#ffb278"/><stop offset="1" stop-color="#e55070"/></linearGradient>
+ <clipPath id="disc"><circle cx="50" cy="50" r="50"/></clipPath>
+</defs>
+<circle cx="50" cy="50" r="50" fill="url(#sky)"/>
+<circle cx="49" cy="46" r="44" fill="url(#halo)"/>
+<path transform="translate(12 44) scale(0.6)" fill="white" d="M0 -6Q0 0 5 0Q0 0 0 6Q0 0 -5 0Q0 0 0 -6"/><path transform="translate(87 54) scale(0.6)" fill="white" d="M0 -6Q0 0 5 0Q0 0 0 6Q0 0 -5 0Q0 0 0 -6"/><path transform="translate(52 16) scale(0.8)" fill="white" d="M0 -6Q0 0 5 0Q0 0 0 6Q0 0 -5 0Q0 0 0 -6"/>
+<g clip-path="url(#disc)" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="26" cy="32" r="14" fill="#132444"/><circle cx="74" cy="32" r="14" fill="#132444"/>
+<path d="M15 59Q18 28 50 29Q82 28 85 59Q83 77 50 86Q17 77 15 59Z" fill="url(#glass)"/>
+<path d="M15 59Q28 54 50 69Q72 54 85 59Q82 78 50 86Q18 78 15 59Z" fill="#fff8ed"/>
+<ellipse cx="33" cy="55" rx="11" ry="14" transform="rotate(30 33 55)" fill="#11223d"/><ellipse cx="67" cy="55" rx="11" ry="14" transform="rotate(-30 67 55)" fill="#11223d"/>
+<g fill="#081731"><circle cx="34" cy="55" r="5"/><circle cx="66" cy="55" r="5"/><path d="M43 67Q50 63 57 67Q50 81 43 67"/></g>
+<g fill="white"><circle cx="35" cy="53" r="1.7"/><circle cx="67" cy="53" r="1.7"/></g>
+</g>
+<circle cx="50" cy="50" r="49.4" stroke="#fff" stroke-opacity=".35" fill="none"/>
+</svg>

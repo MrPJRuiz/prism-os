@@ -25,7 +25,7 @@ PageScroll {
             for (const row of switches)
                 result[row.key] = System.config("prismosrc", "LockScreen", row.key, true);
             for (const key of ["Position", "Unit"])
-                result[key] = System.config("prismosrc", "LockScreen", key, 0);
+                result[key] = System.config("prismosrc", "LockScreen", key, key === "Unit" ? 2 : 0);
         }
         return result;
     }
@@ -130,7 +130,7 @@ PageScroll {
         onClicked: {
             for (const row of page.switches)
                 System.setConfig("prismosrc", "LockScreen", row.key, true);
-            System.setConfig("prismosrc", "LockScreen", "Unit", 0);
+            System.setConfig("prismosrc", "LockScreen", "Unit", 2);
             page.save("Position", 0);
         }
     }

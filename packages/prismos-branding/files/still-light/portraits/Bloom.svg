@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+<defs>
+ <linearGradient id="sky" x2=".24" y2="1"><stop stop-color="#432655"/><stop offset=".65" stop-color="#b44a87"/><stop offset="1" stop-color="#ffbd9b"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fff" stop-opacity=".58"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x2=".75" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#b6fcff"/><stop offset="1" stop-color="#7a84f9"/></linearGradient>
+ <linearGradient id="ray" x2=".96" y2=".25"><stop stop-color="#ff929a"/><stop offset=".32" stop-color="#ffde8b"/><stop offset=".58" stop-color="#77ffe2"/><stop offset=".8" stop-color="#87bcff"/><stop offset="1" stop-color="#eb99ff"/></linearGradient>
+ <linearGradient id="shade" x2=".3" y2="1"><stop stop-color="#516abc"/><stop offset="1" stop-color="#10183f"/></linearGradient>
+ <linearGradient id="warm" x2=".25" y2="1"><stop stop-color="#fff9d7"/><stop offset=".44" stop-color="#ffb278"/><stop offset="1" stop-color="#e55070"/></linearGradient>
+ <clipPath id="disc"><circle cx="50" cy="50" r="50"/></clipPath>
+</defs>
+<circle cx="50" cy="50" r="50" fill="url(#sky)"/>
+<circle cx="49" cy="46" r="44" fill="url(#halo)"/>
+<path transform="translate(20 32) scale(0.6)" fill="white" d="M0 -6Q0 0 5 0Q0 0 0 6Q0 0 -5 0Q0 0 0 -6"/><path transform="translate(82 63) scale(0.8)" fill="white" d="M0 -6Q0 0 5 0Q0 0 0 6Q0 0 -5 0Q0 0 0 -6"/>
+<g clip-path="url(#disc)" stroke-linejoin="round" stroke-linecap="round">
+<path transform="rotate(0 50 50)" d="M50 55Q27 31 50 12Q73 31 50 55" fill="url(#warm)" fill-opacity=".86" stroke="#fff3e2" stroke-width=".8"/><path transform="rotate(45 50 50)" d="M50 55Q27 31 50 12Q73 31 50 55" fill="url(#warm)" fill-opacity=".86" stroke="#fff3e2" stroke-width=".8"/><path transform="rotate(90 50 50)" d="M50 55Q27 31 50 12Q73 31 50 55" fill="url(#warm)" fill-opacity=".86" stroke="#fff3e2" stroke-width=".8"/><path transform="rotate(135 50 50)" d="M50 55Q27 31 50 12Q73 31 50 55" fill="url(#warm)" fill-opacity=".86" stroke="#fff3e2" stroke-width=".8"/><path transform="rotate(180 50 50)" d="M50 55Q27 31 50 12Q73 31 50 55" fill="url(#warm)" fill-opacity=".86" stroke="#fff3e2" stroke-width=".8"/><path transform="rotate(225 50 50)" d="M50 55Q27 31 50 12Q73 31 50 55" fill="url(#warm)" fill-opacity=".86" stroke="#fff3e2" stroke-width=".8"/><path transform="rotate(270 50 50)" d="M50 55Q27 31 50 12Q73 31 50 55" fill="url(#warm)" fill-opacity=".86" stroke="#fff3e2" stroke-width=".8"/><path transform="rotate(315 50 50)" d="M50 55Q27 31 50 12Q73 31 50 55" fill="url(#warm)" fill-opacity=".86" stroke="#fff3e2" stroke-width=".8"/><circle cx="50" cy="50" r="11" fill="#fff3b9"/>
+</g>
+<circle cx="50" cy="50" r="49.4" stroke="#fff" stroke-opacity=".35" fill="none"/>
+</svg>

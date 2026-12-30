@@ -139,3 +139,25 @@ Set the suite in the copy of `etc/apt/sources.list.d/prismos.sources` to
 SQLite repository and the RC6 graphics marker. Regenerate the squashfs,
 media label, reset manifest and its signature before assembling the ISO.
 Pass `stable` as the third argument to verify-media.sh. The default is Beta.
+
+## Still Light local Beta preview
+
+Use a separate copy of the prepared 1702 Beta root and media. Build
+`packages/prismos-shell/screensaver/module` with the matching native Qt SDK,
+including ShaderTools. Before running squash.sh in the copy, run
+
+```sh
+bash /src/build/iso/beta/still-light.sh root /path/to/build/module/PrismOS/ScreenSavers media
+```
+
+The staging helper keeps the native Plasma panel port and verifies the
+installed launcher files, weather service, wallpaper sizes and saver module.
+Use the Still Light suffix on the ISO. Recreate and sign the reset manifest
+and verify the finished image. This local preview keeps the 1702 package
+baseline. Rebuild the signed desktop packages before channel publication.
+
+Fresh accounts use the floating layout. The default five-minute saver begins
+at the current solar phase and crossfades through the day. Login weather uses
+the existing service and omits expired or unavailable observations.
+Fresh accounts default to a 12-hour clock and Fahrenheit. Explicit temperature
+choices override the default on the lock screen, top bar and weather widget.

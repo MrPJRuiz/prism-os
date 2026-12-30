@@ -1,4 +1,13 @@
 [ScreenSaver]
 Enabled=true
 StartAfter=5
-Saver=prism
+Saver=still-light
+
+[Taskbar]
+Style=floating
+
+[Clock]
+Hours=12
+
+[LockScreen]
+Unit=2

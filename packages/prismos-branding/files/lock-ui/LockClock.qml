@@ -13,7 +13,7 @@ Item {
     property bool ready: false
     Component.onCompleted: ready = true
     readonly property int position: ready ? Number(settings.value("Position", 0)) : 0
-    readonly property int unit: ready ? Number(settings.value("Unit", 0)) : 0
+    readonly property int unit: ready ? Number(settings.value("Unit", 2)) : 2
     property date now: new Date()
     readonly property var locale: Qt.locale(qsTr("en_GB", "locale for day and month names"))
     readonly property string datePattern: UI.RegionFormat.dayAndMonth
@@ -69,11 +69,12 @@ Item {
             id: time
             visible: header.allowClock && header.shows("Clock")
             anchors.verticalCenter: parent.verticalCenter
-            text: UI.TimeFormat.withoutMarker(header.now).replace(/^([^:]+:[^:]+):.*$/, "$1").replace(":", "<font color='#a7f5ff'>:</font>")
-            textFormat: Text.StyledText
+            text: Qt.locale(UI.RegionFormat.time).toString(header.now, UI.TimeFormat.shortFormat)
+            textFormat: Text.PlainText
+            font.weight: Font.Light
             font.family: UI.Style.fontFamily
             font.pixelSize: header.compact ? 80 : 115
-            font.letterSpacing: header.compact ? -5.2 : -7.475
+            font.letterSpacing: header.compact ? -2 : -3
             renderType: Text.CurveRendering
             color: "white"
         }

@@ -8,6 +8,8 @@ QtObject {
     readonly property var list: [
         { id: "wallpapers", name: qsTr("Wallpapers"), file: "WallpapersSaver.qml",
           description: qsTr("A slow drift across the wallpapers that come with Prism OS, each one fading into the next.") },
+        { id: "still-light", name: qsTr("Still Light"), file: "StillLightSaver.qml",
+          description: qsTr("A slow journey through the light of a day on the dunes.") },
         { id: "prism", name: qsTr("Prism OS"), file: "PrismSaver.qml",
           description: qsTr("Midnight Refraction. Two friends and a sleepy fox ride a floating crystal above the city.") },
         { id: "aurora", name: qsTr("Aurora"), file: "AuroraSaver.qml",

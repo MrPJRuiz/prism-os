@@ -24,7 +24,7 @@ MouseArea {
     // tooltip.
     readonly property real s: PrismOS.TaskbarStyle.scale
     readonly property real textScale: (11 + 0.03 * PrismOS.TaskbarStyle.height) / (11 + 0.03 * 52)
-    readonly property bool timeOnly: PrismOS.TaskbarStyle.small
+    readonly property bool timeOnly: PrismOS.TaskbarStyle.floating || PrismOS.TaskbarStyle.small
     // A rail is only as wide as the bar is tall, so its text follows the
     // size more closely, to fit across the Small and Standard rails: the
     // rail design's 8.5 px plus 5% of the width for the time, the date a

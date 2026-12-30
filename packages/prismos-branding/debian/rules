@@ -43,12 +43,11 @@ execute_after_dh_install:
 	python3 tools/wallpapers.py branding debian/prismos-branding/usr/share/wallpapers
 	# A Plasma style per theme glass, for Start, the flyouts and tooltips.
 	python3 tools/theme-variants.py files/desktoptheme files/themes 		debian/prismos-branding/usr/share/plasma/desktoptheme
-	# Keep the original sysVoid avatar independent of wallpaper changes.
+	# Keep existing choices and render the Still Light profile pictures.
 	install -d $(AVATAR_DIR)/avatars
 	install -m644 files/avatars/*.png $(AVATAR_DIR)/avatars/
-	install -m644 branding/avatar-default.png $(AVATAR_DIR)/avatar-default.png
-	magick branding/avatar-default.png -resize 256x256 \
-		-strip $(AVATAR_DIR)/avatar-default-256.png
+	bash tools/install-portraits.sh files/still-light/portraits $(AVATAR_DIR)
+
 	# New accounts start with it as their picture: the desktop reads
 	# ~/.face.icon and AccountsService falls back to ~/.face. A copy rather
 	# than a link, so tools that save a new picture over it cannot reach the

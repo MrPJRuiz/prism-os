@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
+<defs>
+ <linearGradient id="sky" x2=".24" y2="1"><stop stop-color="#162b6d"/><stop offset=".65" stop-color="#507dc6"/><stop offset="1" stop-color="#febeb7"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fff" stop-opacity=".58"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x2=".75" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#b6fcff"/><stop offset="1" stop-color="#7a84f9"/></linearGradient>
+ <linearGradient id="ray" x2=".96" y2=".25"><stop stop-color="#ff929a"/><stop offset=".32" stop-color="#ffde8b"/><stop offset=".58" stop-color="#77ffe2"/><stop offset=".8" stop-color="#87bcff"/><stop offset="1" stop-color="#eb99ff"/></linearGradient>
+ <linearGradient id="shade" x2=".3" y2="1"><stop stop-color="#516abc"/><stop offset="1" stop-color="#10183f"/></linearGradient>
+ <linearGradient id="warm" x2=".25" y2="1"><stop stop-color="#fff9d7"/><stop offset=".44" stop-color="#ffb278"/><stop offset="1" stop-color="#e55070"/></linearGradient>
+ <clipPath id="disc"><circle cx="50" cy="50" r="50"/></clipPath>
+</defs>
+<circle cx="50" cy="50" r="50" fill="url(#sky)"/>
+<circle cx="49" cy="46" r="44" fill="url(#halo)"/>
+<path transform="translate(54 17) scale(0.8)" fill="white" d="M0 -6Q0 0 5 0Q0 0 0 6Q0 0 -5 0Q0 0 0 -6"/><path transform="translate(82 46) scale(0.6)" fill="white" d="M0 -6Q0 0 5 0Q0 0 0 6Q0 0 -5 0Q0 0 0 -6"/>
+<g clip-path="url(#disc)" stroke-linejoin="round" stroke-linecap="round">
+
+<circle cx="32" cy="36" r="14" fill="#ffecb6"/>
+<path d="M5 70C42 71 40 6 81 35C49 29 50 82 94 71Q49 126 5 70" fill="url(#glass)"/>
+<path d="M7 75C37 69 43 33 68 30C45 47 59 82 88 80Q50 119 7 75" fill="url(#shade)"/>
+<path d="M13 81Q38 73 51 49Q39 76 21 89Z" fill="url(#ray)"/>
+</g>
+<circle cx="50" cy="50" r="49.4" stroke="#fff" stroke-opacity=".35" fill="none"/>
+</svg>

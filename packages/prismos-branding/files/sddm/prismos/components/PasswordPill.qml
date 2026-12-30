@@ -12,6 +12,7 @@ import PrismOS.UI as UI
 // paste.
 FocusScope {
     id: pill
+    property bool light: false
 
     property Item backdrop: null
     property alias field: field
@@ -58,20 +59,20 @@ FocusScope {
     Glass {
         anchors.fill: parent
         backdrop: pill.backdrop
-        tint: "#b5060b20"
+        tint: pill.light ? "#64ffffff" : "#76060b20"
         borderColor: field.activeFocus && !pill.busy ? "#a7f5ff" : UI.Style.borderOnWallpaperField
         radius: height / 2
         blurRadius: 30
     }
 
     UI.Icon {
-        visible: pill.secret
+        visible: false
         anchors.left: parent.left
         anchors.leftMargin: 20
         anchors.verticalCenter: parent.verticalCenter
         name: "lock"
         size: 18
-        color: UI.Style.inkOnWallpaperMuted
+        color: (pill.light ? "#242439" : UI.Style.inkOnWallpaperMuted)
     }
 
     T.TextField {
@@ -87,7 +88,7 @@ FocusScope {
         readOnly: pill.busy
         padding: 0
         background: null
-        color: UI.Style.inkOnWallpaper
+        color: pill.light ? "#151629" : UI.Style.inkOnWallpaper
         selectionColor: UI.Style.accentBorderStrong
         selectedTextColor: UI.Style.inkOnWallpaper
         font.family: UI.Style.fontFamily
@@ -97,7 +98,7 @@ FocusScope {
         passwordCharacter: "•"
         UI.NoPaste { enabled: pill.secret }
         placeholderText: pill.placeholder
-        placeholderTextColor: UI.Style.inkOnWallpaperMuted
+        placeholderTextColor: (pill.light ? "#242439" : UI.Style.inkOnWallpaperMuted)
         inputMethodHints: (pill.digits ? Qt.ImhDigitsOnly : 0)
             | (pill.secret ? (Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText)
                            : (Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText))
@@ -168,7 +169,7 @@ FocusScope {
                 anchors.centerIn: parent
                 name: "eye"
                 size: 16
-                color: UI.Style.inkOnWallpaperMuted
+                color: (pill.light ? "#242439" : UI.Style.inkOnWallpaperMuted)
             }
         }
     }
@@ -190,7 +191,7 @@ FocusScope {
 
         background: Rectangle {
             radius: height / 2
-            color: submit.down ? "#74c9db" : submit.hovered ? "#d5fbff" : "#a7f5ff"
+            color: pill.light ? "#1b1c33" : submit.down ? "#74c9db" : submit.hovered ? "#d5fbff" : "#a7f5ff"
             Behavior on color { ColorAnimation { duration: UI.Style.quickDuration } }
 
             UI.FocusRing {
@@ -206,7 +207,7 @@ FocusScope {
                 name: "arrow"
                 size: 16
                 strokeWidth: 2.4
-                color: "#09132c"
+                color: pill.light ? "white" : "#09132c"
                 rotation: Qt.application.layoutDirection === Qt.RightToLeft ? 180 : 0
             }
 
@@ -214,7 +215,7 @@ FocusScope {
                 anchors.centerIn: parent
                 visible: pill.busy
                 size: 16
-                color: "#09132c"
+                color: pill.light ? "white" : "#09132c"
             }
         }
 
