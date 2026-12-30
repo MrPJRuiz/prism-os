@@ -4,7 +4,7 @@
 
 Prism OS is a Debian gaming desktop with KDE Plasma, Steam and Proton integration.
 
-## Refraction RC6 · Stable 1701 · Beta 1702 · Flow 3
+## Refraction RC6 · Stable 1701 · Beta update 1703 · Beta ISO 1702 · Flow 3
 
 [Download Stable](https://updates.sysvoid.com/prism/stable/1701-7ec14db0/prism-os-rc6-stable-1701-amd64.iso) · [Download Beta](https://updates.sysvoid.com/prism/beta/1702-7cbbcc19/prism-os-rc6-beta-1702-amd64.iso) · [Signed checksums](https://updates.sysvoid.com/#preview)
 

@@ -1,6 +1,8 @@
 # Refraction RC6
 
-## Stable 1701 and Beta 1702 · Flow 3
+## Stable 1701 and Beta update 1703 · Flow 3
+
+Still Light is available through Beta Settings → Updates. Install build 1703 and restart. Open Prism OS Update, review the desktop package changes and schedule the offline restart. Back up bookmarks before accepting any app replacements on older desktops. Existing personal preferences can override new defaults. The public Beta USB download is still 1702.
 
 Beta 1702 checks graphics asynchronously and lets you retry. When the live kernel and firmware disagree about Secure Boot, setup still prepares signing and enrollment. The [EFI visibility tool](../build/iso/beta/README.md#optional-fallback-visibility) is optional and does not run automatically.
 

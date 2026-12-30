@@ -1,6 +1,21 @@
 {
   "builds": [
     {
+      "build": 1703,
+      "date": "2026-12-30T13:34:02Z",
+      "source": "f84763a5ed5a72120a5b168a3375859178470840",
+      "items": [
+        {
+          "category": "new",
+          "text": "Still Light brings four time-of-day wallpapers, twelve account pictures, a floating dock, a screen saver and local weather at sign-in. New accounts default to a 12-hour clock and Fahrenheit."
+        },
+        {
+          "category": "improved",
+          "text": "After installing the Beta update, restart and open Prism OS Update to review and schedule the desktop changes. Check the removal list on older desktops and back up bookmarks before accepting. Restart again to apply the changes."
+        }
+      ]
+    },
+    {
       "build": 1702,
       "date": "2026-12-30T02:06:44Z",
       "source": "c2ff8c9c62d13bf4c11d17d7028ed78aa191a464",

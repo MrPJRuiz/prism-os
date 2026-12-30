@@ -1,3 +1,9 @@
+prismos-base (0.1.42+prism2+r1703) trixie; urgency=medium
+
+  * Deliver Still Light through the reviewed Flow 3 desktop update.
+
+ -- Prism OS <updates@sysvoid.com>  Wed, 30 Dec 2026 13:34:02 +0000
+
 prismos-base (0.1.42+prism2+r1702) trixie; urgency=medium
 
   * Add opt-in visibility controls for verified EFI fallback duplicates.
