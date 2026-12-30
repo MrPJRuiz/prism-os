@@ -6,6 +6,8 @@ import re
 import shutil
 import subprocess
 import sys
+import struct
+from uuid import UUID
 
 ESP = Path("/boot/efi")
 VENDOR = ESP / "EFI/prismos"
@@ -96,6 +98,77 @@ def register():
     print(f"Registered {LABEL} as Boot{boot} on {disk} partition {number}")
 
 
+EFIVARS = Path("/sys/firmware/efi/efivars")
+GLOBAL = "8be4df61-93ca-11d2-aa0d-00e098032b8c"
+HIDDEN = 0x08
+FALLBACK = r"\EFI\BOOT\BOOTX64.EFI"
+
+
+def matches_option(data, guid, label, loader):
+    # efivarfs attributes, EFI_LOAD_OPTION, UTF-16 label, HD + File + End.
+    # Only accept explicit GPT short paths. A disk-only entry may boot
+    # something else, even when the firmware calls it "UEFI OS".
+    name = (label + "\0").encode("utf-16-le")
+    if len(data) < 10 or not data[10:].startswith(name):
+        return False
+    attrs, flags, size = struct.unpack_from("<IIH", data)
+    if attrs != 7 or flags & ~HIDDEN != 1:
+        return False
+    start = 10 + len(name)
+    path = data[start:start + size]
+    if len(path) != size or path[:4] != b"\x04\x01\x2a\x00":
+        return False
+    if path[24:42] != UUID(guid).bytes_le + b"\x02\x02":
+        return False
+    filename = (loader + "\0").encode("utf-16-le")
+    if path[42:46] != struct.pack("<BBH", 4, 4, len(filename) + 4):
+        return False
+    return (len(path) == 50 + len(filename) and path[-4:] == b"\x7f\xff\x04\x00"
+            and path[46:-4].lower() == filename.lower())
+
+
+def fallback_visibility(action):
+    _, _, guid = partition(ESP)
+    matches = []
+    for var in EFIVARS.glob(f"Boot????-{GLOBAL}"):
+        if not re.fullmatch(r"Boot[0-9A-Fa-f]{4}", var.name[:8]):
+            continue
+        data = var.read_bytes()
+        if matches_option(data, guid, "UEFI OS", FALLBACK):
+            matches.append((var, data))
+    if len(matches) != 1:
+        raise ValueError("No unique saved UEFI OS fallback on this partition. "
+                         "The firmware may generate the menu item. No change made.")
+    var, data = matches[0]
+    hidden = bool(data[4] & HIDDEN)
+    if action != "--show-fallback":
+        current = (EFIVARS / f"BootCurrent-{GLOBAL}").read_bytes()[4:]
+        order = (EFIVARS / f"BootOrder-{GLOBAL}").read_bytes()[4:]
+        number, = struct.unpack("<H", current)
+        primary = (EFIVARS / f"Boot{number:04X}-{GLOBAL}").read_bytes()
+        if (current not in [order[i:i+2] for i in range(0, len(order), 2)]
+                or not matches_option(primary, guid, LABEL, LOADER) or primary[4] & HIDDEN):
+            raise ValueError("Boot through the visible Prism OS entry before hiding a fallback")
+        for name in ("shimx64.efi", "grubx64.efi", "grub.cfg"):
+            other = "BOOTX64.EFI" if name == "shimx64.efi" else name
+            content = (VENDOR / name).read_bytes()
+            if not content or content != (ESP / "EFI/BOOT" / other).read_bytes():
+                raise ValueError("The fallback differs from Prism OS. Leaving it alone.")
+    if action == "--check-fallback" or hidden == (action == "--hide-fallback"):
+        print(var.name[:8], "hidden" if hidden else "visible", "in saved firmware settings")
+        return
+    # One efivarfs write. Preserve ACTIVE, device path, optional data and order.
+    updated = data[:4] + bytes([data[4] ^ HIDDEN]) + data[5:]
+    with var.open("r+b", buffering=0) as f:
+        if var.read_bytes() != data:
+            raise ValueError("Boot entry changed during inspection")
+        if f.write(updated) != len(updated):
+            raise OSError("Incomplete firmware write")
+    if var.read_bytes() != updated:
+        raise ValueError("Firmware did not retain the visibility change")
+    print(var.name[:8], "visible" if hidden else "hidden", "and still active")
+
+
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--enroll-next":
         enrollment_next(Path(sys.argv[2]))
@@ -105,6 +178,15 @@ def main():
     if sys.argv[1:] == ["--label-only"]:
         if (VENDOR / "shimx64.efi").is_file():
             label_csv()
+        return
+
+    if sys.argv[1:]:
+        if len(sys.argv) != 2 or sys.argv[1] not in ("--check-fallback", "--hide-fallback", "--show-fallback"):
+            sys.exit("Unknown prism-efi option")
+        try:
+            fallback_visibility(sys.argv[1])
+        except (OSError, ValueError, struct.error, subprocess.CalledProcessError) as error:
+            sys.exit(str(error))
         return
 
     # Let upgrades refresh the binaries without creating a second, unbranded entry.

@@ -2,7 +2,9 @@
 import importlib.machinery
 import importlib.util
 from pathlib import Path
+import struct
 import tempfile
+from uuid import UUID
 import unittest
 from unittest.mock import patch
 
@@ -13,6 +15,73 @@ loader.exec_module(efi)
 GUID = "12121212-eeee-aaaa-bbbb-0123456789ab"
 ENTRY = rf"Boot000A* Prism OS  HD(7,GPT,{GUID},0x800,0x100000)/File(\EFI\prismos\shimx64.efi)"
 OTHER = "Boot0003* Windows Boot Manager  HD(1,GPT,other,0,0)"
+
+
+def option(label, loader, guid=GUID):
+    hd = struct.pack("<BBHIQQ16sBB", 4, 1, 42, 7, 2048, 4096, UUID(guid).bytes_le, 2, 2)
+    file = (loader + "\0").encode("utf-16-le")
+    path = hd + struct.pack("<BBH", 4, 4, len(file)+4) + file + b"\x7f\xff\x04\x00"
+    return (struct.pack("<IIH", 7, 1, len(path)) + (label + "\0").encode("utf-16-le")
+            + path + b"optional data")
+
+
+class TestFallback(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        vendor = root / "EFI/prismos"
+        vendor.mkdir(parents=True)
+        self.boot = root / "EFI/BOOT"
+        self.boot.mkdir()
+        for name in ("shimx64.efi", "grubx64.efi", "grub.cfg"):
+            (vendor / name).write_text(name)
+            (self.boot / ("BOOTX64.EFI" if name.startswith("shim") else name)).write_text(name)
+        self.enterContext(patch.multiple(efi, ESP=root, VENDOR=vendor, EFIVARS=root))
+        self.enterContext(patch.object(efi, "partition", return_value=("/dev/vda", "7", GUID)))
+        self.var = root / f"Boot0004-{efi.GLOBAL}"
+        self.var.write_bytes(option("UEFI OS", efi.FALLBACK))
+        (root / f"Boot000A-{efi.GLOBAL}").write_bytes(option(efi.LABEL, efi.LOADER))
+        (root / f"BootCurrent-{efi.GLOBAL}").write_bytes(struct.pack("<IH", 6, 10))
+        self.order = root / f"BootOrder-{efi.GLOBAL}"
+        self.order.write_bytes(struct.pack("<IHH", 7, 10, 4))
+
+    def test_visibility_only(self):
+        original, order = self.var.read_bytes(), self.order.read_bytes()
+        efi.fallback_visibility("--check-fallback")
+        self.assertEqual(self.var.read_bytes(), original)
+        for _ in range(2):
+            efi.fallback_visibility("--hide-fallback")
+            self.assertEqual(self.var.read_bytes(), original[:4] + b"\x09" + original[5:])
+            self.assertEqual(self.order.read_bytes(), order)
+        self.order.unlink()  # Recovery must work even if the primary was lost.
+        efi.fallback_visibility("--show-fallback")
+        self.assertEqual(self.var.read_bytes(), original)
+
+    def test_foreign_or_ambiguous(self):
+        for raw in (option("Windows Boot Manager", efi.FALLBACK),
+                    option("UEFI OS", efi.FALLBACK, "aaaaaaaa-eeee-aaaa-bbbb-0123456789ab"),
+                    option("UEFI OS", efi.LOADER), b"broken"):
+            self.var.write_bytes(raw)
+            with self.assertRaises(ValueError):
+                efi.fallback_visibility("--hide-fallback")
+            self.assertEqual(raw, self.var.read_bytes())
+        self.var.unlink()
+        with self.assertRaises(ValueError):
+            efi.fallback_visibility("--hide-fallback")
+        self.assertFalse(self.var.exists())
+
+    def test_different_fallback(self):
+        (self.boot / "grub.cfg").write_text("another OS")
+        with self.assertRaises(ValueError):
+            efi.fallback_visibility("--hide-fallback")
+        self.assertEqual(self.var.read_bytes()[4], 1)
+
+    def test_primary_missing_from_order(self):
+        self.order.write_bytes(struct.pack("<IH", 7, 4))
+        with self.assertRaises(ValueError):
+            efi.fallback_visibility("--hide-fallback")
+        self.assertEqual(self.var.read_bytes()[4], 1)
 
 
 class TestPrismEFI(unittest.TestCase):

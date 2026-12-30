@@ -25,6 +25,21 @@ and the loader paths. Prism registers `EFI/prismos/shimx64.efi` and keeps
 `EFI/BOOT/BOOTX64.EFI` for recovery. Some firmware lists the latter as
 UEFI OS. Do not delete entries or loaders based on the display name.
 
+### Optional fallback visibility
+
+From the installed system booted through **Prism OS**, run
+`sudo /usr/libexec/prismos/prism-efi --check-fallback`. This only inspects
+the saved entries. A firmware-generated menu item without a matching saved
+entry cannot be hidden this way. Leave it in place.
+
+If the check identifies a visible duplicate and you want to hide its manual
+menu choice, use `sudo /usr/libexec/prismos/prism-efi --hide-fallback`.
+To undo it, use `sudo /usr/libexec/prismos/prism-efi --show-fallback`.
+These commands change only the saved entry's UEFI hidden flag. The installer
+never sets this automatically. Firmware can ignore or recreate the entry.
+Keep a bootable USB available because a hidden option cannot be selected
+manually on firmware that honors the flag.
+
 ## Inputs
 
 * Stage the separate mokutil-shim from build/offline/graphics-tools.sh
