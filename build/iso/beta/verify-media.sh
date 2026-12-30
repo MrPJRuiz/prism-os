@@ -56,8 +56,18 @@ done
     mkdir -p db
     unsquashfs -cat "$fs" var/lib/dpkg/status >db/status
     for pkg in prismos-base prismos-settings prismos-installs prismos-proton; do
-        dpkg-query --admindir="$PWD/db" -W -f='${Status} ${Version}\n' "$pkg" | grep -E '^install ok installed .+\+r1701$'
+        revision=1701
+        if [[ $pkg == prismos-base && $suite == beta ]]; then revision=1702; fi
+        dpkg-query --admindir="$PWD/db" -W -f='${Status} ${Version}\n' "$pkg" | grep -E "^install ok installed .+\+r${revision}$"
     done
+    if [[ $suite == beta ]]; then
+        unsquashfs -cat "$fs" usr/libexec/prismos/prism-efi | cmp "$drivers/../../prismos-base/files/libexec/prism-efi" -
+        unsquashfs -cat "$fs" usr/libexec/prismos-installer/check-computer | cmp "$drivers/../../prismos-installer/files/libexec/check-computer" -
+        for page in graphics calamares-navigation; do
+            unsquashfs -cat "$fs" "etc/calamares/branding/prismos/$page.qml" |
+                cmp "$drivers/../../prismos-installer/files/calamares/branding/prismos/$page.qml" -
+        done
+    fi
     k=$(unsquashfs -cat "$fs" usr/share/prism-offline/kernel)
     test "$k" = 7.4-amd64
     # Source linux-signed-amd64 7.4+1~exp1. Check the exact signed kernel,

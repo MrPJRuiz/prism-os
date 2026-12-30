@@ -3,7 +3,11 @@
 # import the legacy migration's removal plan into an installer image.
 set -euo pipefail
 release=${PRISM_BETA_PACKAGES:-/out/beta-1701/build}
-base=("$release"/prismos-base_*+r1701_all.deb)
+revision=1701
+if grep -qx 'Suites: beta' root/etc/apt/sources.list.d/prismos.sources; then revision=1702; fi
+base_dir=/out/beta-$revision/build
+if compgen -G "$release/prismos-base_*+r${revision}_all.deb" >/dev/null; then base_dir=$release; fi
+base=("${PRISM_BASE_PACKAGES:-$base_dir}"/prismos-base_*+r${revision}_all.deb)
 bundle=prismos-flow3-native_1.0+r1701_amd64.deb
 test "${#base[@]}" = 1
 test "$(dpkg-deb -f "${base[0]}" Package)" = prismos-base

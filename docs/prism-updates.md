@@ -1,6 +1,6 @@
 # Prism OS update channels
 
-[Refraction RC6](rc6.md) ships Flow 3 build 1701 on both channels. Use the [Flow 3 upgrade](../build/prism-next/native/flow3/README.md) for installed RC6 systems. The [stable branch](https://github.com/MrPJRuiz/prism-os/tree/stable) tracks the published source. Both signed channels offer build 1701. Existing systems retain their signed kernels. Build 1701 includes the optional prismos-kernel-payload archive for installer builds. The installer and boot-image changes apply to new installations from either 1701 ISO.
+[Refraction RC6](rc6.md) ships Flow 3 on Stable 1701 and Beta 1702. Use the [Flow 3 upgrade](../build/prism-next/native/flow3/README.md) for installed RC6 systems. The [stable branch](https://github.com/MrPJRuiz/prism-os/tree/stable) tracks the published source. Beta 1702 updates prismos-base and the USB installer. Restart if prompted by Settings. No extra desktop migration is required from 1701. Existing systems retain their signed kernels. Build 1701 includes the optional prismos-kernel-payload archive for installer builds. The installer and boot-image changes apply to new installations from the corresponding ISO.
 
 RC6 and later use https://updates.sysvoid.com/prism/prismos with the stable and beta suites. Both publish Origin and Label as Prism OS. The source file is /etc/apt/sources.list.d/prismos.sources and the scoped key is /usr/share/keyrings/prism-archive.asc. Debian security updates keep their own keys.
 

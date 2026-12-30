@@ -1,6 +1,8 @@
 # Refraction RC6
 
-## Stable and Beta 1701 · Flow 3
+## Stable 1701 and Beta 1702 · Flow 3
+
+Beta 1702 checks graphics asynchronously and lets you retry. When the live kernel and firmware disagree about Secure Boot, setup still prepares signing and enrollment. The [EFI visibility tool](../build/iso/beta/README.md#optional-fallback-visibility) is optional and does not run automatically.
 
 Build 1701 unlocks KDE Wallet at first sign-in, waits for the desktop before gaming setup, and protects the previous boot image during updates.
 
@@ -10,8 +12,8 @@ Boot code with numbered instructions when enrollment is pending. Store
 uses the matching Qt and AppStream libraries. Desktop menus open at the
 pointer and move inward at screen edges.
 
-Existing RC6 users can install build 1701 on either channel in Settings → Updates, then restart
-and choose Review. Open **Prism OS Update** from Start to return later.
+Existing RC6 users can install Stable 1701 or Beta 1702 in Settings → Updates, then restart
+and choose Review if offered. A desktop already on 1701 needs no additional migration. Open **Prism OS Update** from Start to return later.
 Check the [offline upgrade instructions](https://updates.sysvoid.com/#flow3-update)
 before scheduling it. Back up your files and bookmarks. On older desktops,
 Chromium, Prism Capture and Task Manager replace Brave, Spectacle and
@@ -70,7 +72,7 @@ No blanket merge or history rewrite was performed.
 Download the ISO, checksum and checksum signature for the same channel from
 [sysVoid](https://updates.sysvoid.com/#preview). Put all three in one directory.
 With the Prism archive key already trusted, run these commands for Stable.
-For Beta, set `image=prism-os-rc6-beta-1701-amd64.iso` instead.
+For Beta, set `image=prism-os-rc6-beta-1702-amd64.iso` instead.
 
 ~~~sh
 image=prism-os-rc6-stable-1701-amd64.iso
@@ -121,6 +123,19 @@ runtimes loaded 102 native pages each. Eleven applications passed short
 launch checks. Both Vulkan loaders created queues on the RTX 3090.
 These checks cover startup and page loading. They do not validate every
 configuration change, optional KDE module or physical GPU combination.
+
+## Beta 1702 verification
+
+A clean QEMU/KVM install from emulated USB to NVMe with OVMF Secure Boot
+completed offline. The disconnected installer capture contained no packets.
+After MokManager enrollment, first-run setup reached Plasma on
+`7.4.0-prism-beta4`. Secure Boot was enabled and both system and user
+sessions reported zero failed units. This VM used virtio graphics.
+Physical NVIDIA hardware and motherboard-specific boot menus remain unverified.
+
+Settings upgraded the 1701 test root to 1702 using the staged Beta repository.
+One package changed and none were removed. Existing users can restart normally.
+The optional EFI visibility change requires a separate manual review.
 
 ## Build 1701 verification
 

@@ -7,7 +7,9 @@ for helper in settings-graphics-driver nvidia_channel.py anticheat-check setting
     cmp "/src/packages/prismos-settings/data/$helper" "root/usr/libexec/prismos/$helper"
 done
 for pkg in prismos-base prismos-settings prismos-installs prismos-proton; do
-    chroot root dpkg-query -W -f='${Status} ${Version}\n' "$pkg" | grep -E '^install ok installed .+\+r1701$'
+    revision=1701
+    if [[ $pkg == prismos-base ]] && grep -qx 'Suites: beta' root/etc/apt/sources.list.d/prismos.sources; then revision=1702; fi
+    chroot root dpkg-query -W -f='${Status} ${Version}\n' "$pkg" | grep -E "^install ok installed .+\+r${revision}$"
 done
 test -L root/usr/lib/systemd/system/multi-user.target.wants/prismos-boot-report.service
 cmp /src/packages/prismos-settings/data/prismos-boot-report.service root/usr/lib/systemd/system/prismos-boot-report.service

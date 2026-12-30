@@ -1,6 +1,21 @@
 {
   "builds": [
     {
+      "build": 1702,
+      "date": "2026-12-30T02:06:44Z",
+      "source": "c2ff8c9c62d13bf4c11d17d7028ed78aa191a464",
+      "items": [
+        {
+          "category": "fixed",
+          "text": "Beta USB setup checks graphics in the background and lets you retry. Conflicting Secure Boot reports still trigger kernel and driver signing."
+        },
+        {
+          "category": "improved",
+          "text": "Beta adds an optional EFI fallback visibility check. Existing systems retain their boot entries and recovery files. No desktop migration is needed for this change."
+        }
+      ]
+    },
+    {
       "build": 1701,
       "date": "2026-12-29T21:19:48Z",
       "source": "b239736db9a67c6cbb48a2005f1aa2c2de8eb193",
