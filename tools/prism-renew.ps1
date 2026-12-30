@@ -12,7 +12,7 @@ $server = Join-Path (Split-Path $server) 'prismos/dists'
 $prefix = 'prismos-'
 $approved = @{
     stable = 'E2233792631719D1B0E98206E5165FD2CE35075C880F4D28554B07B2CF803A0E'
-    beta = '19A6148C10605D1BD33A9B75C2565E0A36F26331D5F4B6F8DEE0BE379B01C37F'
+    beta = '2AFDB8EBA0224751ABE370E8466E37B85EFCBCA210E441E64FE80B7DBD23353E'
 }
 function Write-PrismLog($message) {
     "$(Get-Date -Format o) $message" | Add-Content -LiteralPath .\renew.log
