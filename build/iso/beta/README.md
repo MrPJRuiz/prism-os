@@ -5,6 +5,26 @@ desktop base, never a captured installation or a previously enrolled VM.
 Run in a disposable Linux builder with the repository mounted at `/src`.
 Keep release signing keys outside the builder.
 
+## USB startup checks
+
+Boot the USB in UEFI mode with networking disconnected. Check that License
+opens while the graphics helper is still probing. If the probe fails, use
+**Retry hardware check** on Graphics. A retry should recover without losing
+the selected disk or reusing an old enrollment code. For slow media, try
+**Check this USB stick**. For display problems use **Advanced → Install with
+safe graphics**. Keep the USB connected until installation finishes.
+
+When firmware and Linux disagree, check the actual validation state after
+enrollment with `mokutil --sb-state` and `journalctl -k -b | grep -i secureboot`.
+A signed kernel alone does not prove enforcement. The installer must still
+prepare signatures when firmware reports On and the live kernel reports Off.
+
+For two firmware menu labels on one drive, compare `efibootmgr -v` with
+`lsblk -o NAME,MODEL,PARTUUID,MOUNTPOINTS`. Check the EFI partition GUID
+and the loader paths. Prism registers `EFI/prismos/shimx64.efi` and keeps
+`EFI/BOOT/BOOTX64.EFI` for recovery. Some firmware lists the latter as
+UEFI OS. Do not delete entries or loaders based on the display name.
+
 ## Inputs
 
 * Stage the separate mokutil-shim from build/offline/graphics-tools.sh

@@ -13,6 +13,16 @@ probe = runpy.run_path(str(Path(__file__).resolve().parents[1] /
 
 
 class SecureBootTest(unittest.TestCase):
+    def test_shim_validation_disabled(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            mok = root / "mok-variables"
+            mok.mkdir()
+            (mok / "SecureBoot").write_bytes(bytes([1]))
+            (mok / "MokSBStateRT").write_bytes(bytes([1]))
+            with patch.dict(probe.__globals__, kernel_boot_state=lambda: "off"):
+                self.assertEqual(probe(root), "validation-disabled")
+
     def test_status(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

@@ -12,7 +12,9 @@ WPage {
     readonly property var gpus: plan.gpus || []
 
     title: qsTr("Graphics")
-    subtitle: plan.error ? qsTr("Unable to check graphics or Secure Boot. Restart the installer before continuing.")
+    subtitle: plan.pending ? qsTr("Checking graphics and Secure Boot…")
+              : plan.error ? qsTr("The hardware check did not finish. Retry before installing.")
+              : plan.uncertain ? qsTr("Secure Boot validation could not be confirmed. Prism will sign the kernel and drivers and request key enrollment.")
               : !plan.beta ? qsTr("This image uses the Debian kernel and built-in graphics drivers.")
               : hasNvidia && !plan.nvidia ? qsTr("NVIDIA 620 does not support every NVIDIA card here. Linux 7.4 will use built-in drivers for all cards.")
               : !gpus.length ? qsTr("No graphics adapters detected. Linux 7.4 will check again at startup.")
@@ -51,6 +53,12 @@ WPage {
             text: parent.instruction
             textFormat: Text.StyledText
         }
+    }
+
+    Controls.Button {
+        visible: !!page.plan.error
+        text: qsTr("Retry hardware check")
+        onClicked: Installer.retryGraphics()
     }
 
     ColumnLayout {
@@ -125,7 +133,8 @@ WPage {
             anchors.margins: 16
             spacing: 6
             Detail {
-                text: qsTr("Secure Boot is on. Write down this one-time code.")
+                text: page.plan.uncertain ? qsTr("Write down this one-time enrollment code.")
+                                          : qsTr("Secure Boot is on. Write down this one-time code.")
                 color: "#904200"
                 font.pixelSize: 18
                 font.weight: Font.DemiBold

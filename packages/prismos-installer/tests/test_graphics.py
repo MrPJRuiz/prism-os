@@ -35,7 +35,7 @@ class Graphics(unittest.TestCase):
         self.enterContext(patch.dict(self.probe.__globals__, PCI=self.pci, DRM=self.drm,
                           PCI_IDS=self.root / 'ids', AMD_IDS=self.root / 'amd',
                           SUITE=self.root / 'suite', TABLE=self.root / 'table',
-                          PAYLOAD=self.root, STATE=self.root, secure_boot=lambda: True))
+                          PAYLOAD=self.root, STATE=self.root, secure_boot=lambda: 'on'))
 
     def gpu(self, slot, vendor, device, driver='', kind='030000'):
         d = self.pci / slot
@@ -50,6 +50,15 @@ class Graphics(unittest.TestCase):
         node = self.drm / name
         node.mkdir()
         (node / 'device').symlink_to(device)
+
+    def test_uncertain_boot_still_prepares_signed_install(self):
+        self.gpu('01:00.0', '10de', '2204')
+        for state in ('firmware-on', 'firmware-off', 'validation-disabled', 'unknown'):
+            with self.subTest(state=state), patch.dict(self.probe.__globals__, secure_boot=lambda: state), patch('builtins.print'):
+                graphics['prepare']()
+                plan = json.loads((self.root / 'plan').read_text())
+                self.assertTrue(plan['secure'] and plan['uncertain'] and plan['nvidia'])
+                self.assertRegex(plan['code'], r'^[0-9]{8}$')
 
     def test_hybrid_laptop(self):
         self.gpu('01:00.0', '10de', '2204', 'nouveau', '030200')
@@ -165,7 +174,7 @@ class Graphics(unittest.TestCase):
 
         self.gpu('a', '1002', '15bf', 'amdgpu')
         for extra, secure, expected in [(None, False, False), ('2204', True, True), ('1340', True, False)]:
-            with self.subTest(extra=extra), patch.dict(env, secure_boot=lambda: secure), \
+            with self.subTest(extra=extra), patch.dict(env, secure_boot=lambda: 'on' if secure else 'off'), \
                     patch.dict(env, run=Mock(side_effect=command)), patch('builtins.print'):
                 if extra:
                     self.gpu(extra, '10de', extra)

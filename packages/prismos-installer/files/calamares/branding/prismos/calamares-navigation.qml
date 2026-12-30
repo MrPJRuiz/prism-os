@@ -131,7 +131,7 @@ Item {
             visible: ViewManager.backAndNextVisible && footer.current < footer.installStep
             enabled: ViewManager.nextEnabled
                      && (footer.current !== footer.licenceStep || Installer.licenceAccepted)
-                     && (footer.current !== footer.graphicsStep || (!Installer.graphics.error && (!Installer.graphics.secure || Installer.graphicsSaved)))
+                     && (footer.current !== footer.graphicsStep || (!Installer.graphics.pending && !Installer.graphics.error && (!Installer.graphics.secure || Installer.graphicsSaved)))
                      && (footer.current !== footer.encryptionStep || Installer.encryptionReady)
                      && (footer.current !== footer.checksStep || !Installer.checking)
             onClicked: ViewManager.next()

@@ -35,7 +35,7 @@ class Installer : public QObject
     Q_PROPERTY(QVariantList checks READ checks NOTIFY checksChanged)
     Q_PROPERTY(QString alongsideBlocked READ alongsideBlocked NOTIFY checksChanged)
 
-    Q_PROPERTY(QVariantMap graphics READ graphics CONSTANT)
+    Q_PROPERTY(QVariantMap graphics READ graphics NOTIFY graphicsChanged)
     Q_PROPERTY(bool graphicsSaved MEMBER m_graphicsSaved NOTIFY graphicsSavedChanged)
     Q_PROPERTY(bool licenceAccepted MEMBER m_licenceAccepted NOTIFY licenceAcceptedChanged)
     /// True until the install step: the footer keeps it up to date. While
@@ -51,6 +51,8 @@ class Installer : public QObject
 
 public:
     QVariantMap graphics() const { return m_graphics; }
+    Q_SIGNAL void graphicsChanged();
+    Q_INVOKABLE void retryGraphics();
     Q_SIGNAL void graphicsSavedChanged();
     static Installer *instance();
     static Installer *create(QQmlEngine *, QJSEngine *);

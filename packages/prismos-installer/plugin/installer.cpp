@@ -9,6 +9,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QProcess>
+#include <QTimer>
 #include <QRandomGenerator>
 #include <QRegularExpression>
 #include <QWindow>
@@ -26,16 +27,44 @@ bool Installer::enrollmentDeferred() const
     return QFile::exists(QStringLiteral("/run/prismos-install-graphics/retry"));
 }
 
+void Installer::retryGraphics()
+{
+    if (geteuid() != 0 || (!m_graphics.isEmpty() && !m_graphics.value("error").toBool()))
+        return;
+    m_graphics = {{QStringLiteral("pending"), true}};
+    Q_EMIT graphicsChanged();
+    auto *probe = new QProcess(this);
+    auto *timer = new QTimer(probe);
+    timer->setSingleShot(true);
+    connect(timer, &QTimer::timeout, probe, &QProcess::kill);
+    auto complete = [this, probe, timer](bool success) {
+        timer->stop();
+        QVariantMap result;
+        if (success)
+            result = QJsonDocument::fromJson(probe->readAllStandardOutput()).object().toVariantMap();
+        if (!result.contains(QStringLiteral("beta"))) {
+            // Never log stdout, which may contain the enrollment password.
+            qWarning("Graphics preparation failed (exit %d)", probe->exitCode());
+            result = {{QStringLiteral("error"), true}};
+        }
+        m_graphics = result;
+        probe->deleteLater();
+        Q_EMIT graphicsChanged();
+    };
+    connect(probe, &QProcess::errorOccurred, this, [complete](QProcess::ProcessError e) {
+        if (e == QProcess::FailedToStart)
+            complete(false);
+    });
+    connect(probe, &QProcess::finished, this, [complete](int code, QProcess::ExitStatus status) {
+        complete(status == QProcess::NormalExit && code == 0);
+    });
+    timer->start(45000);
+    probe->start(QStringLiteral("/usr/libexec/prismos-installer/graphics"), {QStringLiteral("prepare")});
+}
+
 Installer::Installer()
 {
-    if (geteuid() == 0) {
-        QProcess probe;
-        probe.start(QStringLiteral("/usr/libexec/prismos-installer/graphics"), {QStringLiteral("prepare")});
-        if (probe.waitForFinished(10000) && probe.exitStatus() == QProcess::NormalExit && probe.exitCode() == 0)
-            m_graphics = QJsonDocument::fromJson(probe.readAllStandardOutput()).object().toVariantMap();
-        if (m_graphics.isEmpty())
-            m_graphics.insert(QStringLiteral("error"), true);
-    }
+    retryGraphics();
     // Calamares 3.3.14 crashes while tearing its pages down after the event
     // loop ends, so closing it (the sidebar's Close the installer, Alt+F4)
     // ended on a crash report. Before the install step nothing is mounted

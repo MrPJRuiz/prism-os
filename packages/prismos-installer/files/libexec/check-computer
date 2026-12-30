@@ -147,6 +147,17 @@ def secure_boot(root="/sys/firmware/efi"):
     kernel = kernel_boot_state()
     if firmware == "unknown":
         return kernel
+    if firmware == "on":
+        # Shim can disable validation even if dmesg has already rotated.
+        for name, offset in (("efivars/MokSBStateRT-605dab50-e046-4300-abb6-3dd810dd8b23", 4),
+                             ("mok-variables/MokSBStateRT", 0)):
+            try:
+                with open(os.path.join(root, name), "rb") as f:
+                    data = f.read()
+                if data[offset:] == b"\x01":
+                    return "validation-disabled"
+            except OSError:
+                continue
     if kernel != "unknown" and kernel != firmware:
         return "firmware-" + firmware
     return firmware
@@ -257,10 +268,13 @@ def main():
     elif sb == "off":
         checks.append({"id": "secureboot", "status": "info", "title": "Secure Boot is off",
                        "detail": "Secure Boot is inactive for this boot. Prism OS can still install."})
+    elif sb == "validation-disabled":
+        checks.append({"id": "secureboot", "status": "info", "title": "Boot validation is disabled in shim",
+                       "detail": "Prism will still sign the kernel and drivers. Check validation after installation."})
     elif sb in ("firmware-on", "firmware-off"):
         detail = ("The firmware reports On, but Linux reports Off for this boot."
                   if sb == "firmware-on" else "The firmware reports Off, but Linux reports On for this boot.")
-        checks.append({"id": "secureboot", "status": "info", "title": "Secure Boot reports disagree",
+        checks.append({"id": "secureboot", "status": "info", "title": "Prism will sign the kernel and drivers",
                        "detail": detail})
     elif sb == "unknown":
         checks.append({"id": "secureboot", "status": "info", "title": "Could not verify Secure Boot",

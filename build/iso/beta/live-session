@@ -6,6 +6,28 @@ import select
 import subprocess as sp
 import tempfile
 
+def start_installer():
+    # The root backdrop is a static bitmap. Give slow USB media a chance
+    # to load without ever killing an installer that could be writing a disk.
+    command = ["unshare", "--net", "--", "dbus-run-session", "--", "calamares"]
+    with sp.Popen(command) as installer:
+        try:
+            installer.wait(timeout=45)
+        except sp.TimeoutExpired:
+            try:
+                windows = sp.check_output(["xwininfo", "-root", "-tree"], timeout=3)
+                if b'"calamares"' not in windows.lower():
+                    print("Installer has no visible window after 45 seconds", flush=True)
+                    sp.run(["xmessage", "-center", "-timeout", "12",
+                            "Still opening the installer. If this screen persists, use Check this USB stick "
+                            "or Install with safe graphics from the USB boot menu."], timeout=15)
+            except (OSError, sp.SubprocessError):
+                pass
+            installer.wait()
+        if installer.returncode:
+            raise sp.CalledProcessError(installer.returncode, command)
+
+
 runtime = Path(os.environ["RUNTIME_DIRECTORY"])
 auth = runtime / "Xauthority"
 os.environ.update(XDG_RUNTIME_DIR=str(runtime), XAUTHORITY=str(auth),
@@ -34,12 +56,15 @@ with tempfile.TemporaryDirectory(dir=runtime) as work:
             if not select.select([ready], [], [], 30)[0] or ready.readline() != b"0\n":
                 raise RuntimeError("Installer display failed to start")
         os.environ["DISPLAY"] = ":0"
-        sp.run(["xset", "s", "off", "-dpms"], check=False)
-        with open("/usr/share/prismos-live/loading.bgra", "rb") as background:
-            sp.run(["/usr/libexec/prismos-live/xbackground"], stdin=background, timeout=5)
+        try:
+            sp.run(["xset", "s", "off", "-dpms"], timeout=3)
+            with open("/usr/share/prismos-live/loading.bgra", "rb") as background:
+                sp.run(["/usr/libexec/prismos-live/xbackground"], stdin=background, timeout=5)
+        except (OSError, sp.TimeoutExpired):
+            print("Skipping installer backdrop", flush=True)
         # Isolate the installer and its children even with Ethernet attached.
         # Keep the live desktop's network intact when the installer exits.
-        sp.run(["unshare", "--net", "--", "dbus-run-session", "--", "calamares"], check=True)
+        start_installer()
     finally:
         server.terminate()
         try:

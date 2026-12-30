@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import runpy
 import secrets
 import shutil
 import subprocess
@@ -176,14 +177,8 @@ def driver_plan(gpu, nvidia):
 
 
 def secure_boot():
-    if not Path('/sys/firmware/efi').exists():
-        return False
-    state = run('mokutil', '--sb-state', capture_output=True).stdout
-    if 'SecureBoot disabled' in state:
-        return False
-    if 'SecureBoot enabled' not in state or 'validation is disabled' in state:
-        raise RuntimeError('Cannot determine Secure Boot validation state')
-    return True
+    # Use the same EFI variables and kernel evidence as Before you start.
+    return runpy.run_path(str(Path(__file__).with_name('check-computer')))['secure_boot']()
 
 
 def channel(path):
@@ -203,12 +198,18 @@ def probe():
     for gpu in gpus:
         gpu['driver'] = driver_plan(gpu, supported)
         del gpu['module']
-    return dict(beta=True, secure=secure_boot(), cards=cards, nvidia=supported, gpus=gpus)
+    state = secure_boot()
+    # A live shim with validation disabled can still be followed by a
+    # validating installed boot. Never select an unsigned kernel on doubt.
+    return dict(beta=True, secure=state not in ('legacy', 'off'),
+                uncertain=state not in ('on', 'off', 'legacy'),
+                cards=cards, nvidia=supported, gpus=gpus)
 
 
 def prepare():
     plan = probe()
     (STATE / 'retry').unlink(missing_ok=True)
+    (STATE / 'driver-verified').unlink(missing_ok=True)
     if plan.get('secure'):
         plan['code'] = ''.join(secrets.choice('0123456789') for _ in range(8))
     STATE.mkdir(mode=0o700, exist_ok=True)
@@ -326,6 +327,7 @@ def install(root):
                         raise RuntimeError('Unexpected driver signing certificate')
         if code and modules:
             shutil.copyfile(signing / 'cert.der', keys / 'driver.der')
+            (STATE / 'driver-verified').touch()
     (root / PAYLOAD.relative_to('/') / 'linux.deb').unlink()
     target('grub-editenv', '/boot/grub/grubenv', 'set', 'prismos_kernel_ok=' + fallback)
 
@@ -335,7 +337,7 @@ def finish(root):
     if plan.get('secure'):
         keys = root / KEYS.relative_to('/')
         certs = [keys / 'kernel.der']
-        if plan['nvidia'] or (keys / 'driver.der').is_file():
+        if plan['nvidia'] or (STATE / 'driver-verified').is_file():
             certs.append(keys / 'driver.der')
         result = subprocess.run(['/usr/sbin/prism-enroll', '--installer', root / 'boot/efi', *certs],
                                 input=plan['code'] + '\n', text=True, capture_output=True)
