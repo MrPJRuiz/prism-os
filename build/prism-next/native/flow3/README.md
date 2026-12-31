@@ -3,7 +3,7 @@
 ## Install
 
 1. Back up your files and browser bookmarks. Open Settings → Updates,
-   select Check now, install build 1703 on Beta or 1701 on Stable and restart.
+   select Check now, install build 1704 on Beta or 1701 on Stable and restart.
 2. At sign-in select Review or open Prism OS Update from Start. Keep
    internet access until the review opens. Enter your administrator
    password if prompted. Reserve 14 GiB on the Btrfs system drive and
@@ -24,7 +24,7 @@ if the inventory or plan changed. USB installer files and initial
 enrollment are for new installations. Existing installations retain
 their kernel, graphics drivers and enrollment.
 
-The installed Settings version should end in +flow3+r1703 on Beta or +flow3+r1701 on Stable. The review
+The installed Settings version should end in +flow3+r1704 on Beta or +flow3+r1701 on Stable. The review
 and result are separate. If the offline update fails, inspect
 /var/lib/prismos-flow3/upgrade.log and the journal for prismos-flow3.service.
 Use the **Before Prism Flow 3** restore point if recovery is needed.
@@ -67,3 +67,13 @@ access to sign in and fetch games.
 ### Still Light Beta 1703
 
 Run refresh1703.sh in an empty directory against the verified 1701 desktop archives and 1702 base. Supply the Still Light staging tree via PRISM_STILL_ROOT and the freshly built native prismos-settings via PRISM_SETTINGS_BIN. Verify both payloads, simulate the native and older plans and stage with -Flow3. Existing profiles keep their personal settings and photos. The default layout applies to new accounts.
+
+### Still Light Beta 1704
+
+Use an empty directory and set `PRISM_STILL_ROOT` to the verified unpacked
+1703 Still Light Glass image root. Run `refresh1704.sh` against the signed
+1703 archive. Verify the release hashes before extracting. Stage with
+`tools/prism-channel.ps1 -Flow3`. The desktop bundles update the panel,
+Start menu, Steam helper, recovery and reporting tools. They keep existing
+kernel selection and personal panel preferences. The installer-only Steam
+placeholder is intentionally outside the desktop package.

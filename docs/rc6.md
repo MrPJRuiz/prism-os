@@ -1,8 +1,8 @@
 # Refraction RC6
 
-## Stable 1701 and Beta update 1703 · Flow 3
+## Stable 1701 and Beta update 1704 · Flow 3
 
-Still Light is available through Beta Settings → Updates. Install build 1703 and restart. Open Prism OS Update, review the desktop package changes and schedule the offline restart. Back up bookmarks before accepting any app replacements on older desktops. Existing personal preferences can override new defaults. The public Beta USB download is still 1702.
+Still Light is available through Beta Settings → Updates. Install build 1704 and restart. Open Prism OS Update, review the desktop package changes and schedule the offline restart. Back up bookmarks before accepting any app replacements on older desktops. Existing personal preferences can override new defaults. Beta ISO 1703 includes the Still Light taskbar and Start menu.
 
 Beta 1702 checks graphics asynchronously and lets you retry. When the live kernel and firmware disagree about Secure Boot, setup still prepares signing and enrollment. The [EFI visibility tool](../build/iso/beta/README.md#optional-fallback-visibility) is optional and does not run automatically.
 
@@ -14,8 +14,8 @@ Boot code with numbered instructions when enrollment is pending. Store
 uses the matching Qt and AppStream libraries. Desktop menus open at the
 pointer and move inward at screen edges.
 
-Existing RC6 users can install Stable 1701 or Beta 1702 in Settings → Updates, then restart
-and choose Review if offered. A desktop already on 1701 needs no additional migration. Open **Prism OS Update** from Start to return later.
+Existing RC6 users can install Stable 1701 or Beta 1704 in Settings → Updates, then restart
+and choose Review if offered. Review any requested changes before scheduling the desktop upgrade. Open **Prism OS Update** from Start to return later.
 Check the [offline upgrade instructions](https://updates.sysvoid.com/#flow3-update)
 before scheduling it. Back up your files and bookmarks. On older desktops,
 Chromium, Prism Capture and Task Manager replace Brave, Spectacle and
@@ -23,10 +23,7 @@ Plasma System Monitor.
 
 ## Software in the images
 
-One amd64 download per channel. USB startup and recovery use the signed
-Debian 7.4 kernel. The installer adds Prism Linux 7.4.0-4 built with GCC 16.2 and matching module
-headers. Secure Boot users can authorize both the kernel and a supported
-NVIDIA driver in one enrollment. Keep the signed fallback.
+Stable retains Prism Linux 7.4.0-4 and its signed fallback. Beta ISO 1703 uses Debian-signed 7.4-amd64 on the USB and installed system. Enroll the driver key only when prompted. Existing systems keep their current kernels.
 
 | Component | Build |
 | --- | --- |
@@ -35,7 +32,7 @@ NVIDIA driver in one enrollment. Keep the signed fallback.
 | Wayland / Mesa / Vulkan loader | 1.26.0 / 26.3.3 / 1.4.372.0 |
 | NVIDIA for supported cards | 620.85.02 |
 | PipeWire / BlueZ | 1.6.12 / 5.88 |
-| Calamares / UEFI GRUB / mokutil | 3.4.3 / 2.14 / 0.7.3 |
+| Calamares / UEFI GRUB / mokutil | 3.4.3 / Stable 2.14, Beta 2.12-9+deb13u4 / 0.7.3 |
 | BIOS USB GRUB / shim and MokManager | 2.16 / 16.1 |
 | Plymouth / dracut | 26.134.222 / 113 |
 | LibreOffice / OpenSSH | 26.8.4.1 / 10.6p2 |
@@ -74,7 +71,7 @@ No blanket merge or history rewrite was performed.
 Download the ISO, checksum and checksum signature for the same channel from
 [sysVoid](https://updates.sysvoid.com/#preview). Put all three in one directory.
 With the Prism archive key already trusted, run these commands for Stable.
-For Beta, set `image=prism-os-rc6-beta-1702-amd64.iso` instead.
+For Beta, set `image=prism-os-rc6-beta-1703-glass74-amd64.iso` instead.
 
 ~~~sh
 image=prism-os-rc6-stable-1701-amd64.iso

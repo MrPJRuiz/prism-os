@@ -210,7 +210,7 @@ Use the Still Light suffix on the ISO. Recreate and sign the reset manifest
 and verify the finished image. This local preview keeps the 1702 package
 baseline. Rebuild the signed desktop packages before channel publication.
 
-Fresh accounts use the floating layout. The default five-minute saver begins
+The 1703 Glass image defaults to a full-width taskbar with centered launchers. The default five-minute saver begins
 at the current solar phase and crossfades through the day. Login weather uses
 the existing service and omits expired or unavailable observations.
 Fresh accounts default to a 12-hour clock and Fahrenheit. Explicit temperature

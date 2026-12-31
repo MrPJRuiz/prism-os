@@ -1,6 +1,29 @@
 {
   "builds": [
     {
+      "build": 1704,
+      "date": "2026-12-31T04:41:15Z",
+      "source": "103d004a7e48f3a08257477b5925f6882411b2e8",
+      "items": [
+        {
+          "category": "improved",
+          "text": "The new Beta USB uses the same Debian-signed 7.4 kernel for setup and the installed system."
+        },
+        {
+          "category": "new",
+          "text": "Still Light adds a centered taskbar, a five-column Start menu, search and local weather. Its colors follow the time of day."
+        },
+        {
+          "category": "fixed",
+          "text": "Steam keeps its shortcut and icon through first-run setup. Secure Boot reporting now checks the running kernel."
+        },
+        {
+          "category": "improved",
+          "text": "Restart after installing and open Prism OS Update to review and schedule the desktop changes. Back up bookmarks before accepting app replacements. Existing installations keep their kernel and enrolled keys."
+        }
+      ]
+    },
+    {
       "build": 1703,
       "date": "2026-12-30T13:34:02Z",
       "source": "f84763a5ed5a72120a5b168a3375859178470840",

@@ -4,9 +4,9 @@
 
 Prism OS is a Debian gaming desktop with KDE Plasma, Steam and Proton integration.
 
-## Refraction RC6 · Stable 1701 · Beta update 1703 · Beta ISO 1702 · Flow 3
+## Refraction RC6 · Stable 1701 · Beta update 1704 · Beta ISO 1703 · Flow 3
 
-[Download Stable](https://updates.sysvoid.com/prism/stable/1701-7ec14db0/prism-os-rc6-stable-1701-amd64.iso) · [Download Beta](https://updates.sysvoid.com/prism/beta/1702-7cbbcc19/prism-os-rc6-beta-1702-amd64.iso) · [Signed checksums](https://updates.sysvoid.com/#preview)
+[Download Stable](https://updates.sysvoid.com/prism/stable/1701-7ec14db0/prism-os-rc6-stable-1701-amd64.iso) · [Download Beta](https://updates.sysvoid.com/prism/beta/1703-29a006d6/prism-os-rc6-beta-1703-glass74-amd64.iso) · [Signed checksums](https://updates.sysvoid.com/#preview)
 
 Both images include the light USB menu, installer and first-run setup. Choose Install for a dedicated installer session or Try to explore Plasma 6.8.4. The clock and manual date editor follow your regional format.
 
@@ -16,7 +16,7 @@ The OS selector opens without an intro animation. Your default system starts aft
 
 Choose a [Stable or Beta image](https://updates.sysvoid.com/). Connect to the internet for Steam, Proton and game runtimes. Back up your data and confirm the target disk before installing.
 
-Calamares lists integrated and dedicated graphics adapters together. Review each proposed driver. On a Secure Boot machine, save the one-time enrollment code before restarting. Choose **Enroll MOK → Continue → Yes**, enter the code and reboot. This authorizes the installed Linux 7.4 kernel and any supported NVIDIA module together. Skipping enrollment leaves the signed Debian fallback available.
+Calamares lists integrated and dedicated graphics adapters together. Review each proposed driver. Beta uses Debian-signed Linux 7.4 for both installation and the installed system. Save the enrollment code if one appears and choose **Enroll MOK → Continue → Yes** on restart. Stable retains its existing kernel and recovery options.
 
 On compatible hardware, configure HDR and variable refresh rate in **Settings → Display → Advanced display**. Use Automatic for full-screen games.
 

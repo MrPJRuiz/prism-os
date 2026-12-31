@@ -1,3 +1,9 @@
+prismos-base (0.1.42+prism2+r1704) trixie; urgency=medium
+
+  * Publish Prism OS build 1704 and its release notes.
+
+ -- Prism OS <updates@sysvoid.com>  Thu, 31 Dec 2026 04:41:15 +0000
+
 prismos-base (0.1.42+prism2+r1703) trixie; urgency=medium
 
   * Deliver Still Light through the reviewed Flow 3 desktop update.

@@ -33,7 +33,7 @@ function Copy-Verified($file,$dest) {
     [IO.File]::Move($tmp,$dest,$true)
 }
 if ($Flow3) {
-    if ($NativePayload -or $build -notin @(1701,1703) -or $Action -eq 'Build') {throw 'Stage the reviewed Flow 3 package set for build 1701 or 1703'}
+    if ($NativePayload -or $build -notin @(1701,1703,1704) -or $Action -eq 'Build') {throw 'Stage the reviewed Flow 3 package set for build 1701, 1703 or 1704'}
     $names=@('prismos-base','prismos-flow3-native','prismos-flow3-full','prismos-kernel-payload')
 } elseif ($NativePayload) {
     $names=@('prismos-base','prismos-native-transition')
