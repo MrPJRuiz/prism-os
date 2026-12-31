@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import "file:///usr/share/prismos/lock-ui" as Still
 import QtCore as Core
 import QtQuick.Layouts
 import org.kde.ksvg as KSvg
@@ -13,6 +14,16 @@ import PrismOS.UI as UI
 // the design's outer edge, then the theme's frame margins are subtracted.
 FocusScope {
     id: menu
+    Still.LightGlass {
+        anchors.fill: parent
+        anchors.leftMargin: -menu.edgeLeft + 1
+        anchors.rightMargin: -menu.edgeRight + 1
+        anchors.topMargin: -menu.edgeTop + 1
+        anchors.bottomMargin: -menu.edgeBottom + 1
+        radius: Style.radiusStart
+        menuSurface: true
+        z: -1
+    }
     Core.Settings {
         id: online
         location: Core.StandardPaths.writableLocation(Core.StandardPaths.GenericConfigLocation) + "/prism-online.ini"
@@ -41,7 +52,7 @@ FocusScope {
     // One height for the start page, All apps and search, as Windows 11's
     // Start keeps, so the window never jumps as you move between them: the
     // start page's own height, and never less than the search page needs.
-    readonly property real glassHeight: Math.max(homeGlassHeight, Style.searchHeight)
+    readonly property real glassHeight: Math.min(screenRoom.height + edgeTop + edgeBottom, Math.max(homeGlassHeight, Style.searchHeight))
 
     readonly property real contentWidth: Style.menuWidth - edgeLeft - edgeRight
     readonly property real contentHeight: glassHeight - edgeTop - edgeBottom
@@ -61,7 +72,7 @@ FocusScope {
     }
     property int extraColumns: Plasmoid.configuration.extraColumns
     property int extraRows: Plasmoid.configuration.extraRows
-    readonly property real columnStep: (Style.menuWidth - 2 * (border + Style.padSide) + home.pinnedGrid.gap) / 6
+    readonly property real columnStep: (Style.menuWidth - 2 * (border + Style.padSide) + home.pinnedGrid.gap) / 5
     readonly property real rowStep: home.pinnedGrid.cellHeight
 
     // Copied from the start page by hand rather than bound, so that a
@@ -258,7 +269,7 @@ FocusScope {
     }
 
     function tabStops(): var {
-        const footerStops = [footer.userButton, footer.filesButton, footer.settingsButton, footer.powerButton];
+        const footerStops = [footer.userButton, footer.powerButton];
         if (searching) {
             const stops = [searchBox, searchView.chips];
             if (searchView.rows.length > 0) {

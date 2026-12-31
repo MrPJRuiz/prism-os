@@ -5,6 +5,19 @@ desktop base, never a captured installation or a previously enrolled VM.
 Run in a disposable Linux builder with the repository mounted at `/src`.
 Keep release signing keys outside the builder.
 
+Use the eight Debian trixie GRUB packages in `boot-stack.sha256` together
+in `pool/`. Replace the old GRUB inputs before running `refresh.sh`.
+The staging step needs the builder's /dev and /proc mounts from that script.
+Rebuild the Settings, branding and report packages from the same checkout.
+
+On the Z790 AORUS ELITE AX with FQb firmware, the signed 2.14-5 loader
+reproduced a disabled kernel Secure Boot state. Debian 2.12-9+deb13u4
+restored enforcement with unchanged shim, Debian 7.4 kernel and MOK lists.
+Retest any newer loader with the normal menu and NVIDIA before changing
+the package set. Run `sudo python3 tools/check-secureboot-handoff.py`
+after boot. The firmware can lose the runtime variable even on successful
+boots, so compare shim, the current kernel log, lockdown and module trust.
+
 ## USB startup checks
 
 Boot the USB in UEFI mode with networking disconnected. Check that License
@@ -42,7 +55,8 @@ manually on firmware that honors the flag.
 
 ## Inputs
 
-* Stage the separate mokutil-shim from build/offline/graphics-tools.sh
+* Rebuild the separate mokutil-shim with build/offline/graphics-tools.sh
+  whenever mokutil-shim-status.patch changes. Stage the resulting client
   under extra/ or set PRISM_MOK_CLIENT. The tool uses shim's boot snapshot
   when the firmware loses the SecureBoot runtime variable. It still
   requires MokManager confirmation and never sets the Secure Boot state.
@@ -51,8 +65,17 @@ manually on firmware that honors the flag.
   review stale keys after the new kernel boots. Keep keys for offline
   copies or old backups you intend to boot. Untagged keys need manual review.
 
-* Build the Beta 1700 base and native Flow 3 bundle first. Put both
-  in /out/beta-1700/build or set PRISM_BETA_PACKAGES to their directory.
+  Test with the standard EFI variables and with a machine that exposes
+  SecureBoot only through shim. Check the pending driver
+  certificate with /usr/libexec/prismos/mokutil-shim --list-new before
+  reboot. A failed enrollment leaves a diagnostic in
+  /var/log/prismos-enrollment.log on the installed system. Preserve pending
+  requests and BootNext. After confirmation, check the running kernel,
+  the driver certificate with mokutil --test-key, the kernel log, lockdown
+  and the loaded NVIDIA modules before reviewing obsolete certificates.
+
+* Build the Beta 1703 base and native Flow 3 bundle first. Put both
+  in /out/beta-1703/build or set PRISM_BETA_PACKAGES to their directory.
   The refresh verifies their hashes and installs only existing Prism
   packages offline. Build /tmp/ui-installs from packages/prismos-installs
   alongside /tmp/ui-settings before collecting the desktop overlay.
@@ -67,17 +90,31 @@ manually on firmware that honors the flag.
 * Provide the signed offline graphics archive under
   `extra/usr/share/prism-offline` if the base lacks the current cache.
   Keep the signed Debian kernel, its headers and the cached kernel version
-  together. The 7.4 payload is installed and signed on the destination PC.
+  together. The destination retains the original Debian signature.
 
 ## Build and test
 
-Beta 1698 retains Debian Experimental's linux-signed-amd64
-7.4+1~exp1 (binary package linux-binary-7.4-amd64 7.4-1~exp1) for
-startup and recovery. The destination gets Prism Linux 7.4.0-4
-(7.4.0-prism-beta4), signed locally during Secure Boot installation.
-Build with x86_64-linux-gnu-gcc-16 (16.2.0) and the previous Prism config
-using build/offline/linux74.sh. Keep the matching compiler available for
-offline DKMS builds. Use a fresh module directory for each kernel revision.
+Beta 1703 uses Debian Experimental linux-signed-amd64 7.4+1~exp1
+(binary linux-binary-7.4-amd64 7.4-1~exp1) for USB, recovery and the
+installed OS. Run stage-kernel.sh before sealing the root. Keep the
+SHA-256 in stage-kernel.sh and verify-media.sh in sync with the verified
+Debian package. No local kernel certificate is required. Test a VM with
+built-in graphics without a code, then check driver-only enrollment on
+supported NVIDIA or Broadcom hardware. Keep GCC 16.2 for offline DKMS.
+Fresh Beta images carry /etc/prismos/single-boot. Their GRUB entries
+load the same installed Debian kernel for normal, safe graphics and
+startup manager modes. Recovery remains an explicit user action. The
+installer registers only the vendor shim. Enrollment reuses that shim.
+A firmware registration failure must stop installation. The USB still
+needs its standard removable-media loader. Do not remove loaders from
+shared EFI partitions or opt existing PCs in during package upgrades.
+
+Test on fresh EFI variables with no NIC, then with NAT. Before first
+boot inspect the virtual disk ESP for just EFI/prismos. Confirm there
+is no second Prism entry and check the running kernel, Secure Boot and
+lockdown after login. Compare the boot ID, shim snapshot and raw runtime
+EFI variables on affected hardware before attributing a regression to a
+kernel or reporting a successful fix.
 Update the four kernel metapackages, versioned packages, build tools,
 headers and linux-libc-dev together when changing the USB kernel.
 Re-index the offline repo with the matching headers, kbuild and libc
@@ -140,7 +177,24 @@ SQLite repository and the RC6 graphics marker. Regenerate the squashfs,
 media label, reset manifest and its signature before assembling the ISO.
 Pass `stable` as the third argument to verify-media.sh. The default is Beta.
 
-## Still Light local Beta preview
+## Still Light Beta 1703
+
+Start with a clean Beta staging tree, never a disk from the test VM.
+Check the archive signatures, the Packages digest and the 1703 base and
+native bundle against that index. Refresh the cached Beta InRelease and
+Packages in the image with those same files. Use sync-desktop.sh with
+the build mounts from refresh.sh to install the signed packages offline.
+The five components at r1703 are base, branding, settings, shell and
+startup. Installs and Proton stay at r1701. The native Settings binary
+comes from the checked bundle. Preserve the Still Light USB assets and
+regenerate the target initramfs as in stage.sh before squashing.
+Run check-still-light.py against root and media. Sign the new reset
+manifest and ISO checksum. Verify the final media with verify-media.sh.
+Test fresh Secure Boot installs on separate disks, first with no NIC and
+then with a connected NIC. Check the package versions, account creation,
+boot and Settings after installation.
+
+## Earlier Still Light local Beta preview
 
 Use a separate copy of the prepared 1702 Beta root and media. Build
 `packages/prismos-shell/screensaver/module` with the matching native Qt SDK,

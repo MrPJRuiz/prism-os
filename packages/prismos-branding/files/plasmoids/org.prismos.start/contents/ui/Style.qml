@@ -15,9 +15,9 @@ QtObject {
 
     readonly property int radiusItem: 10
     readonly property int radiusStart: 22
-    readonly property int menuWidth: 740
+    readonly property int menuWidth: 720
     readonly property int padTop: 26
-    readonly property int padSide: 28
+    readonly property int padSide: 34
     readonly property int sectionGap: 22
     readonly property int footerHeight: 64
     readonly property int searchHeight: 652

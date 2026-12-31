@@ -259,7 +259,9 @@ QString aboutPc(const QString &package, bool screens)
     QString firmware = uefi ? QStringLiteral("UEFI") : QStringLiteral("BIOS (legacy)");
     if (uefi) {
         QFile secure(QStringLiteral("/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"));
-        if (secure.open(QIODevice::ReadOnly)) {
+        if (QFileInfo::exists(QStringLiteral("/run/prismos-secureboot-active"))) {
+            firmware += QStringLiteral(", Secure Boot on");
+        } else if (secure.open(QIODevice::ReadOnly)) {
             const QByteArray value = secure.readAll();
             firmware += value.size() >= 5 && value.at(4) == 1 ? QStringLiteral(", Secure Boot on") : QStringLiteral(", Secure Boot off");
         }

@@ -123,7 +123,7 @@ chip_in() {
 
 is_installed() { [ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null || true)" = installed ]; }
 
-secure_boot() { mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"; }
+secure_boot() { [ -f /run/prismos-secureboot-active ] || mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"; }
 
 is_live() { [ -d "$LIVE/LiveOS" ]; }
 

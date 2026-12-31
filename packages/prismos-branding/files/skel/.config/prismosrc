@@ -24,7 +24,7 @@ Enabled=true
 Mode=time-of-day
 
 [Taskbar]
-Style=floating
+Style=docked
 
 [Clock]
 Hours=12

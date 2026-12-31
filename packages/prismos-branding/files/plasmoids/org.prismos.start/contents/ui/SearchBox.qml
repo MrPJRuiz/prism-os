@@ -59,14 +59,14 @@ FocusScope {
         iconSize: 17
         iconInset: 16
         leftPadding: 45
-        placeholderText: qsTr("Search apps, files and settings")
+        placeholderText: qsTr("Search apps, settings, and files")
         color: UI.Style.inkStrong
         font.pixelSize: UI.Style.px(box.active ? 15 : 14)
-        Accessible.name: qsTr("Search apps, files and settings")
+        Accessible.name: qsTr("Search apps, settings, and files")
 
         background: Rectangle {
             radius: height / 2
-            color: UI.Style.surfaceSunken
+            color: UI.Style.dark ? "#7120304c" : "#aaffffff"
             border.width: 1
             border.color: box.active ? UI.Style.accentBorderStrong : UI.Style.borderGlass
             Behavior on border.color {

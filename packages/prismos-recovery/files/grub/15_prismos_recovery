@@ -72,6 +72,7 @@ echo 'fi'
 echo 'if [ "${prismos_reason}" = "reset-everything" ]; then'
 echo '	set prismos_ram="rd.live.ram=1"'
 echo 'fi'
+if [ ! -f /etc/prismos/single-boot ]; then
 newest=$(for f in /boot/vmlinuz-*; do
     if grub_file_is_not_garbage "$f"; then echo "${f#/boot/vmlinuz-}"; fi
 done | version_sort -r | head -n 2)
@@ -106,6 +107,8 @@ echo 'else'
 echo '	set prismos_tries=1'
 echo '	save_env prismos_tries'
 echo 'fi'
+
+fi
 
 if [ -n "$have_recovery" ]; then
     echo 'if keystatus --shift; then'

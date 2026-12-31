@@ -3,6 +3,7 @@
 # trusted Prism signing key from the builder, never one extracted from media.
 set -euo pipefail
 drivers=$(realpath "$(dirname "$0")/../../../packages/prismos-settings/data")
+boot_lock=$(realpath "$(dirname "$0")/boot-stack.sha256")
 iso=$(realpath "${1:?ISO path}")
 key=$(realpath "${2:?trusted Prism archive key}")
 suite=${3:-beta}
@@ -24,6 +25,12 @@ sbverify --list live/vmlinuz | grep 'Debian Secure Boot Signer'
 test -s EFI/boot/bootx64.efi
 test -s EFI/boot/grubx64.efi
 test -s EFI/boot/mmx64.efi
+if [[ $suite == beta ]]; then
+    grep '  pool/grub-efi-amd64-signed_' "$boot_lock" |
+        sed 's@  pool/@  pool/efi/@' | sha256sum -c -
+    dpkg-deb --fsys-tarfile pool/efi/grub-efi-amd64-signed_*.deb |
+        tar -xOf - ./usr/lib/grub/x86_64-efi-signed/gcdx64.efi.signed | cmp - EFI/boot/grubx64.efi
+fi
 fs=LiveOS/squashfs.img
 test "$(stat -c %s "$fs")" -lt 4294967296
 unsquashfs -l "$fs" >paths
@@ -45,6 +52,7 @@ if grep -E '(620\.70\.10.*\.deb|/var/lib/dkms/mok.key|/var/lib/prismos/driver-si
 fi
 unsquashfs -cat "$fs" etc/apt/sources.list.d/prismos.sources | grep -Fx "Suites: $suite"
 unsquashfs -cat "$fs" usr/share/prism-offline/driver-version | grep -Fx 620.85.02
+unsquashfs -cat "$fs" usr/sbin/prism-enroll | cmp "$drivers/../../prismos-base/files/libexec/prism-enroll" -
 for helper in prism-mok-retire prism-mok-review; do
     unsquashfs -cat "$fs" "usr/libexec/prismos/$helper" | cmp "$drivers/../../prismos-base/files/libexec/$helper" -
 done
@@ -55,12 +63,14 @@ done
 (
     mkdir -p db
     unsquashfs -cat "$fs" var/lib/dpkg/status >db/status
-    for pkg in prismos-base prismos-settings prismos-installs prismos-proton; do
+    for pkg in prismos-base prismos-settings prismos-branding prismos-shell prismos-startup prismos-installs prismos-proton; do
         revision=1701
-        if [[ $pkg == prismos-base && $suite == beta ]]; then revision=1702; fi
+        if [[ $pkg != prismos-installs && $pkg != prismos-proton && $suite == beta ]]; then revision=1703; fi
         dpkg-query --admindir="$PWD/db" -W -f='${Status} ${Version}\n' "$pkg" | grep -E "^install ok installed .+\+r${revision}$"
     done
     if [[ $suite == beta ]]; then
+        unsquashfs -cat "$fs" usr/share/prismos/notes.json | python3 -c 'import json,sys; sys.exit(json.load(sys.stdin)["builds"][0]["build"] != 1703)'
+        unsquashfs -cat "$fs" usr/libexec/prismos/flow3-review | grep -Fq '+flow3+r1703'
         unsquashfs -cat "$fs" usr/libexec/prismos/prism-efi | cmp "$drivers/../../prismos-base/files/libexec/prism-efi" -
         unsquashfs -cat "$fs" usr/libexec/prismos-installer/check-computer | cmp "$drivers/../../prismos-installer/files/libexec/check-computer" -
         for page in graphics calamares-navigation; do
@@ -73,18 +83,32 @@ done
     # Source linux-signed-amd64 7.4+1~exp1. Check the exact signed kernel,
     # independent of the local signing step for the installed OS payload.
     echo 'bf26df1e83d422e248d80aec70478358226562f8404caceb6cbbf89291881b4f  live/vmlinuz' | sha256sum -c -
-    unsquashfs -cat "$fs" usr/share/prism-beta-graphics/linux.deb >primary.deb
-    test "$(dpkg-deb -f primary.deb Package)" = prismos-linux74
-    test "$(dpkg-deb -f primary.deb Version)" = 7.4.0-4
-    dpkg-deb --fsys-tarfile primary.deb | tar -xOf - ./boot/config-7.4.0-prism-beta4 >primary.config
+    if [[ $suite == beta ]]; then
+        grep -Fxq squashfs-root/etc/prismos/single-boot paths
+        # A stale executable hook requests an external GRUB module on EFI.
+        unsquashfs -ll "$fs" etc/grub.d/25_bli | grep -E '^-rw-r--r-- .*etc/grub.d/25_bli$'
+        grep -Fxq squashfs-root/usr/share/icons/hicolor/48x48/apps/steam.png paths
+        grep -Fxq squashfs-root/usr/share/prismos/lock-ui/LightGlass.qml paths
+        unsquashfs -cat "$fs" "usr/lib/modules/$k/vmlinuz" | cmp live/vmlinuz -
+        unsquashfs -cat "$fs" usr/lib/prismos/grub.d/single-boot | cmp "$drivers/../../prismos-base/files/grub/single-boot" -
+        unsquashfs -cat "$fs" usr/share/prism-beta-graphics/debian-kernel | grep -Fx "$k $(sha256sum live/vmlinuz | cut -d' ' -f1)"
+        if grep -Fxq squashfs-root/usr/share/prism-beta-graphics/linux.deb paths; then exit 1; fi
+        test "$(grep -c '^squashfs-root/boot/vmlinuz-' paths)" = 1
+        unsquashfs -cat "$fs" "boot/config-$k" >primary.config
+        grep -Fx 'CONFIG_MODULE_SIG=y' primary.config
+    else
+        unsquashfs -cat "$fs" usr/share/prism-beta-graphics/linux.deb >primary.deb
+        test "$(dpkg-deb -f primary.deb Package)" = prismos-linux74
+        test "$(dpkg-deb -f primary.deb Version)" = 7.4.0-4
+        dpkg-deb --fsys-tarfile primary.deb | tar -xOf - ./boot/config-7.4.0-prism-beta4 >primary.config
+        grep -Fx 'CONFIG_MODULE_SIG_ALL=y' primary.config
+    fi
     grep -Fx 'CONFIG_GCC_VERSION=160200' primary.config
     grep -Fx 'CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT=y' primary.config
-    grep -Fx 'CONFIG_MODULE_SIG_ALL=y' primary.config
     grep -Fxq squashfs-root/usr/bin/x86_64-linux-gnu-gcc-16 paths
     unsquashfs -cat "$fs" "boot/vmlinuz-$k" | cmp live/vmlinuz -
     grep -Fxq "squashfs-root/boot/initrd.img-$k" paths
     grep -Fxq squashfs-root/usr/bin/unshare paths
-    grep -Fxq squashfs-root/usr/share/prism-beta-graphics/linux.deb paths
     grep -Fxq squashfs-root/usr/libexec/prismos-installer/stage-proton paths
     unsquashfs -cat "$fs" usr/share/prismos-proton/pinned.json >pinned.json
     cmp pinned.json "$drivers/../../prismos-proton/data/pinned.json"

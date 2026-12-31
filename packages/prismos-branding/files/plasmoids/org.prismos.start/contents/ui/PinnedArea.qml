@@ -8,7 +8,7 @@ import PrismOS.UI as UI
 // Start's pinned apps and their folders, worked as one scene so that every
 // app is a single icon that travels: from its place on the grid, into a
 // folder's little plate, out to full size in the open folder and back. The
-// grid is six columns of 92 px rows, a 42 px icon over a 12 px name; a
+// grid is five columns of 92 px rows, a 42 px icon over a 12 px name; a
 // folder is a 42 px plate holding up to four 16 px icons 3 px apart, and
 // opens into a panel of four 104 px columns with its name on top.
 //
@@ -36,14 +36,14 @@ FocusScope {
     signal exitUp()
     signal exitDown()
 
-    // Six columns and three rows at Start's own size; dragging Start bigger
+    // Five columns and three rows at Start's own size; dragging Start bigger
     // adds whole columns and rows (StartMenu's extraColumns and extraRows).
     property int extraColumns: 0
     property int extraRows: 0
-    readonly property int columns: 6 + extraColumns
+    readonly property int columns: 5 + extraColumns
     readonly property int maxRows: 3 + extraRows
     readonly property real gap: 2
-    readonly property real rowHeight: 92 + UI.Style.px(12) - 12
+    readonly property real rowHeight: (Screen.height < 800 ? 76 : 96) + UI.Style.px(12) - 12
     readonly property real cellWidth: (width + gap) / columns
     readonly property real cellHeight: rowHeight + gap
     readonly property real labelHeight: UI.Style.px(12) + 4
@@ -52,9 +52,9 @@ FocusScope {
     readonly property int rows: Math.max(1, Math.ceil(entries.length / columns))
     implicitHeight: Math.min(rows, maxRows) * cellHeight - gap
     // The height at Start's own size, which sets Start's smallest size. It
-    // counts six columns whatever the width, so dragging Start wider never
+    // counts five columns whatever the width, so dragging Start wider never
     // makes it shorter.
-    readonly property real baseHeight: Math.max(1, Math.min(3, Math.ceil(entries.length / 6))) * cellHeight - gap
+    readonly property real baseHeight: Math.max(1, Math.min(3, Math.ceil(entries.length / 5))) * cellHeight - gap
 
     // A long list scrolls a row at a time, by the wheel or the keyboard.
     property int firstRow: 0
@@ -768,7 +768,7 @@ FocusScope {
                 width: scene.panelColumnWidth
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
-                size: 12
+                size: 13
                 text: plate.folder ? plate.folder.name : ""
                 opacity: plate.spot && !plate.isOpen ? plate.spot.name : 0
                 visible: !plate.isOpen
@@ -888,6 +888,7 @@ FocusScope {
                     id: icon
                     anchors.fill: parent
                     source: node.info ? node.info.decoration : ""
+                    contentScale: 1.0
                     // Lifted: a soft shadow under it.
                     layer.enabled: node.held
                     layer.effect: MultiEffect {
@@ -906,7 +907,7 @@ FocusScope {
                 width: scene.panelColumnWidth
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
-                size: 12
+                size: 13
                 text: node.info ? Helpers.appName(String(node.info.favoriteId), String(node.info.display)) : ""
                 opacity: node.spot ? node.spot.name : 0
                 Behavior on opacity {

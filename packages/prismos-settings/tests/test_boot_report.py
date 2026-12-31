@@ -9,6 +9,19 @@ check = runpy.run_path(str(Path(__file__).parents[1] / "data/anticheat-check"))
 
 
 class BootReportTest(unittest.TestCase):
+    def test_missing_volatile_variables(self):
+        evidence = dict(boot="current", SecureBoot=1, SetupMode=0,
+                        kernel="enabled", lockdown="on")
+        result = self.probe(evidence, taint="O")
+        self.assertEqual(result["secure_boot"], "on")
+        self.assertEqual(result["lockdown"], "on")
+        for change in (dict(kernel="disabled"), dict(lockdown="off"), dict(kernel=None)):
+            self.assertEqual(self.probe(evidence | change)["secure_boot"], "firmware_only")
+        self.assertEqual(self.probe(evidence | dict(MokSBStateRT=1))["secure_boot"],
+                         "validation_disabled")
+        self.assertEqual(self.probe(evidence | dict(kernel="disabled"), b"\x06\0\0\0\1")["secure_boot"],
+                         "firmware_only")
+
     def probe(self, report, runtime=b"", taint="OE"):
         def read(path, mode="r"):
             if path == check["BOOT_REPORT"]:

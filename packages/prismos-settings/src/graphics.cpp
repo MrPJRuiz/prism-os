@@ -207,6 +207,8 @@ bool Graphics::canUseDebianBuild() const
 // The firmware's SecureBoot variable: four bytes of attributes, then 1 for on.
 bool Graphics::secureBoot() const
 {
+    if (QFileInfo::exists(QStringLiteral("/run/prismos-secureboot-active")))
+        return true;
     const QByteArray value = readFile(QStringLiteral("/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"));
     return value.size() >= 5 && value.at(4) == 1;
 }

@@ -6,6 +6,7 @@ ConditionPathExists=|/var/lib/prismos/graphics-driver/enrol-code
 ConditionPathExists=|/var/lib/prismos/graphics-driver/enrol-asked
 ConditionPathExists=|/var/lib/prismos/graphics-driver/enrol-result
 Before=prismos-graphics-driver-fallback.service display-manager.service
+After=prismos-boot-report.service
 
 [Service]
 Type=oneshot

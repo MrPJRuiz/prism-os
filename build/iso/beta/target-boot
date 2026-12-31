@@ -107,7 +107,12 @@ update-grub
 cfg=/boot/grub/grub.cfg
 grub-script-check "$cfg"
 for k in "${versions[@]}"; do
-    grep -F "vmlinuz-$k UUID=$uuid " "$cfg" >/dev/null
+    if [[ -f /etc/prismos/single-boot ]]; then
+        grep -F "vmlinuz-$k root=UUID=$uuid " "$cfg" >/dev/null
+        if grep -Eq 'prismos[.]mok_fallback|menuentry .*prismos-previous-|vmlinuz-.*-prism-beta' "$cfg"; then exit 1; fi
+    else
+        grep -F "vmlinuz-$k UUID=$uuid " "$cfg" >/dev/null
+    fi
     grep -Fq "initrd.img-$k" "$cfg"
 done
 sync -f /boot

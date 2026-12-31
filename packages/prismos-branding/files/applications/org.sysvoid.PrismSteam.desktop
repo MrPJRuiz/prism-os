@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Steam
+NoDisplay=true
 Comment=Play games or set up Steam on Prism OS
 Exec=/usr/libexec/prismos/prism-steam
 Icon=steam

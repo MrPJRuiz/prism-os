@@ -92,11 +92,16 @@ prepare)
     cp -a tree/{pool,live,boot,EFI} "$dir/"
     printf 'Prism OS 1.0 — Refraction (RC6 · %s · %s) by sysVoid\n' "$rev" "$suite" >"$dir/.disk/info"
     roots=(root)
-    graphics=root/usr/share/prism-beta-graphics/linux.deb
-    test -s "$graphics"
-    {
+    if [[ $suite == beta ]]; then
+        bash /src/build/iso/beta/stage-kernel.sh root
+        cmp root/boot/vmlinuz-7.4-amd64 tree/live/vmlinuz
+    else
+        graphics=root/usr/share/prism-beta-graphics/linux.deb
+        test -s "$graphics"
         test "$(dpkg-deb -f "$graphics" Package)" = prismos-linux74
         test "$(dpkg-deb -f "$graphics" Version)" = 7.4.0-4
+    fi
+    {
         test -x root/usr/libexec/prismos-installer/graphics
         test -x root/usr/sbin/prism-enroll
         test -x root/usr/bin/sbsign

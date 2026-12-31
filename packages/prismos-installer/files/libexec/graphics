@@ -1,5 +1,6 @@
 #!/usr/bin/python3 -I
 """Calamares only. Never put an enrollment password in argv, logs or the target."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -153,6 +154,7 @@ def installation_inputs(plan):
     # Live drivers can finish binding after the page opens. Display labels
     # aren't install decisions. Check actual hardware and driver selection.
     return (plan['beta'], plan.get('secure'), plan.get('nvidia'),
+            plan.get('debian'), plan.get('broadcom'), plan.get('bootState'),
             [(gpu['slot'], gpu['vendor'], gpu['device']) for gpu in plan.get('gpus', [])])
 
 
@@ -191,7 +193,9 @@ def channel(path):
 
 
 def probe():
-    if not channel(SUITE) or not (PAYLOAD / 'linux.deb').is_file():
+    suite = channel(SUITE)
+    debian = suite == 'beta' and (PAYLOAD / 'debian-kernel').is_file()
+    if not suite or (not debian and not (PAYLOAD / 'linux.deb').is_file()):
         return {'beta': False}
     gpus = adapters(PCI.iterdir(), DRM)
     cards, supported = detect(gpus, TABLE.read_text())
@@ -201,7 +205,13 @@ def probe():
     state = secure_boot()
     # A live shim with validation disabled can still be followed by a
     # validating installed boot. Never select an unsigned kernel on doubt.
-    return dict(beta=True, secure=state not in ('legacy', 'off'),
+    wifi = Path('/usr/libexec/prismos/settings-wifi-driver')
+    broadcom = debian and wifi.is_file() and subprocess.run(
+        [wifi, 'eligible'], capture_output=True).returncode == 0
+    # The wizard uses secure to decide whether to display an enrollment code.
+    needs_key = not debian or supported or broadcom
+    return dict(beta=True, debian=debian, broadcom=broadcom, bootState=state,
+                secure=bool(needs_key and state not in ('legacy', 'off')),
                 uncertain=state not in ('on', 'off', 'legacy'),
                 cards=cards, nvidia=supported, gpus=gpus)
 
@@ -241,11 +251,19 @@ def install(root):
         raise RuntimeError('Missing signed live kernel or fallback initramfs')
     keys = root / KEYS.relative_to('/')
     keys.mkdir(mode=0o700, parents=True, exist_ok=True)
-    (keys / 'fallback').write_text(fallback + '\n')
-    target('dpkg', '-i', str(PAYLOAD / 'linux.deb'))
-    target('depmod', '-a', KERNEL)
-    image = boot / ('vmlinuz-' + KERNEL)
-    original = root / 'usr/lib/prismos' / ('vmlinuz-' + KERNEL)
+    debian = plan.get('debian', False)
+    kernel = fallback if debian else KERNEL
+    if debian:
+        expected = (PAYLOAD / 'debian-kernel').read_text().strip().split()
+        digest = hashlib.sha256((boot / ('vmlinuz-' + kernel)).read_bytes()).hexdigest()
+        if expected != [kernel, digest]:
+            raise RuntimeError('Installed Debian kernel does not match the signed installer kernel')
+    else:
+        (keys / 'fallback').write_text(fallback + '\n')
+        target('dpkg', '-i', str(PAYLOAD / 'linux.deb'))
+        target('depmod', '-a', KERNEL)
+        image = boot / ('vmlinuz-' + KERNEL)
+        original = root / 'usr/lib/prismos' / ('vmlinuz-' + KERNEL)
     suffix = ''
     if code:
         # A disk without a stable WWN, or an older image, still installs.
@@ -257,6 +275,7 @@ def install(root):
                     c in '0123456789abcdef-' for c in tag[7:]):
                 suffix = 'OU=' + tag + '/'
                 (keys / 'retire-once').touch()
+    if code and not debian:
         # One machine, one installation. Only the public boot certificate survives.
         with tempfile.TemporaryDirectory(dir=STATE) as temp:
             key, pem = Path(temp) / 'boot.key', Path(temp) / 'boot.pem'
@@ -266,12 +285,15 @@ def install(root):
             run('openssl', 'x509', '-in', pem, '-outform', 'DER', '-out', keys / 'kernel.der')
             run('sbsign', '--key', key, '--cert', pem, '--output', image, original)
             run('sbverify', '--cert', pem, image)
-    else:
+    elif not debian:
         shutil.copyfile(original, image)
-    image.chmod(0o600)
+    if not debian:
+        image.chmod(0o600)
     wifi = '/usr/libexec/prismos/settings-wifi-driver'
     broadcom = (root / wifi[1:]).is_file() and not subprocess.run(
         ['chroot', root, wifi, 'eligible']).returncode
+    if debian and broadcom != plan['broadcom']:
+        raise RuntimeError('Wi-Fi driver requirements changed. Restart the installer.')
     if plan['nvidia']:
         try:
             Path('/run/prism-finalize-2-nvidia').touch()
@@ -302,17 +324,17 @@ def install(root):
         try:
             if plan['nvidia']:
                 target('PRISM_INSTALL_GRAPHICS=1', DRIVER, 'nvidia-own', 'latest')
-                target('dkms', 'autoinstall', '-k', KERNEL)
+                target('dkms', 'autoinstall', '-k', kernel)
             if broadcom:
                 target(wifi, 'setup')
                 broadcom = (root / 'var/lib/prismos/wifi-driver-unproven').exists()
         finally:
             policy.unlink()
-        target('depmod', '-a', KERNEL)
+        target('depmod', '-a', kernel)
         modules = ['nvidia', 'nvidia_drm', 'nvidia_modeset', 'nvidia_uvm'] if plan['nvidia'] else []
         if broadcom:
             modules.append('wl')
-        for version in (fallback, KERNEL):
+        for version in dict.fromkeys((fallback, kernel)):
             for module in modules:
                 def field(name):
                     return target('modinfo', '-k', version, '-F', name, module,
@@ -328,7 +350,8 @@ def install(root):
         if code and modules:
             shutil.copyfile(signing / 'cert.der', keys / 'driver.der')
             (STATE / 'driver-verified').touch()
-    (root / PAYLOAD.relative_to('/') / 'linux.deb').unlink()
+    if not debian:
+        (root / PAYLOAD.relative_to('/') / 'linux.deb').unlink()
     target('grub-editenv', '/boot/grub/grubenv', 'set', 'prismos_kernel_ok=' + fallback)
 
 
@@ -336,12 +359,21 @@ def finish(root):
     plan = json.loads((STATE / 'plan').read_text())
     if plan.get('secure'):
         keys = root / KEYS.relative_to('/')
-        certs = [keys / 'kernel.der']
+        certs = [] if plan.get('debian') else [keys / 'kernel.der']
         if plan['nvidia'] or (STATE / 'driver-verified').is_file():
             certs.append(keys / 'driver.der')
+        if not certs:
+            (STATE / 'plan').unlink()
+            return
         result = subprocess.run(['/usr/sbin/prism-enroll', '--installer', root / 'boot/efi', *certs],
                                 input=plan['code'] + '\n', text=True, capture_output=True)
         if result.returncode:
+            detail = (result.stderr.strip().splitlines() or ['unknown enrollment error'])[-1][:240]
+            print('Prism enrollment: ' + detail, file=sys.stderr)
+            try:
+                (root / 'var/log/prismos-enrollment.log').write_text(detail + '\n')
+            except OSError as exc:
+                print('Could not save enrollment diagnostic:', exc, file=sys.stderr)
             # Boot files are complete. Do not discard the installation or
             # overwrite another OS's pending request when EFI refuses writes.
             run('chroot', root, 'grub-editenv', '/boot/grub/grubenv', 'set', 'prismos_mok_skipped=1')

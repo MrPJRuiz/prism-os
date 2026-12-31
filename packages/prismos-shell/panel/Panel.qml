@@ -5,6 +5,7 @@
 */
 
 import QtQuick 2.15
+import "file:///usr/share/prismos/lock-ui" as Still
 import QtQuick.Window 2.15
 import QtQuick.Layouts 1.1
 import QtQml 2.15
@@ -584,10 +585,9 @@ Item {
 
             // Docked: the bar fills its edge of the screen, with a hairline
             // along the edge that faces the desktop.
-            Rectangle {
+            Still.LightGlass {
                 visible: root.docked
                 anchors.fill: parent
-                color: UI.Style.taskbarDocked
             }
             Rectangle {
                 visible: root.docked

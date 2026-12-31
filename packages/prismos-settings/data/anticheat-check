@@ -102,9 +102,23 @@ def boot_report():
 
 
 def write_report():
+    active = "/run/prismos-secureboot-active"
+    try:
+        os.unlink(active)
+    except FileNotFoundError:
+        pass
     # Only root can read shim's table. Publish just the flags and the
     # enrolled certificate's serial, never the key directory or MOK list.
     report = {"boot": read("/proc/sys/kernel/random/boot_id").strip()}
+    # Some firmware loses volatile variables after the EFI stub reads them.
+    # Keep the kernel's own decision and enforcement state for unprivileged UI.
+    log = run("dmesg", "--kernel", "--notime")
+    states = set(re.findall(r"^secureboot: Secure boot (enabled|disabled)$", log, re.M))
+    if len(states) == 1:
+        report["kernel"] = states.pop()
+    lock = read("/sys/kernel/security/lockdown")
+    if re.search(r"\[(integrity|confidentiality|none)\]", lock):
+        report["lockdown"] = "off" if "[none]" in lock else "on"
     for name in ("SecureBoot", "SetupMode", "MokSBStateRT"):
         flag = read("/sys/firmware/efi/mok-variables/" + name, "rb")
         if flag in (bytes([0]), bytes([1])):
@@ -119,6 +133,12 @@ def write_report():
         json.dump(report, out)
     os.chmod(BOOT_REPORT + ".new", 0o644)
     os.replace(BOOT_REPORT + ".new", BOOT_REPORT)
+    # Root-owned, volatile compatibility signal for other Prism tools.
+    if (report.get("kernel") == "enabled" and report.get("lockdown") == "on"
+            and report.get("SecureBoot") == 1 and report.get("SetupMode") == 0
+            and secure_boot() == "on"):
+        with open(active, "x"):
+            pass
 
 
 def secure_boot():
@@ -130,9 +150,14 @@ def secure_boot():
     if report.get("MokSBStateRT") == 1:
         return "validation_disabled"
     data = read(f"/sys/firmware/efi/efivars/SecureBoot-{EFI_GLOBAL}", "rb")
+    if report.get("kernel") == "disabled" and (report.get("SecureBoot") == 1 or data[4:] == b"\x01"):
+        return "firmware_only"
     if len(data) >= 5:
         return "on" if data[4] == 1 else "off"
     if report.get("SecureBoot") == 1:
+        if (report.get("SetupMode") == 0 and report.get("kernel") == "enabled"
+                and report.get("lockdown") == "on"):
+            return "on"
         return "firmware_only"
     return "off" if report.get("SecureBoot") == 0 else "unknown"
 
@@ -147,7 +172,8 @@ def startup(vendor):
     # and wants exactly "on" (Standard's "on,igfx_off" failed, #149).
     first = next((arg for arg in args if arg.startswith("intel_iommu=")), None)
     if (all(arg in args for arg in STARTUP_ARGS) and first == "intel_iommu=on"
-            and any(arg in args for arg in ("lockdown=integrity", "lockdown=confidentiality"))):
+            and (os.path.isfile("/run/prismos-secureboot-active")
+                 or any(arg in args for arg in ("lockdown=integrity", "lockdown=confidentiality")))):
         return "on"
     # A file from before the igfx_off fix needs writing again.
     if "prismos-anticheat 2" not in read(STARTUP_FILE):
@@ -213,6 +239,9 @@ def lockdown():
     text = read("/sys/kernel/security/lockdown")
     if text:
         return "off" if "[none]" in text else "on"
+    state = boot_report().get("lockdown")
+    if state in ("on", "off"):
+        return state
     # securityfs closed to everyone but root: Debian's kernel locks itself
     # down whenever Secure Boot is on, unless told otherwise at start-up.
     cmdline = read("/proc/cmdline")

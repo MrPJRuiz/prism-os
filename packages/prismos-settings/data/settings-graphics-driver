@@ -988,7 +988,7 @@ nvidia | nvidia-own)
         echo 0 > "$STATE/trial"
         exit 0
     fi
-    if ! mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"; then
+    if [ ! -f /run/prismos-secureboot-active ] && ! mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"; then
         hint 4 sb-off
     elif [ -z "$cert" ]; then
         log "sign: Secure Boot is on but there is no key"

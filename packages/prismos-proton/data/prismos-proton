@@ -593,12 +593,12 @@ def steam_shortcut(entry="/usr/share/applications/steam.desktop"):
         desktop = subprocess.check_output(["xdg-user-dir", "DESKTOP"], text=True, timeout=5).rstrip("\n")
         if not os.path.isabs(desktop) or os.path.realpath(desktop) == os.path.realpath(HOME):
             return
-        with open(entry, "rb") as source:
-            os.makedirs(desktop, exist_ok=True)
-            with open(os.path.join(desktop, "steam.desktop"), "xb") as target:
-                shutil.copyfileobj(source, target)
-                target.flush()
-                os.fchmod(target.fileno(), 0o755)
+        # Match Start's Add to desktop. KIO trusts installed application
+        # links and the target follows Valve's updates without stale copies.
+        if not os.path.isfile(entry):
+            return
+        os.makedirs(desktop, exist_ok=True)
+        os.symlink(os.path.abspath(entry), os.path.join(desktop, "steam.desktop"))
     except FileExistsError:
         pass
     except (OSError, subprocess.SubprocessError) as error:

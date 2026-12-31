@@ -1,6 +1,6 @@
 --- a/src/mokutil.c
 +++ b/src/mokutil.c
-@@ -2220,2 +2220,15 @@
+@@ -2220,2 +2220,16 @@
 -		rc = efi_get_variable (efi_guid_global, "SecureBoot",
 -				       &data, &data_size, &attributes);
 +		rc = efi_get_variable (efi_guid_global, "SecureBoot",
@@ -10,6 +10,7 @@
 +		 * kernel's --sb-state result and firmware approval unchanged. */
 +		if (rc < 0 && errno == ENOENT &&
 +		    (command == DELETE || command == LIST_DELETE ||
++		     command == IMPORT || command == LIST_NEW ||
 +		     command == REVOKE_DELETE || command == EXPORT ||
 +		     command == LIST_ENROLLED)) {
 +			rc = mok_get_variable("SecureBoot", &data, &data_size);

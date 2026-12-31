@@ -139,7 +139,7 @@ if [[ -x /usr/libexec/prismos-installer/target-boot ]]; then
         while IFS= read -r line || [[ -n $line ]]; do
             case "$line" in
                 "Preparing boot image for "*-prism-*) phase 4-primary ;;
-                "Preparing boot image for "*) phase 3-fallback ;;
+                "Preparing boot image for "*) if [[ -f /usr/share/prism-beta-graphics/debian-kernel ]]; then phase 4-primary; else phase 3-fallback; fi ;;
             esac
             printf '%s\n' "$line"
         done

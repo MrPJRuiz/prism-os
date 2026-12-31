@@ -32,7 +32,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: content.implicitWidth + 20
         height: Math.max(28, content.implicitHeight + 10)
-        radius: 7
+        radius: height / 2
         baseColor: UI.Style.tone(0.07)
         accessibleName: header.buttonText
         visible: header.buttonText.length > 0

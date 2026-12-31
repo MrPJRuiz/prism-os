@@ -14,7 +14,7 @@ WPage {
     title: qsTr("Graphics")
     subtitle: plan.pending ? qsTr("Checking graphics and Secure Boot…")
               : plan.error ? qsTr("The hardware check did not finish. Retry before installing.")
-              : plan.uncertain ? qsTr("Secure Boot validation could not be confirmed. Prism will sign the kernel and drivers and request key enrollment.")
+              : plan.uncertain ? qsTr("Secure Boot validation could not be confirmed. Prism will request enrollment if local drivers need it.")
               : !plan.beta ? qsTr("This image uses the Debian kernel and built-in graphics drivers.")
               : hasNvidia && !plan.nvidia ? qsTr("NVIDIA 620 does not support every NVIDIA card here. Linux 7.4 will use built-in drivers for all cards.")
               : !gpus.length ? qsTr("No graphics adapters detected. Linux 7.4 will check again at startup.")
@@ -117,7 +117,7 @@ WPage {
 
     Detail {
         visible: !!page.plan.beta && !page.secure
-        text: qsTr("Secure Boot is off. No enrollment code is needed.")
+        text: qsTr("No enrollment code is needed for this installation.")
     }
 
     Rectangle {
@@ -170,7 +170,7 @@ WPage {
     Detail {
         visible: page.secure
         color: "#38486a"
-        text: qsTr("Skipping starts Prism with the signed Debian kernel.\nFor a new code, open Terminal and run sudo prism-enroll.")
+        text: qsTr("Skipping may prevent locally signed drivers from loading.\nFor a new code, open Terminal and run sudo prism-enroll.")
     }
     Controls.CheckBox {
         id: saved

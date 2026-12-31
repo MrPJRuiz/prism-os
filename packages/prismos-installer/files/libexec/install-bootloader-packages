@@ -20,6 +20,12 @@ fi
 
 if [ -d /sys/firmware/efi ]; then
     pool_dir="$pool/efi"
+    if [[ -f "$root/etc/prismos/single-boot" ]]; then
+        chroot "$root" debconf-set-selections <<'EOF'
+grub-efi-amd64 grub2/force_efi_extra_removable boolean false
+grub-efi-amd64 grub2/update_nvram boolean false
+EOF
+    fi
 else
     pool_dir="$pool/bios"
 fi

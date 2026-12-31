@@ -270,11 +270,11 @@ def main():
                        "detail": "Secure Boot is inactive for this boot. Prism OS can still install."})
     elif sb == "validation-disabled":
         checks.append({"id": "secureboot", "status": "info", "title": "Boot validation is disabled in shim",
-                       "detail": "Prism will still sign the kernel and drivers. Check validation after installation."})
+                       "detail": "Local drivers may need enrollment. Check validation after installation."})
     elif sb in ("firmware-on", "firmware-off"):
         detail = ("The firmware reports On, but Linux reports Off for this boot."
                   if sb == "firmware-on" else "The firmware reports Off, but Linux reports On for this boot.")
-        checks.append({"id": "secureboot", "status": "info", "title": "Prism will sign the kernel and drivers",
+        checks.append({"id": "secureboot", "status": "info", "title": "Secure Boot reports disagree",
                        "detail": detail})
     elif sb == "unknown":
         checks.append({"id": "secureboot", "status": "info", "title": "Could not verify Secure Boot",

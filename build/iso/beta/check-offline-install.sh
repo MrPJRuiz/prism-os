@@ -3,7 +3,21 @@
 set -euo pipefail
 root=${1:?staging root}
 test -x "$root/usr/bin/unshare"
-test -s "$root/usr/share/prism-beta-graphics/linux.deb"
+if grep -qx 'Suites: beta' "$root/etc/apt/sources.list.d/prismos.sources"; then
+    read -r abi digest <"$root/usr/share/prism-beta-graphics/debian-kernel"
+    test "$abi" = 7.4-amd64
+    echo "$digest  $root/boot/vmlinuz-$abi" | sha256sum -c -
+    test ! -e "$root/usr/share/prism-beta-graphics/linux.deb"
+    test -f "$root/etc/prismos/single-boot"
+    module_image="$root/usr/lib/modules/$abi/vmlinuz"
+    cmp "$root/boot/vmlinuz-$abi" "$module_image"
+    if [[ "$root/boot/vmlinuz-$abi" -ef "$module_image" ]]; then
+        echo 'Separate the kernel files before extracting across filesystems' >&2
+        exit 1
+    fi
+else
+    test -s "$root/usr/share/prism-beta-graphics/linux.deb"
+fi
 test -s "$root/usr/share/prism-offline/repo/InRelease"
 unshare --net -- chroot "$root" /bin/bash -se <<'CHECK'
 set -euo pipefail

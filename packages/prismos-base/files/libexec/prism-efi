@@ -11,6 +11,7 @@ from uuid import UUID
 
 ESP = Path("/boot/efi")
 VENDOR = ESP / "EFI/prismos"
+SINGLE = Path("/etc/prismos/single-boot")
 LABEL = "Prism OS"
 LOADER = r"\EFI\prismos\shimx64.efi"
 
@@ -49,6 +50,11 @@ def enrollment_next(esp):
     if not os.path.ismount(esp):
         raise ValueError("EFI partition is not mounted")
     disk, number, uuid = partition(esp)
+    if SINGLE.is_file():
+        # Standard shim processes MokNew on its next normal boot.
+        if not entry_id(output("efibootmgr", "-v"), uuid):
+            raise ValueError("Missing registered Prism OS shim")
+        return
     label = "Prism Enrollment"
     loader = r"\EFI\prismos-mok\shimx64.efi"
     listing = output("efibootmgr", "-v")
@@ -175,6 +181,8 @@ def main():
         return
     if not os.path.ismount(ESP):
         sys.exit("EFI partition is not mounted")
+    if sys.argv[1:] == ["--label-only"] and SINGLE.is_file():
+        return
     if sys.argv[1:] == ["--label-only"]:
         if (VENDOR / "shimx64.efi").is_file():
             label_csv()
@@ -187,6 +195,16 @@ def main():
             fallback_visibility(sys.argv[1])
         except (OSError, ValueError, struct.error, subprocess.CalledProcessError) as error:
             sys.exit(str(error))
+        return
+
+    if SINGLE.is_file():
+        subprocess.run(["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi",
+                        "--bootloader-id=prismos", "--no-nvram"], check=True)
+        for name in ("shimx64.efi", "grubx64.efi", "mmx64.efi"):
+            subprocess.run(["sbverify", "--list", VENDOR / name], check=True)
+        if not (VENDOR / "grub.cfg").is_file():
+            sys.exit("Missing Prism GRUB configuration")
+        register()
         return
 
     # Let upgrades refresh the binaries without creating a second, unbranded entry.

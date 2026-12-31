@@ -9,17 +9,33 @@ import sys
 
 KEYS = Path('/var/lib/prismos/boot-keys')
 EFI = Path('/sys/firmware/efi/efivars')
+SNAPSHOT = Path('/sys/firmware/efi/mok-variables')
+CLIENT = Path('/usr/libexec/prismos/mokutil-shim')
+
+
+def client():
+    # Only use the maintenance build on a missing runtime variable. A
+    # snapshot is evidence for enrollment, never proof of kernel lockdown.
+    try:
+        if (not any(EFI.glob('SecureBoot-*')) and CLIENT.is_file()
+                and (SNAPSHOT / 'SecureBoot').read_bytes() == b'\x01'
+                and (SNAPSHOT / 'SetupMode').read_bytes() == b'\x00'):
+            return str(CLIENT)
+    except OSError:
+        pass
+    return 'mokutil'
 
 
 def mok(*args, **kwargs):
-    return subprocess.run(['mokutil', *args], text=True, capture_output=True,
+    return subprocess.run([client(), *args], text=True, capture_output=True,
                           env={'LC_ALL': 'C', 'PATH': '/usr/sbin:/usr/bin:/sbin:/bin'}, **kwargs)
 
 
 def queue(certs, code, esp):
     if not re.fullmatch('[0-9]{8}', code) or not certs:
         raise ValueError('Invalid enrollment request')
-    if any(EFI.glob('MokNew-*')) or any(EFI.glob('MokDel-*')):
+    if any(any(EFI.glob(name + '-*')) for name in
+           ('MokNew', 'MokDel', 'MokAuth', 'MokDelAuth', 'MokXNew', 'MokXDel', 'BootNext')):
         raise RuntimeError('Finish the existing Secure Boot request before retrying.')
     pending = []
     for cert in certs:
@@ -30,6 +46,7 @@ def queue(certs, code, esp):
             pending.append(cert)
     if not pending:
         return False
+    mok('--list-new', check=True)
     mok('--timeout', '30', check=True)
     subprocess.run(['/usr/libexec/prismos/prism-efi', '--enroll-next', esp], check=True)
     mok('--import', *pending, input=code + '\n' + code + '\n', check=True)
@@ -43,11 +60,17 @@ if __name__ == '__main__':
     if os.geteuid():
         sys.exit('Run sudo prism-enroll')
     if sys.argv[1:2] == ['--installer']:
-        queue([Path(p) for p in sys.argv[3:]], sys.stdin.readline().strip(), sys.argv[2])
+        try:
+            queue([Path(p) for p in sys.argv[3:]], sys.stdin.readline().strip(), sys.argv[2])
+        except subprocess.CalledProcessError as exc:
+            # Never log stdin or interactive tool output.
+            sys.exit(f'{Path(exc.cmd[0]).name} {exc.cmd[1]} failed (exit {exc.returncode})')
+        except (ValueError, RuntimeError, OSError) as exc:
+            sys.exit(str(exc))
     elif len(sys.argv) == 1 and sys.stdout.isatty():
-        certs = [KEYS / 'kernel.der']
-        if (KEYS / 'driver.der').exists():
-            certs.append(KEYS / 'driver.der')
+        certs = [KEYS / name for name in ('kernel.der', 'driver.der') if (KEYS / name).is_file()]
+        if not certs:
+            sys.exit('No local certificates require enrollment.')
         code = ''.join(secrets.choice('0123456789') for _ in range(8))
         if queue(certs, code, '/boot/efi'):
             print('Restart and press a key within 30 seconds. Choose Enroll MOK, Continue, Yes.')

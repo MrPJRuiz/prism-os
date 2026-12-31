@@ -199,6 +199,12 @@ function appSource(favoriteId) {
 
 function appName(favoriteId, display) {
     const id = storageId(favoriteId);
+    const stillNames = {
+        "chromium": qsTr("Browser"), "org.kde.gwenview": qsTr("Photos"),
+        "org.prismos.taskmanager": qsTr("System Monitor"),
+        "org.kde.kcalc": qsTr("Calculator")
+    };
+    if (id in stillNames) return stillNames[id];
     return id in friendlyNames ? qsTr(friendlyNames[id]) : (display ?? "");
 }
 

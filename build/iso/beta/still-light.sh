@@ -36,4 +36,5 @@ for img in "$share"/wallpapers/PrismOS/contents/images/*.jpg "$share"/wallpapers
     convert "$share/wallpapers/PrismIdle/day-4K.png" -resize "$size^" -gravity East -extent "$size" -quality 92 "$img"
 done
 bash /src/build/iso/beta/still-light-boot.sh "$root" "${3:?media directory}"
+bash /src/build/iso/beta/stage-taskbar.sh "$root"
 python3 /src/build/iso/beta/check-still-light.py "$root" "$3"

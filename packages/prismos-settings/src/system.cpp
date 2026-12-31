@@ -452,6 +452,8 @@ QString System::secureBoot() const
     }
     QFile var(QStringLiteral("/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"));
     if (!var.open(QIODevice::ReadOnly)) {
+        if (QFileInfo::exists(QStringLiteral("/run/prismos-secureboot-active")))
+            return QStringLiteral("on");
         return QStringLiteral("off");
     }
     // Four bytes of attributes come before the one-byte value.

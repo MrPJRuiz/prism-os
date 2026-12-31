@@ -6,8 +6,7 @@ binary=dl/linux-binary-7.4-amd64_7.4-1~exp1_amd64.deb
 test "$(dpkg-deb -f "$binary" Source)" = 'linux-signed-amd64 (7.4+1~exp1)'
 dpkg-deb --fsys-tarfile "$binary" | tar -xOf - "./usr/lib/modules/$k/vmlinuz" | cmp - "root/boot/vmlinuz-$k"
 mkdir -p media/{boot/grub,live,LiveOS,pool/{bios,efi}}
-cp pool/grub-pc*.deb media/pool/bios/
-cp pool/{grub-efi*,shim*}.deb media/pool/efi/
+cp pool/shim*.deb media/pool/efi/
 cp root/boot/vmlinuz-$k media/live/vmlinuz
 cp -a /prism/. root/
 lib=usr/lib/x86_64-linux-gnu
@@ -19,7 +18,9 @@ cp -r "$p/calamares/branding/prismos/." root/etc/calamares/branding/prismos/
 cp "$p/calamares/modules/"*.conf root/etc/calamares/modules/
 cp "$p/calamares/settings.conf" root/etc/calamares/
 here=/src/build/iso/beta
-install -m755 "$p"/libexec/{graphics,check-computer,install-bootloader-packages} "$here/target-boot" root/usr/libexec/prismos-installer/
+bash "$here/stage-grub.sh"
+bash "$here/stage-kernel.sh" root
+install -m755 "$p"/libexec/{finalize-target,graphics,check-computer,install-bootloader-packages} "$here/target-boot" root/usr/libexec/prismos-installer/
 install -m644 "$here/91-prism-target.conf" root/etc/dracut.conf.d/
 # Keep the desktop and live boot environments separate.
 install -m755 welcome/prismos-welcome root/usr/bin/
@@ -37,6 +38,7 @@ GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT systemd.show_status=auto
 CFG
 install -m755 "$p/install-prismos" root/usr/bin/
 install -Dm755 "${PRISM_MOK_CLIENT:-extra/mokutil-shim}" root/usr/libexec/prismos/mokutil-shim
+install -Dm755 /src/packages/prismos-base/files/libexec/prism-enroll root/usr/sbin/prism-enroll
 chroot root /usr/libexec/prismos/mokutil-shim --version
 install -m755 "$p/libexec/finalize-target" root/usr/libexec/prismos-installer/
 cp /src/packages/prismos-base/files/grub/10_prismos root/usr/lib/prismos/grub.d/
@@ -56,6 +58,7 @@ if [[ -d extra/usr/share/prism-offline ]]; then
 fi
 test "$(cat "$offline/kernel")" = "$k"
 bash /src/build/offline/check-prebuilt.sh "$offline" root/usr/share/keyrings/prism-archive.asc
+bash "$here/stage-taskbar.sh" root
 # Keep these already compressed archives outside squashfs for FAT32 USBs.
 pin=root/usr/share/prismos-proton/pinned.json
 install -Dm644 /src/packages/prismos-proton/data/pinned.json "$pin"

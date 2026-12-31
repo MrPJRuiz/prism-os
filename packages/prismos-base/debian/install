@@ -62,3 +62,4 @@ files/udisks/mount_options.conf etc/udisks2/
 files/performance/prismos-hwp.service usr/lib/systemd/system/
 
 files/libexec/rebuild-startup usr/libexec/prismos/
+files/grub/single-boot usr/lib/prismos/grub.d/

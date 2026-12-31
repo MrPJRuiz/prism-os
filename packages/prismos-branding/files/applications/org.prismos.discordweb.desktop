@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Discord
+Comment=Open Discord in the browser
+Type=Application
+Exec=xdg-open https://discord.com/app
+Icon=/usr/share/prismos/still-light/discord.svg
+Categories=Network;Chat;

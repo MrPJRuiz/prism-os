@@ -72,7 +72,7 @@ def drivers_current(modules):
 
 
 def candidates():
-    if not (KEYS / 'retire-once').is_file() or not (KEYS / 'kernel.der').is_file():
+    if not (KEYS / 'retire-once').is_file() or not any((KEYS / name).is_file() for name in ('kernel.der', 'driver.der')):
         return []
     if any(any(EFI.glob(name + '-*')) for name in
            ('MokNew', 'MokDel', 'MokAuth', 'MokDelAuth', 'MokXNew', 'MokXDel', 'BootNext')):
@@ -91,6 +91,17 @@ def candidates():
         # A restored driver tree can still rely on a previous enrollment.
         if not drivers_current(list(Path('/lib/modules').glob('*/updates/dkms/nvidia*.ko*'))):
             return []
+        if not (KEYS / 'kernel.der').is_file():
+            marker = Path('/usr/share/prism-beta-graphics/debian-kernel')
+            abi = os.uname().release
+            image = Path('/boot/vmlinuz-' + abi)
+            if not marker.is_file() or list(image.parent.glob('vmlinuz-*')) != [image]:
+                return []
+            if marker.read_text().split() != [abi, hashlib.sha256(image.read_bytes()).hexdigest()]:
+                return []
+            if not drivers_current(list(Path('/lib/modules').glob('*/updates/dkms/wl.ko*'))):
+                return []
+            return old
         pem = subprocess.check_output(['openssl', 'x509', '-inform', 'DER', '-in', KEYS/'kernel.der'])
         subprocess.run(['sbverify', '--cert', '/dev/stdin', '/boot/vmlinuz-' + os.uname().release],
                        input=pem, stdout=subprocess.DEVNULL, check=True, timeout=20)

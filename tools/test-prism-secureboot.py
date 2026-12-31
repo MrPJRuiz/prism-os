@@ -12,6 +12,41 @@ probe = runpy.run_path(str(Path(__file__).resolve().parents[1] /
                           "packages/prismos-installer/files/libexec/check-computer"))["secure_boot"]
 
 
+enroll = runpy.run_path(str(Path(__file__).resolve().parents[1] /
+                           "packages/prismos-base/files/libexec/prism-enroll"))
+
+
+class EnrollmentTest(unittest.TestCase):
+    def test_snapshot_only_when_runtime_missing_and_firmware_active(self):
+        client = enroll["client"]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            tool = root / "mokutil-shim"
+            tool.touch()
+            with patch.dict(client.__globals__, EFI=root, CLIENT=tool, SNAPSHOT=root):
+                self.assertEqual(client(), "mokutil")
+                for secure, setup, expected in [(1, 1, "mokutil"), (0, 0, "mokutil"),
+                                                (1, 0, str(tool))]:
+                    (root / "SecureBoot").write_bytes(bytes([secure]))
+                    (root / "SetupMode").write_bytes(bytes([setup]))
+                    self.assertEqual(client(), expected)
+                (root / "SecureBoot-guid").write_bytes(bytes(5))
+                self.assertEqual(client(), "mokutil")
+
+    def test_preserve_existing_requests(self):
+        queue = enroll["queue"]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            with patch.dict(queue.__globals__, EFI=root), patch("subprocess.run") as run:
+                for var in ["BootNext", "MokNew", "MokAuth", "MokDel", "MokDelAuth", "MokXNew", "MokXDel"]:
+                    path = root / (var + "-guid")
+                    path.touch()
+                    with self.assertRaisesRegex(RuntimeError, "existing"):
+                        queue([root / "kernel.der"], "12345678", root)
+                    path.unlink()
+                run.assert_not_called()
+
+
 class SecureBootTest(unittest.TestCase):
     def test_shim_validation_disabled(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -2,13 +2,13 @@
 # Use the same reviewed native desktop packages as the Beta channel. Never
 # import the legacy migration's removal plan into an installer image.
 set -euo pipefail
-release=${PRISM_BETA_PACKAGES:-/out/beta-1701/build}
 revision=1701
-if grep -qx 'Suites: beta' root/etc/apt/sources.list.d/prismos.sources; then revision=1702; fi
+if grep -qx 'Suites: beta' root/etc/apt/sources.list.d/prismos.sources; then revision=1703; fi
+release=${PRISM_BETA_PACKAGES:-/out/beta-$revision/build}
 base_dir=/out/beta-$revision/build
 if compgen -G "$release/prismos-base_*+r${revision}_all.deb" >/dev/null; then base_dir=$release; fi
 base=("${PRISM_BASE_PACKAGES:-$base_dir}"/prismos-base_*+r${revision}_all.deb)
-bundle=prismos-flow3-native_1.0+r1701_amd64.deb
+bundle=prismos-flow3-native_1.0+r${revision}_amd64.deb
 test "${#base[@]}" = 1
 test "$(dpkg-deb -f "${base[0]}" Package)" = prismos-base
 dpkg-deb --fsys-tarfile "${base[0]}" | tar -xOf - ./usr/share/prismos/flow3/hashes |

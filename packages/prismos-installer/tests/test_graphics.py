@@ -142,6 +142,12 @@ class Graphics(unittest.TestCase):
                 self.assertRegex(enroll.call_args.kwargs['input'], r'^\d{8}\n$')
 
     def test_install_matches_displayed_plan(self):
+        self.exercise_install(False)
+
+    def test_debian_driver_install(self):
+        self.exercise_install(True)
+
+    def exercise_install(self, debian):
         # Exercise the real install and finish branches against a fake root.
         # Only the external commands that would change disks or EFI are mocked.
         target = self.root / 'target'
@@ -172,17 +178,22 @@ class Graphics(unittest.TestCase):
                 return Mock(stdout='/var/lib/prismos/driver-signing/cert.der')
             return Mock(stdout='signed')
 
+        if debian:
+            (self.root / 'linux.deb').unlink()
+            (self.root / 'debian-kernel').write_text(os.uname().release + ' ' + env['hashlib'].sha256(b'').hexdigest())
         self.gpu('a', '1002', '15bf', 'amdgpu')
         for extra, secure, expected in [(None, False, False), ('2204', True, True), ('1340', True, False)]:
             with self.subTest(extra=extra), patch.dict(env, secure_boot=lambda: 'on' if secure else 'off'), \
                     patch.dict(env, run=Mock(side_effect=command)), patch('builtins.print'):
                 if extra:
                     self.gpu(extra, '10de', extra)
-                image.touch()
+                if not debian:
+                    image.touch()
                 env['prepare']()
                 plan = json.loads((self.root / 'plan').read_text())
                 self.assertEqual(any(g['driver'] == 'NVIDIA 620' for g in plan['gpus']), expected)
-                self.assertEqual('code' in plan, secure)
+                needs_code = secure and (not debian or expected)
+                self.assertEqual('code' in plan, needs_code)
                 env['install'](target)
                 if expected:
                     key = target / 'var/lib/prismos/driver-signing/key.priv'
@@ -192,36 +203,70 @@ class Graphics(unittest.TestCase):
                 calls = [call.args for call in env['run'].call_args_list]
                 self.assertEqual(sum(env['DRIVER'] in args for args in calls), int(expected))
                 self.assertEqual(sum('dkms' in args for args in calls), int(expected))
+                if debian:
+                    self.assertFalse(any('sbsign' in args or 'dpkg' in args for args in calls))
+                    self.assertTrue(all(args[-1] == os.uname().release for args in calls if 'dkms' in args))
                 with patch.object(subprocess, 'run', return_value=Mock(returncode=0)) as enroll:
                     env['finish'](target)
-                    if secure:
+                    if needs_code:
                         certs = [p.name for p in enroll.call_args.args[0][3:]]
-                        self.assertEqual(certs, ['kernel.der', 'driver.der'] if expected else ['kernel.der'])
+                        self.assertEqual(certs, ([] if debian else ['kernel.der']) + (['driver.der'] if expected else []))
                     else:
                         enroll.assert_not_called()
+
+    def test_debian_kernel(self):
+        env = self.probe.__globals__
+        (self.root / 'linux.deb').unlink()
+        marker = self.root / 'debian-kernel'
+        marker.write_text('wrong digest')
+        target = self.root / 'target'
+        for folder in ('etc', 'boot'):
+            (target / folder).mkdir(parents=True)
+        (target / 'etc/os-release').touch()
+        suite = target / env['SUITE'].relative_to('/')
+        suite.parent.mkdir(parents=True)
+        suite.write_text('Suites: beta\n')
+        abi = os.uname().release
+        for prefix in ('vmlinuz-', 'initrd.img-'):
+            (target / 'boot' / (prefix + abi)).touch()
+        with patch.dict(env, run=Mock()), patch('builtins.print'):
+            env['prepare']()
+            self.assertNotIn('code', json.loads((self.root/'plan').read_text()))
+            with self.assertRaisesRegex(RuntimeError, 'does not match'):
+                env['install'](target)
+            marker.write_text(abi + ' ' + env['hashlib'].sha256(b'').hexdigest())
+            env['install'](target)
+            self.assertEqual(env['run'].call_count, 1)
+            self.assertIn('grub-editenv', env['run'].call_args.args)
+            self.gpu('a', '10de', '2204')
+            env['prepare']()
+            self.assertIn('code', json.loads((self.root/'plan').read_text()))
+            with patch.object(subprocess, 'run', return_value=Mock(returncode=0)) as enroll:
+                env['finish'](target)
+                self.assertEqual([p.name for p in enroll.call_args.args[0][3:]], ['driver.der'])
 
     def test_one_request(self):
         certs = [self.root / n for n in ('kernel.der', 'driver.der')]
         for c in certs:
             c.touch()
         mok = Mock(side_effect=[Mock(stdout=s) for s in
-                   ['not enrolled'] * 2 + ['', ''] + ['in the enrollment request'] * 2])
+                   ['not enrolled'] * 2 + ['', '', ''] + ['in the enrollment request'] * 2])
         with patch.dict(queue.__globals__, EFI=self.root, mok=mok), patch.object(subprocess, 'run') as boot:
             self.assertTrue(queue(certs, '01234567', '/boot/efi'))
             boot.assert_called_once_with(['/usr/libexec/prismos/prism-efi', '--enroll-next', '/boot/efi'], check=True)
             mok.assert_any_call('--timeout', '30', check=True)
             mok.assert_any_call('--import', *certs, input='01234567\n01234567\n', check=True)
-            self.assertEqual(mok.call_count, 6)
+            self.assertEqual(mok.call_count, 7)
             (self.root / 'MokNew-existing').touch()
             with self.assertRaises(RuntimeError):
                 queue(certs, '01234567', '/boot/efi')
-            self.assertEqual(mok.call_count, 6)
+            self.assertEqual(mok.call_count, 7)
 
     def test_firmware_refusal(self):
         finish = graphics['finish']
         (self.root / 'plan').write_text('{"secure":true,"code":"01234567","nvidia":false}')
         with patch.dict(finish.__globals__, STATE=self.root), patch.object(
-                subprocess, 'run', return_value=Mock(returncode=1)):
+                subprocess, 'run', return_value=Mock(returncode=1, stderr="EFI write refused")):
             finish(self.root)
         self.assertTrue((self.root / 'retry').is_file())
         self.assertFalse((self.root / 'plan').exists())

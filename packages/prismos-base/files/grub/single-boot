@@ -1,0 +1,47 @@
+# Debian-signed installations only. Generate direct linux/initrd commands.
+# Never select a custom image by sorting its version above Debian's.
+abi=$(dpkg-query -W -f='${source:Package} ${db:Status-Status} ${Package}\n' 'linux-binary-*-amd64' |
+    awk '$1 == "linux-signed-amd64" && $2 == "installed" && $3 ~ /^linux-binary-[0-9][0-9.+~-]*-amd64$/ {
+        sub(/^linux-binary-/, "", $3); print $3
+    }' | version_sort -r | head -n 1)
+if [ -z "$abi" ] || [ ! -s "/boot/initrd.img-$abi" ] || [ ! -s "/boot/vmlinuz-$abi" ]; then
+    echo "Missing signed Debian kernel or matching initramfs" >&2
+    exit 1
+fi
+if [ -s "/usr/lib/modules/$abi/vmlinuz" ]; then
+    cmp "/boot/vmlinuz-$abi" "/usr/lib/modules/$abi/vmlinuz"
+else
+    # Older split-filesystem installs may have only the /boot copy.
+    read -r pinned digest </usr/share/prism-beta-graphics/debian-kernel
+    [ "$pinned" = "$abi" ] && echo "$digest  /boot/vmlinuz-$abi" | sha256sum -c --status - || exit 1
+fi
+dir=$(make_system_path_relative_to_its_root /boot | sed 's,/*$,,')
+prepare=$(prepare_grub_to_access_device "$GRUB_DEVICE_BOOT" | grub_add_tab)
+device_id=$(grub_get_device_id "$GRUB_DEVICE")
+root=${GRUB_DEVICE_UUID:?Missing root filesystem UUID}
+args="$GRUB_CMDLINE_LINUX $GRUB_CMDLINE_LINUX_DEFAULT \${prismos_numlock}"
+if [ "$(stat -f -c %T /)" = btrfs ]; then
+    subvol=$(make_system_path_relative_to_its_root / | sed 's,^/*,,')
+    if [ -n "$subvol" ]; then args="rootflags=subvol=$subvol $args"; fi
+fi
+early=
+for f in $GRUB_EARLY_INITRD_LINUX_STOCK $GRUB_EARLY_INITRD_LINUX_CUSTOM; do
+    if [ -s "/boot/$f" ]; then early="$early $dir/$f"; fi
+done
+entry() {
+    echo "menuentry '$1' --class $2 --class gnu-linux --class gnu --class os --unrestricted ${5:-} \$menuentry_id_option '$3-$device_id' {"
+    save_default_entry | grub_add_tab
+    echo '    load_video'
+    if [ -n "$GRUB_GFXPAYLOAD_LINUX" ]; then echo "    set gfxpayload=$GRUB_GFXPAYLOAD_LINUX"; fi
+    echo '    if [ -n "$prismos_gfxpayload" ]; then set gfxpayload="$prismos_gfxpayload"; fi'
+    echo '    insmod gzio'
+    echo "$prepare"
+    echo "    linux $dir/vmlinuz-$abi root=UUID=$root ro $args $4"
+    echo "    initrd$early $dir/initrd.img-$abi"
+    echo '}'
+}
+entry 'Prism OS' prismos gnulinux-simple 'fbcon=vc:1-62'
+entry 'Prism OS (safe graphics)' prismos-safe-graphics prismos-safe-graphics 'nomodeset ${prismos_safe}'
+if [ -x /usr/lib/prismos/startup-manager ]; then
+    entry 'Start-up manager' prismos-manager prismos-manager 'prismos.manager=${wsm_how}' "--hotkey=' '"
+fi

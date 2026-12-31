@@ -320,7 +320,7 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     visible: show.phase === 2 || (!show.phase && show.waiting)
-                    text: show.phase === 2 ? qsTr("Preparing drivers for both kernels can take several minutes.")
+                    text: show.phase === 2 ? qsTr("Preparing graphics drivers can take several minutes.")
                           : show.stillText()
                     wrapMode: Text.WordWrap
                     color: UI.Style.inkMuted

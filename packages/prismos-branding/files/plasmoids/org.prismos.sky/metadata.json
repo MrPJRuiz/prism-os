@@ -1,0 +1,20 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Category": "Windows and Tasks",
+        "Description": "Current local conditions from Prism Weather",
+        "Icon": "weather-few-clouds",
+        "Id": "org.prismos.sky",
+        "License": "GPL-3.0-or-later",
+        "Name": "Still Light Weather",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

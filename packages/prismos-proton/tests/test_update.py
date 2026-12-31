@@ -74,7 +74,10 @@ class ProtonUpdate(unittest.TestCase):
         self.assertEqual(login(), 0)
         self.assertTrue(self.g["runtime_ready"](self.runtime))
         self.assertEqual(shortcut.read_bytes(), self.entry.read_bytes())
-        self.assertTrue(os.access(shortcut, os.X_OK))
+        self.assertTrue(shortcut.is_symlink())
+        self.assertTrue(shortcut.samefile(self.entry))
+        self.entry.write_text("[Desktop Entry]\nName=Steam\nExec=/usr/bin/steam %U\nIcon=updated\n")
+        self.assertIn("Icon=updated", shortcut.read_text())
         shortcut.unlink()
         self.assertFalse(marker.exists())
         cfg = self.g["vdf_read"](self.root / "config/config.vdf")
@@ -112,6 +115,15 @@ class ProtonUpdate(unittest.TestCase):
             self.assertEqual(login(), 0)
         self.assertFalse(marker.exists())
         self.assertTrue(self.g["runtime_ready"](self.runtime))
+
+    def test_missing_launcher_and_existing_link(self):
+        self.shortcut(self.entry.with_suffix(".missing"))
+        shortcut = self.desktop / "steam.desktop"
+        self.assertFalse(os.path.lexists(shortcut))
+        self.desktop.mkdir(exist_ok=True)
+        shortcut.symlink_to("custom.desktop")
+        self.shortcut(self.entry)
+        self.assertEqual(os.readlink(shortcut), "custom.desktop")
 
     def test_disabled_and_custom_desktops(self):
         self.lookup.return_value = self.g["HOME"] + "\n"

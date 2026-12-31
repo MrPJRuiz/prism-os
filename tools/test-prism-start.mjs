@@ -6,6 +6,28 @@ const read = path => readFileSync(new URL("../packages/" + path, import.meta.url
 const ui = "prismos-branding/files/plasmoids/org.prismos.start/contents/ui/";
 const main = read(ui + "main.qml");
 const buttons = read(ui + "StartButton.qml");
+const migrate = main.match(/function updateSteamPin\(\): void \{[\s\S]*?\n    \}/)[0].replace("(): void", "()");
+const legacy = "org.sysvoid.PrismSteam.desktop";
+const native = "steam.desktop";
+function migratePins(pins, steamAvailable = true, ready = true, writable = true) {
+    vm.runInNewContext(migrate + "\nupdateSteamPin()", {
+        steamAvailable,
+        Plasmoid: {configuration: {favoritesPortedToKAstats: ready}},
+        favouriteIndex: id => pins.indexOf(id),
+        kickerRoot: {favoritesModel: {
+            addFavorite(id, index) { if (writable) pins.splice(index, 0, id); },
+            isFavorite: id => pins.includes(id),
+            removeFavorite(id) { pins.splice(pins.indexOf(id), 1); },
+        }},
+    });
+    return pins;
+}
+assert.deepEqual(migratePins(["a", legacy, "b"]), ["a", native, "b"]);
+assert.deepEqual(migratePins([legacy, "a", native]), ["a", native]);
+assert.deepEqual(migratePins(["a"]), ["a"]);
+assert.deepEqual(migratePins([legacy], false), [legacy]);
+assert.deepEqual(migratePins([legacy], true, false), [legacy]);
+assert.deepEqual(migratePins([legacy], true, true, false), [legacy]);
 const pages = read("prismos-settings/qml/components/Pages.qml");
 const translate = s => s;
 const helpers = vm.runInNewContext(read(ui + "code/helpers.js").replace(".pragma library", "")

@@ -18,8 +18,11 @@ MouseArea {
     // Standard, and everything here in proportion.
     readonly property real s: PrismOS.TaskbarStyle.scale
 
-    Layout.minimumWidth: Math.round(46 * s)
-    Layout.preferredWidth: Math.round(46 * s)
+    readonly property bool withSearch: !PrismOS.TaskbarStyle.vertical && Screen.width >= 960
+    readonly property real slot: Math.round(46 * s)
+    Layout.minimumWidth: withSearch ? slot * 2 : slot
+    Layout.preferredWidth: Layout.minimumWidth
+    Layout.maximumWidth: Layout.minimumWidth
     Layout.minimumHeight: Math.round(46 * s)
     Layout.preferredHeight: Math.round(46 * s)
 
@@ -83,8 +86,9 @@ MouseArea {
         const session = start.session;
         const has = id => start.appRow(id) >= 0;
         const entries = [];
-        if (has("org.sysvoid.PrismSteam.desktop")) {
-            entries.push({ text: qsTr("Steam"), icon: "steam", run: () => start.launchApp("org.sysvoid.PrismSteam.desktop", "") });
+        const steamId = has("steam.desktop") ? "steam.desktop" : "org.sysvoid.PrismSteam.desktop";
+        if (has(steamId)) {
+            entries.push({ text: qsTr("Steam"), icon: "steam", run: () => start.launchApp(steamId, "") });
         }
         if (start.hasPrismSettings) {
             entries.push({ text: qsTr("Gaming"), icon: "games", run: () => start.openSettingsPage("gaming") });
@@ -159,11 +163,13 @@ MouseArea {
     // holding it down the deeper one the clock and quick settings show.
     Rectangle {
         anchors.centerIn: parent
+        anchors.horizontalCenterOffset: button.withSearch ? -button.slot / 2 : 0
         width: Math.round(40 * button.s)
         height: Math.round(40 * button.s)
-        radius: 8 * button.s
+        radius: 9 * button.s
+        border.color: button.launcher.expanded ? "#70ffffff" : "transparent"
         color: button.pressed ? Style.pressed
-             : button.launcher.expanded ? Style.accentTint
+             : button.launcher.expanded ? (UI.Style.dark ? "#444f86bd" : "#bbffffff")
              : button.containsMouse ? Style.hover
              : UI.Style.surfaceHoverClear
         Behavior on color {
@@ -213,12 +219,44 @@ MouseArea {
 
     Component.onCompleted: launcher.popupAnchor = screenCentre
 
+    MouseArea {
+        id: find
+        visible: button.withSearch
+        anchors.right: parent.right
+        width: button.slot
+        height: parent.height
+        hoverEnabled: true
+        Accessible.role: Accessible.Button
+        Accessible.name: qsTr("Search")
+        onClicked: {
+            button.launcher.expanded = true
+            Qt.callLater(function() {
+                const page = button.launcher.fullRepresentationItem
+                if (page) page.focusSearch()
+            })
+        }
+        Rectangle {
+            anchors.centerIn: parent
+            radius: 9 * button.s
+            width: 40 * button.s
+            height: width
+            color: find.pressed ? Style.pressed : find.containsMouse ? Style.hover : "transparent"
+            Kirigami.Icon {
+                anchors.centerIn: parent
+                width: 23 * button.s
+                height: width
+                source: "edit-find-symbolic"
+            }
+        }
+    }
+
     // Load the bundled vector directly, without the theme icon resolver.
     readonly property bool stillLogo: !Plasmoid.configuration.icon || Plasmoid.configuration.icon === "prismos-start"
 
     Image {
         visible: button.stillLogo
         anchors.centerIn: parent
+        anchors.horizontalCenterOffset: button.withSearch ? -button.slot / 2 : 0
         width: Math.round(32 * button.s)
         height: width
         sourceSize.width: Math.round(width * Screen.devicePixelRatio)
@@ -228,6 +266,7 @@ MouseArea {
     Kirigami.Icon {
         visible: !button.stillLogo
         anchors.centerIn: parent
+        anchors.horizontalCenterOffset: button.withSearch ? -button.slot / 2 : 0
         width: Math.round(30 * button.s)
         height: width
         roundToIconSize: false

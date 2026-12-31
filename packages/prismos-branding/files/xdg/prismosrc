@@ -4,7 +4,7 @@ StartAfter=5
 Saver=still-light
 
 [Taskbar]
-Style=floating
+Style=docked
 
 [Clock]
 Hours=12

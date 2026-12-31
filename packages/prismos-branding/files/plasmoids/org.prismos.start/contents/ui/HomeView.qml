@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtCore as Core
 import PrismOS.UI as UI
 
 // Pinned apps and recent documents, the page Start opens on, and the Office
@@ -18,7 +19,7 @@ FocusScope {
     // "More" swaps the pinned apps for the whole recent list, as Windows'
     // Recommended page does; it is only offered when there is more to see.
     property bool showAllRecents: false
-    readonly property bool moreRecents: launcher.recentFiles.count > recentGrid.columns * 3
+    readonly property bool moreRecents: launcher.recentFiles.count > recentGrid.columns * 2
 
     // Whole columns and rows Start has been dragged bigger by.
     property int extraColumns: 0
@@ -243,7 +244,7 @@ FocusScope {
         Column {
             width: parent.width
             spacing: 8
-            visible: home.hasRecents
+            visible: home.hasRecents || Screen.height >= 800
             transform: Translate {
                 y: home.pinnedGrowth
             }
@@ -251,7 +252,7 @@ FocusScope {
             SectionHeader {
                 id: recentHeader
                 width: parent.width
-                title: home.showAllRecents ? qsTr("Recommended") : qsTr("Pick up where you left off")
+                title: qsTr("Recommended")
                 buttonText: home.showAllRecents ? qsTr("Back") : home.moreRecents ? qsTr("More") : ""
                 backward: home.showAllRecents
                 onActivated: home.moreRequested()
@@ -262,16 +263,63 @@ FocusScope {
                 // Room for every row from the first file, so Start keeps one
                 // height as files fill the list, as Windows 11's does.
                 height: home.showAllRecents ? Math.min(recentGrid.implicitHeight, 6 * recentGrid.cellHeight - recentGrid.gap)
-                    : 3 * recentGrid.cellHeight - recentGrid.gap
+                    : 2 * recentGrid.cellHeight - recentGrid.gap
 
+                Grid {
+                    anchors.fill: parent
+                    visible: !home.hasRecents
+                    columns: 2
+                    Repeater {
+                        model: [
+                            [qsTr("Downloads"), "folder-download", "download"],
+                            [qsTr("Prism OS Update"), "system-software-update", "update"],
+                            [qsTr("Documents"), "folder-documents", "documents"],
+                            [qsTr("Gaming"), "applications-games", "gaming"]
+                        ]
+                        WButton {
+                            id: suggestion
+                            required property var modelData
+                            width: parent.width / 2
+                            height: parent.height / 2
+                            accessibleName: modelData[0]
+                            radius: 10
+                            onClicked: {
+                                const action = modelData[2]
+                                if (action === "gaming" || action === "update")
+                                    home.launcher.openSettingsPage(action === "gaming" ? "gaming" : "update")
+                                else
+                                    Qt.openUrlExternally(Core.StandardPaths.writableLocation(action === "download"
+                                        ? Core.StandardPaths.DownloadLocation : Core.StandardPaths.DocumentsLocation))
+                                home.launcher.close()
+                            }
+                            AppIcon {
+                                id: pic
+                                x: 12
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: 40
+                                height: 40
+                                source: suggestion.modelData[1]
+                            }
+                            UI.Label {
+                                x: 62
+                                width: parent.width - 66
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: suggestion.modelData[0]
+                                size: 14
+                                color: UI.Style.inkStrong
+                            }
+                        }
+                    }
+                }
                 NavGrid {
                     id: recentGrid
+                    visible: home.hasRecents
                     width: parent.width + gap
                     height: home.showAllRecents ? implicitHeight : parent.height
                     // A column more for every three Start has been made wider.
                     columns: 2 + Math.floor(home.extraColumns / 3)
-                    limit: home.showAllRecents ? 0 : columns * 3
-                    maxRows: home.showAllRecents ? 6 + Math.floor(home.growth / cellHeight) : 3
+                    limit: home.showAllRecents ? 0 : columns * 2
+                    maxRows: home.showAllRecents ? 6 + Math.floor(home.growth / cellHeight) : 2
                     rowHeight: 58 + UI.Style.px(13) + UI.Style.px(12) - 25
                     model: home.launcher.recentFiles
                     delegate: RecentRow {

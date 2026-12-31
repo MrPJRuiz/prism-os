@@ -51,7 +51,7 @@ require(edge["Widget][weather"]["Unit"] == "f", "desktop widget Fahrenheit")
 require(config.getint("Clock", "Hours") == 12, "12-hour clock")
 require('Qt.formatTime(clock.now, "h:mm AP")' in (share / "sddm/themes/prismos/Main.qml").read_text(), "sign-in clock")
 require('UI.TimeFormat.shortFormat' in (share / "prismos/lock-ui/LockClock.qml").read_text(), "lock clock")
-require(config["Taskbar"]["Style"] == "floating", "floating dock")
+require(config["Taskbar"]["Style"] == "docked", "full width taskbar")
 require(config["Theme"]["Mode"] == "time-of-day", "solar schedule")
 require(config["ScreenSaver"]["Saver"] == "still-light", "screen saver")
 module = root / "usr/lib/x86_64-linux-gnu/qt6/qml/PrismOS/ScreenSavers"
@@ -60,10 +60,24 @@ require((module / "libprismosscreensavers.so").is_file(), "screen saver plugin")
 
 layout = (plasma / "look-and-feel/org.prismos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js").read_text()
 pins = re.findall(r'"applications:([^"]+)\.desktop"', layout)
-require(len(set(pins)) == 7, "dock launcher list")
+require("showIcons" not in layout, "respect desktop icon visibility and the visible default")
+require(len(set(pins)) == 5, "dock launcher list")
 for name in pins:
     require((share / f"applications/{name}.desktop").is_file(), name)
-for name in ["start", *pins]:
+start = ElementTree.parse(plasma / "plasmoids/org.prismos.start/contents/config/main.xml")
+favorites = start.findtext(".//{*}entry[@name='favorites']/{*}default", "").split(",")
+require(len(favorites) == len(set(favorites)) == 15, "three rows of five Start pins")
+require(favorites[:5] == [name + ".desktop" for name in pins], "Start and taskbar order")
+for desktop in favorites:
+    require((share / "applications" / desktop).is_file(), desktop)
+steam_entry = (share / "applications/steam.desktop").read_text().splitlines()
+if any(line.startswith("Exec=/usr/libexec/prismos/prism-steam") for line in steam_entry):
+    require("Exec=/usr/libexec/prismos/prism-steam --bootstrap" in steam_entry, "non-recursive Steam setup")
+    require((root / "usr/libexec/prismos/prism-steam").stat().st_mode & 0o111, "Steam helper")
+for size in (16, 24, 32, 48, 256):
+    icon = share / f"icons/hicolor/{size}x{size}/apps/steam.png"
+    require(icon.is_file() and icon.read_bytes().startswith(b"\x89PNG"), icon)
+for name in ["start", "org.prismos.files", "chromium", "org.prismos.settings", "discord"]:
     icon = ElementTree.parse(share / f"prismos/still-light/{name}.svg")
     require(icon.getroot().get("viewBox") == "0 0 48 48", name)
 
@@ -82,4 +96,4 @@ if len(sys.argv) > 2:
     require((share / "wallpapers/PrismCity/setup.png").read_bytes() ==
             (root / "etc/calamares/branding/prismos/refraction-light.png").read_bytes(), "setup")
 
-print("Verified Still Light backgrounds, defaults, weather, screen saver and all eight dock icons.")
+print("Verified Still Light backgrounds, defaults, weather, screen saver and the Still Light taskbar.")

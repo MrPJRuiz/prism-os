@@ -119,6 +119,7 @@ PlasmoidItem {
                 }
             }
             Plasmoid.configuration.pinsOffered = defaults;
+            Qt.callLater(start.updateSteamPin);
             kickerRoot.refresh();
         }
     }
@@ -190,6 +191,22 @@ PlasmoidItem {
     // Bumped whenever the installed apps change, so bindings that ask "is
     // this app installed" re-evaluate.
     property int appsRevision: 0
+    // Steam is installed after Plasma starts. Replace the setup pin in
+    // place once KService sees Valve's launcher. Leave removed pins alone.
+    readonly property bool steamAvailable: appsRevision >= 0 && appRow("steam.desktop") >= 0
+    onSteamAvailableChanged: if (steamAvailable) Qt.callLater(start.updateSteamPin)
+    function updateSteamPin(): void {
+        if (!steamAvailable || !Plasmoid.configuration.favoritesPortedToKAstats) return;
+        const oldId = "org.sysvoid.PrismSteam.desktop";
+        const place = favouriteIndex(oldId);
+        if (place < 0) return;
+        const pins = kickerRoot.favoritesModel;
+        if (favouriteIndex("steam.desktop") < 0)
+            pins.addFavorite("steam.desktop", place);
+        if (pins.isFavorite("steam.desktop"))
+            pins.removeFavorite(oldId);
+    }
+
     readonly property bool hasPrismSettings: appsRevision >= 0 && appRow("org.prismos.settings.desktop") >= 0
     readonly property bool hasStore: appsRevision >= 0 && (appRow("org.prismos.store.desktop") >= 0 || appRow("org.kde.discover.desktop") >= 0)
 
@@ -410,7 +427,22 @@ PlasmoidItem {
             }
         }
         if (favoriteId.endsWith(".desktop")) {
-            commands.push({ text: qsTr("Add to desktop"), icon: "desktop", run: () => UI.System.addToDesktop(favoriteId) });
+            commands.push({ text: qsTr("Add to desktop"), icon: "desktop", run: () => {
+                if (!UI.System.addToDesktop(favoriteId)) {
+                    executable.connectSource("notify-send -a 'Prism OS' -i dialog-error "
+                        + Helpers.shellQuote(qsTr("Could not create the desktop shortcut.")));
+                    return;
+                }
+                // Earlier Still Light profiles hid all icons. Reveal the new
+                // shortcut without changing the individual system icon choices.
+                const reveal = "desktopsForActivity(currentActivity()).forEach(function(d) {"
+                    + " if (d.type !== 'org.prismos.desktop') return;"
+                    + " d.currentConfigGroup = ['General'];"
+                    + " if (String(d.readConfig('showIcons', true)) === 'false') {"
+                    + " d.writeConfig('showIcons', true); d.reloadConfig(); } });";
+                executable.connectSource("qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "
+                    + Helpers.shellQuote(reveal));
+            } });
         }
         if (favoriteId.length > 0) {
             if (favourites.isFavorite(favoriteId)) {

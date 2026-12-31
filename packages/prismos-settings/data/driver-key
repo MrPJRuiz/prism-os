@@ -61,6 +61,7 @@ boot_id() { cat /proc/sys/kernel/random/boot_id 2>/dev/null; }
 # Off as well when shim was told not to check signatures: the kernel then
 # loads any driver.
 secure_boot() {
+    [ ! -f /run/prismos-secureboot-active ] || return 0
     out=$(mokutil --sb-state 2>/dev/null)
     case $out in
     *"validation is disabled"*) return 1 ;;

@@ -25,6 +25,38 @@ def option(label, loader, guid=GUID):
             + path + b"optional data")
 
 
+class TestSingleBoot(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        esp = Path(tmp.name)
+        vendor = esp / "EFI/prismos"
+        vendor.mkdir(parents=True)
+        (vendor / "grub.cfg").touch()
+        marker = esp / "single-boot"
+        marker.touch()
+        self.enterContext(patch.multiple(efi, ESP=esp, VENDOR=vendor, SINGLE=marker))
+        self.enterContext(patch.object(efi.os.path, "ismount", return_value=True))
+        self.enterContext(patch.object(efi, "partition", return_value=("/dev/vda", "7", GUID)))
+        self.enterContext(patch.object(efi.sys, "argv", ["prism-efi"]))
+
+    def test_normal_shim_for_drivers(self):
+        with patch.object(efi, "output", return_value=ENTRY) as query:
+            efi.enrollment_next(efi.ESP)
+            query.assert_called_once_with("efibootmgr", "-v")
+        self.assertFalse((efi.ESP / "EFI/prismos-mok").exists())
+        with patch.object(efi, "output", return_value=OTHER), self.assertRaises(ValueError):
+            efi.enrollment_next(efi.ESP)
+
+    def test_no_removable_or_silent_registration_failure(self):
+        with patch.object(efi.subprocess, "run") as run, patch.object(
+                efi, "register", side_effect=ValueError("missing")):
+            with self.assertRaisesRegex(ValueError, "missing"):
+                efi.main()
+            self.assertNotIn("--force-extra-removable", run.call_args_list[0].args[0])
+            self.assertFalse((efi.ESP / "EFI/BOOT").exists())
+
+
 class TestFallback(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

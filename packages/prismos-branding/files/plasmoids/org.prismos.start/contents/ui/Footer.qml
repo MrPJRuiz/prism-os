@@ -50,7 +50,7 @@ Item {
         accessibleName: qsTr("Account options for %1").arg(footer.userName)
         highlighted: footer.accountMenuOpen
         onClicked: footer.accountRequested()
-        Keys.onPressed: event => footer.arrows(event, null, filesButton)
+        Keys.onPressed: event => footer.arrows(event, null, powerButton)
 
         Row {
             id: userRow
@@ -107,6 +107,7 @@ Item {
 
         UI.IconButton {
             id: filesButton
+            visible: false
             width: 44
             height: 44
             radius: 10
@@ -121,6 +122,7 @@ Item {
 
         UI.IconButton {
             id: settingsButton
+            visible: false
             width: 44
             height: 44
             radius: 10
@@ -145,7 +147,7 @@ Item {
             tip: qsTr("Power options")
             checked: footer.powerMenuOpen
             onClicked: footer.powerRequested()
-            Keys.onPressed: event => footer.arrows(event, settingsButton, null)
+            Keys.onPressed: event => footer.arrows(event, userButton, null)
             Keys.onDownPressed: footer.powerRequested()
         }
     }

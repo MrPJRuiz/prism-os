@@ -11,7 +11,7 @@
         </entry>
         <entry name="favorites" type="StringList">
             <label>Apps pinned the first time this Start menu runs. Afterwards the pins live in the activity manager, so changing this has no effect once favoritesPortedToKAstats is true. Apps that are not installed are skipped.</label>
-            <default>org.sysvoid.PrismSteam.desktop,org.sysvoid.PrismGaming.desktop,org.prismos.files.desktop,org.prismos.store.desktop,chromium.desktop,org.prismos.settings.desktop,org.prismos.terminal.desktop,org.prismos.mail.desktop,org.prismos.calendar.desktop,libreoffice-writer.desktop,libreoffice-calc.desktop,libreoffice-impress.desktop,org.kde.kcalc.desktop,org.prismos.notes.desktop,org.prismos.music.desktop,org.prismos.videos.desktop,org.kde.okular.desktop,org.kde.gwenview.desktop,org.keepassxc.KeePassXC.desktop,org.kde.kpat.desktop,org.prismos.guide.desktop,org.prismos.report.desktop</default>
+            <default>org.prismos.files.desktop,chromium.desktop,steam.desktop,org.prismos.store.desktop,org.prismos.settings.desktop,org.prismos.mail.desktop,org.prismos.calendar.desktop,org.kde.gwenview.desktop,org.prismos.music.desktop,org.prismos.videos.desktop,org.prismos.discordweb.desktop,org.kde.kcalc.desktop,org.prismos.notes.desktop,org.prismos.terminal.desktop,org.prismos.taskmanager.desktop</default>
         </entry>
         <entry name="pinsOffered" type="StringList">
             <label>Default pins this account has already been given. A default added in an update is pinned once, at the end; one the user later unpins stays unpinned.</label>

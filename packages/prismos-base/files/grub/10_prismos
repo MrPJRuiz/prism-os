@@ -14,6 +14,11 @@ set -e
 
 . "$pkgdatadir/grub-mkconfig_lib"
 
+if [ -f /etc/prismos/single-boot ]; then
+    . /usr/lib/prismos/grub.d/single-boot
+    exit 0
+fi
+
 # Newest first. apt keeps the kernel before the newest one installed until a
 # later update replaces it, which is what "Prism OS (previous version)" starts.
 kernels=$(for f in /boot/vmlinuz-*; do

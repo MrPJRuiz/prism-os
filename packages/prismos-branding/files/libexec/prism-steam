@@ -1,5 +1,15 @@
 #!/bin/sh
 set -eu
+# Plasma can cache the temporary Exec line past the package install.
+# Resolving the same desktop ID through KService would launch us again.
+if [ "${1:-}" = --bootstrap ] && [ -x /usr/bin/steam ]; then
+    exec /usr/bin/steam
+fi
+# Old Start pins and user shortcuts should honor the current KDE entry,
+# including its GPU preference and any Prism overlay override.
+if [ -x /usr/bin/steam ] && [ -f /usr/share/applications/steam.desktop ] && [ -x /usr/bin/kstart ] && ! grep -q "^Exec=/usr/libexec/prismos/prism-steam" /usr/share/applications/steam.desktop; then
+    exec /usr/bin/kstart --application steam
+fi
 if command -v steam >/dev/null 2>&1; then
     exec steam
 fi
