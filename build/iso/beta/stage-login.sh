@@ -8,8 +8,8 @@ install -m644 /src/build/iso/beta/prism-install.service "$root/usr/lib/systemd/s
 install -m755 prismos-installer/files/libexec/graphics "$root/usr/libexec/prismos-installer/"
 plugin=usr/lib/x86_64-linux-gnu/qt6/plugins/kwin/plugins/prismos_lidtouchpad.so
 for name in prismos-settings prismos-store plasma-shutdown; do
-    if [[ $name == prismos-settings ]] && grep -qx 'Suites: beta' "$root/etc/apt/sources.list.d/prismos.sources"; then
-        # The Beta Settings executable ships inside the verified native bundle.
+    if [[ $name == prismos-settings ]]; then
+        # The Settings executable ships inside the verified native bundle.
         (cd "$root"; grep '  usr/bin/prismos-settings$' var/lib/dpkg/info/prismos-settings.md5sums | md5sum -c -)
     else
         cmp "$root/usr/bin/$name" "$bin/$name"

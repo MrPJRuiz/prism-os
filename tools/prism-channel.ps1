@@ -247,7 +247,13 @@ try {
     Copy-Verified "$release/Release" "$sign/prismos-$dist.approved"
     Copy-Verified "$work/$dist-renew.ps1" "$sign/prism-renew.ps1"
     # The scheduled renewal job traverses both suites. Keep this publish Beta-only.
-    if ($dist -eq 'beta') { $null=Read-Approved beta } else { & "$sign/prism-renew.ps1" }
+    if ($dist -eq 'beta') {
+        $null=Read-Approved beta
+    } else {
+        # The renewal script changes its working directory to the signing folder.
+        Push-Location
+        try { & "$sign/prism-renew.ps1" } finally { Pop-Location }
+    }
 } catch {
     foreach ($file in $files) {Copy-Verified "$backup/$file" "$dists/$dist/$file"}
     foreach ($file in "prismos-$dist.approved","prism-renew.ps1") {Copy-Verified "$backup/$file" "$sign/$file"}

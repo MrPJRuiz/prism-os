@@ -3,7 +3,7 @@ set -euo pipefail
 # Run in an isolated builder with /src mounted read-only and a fresh
 # extraction of the RC6 Beta desktop in ./root. Never alter APT suites.
 here=$(cd "$(dirname "$0")" && pwd)
-grep -qx 'Suites: beta' root/etc/apt/sources.list.d/prismos.sources
+grep -Exq 'Suites: (stable|beta)' root/etc/apt/sources.list.d/prismos.sources
 sha256sum -c "$here/boot-stack.sha256"
 for pkg in dl/*.deb pool/*.deb ply/*.deb; do
     grep -Fqx "  $pkg" <(cut -c65- "$here/boot-stack.sha256") || exit 1

@@ -2,7 +2,7 @@
 # Run in the Beta staging directory before packing the live filesystem.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-grep -qx 'Suites: beta' root/etc/apt/sources.list.d/prismos.sources
+grep -Exq 'Suites: (stable|beta)' root/etc/apt/sources.list.d/prismos.sources
 test -d root/proc/self/fd && test -d root/dev/fd || exit 1
 grep '  pool/grub' "$here/boot-stack.sha256" | sha256sum -c -
 test "$(find pool -maxdepth 1 -name 'grub*.deb' | wc -l)" = 8

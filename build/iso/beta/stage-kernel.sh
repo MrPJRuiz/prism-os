@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 root=${1:?}
-grep -qx 'Suites: beta' "$root/etc/apt/sources.list.d/prismos.sources" || exit 0
+grep -Exq 'Suites: (stable|beta)' "$root/etc/apt/sources.list.d/prismos.sources"
 k=7.4-amd64
 digest=bf26df1e83d422e248d80aec70478358226562f8404caceb6cbbf89291881b4f
 echo "$digest  $root/boot/vmlinuz-$k" | sha256sum -c -

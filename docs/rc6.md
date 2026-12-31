@@ -1,8 +1,8 @@
 # Refraction RC6
 
-## Stable 1701 and Beta update 1704 · Flow 3
+## Stable and Beta 1704 · Flow 3
 
-Still Light is available through Beta Settings → Updates. Install build 1704 and restart. Open Prism OS Update, review the desktop package changes and schedule the offline restart. Back up bookmarks before accepting any app replacements on older desktops. Existing personal preferences can override new defaults. Beta ISO 1703 includes the Still Light taskbar and Start menu.
+Still Light is available through Settings → Updates. Install build 1704 and restart. Open Prism OS Update, review the desktop package changes and schedule the offline restart. Back up bookmarks before accepting any app replacements on older desktops. Existing personal preferences can override new defaults. Both 1704 ISOs include the Still Light taskbar and Start menu.
 
 Beta 1702 checks graphics asynchronously and lets you retry. When the live kernel and firmware disagree about Secure Boot, setup still prepares signing and enrollment. The [EFI visibility tool](../build/iso/beta/README.md#optional-fallback-visibility) is optional and does not run automatically.
 
@@ -14,7 +14,7 @@ Boot code with numbered instructions when enrollment is pending. Store
 uses the matching Qt and AppStream libraries. Desktop menus open at the
 pointer and move inward at screen edges.
 
-Existing RC6 users can install Stable 1701 or Beta 1704 in Settings → Updates, then restart
+Existing RC6 users can install build 1704 on either channel in Settings → Updates, then restart
 and choose Review if offered. Review any requested changes before scheduling the desktop upgrade. Open **Prism OS Update** from Start to return later.
 Check the [offline upgrade instructions](https://updates.sysvoid.com/#flow3-update)
 before scheduling it. Back up your files and bookmarks. On older desktops,
@@ -23,7 +23,7 @@ Plasma System Monitor.
 
 ## Software in the images
 
-Stable retains Prism Linux 7.4.0-4 and its signed fallback. Beta ISO 1703 uses Debian-signed 7.4-amd64 on the USB and installed system. Enroll the driver key only when prompted. Existing systems keep their current kernels.
+Both 1704 images use Debian-signed 7.4-amd64 on the USB and installed system. Enroll the driver key only when prompted. Existing systems keep their current kernels.
 
 | Component | Build |
 | --- | --- |
@@ -32,7 +32,7 @@ Stable retains Prism Linux 7.4.0-4 and its signed fallback. Beta ISO 1703 uses D
 | Wayland / Mesa / Vulkan loader | 1.26.0 / 26.3.3 / 1.4.372.0 |
 | NVIDIA for supported cards | 620.85.02 |
 | PipeWire / BlueZ | 1.6.12 / 5.88 |
-| Calamares / UEFI GRUB / mokutil | 3.4.3 / Stable 2.14, Beta 2.12-9+deb13u4 / 0.7.3 |
+| Calamares / UEFI GRUB / mokutil | 3.4.3 / 2.12-9+deb13u4 / 0.7.3 |
 | BIOS USB GRUB / shim and MokManager | 2.16 / 16.1 |
 | Plymouth / dracut | 26.134.222 / 113 |
 | LibreOffice / OpenSSH | 26.8.4.1 / 10.6p2 |
@@ -71,10 +71,10 @@ No blanket merge or history rewrite was performed.
 Download the ISO, checksum and checksum signature for the same channel from
 [sysVoid](https://updates.sysvoid.com/#preview). Put all three in one directory.
 With the Prism archive key already trusted, run these commands for Stable.
-For Beta, set `image=prism-os-rc6-beta-1703-glass74-amd64.iso` instead.
+For Beta, set `image=prism-os-rc6-beta-1704-amd64.iso` instead.
 
 ~~~sh
-image=prism-os-rc6-stable-1701-amd64.iso
+image=prism-os-rc6-stable-1704-amd64.iso
 gpg --verify "$image.sha256.sig" "$image.sha256" && sha256sum -c "$image.sha256"
 ~~~
 
@@ -108,6 +108,31 @@ In Settings → System → Start-up disk, choose 3, 5, 10, 15 or
 30 seconds. New installations use 3 seconds. Existing preferences persist.
 
 ![Prism OS startup selector](https://www.sysvoid.com/wp-content/uploads/prism-os/rc6/selector-rc6.jpg)
+
+## Build 1704 verification
+
+Both channel indexes had the same Packages digest. All 69 public package
+downloads matched the signed index. Both ISO downloads matched the local
+signed checksums. The media checks covered the reset manifest, EFI loader,
+kernel, offline driver files, installed package revisions and channel selection.
+
+| Image | SHA-256 |
+| --- | --- |
+| Stable | `97534b74b96dc53b1d35db41fdbf92fd510cb4281f93b93033bffde68edf128a` |
+| Beta | `99acdca9549e5399e6ca54346b28dd30ee321287012682e97a34d5d0ec490118` |
+
+The Settings upgrade tests covered Stable 1701 and Beta 1702 to 1704.
+Both native desktop reviews listed seven upgrades and zero removals.
+After restart, Settings, branding and shell reported r1704. The Stable
+test retained the original Prism kernel and Secure Boot enrollment.
+
+KVM tests used OVMF Secure Boot and virtio graphics. Each ISO installed
+first on a blank disk with no network adapter, then on a separate disk
+with a connected adapter. Both connected installer captures contained
+zero packets. All four desktops reported Secure Boot enabled, build 1704
+and no failed system units. Steam was present on each desktop. The tests
+do not cover a physical NVIDIA card, firmware
+enrollment on a new PC or real game launches.
 
 ### Original RC6 verification (822b1967)
 

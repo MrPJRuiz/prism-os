@@ -6,9 +6,8 @@ bash /src/build/iso/beta/check-offline-install.sh root
 for helper in settings-graphics-driver nvidia_channel.py anticheat-check settings-anticheat updates-background; do
     cmp "/src/packages/prismos-settings/data/$helper" "root/usr/libexec/prismos/$helper"
 done
-for pkg in prismos-base prismos-settings prismos-branding prismos-shell prismos-startup prismos-installs prismos-proton; do
-    revision=1701
-    if [[ $pkg != prismos-installs && $pkg != prismos-proton ]] && grep -qx 'Suites: beta' root/etc/apt/sources.list.d/prismos.sources; then revision=1703; fi
+for pkg in prismos-base prismos-settings prismos-branding prismos-shell prismos-startup prismos-installs prismos-proton prismos-recovery prismos-report; do
+    case "$pkg" in prismos-installs) revision=1701 ;; prismos-startup) revision=1703 ;; *) revision=1704 ;; esac
     chroot root dpkg-query -W -f='${Status} ${Version}\n' "$pkg" | grep -E "^install ok installed .+\+r${revision}$"
 done
 test -L root/usr/lib/systemd/system/multi-user.target.wants/prismos-boot-report.service

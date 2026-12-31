@@ -3,7 +3,7 @@
 ## Install
 
 1. Back up your files and browser bookmarks. Open Settings → Updates,
-   select Check now, install build 1704 on Beta or 1701 on Stable and restart.
+   select Check now, install build 1704 on either channel and restart.
 2. At sign-in select Review or open Prism OS Update from Start. Keep
    internet access until the review opens. Enter your administrator
    password if prompted. Reserve 14 GiB on the Btrfs system drive and
@@ -17,14 +17,14 @@
 
 The signed base package supplies the review program. APT downloads one
 additional archive for the installed desktop. Native Plasma uses about
-136 MB on Beta or 117 MB on Stable and older private Plasma installations use about 1.15 GB. The
+136 MB on either channel and older private Plasma installations use about 1.15 GB. The
 archive is checked against the hashes in the signed package set. Avoid
 installing other packages between review and restart. The update stops
 if the inventory or plan changed. USB installer files and initial
 enrollment are for new installations. Existing installations retain
 their kernel, graphics drivers and enrollment.
 
-The installed Settings version should end in +flow3+r1704 on Beta or +flow3+r1701 on Stable. The review
+The installed Settings version should end in +flow3+r1704 on either channel. The review
 and result are separate. If the offline update fails, inspect
 /var/lib/prismos-flow3/upgrade.log and the journal for prismos-flow3.service.
 Use the **Before Prism Flow 3** restore point if recovery is needed.

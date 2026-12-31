@@ -2,8 +2,7 @@
 # Use the same reviewed native desktop packages as the Beta channel. Never
 # import the legacy migration's removal plan into an installer image.
 set -euo pipefail
-revision=1701
-if grep -qx 'Suites: beta' root/etc/apt/sources.list.d/prismos.sources; then revision=1703; fi
+revision=1704
 release=${PRISM_BETA_PACKAGES:-/out/beta-$revision/build}
 base_dir=/out/beta-$revision/build
 if compgen -G "$release/prismos-base_*+r${revision}_all.deb" >/dev/null; then base_dir=$release; fi

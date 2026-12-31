@@ -74,8 +74,8 @@ manually on firmware that honors the flag.
   the driver certificate with mokutil --test-key, the kernel log, lockdown
   and the loaded NVIDIA modules before reviewing obsolete certificates.
 
-* Build the Beta 1703 base and native Flow 3 bundle first. Put both
-  in /out/beta-1703/build or set PRISM_BETA_PACKAGES to their directory.
+* Build the 1704 base and native Flow 3 bundle first. Put both
+  in /out/beta-1704/build or set PRISM_BETA_PACKAGES to their directory.
   The refresh verifies their hashes and installs only existing Prism
   packages offline. Build /tmp/ui-installs from packages/prismos-installs
   alongside /tmp/ui-settings before collecting the desktop overlay.
@@ -94,14 +94,14 @@ manually on firmware that honors the flag.
 
 ## Build and test
 
-Beta 1703 uses Debian Experimental linux-signed-amd64 7.4+1~exp1
+Build 1704 uses Debian Experimental linux-signed-amd64 7.4+1~exp1
 (binary linux-binary-7.4-amd64 7.4-1~exp1) for USB, recovery and the
 installed OS. Run stage-kernel.sh before sealing the root. Keep the
 SHA-256 in stage-kernel.sh and verify-media.sh in sync with the verified
 Debian package. No local kernel certificate is required. Test a VM with
 built-in graphics without a code, then check driver-only enrollment on
 supported NVIDIA or Broadcom hardware. Keep GCC 16.2 for offline DKMS.
-Fresh Beta images carry /etc/prismos/single-boot. Their GRUB entries
+Fresh Stable and Beta images carry /etc/prismos/single-boot. Their GRUB entries
 load the same installed Debian kernel for normal, safe graphics and
 startup manager modes. Recovery remains an explicit user action. The
 installer registers only the vendor shim. Enrollment reuses that shim.
@@ -177,15 +177,14 @@ SQLite repository and the RC6 graphics marker. Regenerate the squashfs,
 media label, reset manifest and its signature before assembling the ISO.
 Pass `stable` as the third argument to verify-media.sh. The default is Beta.
 
-## Still Light Beta 1703
+## Still Light 1704 for Stable and Beta
 
 Start with a clean Beta staging tree, never a disk from the test VM.
-Check the archive signatures, the Packages digest and the 1703 base and
-native bundle against that index. Refresh the cached Beta InRelease and
+Check the archive signatures, the Packages digest and the 1704 base and
+native bundle against that index. Refresh the cached channel InRelease and
 Packages in the image with those same files. Use sync-desktop.sh with
 the build mounts from refresh.sh to install the signed packages offline.
-The five components at r1703 are base, branding, settings, shell and
-startup. Installs and Proton stay at r1701. The native Settings binary
+Base, branding, settings and shell use r1704. Startup stays at r1703. Installs and Proton stay at r1701. The native Settings binary
 comes from the checked bundle. Preserve the Still Light USB assets and
 regenerate the target initramfs as in stage.sh before squashing.
 Run check-still-light.py against root and media. Sign the new reset
